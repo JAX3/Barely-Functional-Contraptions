@@ -37,6 +37,9 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
     private static final int LAMP_X = 9, LAMP_Y = 87, LAMP_U = 186, LAMP_V = 194;
     /** The show-area button, right of the status line; its background is at (176, 146) in the texture. */
     private static final int AREA_X = 154, AREA_Y = 87, BUTTON_U = 176, BUTTON_V = 146;
+    /** The show-all-infusions button, left of the show-area button (only with JEI installed). */
+    private static final int RECIPES_X = 136, RECIPES_Y = 87;
+    private static final boolean JEI_LOADED = net.neoforged.fml.ModList.get().isLoaded("jei");
 
     public InfusionAltarScreen(InfusionAltarMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 193);
@@ -49,6 +52,12 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
         this.titleLabelX = (imageWidth - font.width(title)) / 2;
         addRenderableWidget(new AreaToggleButton(leftPos + AREA_X, topPos + AREA_Y, TEXTURE, BUTTON_U, BUTTON_V,
                 menu::isShowingArea, InfusionAltarBlockEntity.AREA_COLOR, menu.containerId, InfusionAltarMenu.BUTTON_AREA));
+        if (JEI_LOADED) {
+            addRenderableWidget(new IconButton(leftPos + RECIPES_X, topPos + RECIPES_Y, TEXTURE, BUTTON_U, BUTTON_V,
+                    new ItemStack(net.minecraft.world.item.Items.KNOWLEDGE_BOOK),
+                    Component.translatable("gui.barelyfunctionalcontraptions.infusion_altar.show_infusions"),
+                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiShortcuts::showInfusions));
+        }
     }
 
     private Optional<SheepResource> resource() {
@@ -141,7 +150,7 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
                         Math.round(menu.getProgressFraction() * 100)));
                 addRitual(lines, r);
             }, () -> lines.add(Component.translatable("gui.barelyfunctionalcontraptions.infusion_altar.status.idle.desc").withStyle(ChatFormatting.GRAY)));
-        } else if (hoveredSlot == null && isHovering(LAMP_X, LAMP_Y - 1, 130, 10, mouseX, mouseY)) {
+        } else if (hoveredSlot == null && isHovering(LAMP_X, LAMP_Y - 1, RECIPES_X - LAMP_X - 2, 10, mouseX, mouseY)) {
             AltarStatus status = menu.getStatus();
             lines.add(status.displayName().copy().withColor(status.color));
             lines.add(Component.translatable(status.key() + ".desc", InfusionAltarBlockEntity.REACH).withStyle(ChatFormatting.GRAY));

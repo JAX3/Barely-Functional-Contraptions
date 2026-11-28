@@ -56,6 +56,7 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
   Seeder (Range), Fleece Trawler (Speed) and Implosion Chamber (Speed, Range, Muffler). The wrench pauses an Energy
   sheep, or (sneaking) shows its reach. The Implosion Chamber's switch shows Sand or Gravel, and its status panel line
   counts what it has cracked.
+- **Infusion Altar:** with JEI installed, a *Show all infusions* button in its window opens every infusion recipe.
 
 ### Fixed
 - An Item Pipe on a Mechanical Separator's top can take its outputs.

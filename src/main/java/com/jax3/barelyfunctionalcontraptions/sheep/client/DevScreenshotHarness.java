@@ -5315,7 +5315,22 @@ public final class DevScreenshotHarness {
                 }
             }
             case 365 -> shot(mc, "98_jei_soul_sand_uses");
-            case 375 -> mc.stop();
+            // The window's Show all infusions button: its tooltip, then what pressing it opens.
+            case 367 -> {
+                McClient.setScreen(mc, null);
+                openAt(server, altar);
+            }
+            case 380 -> hover(mc, 176, 193, 144, 95);
+            case 395 -> shot(mc, "99_altar_infusions_button");
+            case 397 -> {
+                if (McClient.screen(mc) != null) {
+                    for (var child : McClient.screen(mc).children()) {
+                        if (child instanceof IconButton button) button.onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0));
+                    }
+                }
+            }
+            case 415 -> shot(mc, "99_jei_all_infusions");
+            case 425 -> mc.stop();
             default -> {}
         }
     }

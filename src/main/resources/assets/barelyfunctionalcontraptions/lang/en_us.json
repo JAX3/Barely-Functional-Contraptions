@@ -986,6 +986,7 @@
   "gui.barelyfunctionalcontraptions.infusion_altar.needs": "Needs %s x %s",
   "gui.barelyfunctionalcontraptions.infusion_altar.catalyst_line": "%s x %s",
   "gui.barelyfunctionalcontraptions.infusion_altar.energy_line": "%s FE",
+  "gui.barelyfunctionalcontraptions.infusion_altar.show_infusions": "Show all infusions",
   "gui.barelyfunctionalcontraptions.infusion_altar.status.idle": "Waiting",
   "gui.barelyfunctionalcontraptions.infusion_altar.status.idle.desc": "Put a resource in the centre slot, with a sheep standing beside the altar.",
   "gui.barelyfunctionalcontraptions.infusion_altar.status.infusing": "Infusing",

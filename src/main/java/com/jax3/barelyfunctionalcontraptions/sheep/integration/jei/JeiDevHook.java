@@ -6,7 +6,10 @@ import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** Used only by the dev screenshot harness to open JEI recipe pages. Never class-loaded unless JEI is installed. */
+/**
+ * Holds the JEI runtime ({@link #runtime}, also used by {@link JeiShortcuts}) and opens JEI pages for the dev screenshot
+ * harness. Never class-loaded unless JEI is installed.
+ */
 public final class JeiDevHook {
     static @Nullable IJeiRuntime runtime;
 
