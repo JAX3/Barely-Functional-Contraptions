@@ -4,6 +4,7 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 
 # Dev runs
+Builds/
 run/
 run-server/
 runs/
@@ -22,7 +23,7 @@ bin/
 .settings/
 .vscode/
 .eclipse/
-.Builds
+.
 # OS
 .DS_Store
 Thumbs.db
