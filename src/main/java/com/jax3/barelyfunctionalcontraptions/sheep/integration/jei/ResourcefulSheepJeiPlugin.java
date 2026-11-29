@@ -83,6 +83,11 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
             registration.addItemStackInfo(new ItemStack(machine.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.upgrade_slots." + machine.getId().getPath()));
         }
         registration.addItemStackInfo(new ItemStack(ModItems.MECHANICAL_SEPARATOR.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.separator"));
+        // Machines with no recipe page of their own: what they do, their sheep and their quirk.
+        for (var machine : List.of(ModItems.BLAZE_FURNACE, ModItems.CHILLER, ModItems.AUTOMATIC_SHEARS, ModItems.GLOW_PANEL,
+                ModItems.SHEEP_TREADMILL, ModItems.ZERO_POINT_ENERGY_MODULE, ModItems.FLUID_RESERVOIR)) {
+            registration.addItemStackInfo(new ItemStack(machine.get()), Component.translatable("jei.barelyfunctionalcontraptions.info." + machine.getId().getPath()));
+        }
         registration.addItemStackInfo(new ItemStack(ModItems.CREATIVE_GENERATOR.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.creative_generator"));
         registration.addRecipes(ThermalCategory.TYPE, List.of(new ThermalDisplay()));
         registration.addItemStackInfo(new ItemStack(ModItems.THERMAL_REACTION_CHAMBER.get()),

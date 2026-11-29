@@ -66,16 +66,15 @@ The main creative tab is split into the Contraptions Manual's sections (Power, L
 | ![Main creative tab, in sections](screenshots/28_creative_tab_main.png) | ![Resource Wool creative tab, in sections](screenshots/27_creative_tab_wool.png) |
 
 ### Contraptions Manual (in-game guide)
-Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its chapters are sorted into six tabs along the top of the left panel:
+Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its chapters are sorted into five tabs along the top of the left panel:
 
 - **Power:** the generators, listed in tiers: *Early Game* (Glow Panels, Sheep Treadmill), *Mid Game* (Blaze Sheep Furnace, Mycelial Generator, Static Generator) and *Late Game* (Zero Point Module, Thermal Reaction Chamber, Echo Chamber, Hume Field Generator). A guide chapter's optional `"group"` field sets the heading it is listed under.
 - **Logistics:** cables and the Energy Meter, tanks and pipes, energy storage (the Hume Energy Cube, moved here from Power to make room for the Hume Field Generator), pipe modes and filters, the Wool Packer, and the crates.
 - **Production:** infusing sheep, the themed sheep, the Infusion Altar, breeding stats, the Snow Sheep Chiller, the Mechanical Separator and Automatic Shears, and the Fluid Reservoir.
 - **Utility:** getting started, the wrench, Woollen Boots and the Muffled effect, and data packs and commands.
 - **Recipes:** built from the game itself, so it matches any data-pack or modpack changes. *Machines* and *Parts, Tools and Armour* show every crafting recipe of the mod as a 3x3 grid; *Infusion* shows what each sheep is fed and the wool it grows; *Infusion Altar* shows the catalysts round the feeding item, with the tier and power; *Mechanical Separator* shows what every wool separates into, with the power and time; *Wool Bales* shows packing, unpacking and what every bale separates into. Ingredients that take any of several items cycle through them, and hovering over an item shows its tooltip.
-- **WIP:** work-in-progress features, written up here as they arrive. For now it holds the planned late-game generators that need upkeep, *Lightning Array* and *Fleece Fusion*, and the *Quantum Sheep*, which blinks in and out of existence, changes its wool type and drops random resource wool. None of them is in the game yet. (The *Hume Field Generator* started here and is now a finished machine in the Power tab: see [Hume Field Generator](#hume-field-generator).)
 
-  A resource pack's guide file puts a chapter here with `"tab": "wip"`, and can give it a `"fallback_icon"` to show when its `"icon"` item isn't in the game.
+  A resource pack's guide file can give a chapter a `"fallback_icon"` to show when its `"icon"` item isn't in the game.
 
 Hover over a tab to see its name. A resource pack's guide file can still use the tab's old name, `"productive"`; it now means Production.
 
@@ -140,6 +139,7 @@ The mod has its own advancement tab, **Barely Functional Contraptions**, with on
 | Bale Out | Press a Wool Bale in a Wool Packer |
 | Altar-ed States | Craft an Infusion Altar |
 | ⭐ **Sheepish Combustion** (goal) | Be within 16 blocks of a Blaze Sheep Furnace when it starts making power from a Blaze sheep |
+| ⭐ **Cool, Calm and Collected** (goal) | Be within 16 blocks of a Snow Sheep Chiller when it freezes a block of Ice |
 | ⭐ **Running Ewe Ragged** (goal) | Be within 16 blocks of a Sheep Treadmill when a sheep starts walking it |
 | ⭐ **Thermal Shock** (challenge) | Be within 16 blocks of a Thermal Reaction Chamber when it starts reacting |
 | ⭐ **Mission Control** (goal) | Link 8 machines to one Machine Status Panel screen |
@@ -297,6 +297,7 @@ The **Infusion Altar** is a powered pedestal. Put the feeding item in its **cent
 - **Which sheep:** the nearest grown sheep in reach that can take the resource: not already infused with something else, not a lamb (unless `allowBabies` is on). Its Endurance counts.
 - **Automation:** an altar fed by hoppers (the resource, its blocks and its rarity item) keeps a pen infused without you. **Redstone pulse:** the moment the centre slot and every catalyst are complete, the altar powers every side for **one redstone tick** (2 game ticks), once each time they become complete, to trigger a dispenser, piston or the next step of a contraption. Hoppers and pipes put feeding items and catalysts in from any side and can't take them out. A comparator reads its progress. Jade shows its status.
 - **Advancements:** the nearest player within 16 blocks gets the infusion advancements, as if they had fed the sheep.
+- **Fizzling:** it's barely functional. A finished ritual fizzles **one time in ten** (`fizzleChance`): one of its catalysts, chosen at random, is used up, the resource and the other catalysts stay, the sheep isn't infused, and progress falls back to **half**. The altar smokes and reads *Fizzled* for **5 seconds** (`fizzleSeconds`, amber on the Machine Status Panel), then carries on.
 - **JEI:** an *Infusion Altar* page shows each altar infusion laid out like the altar's window: the feeding item in the centre, the catalysts round it, the wool it gives, and the tier and power. Looking up the uses of a catalyst (Soul Sand, Sculk...) or of the feeding item finds it. Tier 2 sheep are no longer on the *Resource Infusion* (by hand) page.
 
   ![JEI's Infusion Altar page for the Dragon sheep: Dragon's Breath in the centre with End Stone, Popped Chorus Fruit and Eyes of Ender round it, an arrow to Dragon Wool, and Tier 2 · 200,000 FE](screenshots/98_jei_altar.png)
@@ -503,6 +504,7 @@ At midnight the panels under the lamps still run:
 - **Shade:** a solid block on top that doesn't glow (stone, a machine) shades it completely.
 - **Output:** it stores 10,000 FE and pushes up to 1,000 FE/t into blocks **beside and below** it (cables, machines, Hume Energy Cubes, other mods' FE blocks). Cables and machines can also pull from it. Panels don't charge each other, and nothing can be pushed into a panel.
 - **Its cells show how much it is making.** They are dark when it makes nothing, dim when it makes up to a third of its best (60 FE/t by default): at dawn, dusk, in rain or in a little spilt light. They are half lit up to two-thirds (a Glow Ink sheep's 40 FE/t, so at night under a sheep) and fully lit above that (the midday sun). The panel gives off a little light to match (0 to 3). **Right-click** or **Jade** shows how much it makes and from which light. Every number is in `[glow_panel]` in the synced config.
+- **Dust:** it's barely functional. A panel gathers dust, losing up to **half** its power (`dustLoss`) over **30 minutes** (`dustMinutes`). **Rain** on it washes it clean, and a **Brush** cleans it at once (one use of the brush). Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then. Right-click and Jade show how dusty it is.
 - **Recipes:**
   - Glow Panel: a row of glass, a daylight detector between two quartz, and iron ingots around redstone.
 - Mine the panel with a pickaxe.
@@ -878,6 +880,7 @@ The **Wool Packer** presses 9 of the same resource wool into one **Wool Bale**. 
   The wool slot takes resource wool only. Hoppers and pipes can take bales out of any side, but never the wool.
 - **Window:** right-click with an empty hand. It shows the energy buffer, the wool slot with **nine pips** that light up as the wool for the next bale comes in, a brass arrow that fills while it presses, the bale slot, the FE/t and the time per bale. A status lamp shows *Pressing a bale*, *Waiting for wool*, *No energy*, *Output full* or *Unknown wool*. Jade shows the same, and a comparator reads how full the wool slot is.
 - **Looks:** the brass ram in its front thumps down while it presses, puffing out bits of wool.
+- **Loose bales:** it's barely functional. One bale in twenty (`looseChance`) is packed loose: one more wool goes in and puffs away as fluff, so that bale costs 10. It only happens with 10 or more wool in. Jade shows how much wool it has lost.
 - **Recipe:** iron ingots in the corners, a piston on top, wool either side of a Functional Machine Block, and redstone at the bottom. Mine it with a pickaxe; its contents drop.
 
 #### Separating a bale
@@ -1137,7 +1140,13 @@ O C O      O = Comparator, C = Wool-Lined Crate
 - **One store per crate:** a crate in a store wears a little **brass tag** on its front, and another controller leaves it alone (its wrench says so). A controller renews its claim every second; break it, or let its chunk unload, and its crates go free within a few seconds.
 - **Only Wool-Lined Crates** join: not chests, barrels or other storage.
 - **Pipes and hoppers** on the controller reach the whole store. Items in go to a crate **already holding them** (and not bulging), then to an **empty unlocked** crate, and only then into **bulging** ones. Pipes take anything stored out. If nothing fits anywhere, the **fullest unstrapped crate** holding that item (or any full one) strains, and may burst.
-- **Its front:** a little screen with how many crates are in its store and how full it all is: **green**, **amber** past 90% or with no empty crates, **red** when a linked crate is missing or a full crate could burst. Right-click it for a summary (its window comes next).
+- **Its front:** a little screen with how many crates are in its store and how full it all is: **green**, **amber** past 90% or with no empty crates, **red** when a linked crate is missing or a full crate could burst. Right-click it with an empty hand for its window.
+- **Window:** every crate in its store, 32 to a page: the item each holds, how many and a bar for how full it is, with a padlock on locked crates, a strap on strapped ones, and a red edge on a full unstrapped crate that may burst. Above, how many crates and how full it all is; below, crates that may burst, are missing or are in another store. **Click a crate to lock or unlock it.**
+
+| Its window | A crate's tooltip |
+|---|---|
+| ![The Crate Controller window: 7 of 64 crates, 34% full, a row of crates with their items, counts and fill bars, the full redstone crate outlined in red, a padlock on the emerald crate, and "1 may burst" below](screenshots/112_crate_controller_window.png) | ![Hovering the cobblestone crate: Cobblestone, 1,287 / 2,048, its position, Click to lock it to this item](screenshots/112_crate_controller_window_tooltip.png) |
+
 - **Comparator:** how full the whole store is (1 to 15).
 - **Machine Status Panel:** link it like a machine; the whole store is one line: *Stored*, *Nearly full* or *No empty crates* (amber), *Crate missing* or *Could burst* (red), with how full it is.
 - **JEI:** a *Crate Controller* page (crates and a hopper or pipe into it, a comparator and a status panel out, and where items go) and an information page. **Jade:** how many crates out of how many, items stored out of how many and how full, empty crates, and its problems (missing crates, full crates that could burst, bulging ones, crates in another store), its signal, and Jade's own list of every item in the store. On a crate in a store, Jade says so.
@@ -1365,6 +1374,7 @@ Each part can be switched off in Jade's settings under *Plugins → Barely Funct
 | `ticks` | 50 | Ticks one infusion takes |
 | `energyCapacity` / `maxEnergyInput` | 250000 / 5000 | The altar's buffer and input rate |
 | `sheepSlowness` | 5 | Slowness level on the sheep while it is infused, taken off when it ends (0 = off) |
+| `fizzleChance` / `fizzleSeconds` | 0.1 / 5 | Chance a finished ritual fizzles (a catalyst used, no infusion, back to half way), and how long it smokes after (0 = never) |
 
 **`[sheep_treadmill]`**
 
@@ -1466,6 +1476,7 @@ Each part can be switched off in Jade's settings under *Plugins → Barely Funct
 | `maxEnergyInput` | 1000 | FE it accepts per tick |
 | `energyPerBale` | 1000 | FE to press one bale (0 = needs no power) |
 | `ticksPerBale` | 20 | Ticks to press one bale |
+| `looseChance` | 0.05 | Chance a bale is packed loose and one more wool is lost as fluff (0 = never) |
 | `baleYield` | 12.0 | What separating a bale gives, in wool's worth of outputs (a bale holds 9) |
 | `baleEnergy` | 15.0 | FE to separate a bale, in wool's worth |
 | `baleTime` | 9.0 | Time to separate a bale, in wool's worth |

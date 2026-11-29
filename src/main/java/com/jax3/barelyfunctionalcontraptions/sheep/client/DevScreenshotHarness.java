@@ -4306,7 +4306,19 @@ public final class DevScreenshotHarness {
             }
             case 306 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 316 -> shot(mc, "112_crate_controller_jei");
-            case 320 -> mc.stop();
+            // Its window, opened as a player would: an empty hand on the controller. Then a crate's tooltip.
+            case 318 -> {
+                McClient.setScreen(mc, null);
+                if (mc.player != null) mc.player.getInventory().setSelectedSlot(1);
+            }
+            case 322 -> {
+                var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(wall).add(0, 0, 0.5), Direction.SOUTH, wall, false);
+                mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            }
+            case 345 -> shot(mc, "112_crate_controller_window");
+            case 347 -> hover(mc, 176, 162, 37, 50);
+            case 362 -> shot(mc, "112_crate_controller_window_tooltip");
+            case 366 -> mc.stop();
             default -> {}
         }
     }
@@ -5154,9 +5166,7 @@ public final class DevScreenshotHarness {
             case 336 -> shot(mc, "99_guide_recipes_altar");
             case 338 -> { if (McClient.screen(mc) instanceof GuideScreen guide) guide.openChapter("Wool Bales"); }
             case 348 -> shot(mc, "99_guide_recipes_bales");
-            case 350 -> { if (McClient.screen(mc) instanceof GuideScreen guide) { guide.openTab(GuideBook.Tab.WIP); guide.openChapter("Quantum Sheep"); } }
-            case 360 -> shot(mc, "99_guide_wip");
-            case 362 -> { if (McClient.screen(mc) instanceof GuideScreen guide) guide.openChapter("Glow Panels"); }
+            case 362 -> { if (McClient.screen(mc) instanceof GuideScreen guide) { guide.openTab(GuideBook.Tab.POWER); guide.openChapter("Glow Panels"); } }
             case 372 -> shot(mc, "83_guide_power_tab");
             case 376 -> mc.stop();
             default -> {}

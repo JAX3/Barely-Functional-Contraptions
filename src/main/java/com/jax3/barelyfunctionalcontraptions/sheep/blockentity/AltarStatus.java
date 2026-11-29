@@ -11,7 +11,9 @@ public enum AltarStatus {
     MISSING_CATALYSTS(0xFFE35D5D, 3),
     NO_SHEEP(0xFFE35D5D, 3),
     NOT_ENOUGH_ITEMS(0xFFE35D5D, 3),
-    INVALID_INPUT(0xFFE35D5D, 4);
+    INVALID_INPUT(0xFFE35D5D, 4),
+    /** A ritual fizzled: it smokes for a few seconds, then carries on from half way. */
+    FIZZLED(0xFFE8B23A, 2);
 
     /** ARGB colour of the status text. */
     public final int color;

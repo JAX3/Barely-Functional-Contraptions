@@ -53,6 +53,10 @@ public class WoolPackerBlockEntity extends com.jax3.barelyfunctionalcontraptions
     private int maxProgress;
     private int energyPerTick;
     private MachineStatus status = MachineStatus.IDLE;
+    /** Wool lost to fluff from loose bales (its quirk); saved, shown by Jade and the window. */
+    private int fluffLost;
+    /** Loose-bale odds for this packer alone (GameTests); {@link com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks#NONE} uses the config. */
+    private double looseChanceOverride = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.NONE;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -118,6 +122,16 @@ public class WoolPackerBlockEntity extends com.jax3.barelyfunctionalcontraptions
             progress++;
             if (progress >= maxProgress) {
                 progress = 0;
+                // Its quirk: now and then a bale is packed loose, and one more wool puffs away as fluff.
+                double loose = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.chance(
+                        ModConfigs.getDouble(ModConfigs.SERVER.woolPackerLooseChance), looseChanceOverride);
+                if (input.getCount() > WoolBaleItem.WOOL_PER_BALE && loose > 0 && level.getRandom().nextDouble() < loose) {
+                    input.shrink(1);
+                    fluffLost++;
+                    level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, input.getItem()),
+                            pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 10, 0.25, 0.1, 0.25, 0.03);
+                    level.playSound(null, pos, net.minecraft.sounds.SoundEvents.WOOL_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, 1.3F);
+                }
                 input.shrink(WoolBaleItem.WOOL_PER_BALE);
                 if (input.isEmpty()) inventory.set(INPUT, ItemStack.EMPTY);
                 if (output.isEmpty()) inventory.set(OUTPUT, bale);
@@ -199,12 +213,24 @@ public class WoolPackerBlockEntity extends com.jax3.barelyfunctionalcontraptions
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in); // its modules: energy, upgrades, input and output
         progress = in.getIntOr("progress", 0);
+        fluffLost = in.getIntOr("fluff_lost", 0);
     }
 
     @Override
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out); // its modules
         out.putInt("progress", progress);
+        out.putInt("fluff_lost", fluffLost);
+    }
+
+    /** Wool lost to loose bales so far. */
+    public int fluffLost() {
+        return fluffLost;
+    }
+
+    /** Sets this packer's own loose-bale odds (GameTests); {@code Quirks.NONE} goes back to the config. */
+    public void setLooseChanceOverride(double chance) {
+        looseChanceOverride = chance;
     }
 
     @Override

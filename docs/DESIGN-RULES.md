@@ -94,11 +94,13 @@ Stop adding features and polish what's there when you notice any of these:
 ## Current release: 1.5.8
 
 **Theme:** finishing and polish.
-- Crate Controller window (started).
-- Polish and fixes only otherwise.
+- Crate Controller window (done).
 - Rework, not a new feature: sheep attraction moved out of five machines into the **Sheep Attractor** support block
   (it passes rules 1 and 2: it makes the Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction
   Chamber and Echo Chamber easier to run, and turns a hidden behaviour into one the player chooses).
+- Polish (rule 4 and rule 3 gaps): quirks for the Infusion Altar, Wool Packer and Glow Panel; JEI pages, Jade lines and
+  a Chiller advancement where they were missing; the Infusion Altar's *Show all infusions* button.
+- Docs (rules 6 and 9): the README is down to one line a feature, and the manual no longer shows parked ideas.
 
 ## Parked ideas
 
@@ -123,15 +125,11 @@ Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas 
 Small ways to deepen what's already there (rule 5). These don't need the two-week wait.
 
 ### Needs a quirk (rule 3)
-These machines work, but nothing about them is barely functional yet. Each needs one small quirk, not a rework.
-- **Infusion Altar:** no quirk.
-- **Wool Packer:** no quirk.
-- **Glow Panel:** no quirk (making nothing at night is how all solar power works). Glow Ink sheep now light it in place
-  of the removed Glow Lamp.
-
-Done: the Mechanical Separator jams, the Automatic Shears nick, the Snow Sheep Chiller frosts over and the Blaze Sheep
-Furnace throws sparks. Cut instead (rule 8): the Wool Burner, the Powered Furnace and the Woollen Beanie, Jumper and
-Leggings; the Mycelial Generator's networks and wrench links, and the Zero Point beam's looting and player kills.
+Every machine has one now. The Infusion Altar's rituals fizzle, the Wool Packer packs loose bales and the Glow Panel
+gathers dust (1.5.8); before them the Mechanical Separator jams, the Automatic Shears nick, the Snow Sheep Chiller
+frosts over and the Blaze Sheep Furnace throws sparks. Cut instead (rule 8): the Wool Burner, the Powered Furnace and
+the Woollen Beanie, Jumper and Leggings; the Mycelial Generator's networks and wrench links, and the Zero Point beam's
+looting and player kills.
 
 ### Other extras
 - **Echo Chamber:** catalysts, an Echo Shard boost, fatigue.

@@ -83,12 +83,31 @@ public class GlowPanelBlock extends BaseEntityBlock {
                 (l, pos, s, be) -> GlowPanelBlockEntity.serverTick(serverLevel, pos, s, be));
     }
 
+    /** A Brush cleans the dust off it (its quirk), using a little of the brush. */
+    @Override
+    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(net.minecraft.world.item.Items.BRUSH) || !(level.getBlockEntity(pos) instanceof GlowPanelBlockEntity be)) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        if (be.dust() <= 0) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (level instanceof ServerLevel server) {
+            be.clean();
+            stack.hurtAndBreak(1, player, hand);
+            server.playSound(null, pos, net.minecraft.sounds.SoundEvents.BRUSH_GENERIC, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 20, 0.35, 0.05, 0.35, 0.02);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof GlowPanelBlockEntity be) {
             player.sendOverlayMessage(Component.translatable("message.barelyfunctionalcontraptions.glow_panel." + be.source().name().toLowerCase(Locale.ROOT),
                     be.generating(), String.format(Locale.ROOT, "%,d", be.getEnergyHandler().getAmountAsInt()))
-                    .withStyle(be.generating() > 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+                    .withStyle(be.generating() > 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY)
+                    .append(be.dust() > 0 ? Component.translatable("message.barelyfunctionalcontraptions.glow_panel.dust", be.dust())
+                            .withStyle(ChatFormatting.GRAY) : Component.empty()));
         }
         return InteractionResult.SUCCESS;
     }

@@ -162,6 +162,8 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue glowPanelLightRate;
         public final ModConfigSpec.IntValue glowPanelCapacity;
         public final ModConfigSpec.IntValue glowPanelOutput;
+        public final ModConfigSpec.IntValue glowPanelDustMinutes;
+        public final ModConfigSpec.DoubleValue glowPanelDustLoss;
         public final ModConfigSpec.IntValue humeFieldMinPerTick;
         public final ModConfigSpec.IntValue humeFieldMaxPerTick;
         public final ModConfigSpec.IntValue humeFieldPulseInterval;
@@ -180,6 +182,8 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue altarBaseEnergy;
         public final ModConfigSpec.IntValue altarHighTierEnergy;
         public final ModConfigSpec.IntValue altarTicks;
+        public final ModConfigSpec.DoubleValue altarFizzleChance;
+        public final ModConfigSpec.IntValue altarFizzleSeconds;
         public final ModConfigSpec.IntValue altarCapacity;
         public final ModConfigSpec.IntValue altarMaxInput;
         public final ModConfigSpec.IntValue altarSlowness;
@@ -187,6 +191,7 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue woolPackerMaxInput;
         public final ModConfigSpec.IntValue woolPackerEnergyPerBale;
         public final ModConfigSpec.IntValue woolPackerTicksPerBale;
+        public final ModConfigSpec.DoubleValue woolPackerLooseChance;
         public final ModConfigSpec.DoubleValue baleYield;
         public final ModConfigSpec.DoubleValue baleEnergy;
         public final ModConfigSpec.DoubleValue baleTime;
@@ -493,6 +498,10 @@ public final class ModConfigs {
                     .defineInRange("capacity", 10_000, 1, Integer.MAX_VALUE);
             glowPanelOutput = b.comment("Most FE a panel pushes into the blocks beside and below it per tick, in total.")
                     .defineInRange("outputPerTick", 1_000, 0, Integer.MAX_VALUE);
+            glowPanelDustMinutes = b.comment("Minutes for a panel to gather a full coat of dust. Rain on it washes it clean, and so does a Brush. 0 = no dust.")
+                    .defineInRange("dustMinutes", 30, 0, 100_000);
+            glowPanelDustLoss = b.comment("Share of its power a fully dusty panel loses (0-1); a half-dusty one loses half that.")
+                    .defineInRange("dustLoss", 0.5, 0.0, 1.0);
             b.pop();
 
             b.comment("Hume Field Generator (late game, 2x2x3). Every ticksPerRoll ticks its field rolls a random amount of FE per tick",
@@ -543,6 +552,11 @@ public final class ModConfigs {
                     .defineInRange("highTierEnergy", 200_000, 0, Integer.MAX_VALUE);
             altarTicks = b.comment("Ticks one infusion takes at the altar (the energy is spread over them).")
                     .defineInRange("ticks", 50, 1, 72_000);
+            altarFizzleChance = b.comment("Chance (0-1) that a finished infusion fizzles instead of taking: one of its catalysts is used up, the",
+                            "resource isn't, the sheep isn't infused, and progress falls back to half. 0 = it never fizzles.")
+                    .defineInRange("fizzleChance", 0.1, 0.0, 1.0);
+            altarFizzleSeconds = b.comment("Seconds the altar smokes after a fizzle before it carries on.")
+                    .defineInRange("fizzleSeconds", 5, 0, 3600);
             altarCapacity = b.comment("FE the altar stores.")
                     .defineInRange("energyCapacity", 250_000, 1, Integer.MAX_VALUE);
             altarMaxInput = b.comment("Most FE the altar accepts per tick.")
@@ -560,6 +574,9 @@ public final class ModConfigs {
                     .defineInRange("energyPerBale", 1_000, 0, Integer.MAX_VALUE);
             woolPackerTicksPerBale = b.comment("Ticks to press one bale (20 = one second).")
                     .defineInRange("ticksPerBale", 20, 1, 72_000);
+            woolPackerLooseChance = b.comment("Chance (0-1) that a bale is packed loose: one more wool goes into it and puffs away as fluff (only",
+                            "when there are 10 or more wool in). 0 = it never packs loose.")
+                    .defineInRange("looseChance", 0.05, 0.0, 1.0);
             baleYield = b.comment("What separating one bale gives, in pieces of wool's worth of outputs. One bale holds 9 wool, so above 9 is the reward for baling: 12 = a third more of every output. Counts are capped at a stack so a bale never jams the separator.")
                     .defineInRange("baleYield", 12.0, 1.0, 64.0);
             baleEnergy = b.comment("FE to separate one bale, in pieces of wool's worth: 15 = 15 times the wool's energy cost, more than its 9 wool would take.")

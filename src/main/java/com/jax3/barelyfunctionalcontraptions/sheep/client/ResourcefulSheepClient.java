@@ -129,6 +129,7 @@ public final class ResourcefulSheepClient {
         event.register(ModMenus.IMPLOSION_CHAMBER.get(), ImplosionChamberScreen::new);
         event.register(ModMenus.HERD_COUNTER.get(), HerdCounterScreen::new);
         event.register(ModMenus.STATUS_PANEL.get(), StatusPanelScreen::new);
+        event.register(ModMenus.CRATE_CONTROLLER.get(), CrateControllerScreen::new);
         event.register(ModMenus.WOOL_PACKER.get(), WoolPackerScreen::new);
         event.register(ModMenus.INFUSION_ALTAR.get(), InfusionAltarScreen::new);
     }

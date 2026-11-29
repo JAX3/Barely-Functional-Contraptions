@@ -3,6 +3,23 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.8 (27–29 November 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Theme: finishing and polish.
+
+### Changed
+- **Sheep Attractor:** calling sheep back is now a half-slab you clip onto a machine. The Blaze Sheep Furnace, Snow
+  Sheep Chiller, Static Generator, Thermal Reaction Chamber and Echo Chamber only call their sheep back with one fitted.
+- **Every machine now has a quirk:** an Infusion Altar ritual sometimes fizzles (a catalyst is lost, the sheep isn't
+  infused); the Wool Packer sometimes packs a bale loose and loses a wool; Glow Panels gather dust until rain or a
+  Brush cleans them.
+- **Crate Controller window:** right-click it to see every crate in its store, and click one to lock or unlock it.
+- **Infusion Altar:** with JEI installed, a *Show all infusions* button opens every infusion recipe.
+- JEI pages for the Blaze Sheep Furnace, Snow Sheep Chiller, Automatic Shears, Glow Panel, Sheep Treadmill, Zero Point
+  Module and Fluid Reservoir; Jade lines for the Sheep Treadmill and Fluid Reservoir; a Chiller advancement,
+  *Cool, Calm and Collected*.
+- The manual's WIP tab is gone (it described ideas that aren't decided yet), and the README is down to a line a feature.
+
 ## 1.5.7 (20–26 November 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
@@ -41,8 +58,6 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
   blocks near it.
 - **The Glow Lamp is gone:** a Glow Ink sheep standing on Glow Panels gives them full glow power instead. Placed lamps
   disappear from worlds.
-- **Sheep Attractor:** calling sheep back is now a half-slab you clip onto a machine. The Blaze Sheep Furnace, Snow
-  Sheep Chiller, Static Generator, Thermal Reaction Chamber and Echo Chamber only call their sheep back with one fitted.
 - **Cut to keep the mod focused** (see `docs/DESIGN-RULES.md`): the **Wool Burner**, the **Powered Furnace**, and
   the Woollen Beanie, Jumper and Leggings (**Woollen Boots** stay, and now halve a Static Generator's shock). Placed
   blocks and held items disappear from worlds.
@@ -56,7 +71,6 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
   Seeder (Range), Fleece Trawler (Speed) and Implosion Chamber (Speed, Range, Muffler). The wrench pauses an Energy
   sheep, or (sneaking) shows its reach. The Implosion Chamber's switch shows Sand or Gravel, and its status panel line
   counts what it has cracked.
-- **Infusion Altar:** with JEI installed, a *Show all infusions* button in its window opens every infusion recipe.
 
 ### Fixed
 - An Item Pipe on a Mechanical Separator's top can take its outputs.

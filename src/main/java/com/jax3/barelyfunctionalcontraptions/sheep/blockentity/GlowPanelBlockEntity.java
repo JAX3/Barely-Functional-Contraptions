@@ -41,6 +41,12 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
     private static final int SHEEP_SCAN = 10;
     /** Whether a Glow Ink sheep was over it at the last look. */
     private boolean sheepLit;
+    /** Its quirk: how dusty it is, 0 (clean) to 100; saved. Dust takes off up to {@code dustLoss} of its power. */
+    private int dust;
+    /** Ticks towards the next percent of dust. */
+    private int dustTicks;
+    /** Most dust, in percent. */
+    public static final int MAX_DUST = 100;
 
     public GlowPanelBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GLOW_PANEL.get(), pos, state);
@@ -57,6 +63,48 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
 
     public Source source() {
         return source;
+    }
+
+    /** How dusty it is, 0 to 100. */
+    public int dust() {
+        return dust;
+    }
+
+    /** Sets its dust (GameTests and the test world). */
+    public void setDust(int dust) {
+        this.dust = Math.clamp(dust, 0, MAX_DUST);
+        setChanged();
+    }
+
+    /** Brushes it clean; returns whether there was any dust. */
+    public boolean clean() {
+        if (dust <= 0) return false;
+        setDust(0);
+        dustTicks = 0;
+        return true;
+    }
+
+    /** Its power after dust: {@code power} less up to {@code dustLoss} of it. */
+    public static int afterDust(int power, int dust) {
+        double loss = ModConfigs.getDouble(ModConfigs.SERVER.glowPanelDustLoss) * Math.clamp(dust, 0, MAX_DUST) / MAX_DUST;
+        return (int) Math.round(power * (1 - loss));
+    }
+
+    /** Dust settles slowly; rain on its top washes it off. Off in GameTests (Quirks), unless a test sets dust itself. */
+    private void gatherDust(Level level, BlockPos above) {
+        if (dust > 0 && level.isRainingAt(above)) {
+            dust = 0;
+            dustTicks = 0;
+            setChanged();
+            return;
+        }
+        int minutes = ModConfigs.getInt(ModConfigs.SERVER.glowPanelDustMinutes);
+        if (minutes <= 0 || dust >= MAX_DUST || com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.off(com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.NONE)) return;
+        if (++dustTicks >= Math.max(1, minutes * 1200 / MAX_DUST)) {
+            dustTicks = 0;
+            dust++;
+            setChanged();
+        }
     }
 
     /**
@@ -111,7 +159,8 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
         int sun = solid ? 0 : sunPower(level, above);
         int glow = solid ? glowPower(top.getLightEmission()) : Math.max(glowPower(level, above), glowPower(top.getLightEmission()));
         if (be.sheepLit) glow = glowPower(15); // a Glow Ink sheep over it: its full glow rate
-        be.generating = Math.max(sun, glow);
+        be.gatherDust(level, above);
+        be.generating = afterDust(Math.max(sun, glow), be.dust);
         be.source = be.generating <= 0 ? Source.NONE : sun >= glow ? Source.SUN : Source.GLOW;
         be.energy.generate(be.generating);
         be.push(level, pos);
@@ -121,5 +170,19 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
 
     private void push(ServerLevel level, BlockPos pos) {
         energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.glowPanelOutput), (dir, target) -> dir == Direction.UP || level.getBlockEntity(target) instanceof GlowPanelBlockEntity); // not up, and panels don't charge each other
+    }
+
+    @Override
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput in) {
+        super.loadAdditional(in); // its module: energy
+        dust = Math.clamp(in.getIntOr("dust", 0), 0, MAX_DUST);
+        dustTicks = in.getIntOr("dust_ticks", 0);
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput out) {
+        super.saveAdditional(out); // its module
+        out.putInt("dust", dust);
+        out.putInt("dust_ticks", dustTicks);
     }
 }

@@ -1,0 +1,25 @@
+{
+  "parent": "barelyfunctionalcontraptions:contraptions/sheep/snow",
+  "display": {
+    "icon": {
+      "id": "barelyfunctionalcontraptions:chiller"
+    },
+    "title": {
+      "translate": "advancements.barelyfunctionalcontraptions.chiller.title"
+    },
+    "description": {
+      "translate": "advancements.barelyfunctionalcontraptions.chiller.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -27,243 +27,69 @@ Every contraption is built from **Blue Steel**: an Iron Ingot crafted with any w
 
 ## The Contraptions Manual
 
-Craft a book with a Functional Machine Block to get the in-game guide. Its chapters are sorted into **Power**, **Logistics**, **Production** and **Utility** tabs, and the rest of this page follows them in the same order. A fifth tab, **Recipes**, shows every crafting recipe, what each sheep is fed, the altar's catalysts and what every wool and bale separates into, all read from the game so data-pack changes show too. A **WIP** tab is kept for work-in-progress features as they arrive.
+Craft a book with a Functional Machine Block for the in-game guide: **Power**, **Logistics**, **Production** and **Utility** tabs, plus a **Recipes** tab read from the game itself.
 
 | Power | Production |
 |---|---|
 | ![The Contraptions Manual on its Power tab, with the Glow Panels chapter open](docs/screenshots/83_guide_power_tab.png) | ![The Production tab: Infusing Sheep, Themed Sheep, Infusion Altar, Breeding Sheep, Wool Machines and Fluid Reservoir](docs/screenshots/84_guide_production_tab.png) |
 
-![Every block in the mod on stepped rows, each with its name: the Mechanical Separator, Automatic Shears, Wool Packer, Infusion Altar and a Wool Bale in front; the Mycelial Generator, Zero Point Energy Module, Glow Panel and Blaze Sheep Furnace; the Hume Energy Cube, Fluid Tank, Fluid Reservoir and Creative Generator; and the Energy Cable, Fluid Pipe, Item Pipe, Energy Meter and Functional Machine Block at the back](docs/screenshots/showcase_blocks.png)
+![Every block in the mod on stepped rows, each with its name](docs/screenshots/showcase_blocks.png)
 
-![The Recipes tab's Mechanical Separator chapter: Blaze, Brown Mushroom and Coal wool with their outputs, power and time](docs/screenshots/99_guide_recipes_separator.png)
+Every machine needs sheep, and every one barely works: each has one quirk, in *italics* below. The full details are in [docs/REFERENCE.md](docs/REFERENCE.md).
 
 ## Power
 
-The manual sorts the generators into tiers.
+- **Glow Panel:** up to 60 FE/t from sunlight, or 40 FE/t from a Glow Ink sheep standing on it; *it gathers dust until rain or a Brush cleans it*.
+- **Sheep Treadmill:** a sheep walks the belt for wheat and makes 20 FE/t; *it tires after 2 minutes and rests*.
+- **Blaze Sheep Furnace:** 80–260 FE/t from the heat of Blaze sheep standing round it; *their sparks can set wood and wool alight*.
+- **Mycelial Generator:** burns mushrooms and water for 200–250 FE/t; *it spreads mycelium and grows huge mushrooms round it*.
+- **Static Generator:** sheep rubbing Copper Combs make 100 FE/t each, up to 600; *the combs oxidise, and a full dome shocks things nearby*.
+- **Zero Point Module:** two facing modules make 1,000 FE/t per block of gap, more with Dragon sheep in the beam; *the beam burns anything else*.
+- **Thermal Reaction Chamber:** Blaze and Snow sheep in balance make up to about 10,100 FE/t; *uneven herds melt it down or freeze it*.
+- **Echo Chamber:** Warden sheep turn steady noise into up to 20,000 FE/t; *too quiet and they sleep, too loud and it shrieks*.
+- **Hume Field Generator:** a random 200–1,200 FE/t each second; *it has no buffer, so what its neighbours can't take is lost*.
+- **Energy Sheep:** drains Hume Energy Cubes and charges machines and players' items wirelessly, glowing as brightly as its charge.
 
-**Early game:** Glow Panel and Sheep Treadmill. Cheap to build, but weak.
-
-### Glow Panels
-
-Make up to 60 FE/t from sunlight and up to 40 FE/t from block light; a Glow Ink sheep standing on them gives full power day or night. Their cells glow brighter the more they make, and go dim at dusk and dark at night.
-
-![Glow Panels in the sun](docs/screenshots/55_glow_panels.png)
-
-### Sheep Treadmill
-
-A sheep walks its belt for the wheat hanging at the front and makes 20 FE/t, more with Speed or while it's sheared. With food in it, it calls the nearest sheep over to hop on. Keep Wheat or Hay Bales in it, and swap in a fresh sheep when one gets tired: after 2 minutes it rests for 30 seconds, longer walks for sheep bred for Endurance.
-
-![Three Sheep Treadmills: a sheep walking the left one, a sheared sheep the middle one, and the right one empty, each with wheat hanging at the front](docs/screenshots/103_sheep_treadmill.png)
-
-**Mid game:** Blaze Furnace, Mycelial Generator and Static Generator. They need the Nether, a mushroom farm or some copper.
-
-### Blaze Furnace
-
-Makes power from the heat of Blaze sheep standing round it: 80 FE/t for one, up to 260 FE/t for four. Only a sheep with its blazing fleece on counts, and each Blaze Rod doubles the output for 30 seconds. Its sheep throw sparks: keep wood and wool away from it, or it may set them alight.
-
-![A Blaze Sheep Furnace beside a burning Blaze sheep, with its area shown](docs/screenshots/70_blaze_furnace.png)
-
-### Mycelial Generator
-
-Burns red or brown mushrooms and water for 200–250 FE/t. Each one works on its own. Running generators slowly turn nearby dirt into mycelium and sometimes grow huge mushrooms, so they make more of their own fuel.
-
-![Machine fronts, idle and running](docs/screenshots/14_machine_fronts.png)
-
-### Static Generator
-
-Two blocks tall, like a Van de Graaff generator. Sheep rubbing against Copper Combs in its pen build up static, and its copper dome arcs it into power: 100 FE/t a sheep, 150 for Copper sheep: 600 FE/t from six plain sheep, 900 from six Copper sheep. The combs oxidise as they're worked, so scrape them with an axe or wax them. If nothing takes its power the dome overcharges and shocks anything in its pen, knocking it back; Woollen Boots halve it.
-
-![A Static Generator with four Copper Combs and five sheep in its outlined pen](docs/screenshots/107_static_generator.png)
-
-**Late game:** Zero Point Module, Thermal Reaction Chamber and Echo Chamber. They make the most power.
-
-### Zero Point Module
-
-Two modules facing each other across open space link with a beam and make 1,000 FE/t for every block of gap, up to 64. Stained glass in the gap colours the beam, and the beam burns anything that walks into it, except Dragon sheep: each one standing in it adds a quarter more power, up to four.
-
-![Two Zero Point Energy Modules joined by a beam coloured by stained glass](docs/screenshots/34_zero_point_coloured_beam.png)
-
-### Thermal Reaction Chamber
-
-Makes power from the difference between hot and cold: Blaze sheep in a pen against its hot side, Snow sheep in a pen against its cold side, and water through the middle. Each Blaze sheep matched by a Snow sheep is a pair: 2,500 FE/t for one, up to about 10,100 FE/t for six, doubled while a Blaze Rod and Blue Ice burn together. Keep the herds even. Left running hot for 30 seconds it melts down and explodes; left running cold, it freezes itself into Packed Ice. It drinks 250 mB of water a tick, and after an hour each sheep's fleece is spent until you infuse it again.
-
-![Three Thermal Reaction Chambers, the middle one with three Blaze sheep and three Snow sheep in its outlined pens](docs/screenshots/105_thermal_reaction_chamber.png)
-
-### Echo Chamber
-
-A 3x3x3 generator that turns noise into power. Warden sheep in a pen in front of its dish listen for vibrations, the way a sculk sensor does: one makes 8,000 FE/t, up to 20,000 FE/t from four. Keep the noise steady and in its sweet spot. A note block on a redstone clock works well, and wool walls keep stray noise out. Too quiet for 30 seconds and the sheep fall asleep; too loud for 10 and the room shrieks, giving players nearby Darkness and stopping for a minute. Made from three Sculk Wool Bales (from Warden sheep), an Echo Shard, a Functional Machine Block and four Blocks of Blue Steel.
-
-![The Echo Chamber listening: three Warden sheep in its outlined pen and a note block beside it](docs/screenshots/wip_echo_chamber_listening.png)
-
-### Hume Field Generator
-
-A late-game 2x2 generator three blocks tall whose field can't make up its mind: every second it makes a new, random 200 to 1,200 FE/t. It has no buffer, so that power goes straight into the cables, Hume Energy Cubes and machines touching it, and whatever they can't take is lost. Sculk (Warden) sheep nearby steady its field, narrowing the swings towards 700 FE/t. Every 5 seconds its field pulses with a burst of purple sparks. Made from four Blocks of Blue Steel, Tinted Glass, two Hume Energy Cubes, a Nether Star and a Functional Machine Block.
-
-![A Hume Field Generator pulsing purple sparks beside a Hume Energy Cube](docs/screenshots/hume_field_pulse.png)
-
-### Energy Sheep
-
-A wireless charger on legs. Infuse a sheep with a Hume Energy Cube (2 Lightning Rods at the altar) and it wears a fleece of cube, crackling with sparks. Pen it within 3 blocks of a Hume Energy Cube bank: it drains up to 2,000 FE/t into its 100,000 FE fleece and shares it out, wirelessly, to every machine and every powered tool or armour piece in nearby players' inventories within 8 blocks. Like a Glow Ink sheep it lights up the ground round it, as brightly as the charge it holds (dark when empty, light level 15 when full), sparks arc to whatever it charges, and Jade shows how much it holds.
-
-![An Energy sheep in a fleece of Hume Energy Cube beside a cube bank](docs/screenshots/118_energy_sheep.png)
-
-### Energy Storage
-
-Each Hume Energy Cube holds 1,000,000 FE and moves 10,000 FE/t. Touching cubes join into one bigger battery, and a broken cube keeps its charge.
-
-![Hume Energy Cubes joined into bigger batteries](docs/screenshots/21_energy_cubes.png)
+| | |
+|---|---|
+| ![Glow Panels in the sun](docs/screenshots/55_glow_panels.png) | ![A Static Generator with sheep rubbing its Copper Combs](docs/screenshots/107_static_generator.png) |
+| ![A Thermal Reaction Chamber between its Blaze and Snow sheep pens](docs/screenshots/105_thermal_reaction_chamber.png) | ![A Hume Field Generator pulsing](docs/screenshots/hume_field_pulse.png) |
 
 ## Logistics
 
-### Cables and Meter
-
-Energy Cables carry up to 100,000 FE/t; generators power machines first and charge cubes with the rest. The Energy Meter shows the FE/t passing through it and gives a comparator signal.
-
-![An Energy Meter between a Glow Panel and a Hume Energy Cube, its screen reading 60 FE/t](docs/screenshots/56_energy_meter.png)
-
-### Tanks and Pipes
-
-A Fluid Tank holds 16 buckets, and touching tanks join into one that fills from the bottom up. Fluid Pipes move 4 buckets a tick and Item Pipes 16 items a tick.
-
-![Fluid Tanks of water and lava, single and joined](docs/screenshots/49_fluid_tanks.png)
-
-### Pipe Sides
-
-The wrench sets every side of a pipe on its own: Normal, Pull, Push or Off. Each side also has a 3×3 filter that only lets chosen items or fluids through.
-
-![Two chests joined by Item Pipes: the left plug is orange (Pull), the right plug green (Push)](docs/screenshots/58_pipe_modes.png)
-
-### Wool Packer
-
-Presses 9 of the same resource wool into a Wool Bale. A bale in the Mechanical Separator costs more power but gives 12 wool's worth of resources. Bales stack to 64, can be placed like hay bales and craft back into their 9 wool.
-
-![Wool Packers fed by hoppers, with placed Wool Bales in their wool colours](docs/screenshots/85_wool_packers.png)
+- **Hume Energy Cube:** holds 1,000,000 FE; touching cubes join into one battery, and a broken cube keeps its charge.
+- **Energy Cable and Energy Meter:** cables carry 100,000 FE/t, and the meter shows the FE/t passing through it on a comparator.
+- **Fluid Tank and pipes:** tanks hold 16 buckets and join when touching; Fluid and Item Pipes have per-side modes and filters set with the wrench.
+- **Wool Packer:** presses 9 resource wool into a Wool Bale worth 12 in the separator; *now and then it packs one loose and loses a wool*.
+- **Wool-Lined Crate:** stores 2,048 of one item, more with Wool Bales; *overfill it and it bursts, unless strapped*.
+- **Crate Controller:** links up to 64 crates into one store for pipes and hoppers, with a window to see and lock every crate.
 
 ## Production
 
-### Infusing Sheep
+- **Infusion Altar:** infuses a sheep with a resource, two of its blocks and a rarity item, and grows resource wool; *now and then a ritual fizzles*.
+- **Themed sheep:** fourteen resources make little mob sheep, from Dragon wings to the Explosive sheep's TNT fleece.
+- **Breeding:** lambs inherit Yield, Growth and Endurance, so breeding your best sheep raises a line toward 10.
+- **Mechanical Separator:** turns resource wool back into 2–4 of its resource and string; *it jams when you switch wools*.
+- **Automatic Shears:** shear every sheep in front of them for 2,000 FE each; *now and then they nick a sheep*.
+- **Snow Sheep Chiller:** Snow sheep freeze water into Ice with no power; *left full, it frosts over*.
+- **Grass Seeder:** keeps a pen green so sheared sheep regrow four times sooner; *left running, it overgrows*.
+- **Fleece Trawler:** Tide sheep power a winch that fishes up the resource of its wool lure; *its net tangles*.
+- **Implosion Chamber:** Explosive sheep's blasts crack Cobblestone into Gravel and Gravel into Sand; *it waits while its sheep regrow their wool*.
+- **Fluid Reservoir:** draws a bucket of water a second from an infinite source.
 
-Put a resource in the Infusion Altar, such as an Iron Ingot, a Diamond or a Red Mushroom, with 2 of its blocks and a rarity item, and stand a grown sheep beside it. Its fleece takes the resource's colour, and each infusion lasts 100 shearings. Lambs of infused sheep are born infused too. In creative, the Resource Wool tab has a spawn egg for every sheep, which spawns it already infused.
-
-![Infused sheep, with one showing what it is infused with](docs/screenshots/07_sheep_closeup.png)
-
-### Themed Sheep
-
-Fourteen resources turn sheep into little versions of their mob: dragon wings, Wither skulls, a giant screaming Ghast, a burning Blaze, a glowing Glow Ink sheep, a Snow sheep that leaves snow where it walks, an Explosive sheep in a TNT fleece that pops its wool off when you light its fuse, an Energy sheep that drains Hume Energy Cubes and charges the machines and tools round it wirelessly, and more. Each has its own advancement.
-
-![Three Explosive sheep in TNT fleeces, little TNT blocks and a fuse on each back](docs/screenshots/116_explosive_sheep.png)
-
-![The themed sheep, each labelled](docs/screenshots/52_themed_sheep.png)
-
-All 25 built-in sheep:
-
-![All 25 built-in resource sheep standing in rows, each labelled with its resource](docs/screenshots/showcase_sheep.png)
-
-![The Resource Wool creative tab with its Resource Wool and Wool Bales sections folded, showing the Spawn Eggs section: an egg in each sheep's wool colour](docs/screenshots/showcase_tab_eggs.png)
-
-### Infusion Altar
-
-Every sheep is infused here. The resource goes in the centre with 2 of its blocks and a rarity item round it: Wheat for common sheep, a Golden Carrot for uncommon, a Golden Apple for rare and an Eye of Ender for epic. The legendary Wither, Dragon and Warden sheep take bigger catalysts and more power. Stand a sheep within 2 blocks. The altar slows the sheep while it works, and can outline the area the sheep must stand in, like the Automatic Shears and Blaze Furnace. Tier 1 resources work there too, so it can infuse a pen on its own.
-
-![An Infusion Altar streaming particles into the sheep beside it, inside the purple outline of its area](docs/screenshots/94_altar_infusing.png)
-
-### Breeding Sheep
-
-Every sheep has Yield, Growth and Endurance from 1 to 10. A lamb gets its parents' average with a chance of going up, so breeding your best sheep raises a line toward 10.
-
-![A Gold sheep's Yield 7, Growth 4 and Endurance 9](docs/screenshots/95_sheep_stats.png)
-
-### Snow Sheep Chiller
-
-The Blaze Furnace's icy opposite: Snow sheep standing round it freeze water into Ice, one every 5 seconds with one sheep and about every 1.5 with four. It needs no power, just a bucket of water per Ice, and hoppers can take the Ice out. Leave it full for a minute and it frosts over until it thaws.
-
-![A Snow Sheep Chiller on a snowy floor with three Snow sheep round it inside its blue area outline, snowflakes drifting in, and a hopper underneath](docs/screenshots/100_chiller.png)
-
-### Grass Seeder
-
-Keeps a sheep pen green. It turns the dirt your sheep have eaten bare back to grass and grows short grass for them, and sheared sheep in its area graze four times as often, so their wool grows back much sooner. It runs on Bone Meal, or on FE and water.
-
-![A pen of sheep round a Grass Seeder, all grass again with tufts of short grass](docs/screenshots/108_grass_seeder.png)
-
-### Fleece Trawler
-
-A dockside winch that fishes the pool in front of it, powered by **Tide sheep** (a new themed sheep with fins and gills) swimming in the water. Give it resource wool as a lure and it hauls up that resource as well as fish; now and then its net tangles and needs cutting free.
-
-![A Fleece Trawler on its dock, Tide sheep swimming in its pool](docs/screenshots/115_tide_sheep.png)
-
-### Implosion Chamber
-
-Cracks **Cobblestone into Gravel, and Gravel into Sand**, with the blasts of **Explosive sheep** in the pen round it. Every 5 seconds it lights one sheep's fuse with a little power; the sheep pops its fleece off (breaking nothing) and the blast cracks 8 items a step. Explosive sheep regrow their wool on their own in about 20 seconds, ready for the next one.
-
-![An Implosion Chamber in a fenced pen of Explosive sheep](docs/screenshots/117_implosion_chamber.png)
-
-### Sheep Attractor
-
-A half-slab lure that clips onto any face of a Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber. While it's fitted, the machine calls the sheep it uses back when they wander a few blocks out of its area; without one, they're left to roam.
-
-### Herd Counter
-
-A little screen that counts the sheep in the pen in front of it (all of them, the ones ready to shear, the sheared ones, lambs, or ones low on infusion, of every resource or just one) and puts the count on a comparator. Use it to run shears, seeders or breeders only when they're needed.
-
-![A Herd Counter beside a pen of mixed sheep, its area outlined, a comparator and redstone lamp behind it](docs/screenshots/109_herd_counter.png)
-
-### Wool-Lined Crate
-
-A crate that holds lots of one kind of item (2,048 of most things) and shows it on its front. Its wool lining takes the colour of what it holds (or dye it yourself), pack Wool Bales in to make it bigger, and lock it to its item. Overfill it and it bursts at the seams, unless you strap it shut.
-
-![A row of Wool-Lined Crates, each lined the colour of what it holds, showing cobblestone, redstone, lime wool, swords, wheat and oak logs with their counts](docs/screenshots/111_crate.png)
-
-### Crate Controller
-
-Links your Wool-Lined Crates into one store: crates touching it join by themselves, others link with the wrench. Pipes and hoppers on the controller reach every crate, items find the crate they belong in, and the whole store shows as one line on a Machine Status Panel.
-
-![A Crate Controller in a wall of crates, its little screen reading 7 crates and 34 percent full](docs/screenshots/112_crate_controller_close.png)
-
-### Machine Status Panel
-
-A wall screen that shows how your machines are doing, all in one place: link them with the Barely Functional Wrench and each gets its name, its status (green, amber, red or grey) and a key number. A comparator reads how many have a problem, for an alarm.
-
-![A Machine Status Panel showing a Wool Packer working, a Grass Seeder out of fuel in red, a Hume Energy Cube and a Herd Counter](docs/screenshots/110_status_panel_close.png)
-
-### Wool Machines
-
-The Mechanical Separator turns resource wool back into 2–4 of its resource, string and sometimes a bonus. It sometimes jams when you switch wools (shears clear it). Automatic Shears shear every sheep in front of them and keep the wool for hoppers and pipes, now and then nicking one.
-
-![Automatic Shears beside a pen of infused sheep](docs/screenshots/13_automatic_shears.png)
-
-### Fluid Reservoir
-
-Placed on an infinite water source, it makes a bucket of water a second and pushes it into tanks and generators beside it.
-
-![A Fluid Reservoir on a pool of water](docs/screenshots/15_fluid_reservoir.png)
+| | |
+|---|---|
+| ![All 25 built-in sheep](docs/screenshots/showcase_sheep.png) | ![The Infusion Altar infusing a sheep](docs/screenshots/94_altar_infusing.png) |
+| ![The Implosion Chamber with Explosive sheep](docs/screenshots/117_implosion_chamber.png) | ![A Crate Controller in a wall of crates](docs/screenshots/112_crate_controller_linked.png) |
 
 ## Utility
 
-### Getting Started
-
-Every machine is built round a Functional Machine Block, crafted from iron, copper and redstone. Generators make FE, sheep grow resources, and Mushroom sheep feed the generators. Sneak-right-click a sheep with an empty hand to see what it is infused with.
-
-The mod's creative tab is split into the same sections as the manual, and the Resource Wool tab into wool, bales and spawn eggs. Click a section's banner to fold it away, or open it again.
-
-![The mod's creative tab split into the manual's sections, each under a coloured banner with a fold button: Power, Logistics and Production](docs/screenshots/showcase_tab_main.png)
-
-### Wrench and Links
-
-The Barely Functional Wrench links machines to a Machine Status Panel and crates to a Crate Controller. It also sets the sides of pipes, and hitting any contraption with it picks it up at once, straight into your inventory with whatever was inside.
-
-![A Crate Controller in a wall of crates, a crate across the room linked to it with the wrench, brass tags on every crate in its store](docs/screenshots/112_crate_controller_linked.png)
-
-### Woollen Boots
-
-Knit from 4 wool of any colour in the leather boots shape, they take the colour of the wool (mixed wool blends) and can be dyed like leather. They're a little tougher than leather, mend with wool, keep you from freezing in powder snow, and take half the knock off a Static Generator's shock.
-
-While you wear them you're **Muffled**: you make no sound, from footsteps and landing to eating and getting hurt, and sculk sensors, shriekers and Wardens can't hear you. It wears off 2 seconds after you take them off.
-
-### Data Packs
-
-Sheep, furnace heat sources and separator recipes are all data. `/bfc generate` makes a sheep for every material in the modpack, and every number can be changed in the config (see *Make it your own* above).
-
-![The Resource Wool creative tab in sections: Resource Wool, a wool for every built-in sheep, then the Wool Bales banner](docs/screenshots/showcase_tab_wool.png)
+- **Sheep Attractor:** a half-slab that clips onto a sheep machine so it calls its wandering sheep back.
+- **Herd Counter:** counts the sheep in a pen onto a comparator; *now and then it miscounts*.
+- **Machine Status Panel:** a wall screen showing up to 36 linked machines' status, with a comparator for problems.
+- **Upgrade cards:** Speed, Efficiency, Capacity, Range, Yield and Muffler, two to a machine.
+- **Barely Functional Wrench:** links machines and crates, sets pipe sides, and picks up any contraption with its contents.
+- **Woollen Boots:** knit from any wool; they make you silent to sculk and Wardens.
 
 ---
 

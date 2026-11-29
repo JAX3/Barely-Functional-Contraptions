@@ -51,7 +51,7 @@ public final class GuideBook {
 
     /** The guide's tabs, in the order they're shown. */
     public enum Tab {
-        POWER, LOGISTICS, PRODUCTION, UTILITY, RECIPES, WIP;
+        POWER, LOGISTICS, PRODUCTION, UTILITY, RECIPES;
 
         public String key() {
             return name().toLowerCase(java.util.Locale.ROOT);
@@ -69,11 +69,10 @@ public final class GuideBook {
                 case PRODUCTION -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR.get();
                 case UTILITY -> com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get();
                 case RECIPES -> Items.CRAFTING_TABLE;
-                case WIP -> Items.SCAFFOLDING;
             });
         }
 
-        /** The tab named {@code key} ("power"...), or Utility for anything else. */
+        /** The tab named {@code key} ("power"...), or Utility for anything else (such as the removed "wip"). */
         public static Tab byKey(String key) {
             if (key.equals("productive")) return PRODUCTION; // its old name, for older resource packs
             for (Tab tab : values()) if (tab.key().equals(key)) return tab;

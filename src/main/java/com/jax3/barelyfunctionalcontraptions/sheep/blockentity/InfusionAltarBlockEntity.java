@@ -68,6 +68,10 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     private int maxProgress;
     private int energyPerTick;
     private AltarStatus status = AltarStatus.IDLE;
+    /** Ticks left of smoking after a fizzle (its quirk); saved. */
+    private int fizzleTicks;
+    /** Fizzle odds for this altar alone (GameTests); {@link com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks#NONE} uses the config. */
+    private double fizzleChanceOverride = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.NONE;
     private int sheepId = -1;
     /** The sheep this altar slowed down, whose Slowness it takes off again; not saved: the effect wears off by itself. */
     private int slowedId = -1;
@@ -121,6 +125,12 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
         var fx = upgrades.effects();
         maxProgress = fx.ticks(ModConfigs.getInt(ModConfigs.SERVER.altarTicks));
         sheepId = -1;
+        if (fizzleTicks > 0) {
+            fizzleTicks--;
+            if (level.getGameTime() % 5 == 0) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 3, 0.2, 0.1, 0.2, 0.01);
+            }
+        }
         ItemStack feed = inventory.get(FEED);
         Optional<SheepResource> resource = resourceFor(level, feed);
         if (feed.isEmpty()) {
@@ -139,6 +149,8 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
                 set(AltarStatus.MISSING_CATALYSTS, progress);
             } else if (sheep == null) {
                 set(AltarStatus.NO_SHEEP, progress);
+            } else if (fizzleTicks > 0) {
+                set(AltarStatus.FIZZLED, progress);
             } else if (energy.getAmountAsInt() < EnergyShare.forTick(total, maxProgress, progress)) {
                 sheepId = sheep.getId();
                 set(AltarStatus.NO_ENERGY, progress);
@@ -150,8 +162,14 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
                 if (level.getGameTime() % 4 == 0) beam(level, pos, sheep, r);
                 slow(level, sheep);
                 if (progress >= maxProgress) {
-                    finish(level, pos, sheep, r);
-                    progress = 0;
+                    double chance = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.chance(
+                            ModConfigs.getDouble(ModConfigs.SERVER.altarFizzleChance), fizzleChanceOverride);
+                    if (chance > 0 && level.getRandom().nextDouble() < chance) {
+                        fizzle(level, pos, r);
+                    } else {
+                        finish(level, pos, sheep, r);
+                        progress = 0;
+                    }
                     unslow(level);
                 }
                 setChanged();
@@ -301,6 +319,32 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
         }
     }
 
+    /**
+     * Its quirk: the ritual fizzles. One of its catalysts (chosen at random) is used up, the resource and the rest stay,
+     * the sheep isn't infused, progress falls back to half, and the altar smokes for {@code fizzleSeconds}.
+     */
+    private void fizzle(ServerLevel level, BlockPos pos, SheepResource resource) {
+        int[] slots = catalystSlots(resource.altar());
+        if (slots != null && slots.length > 0) {
+            int c = level.getRandom().nextInt(slots.length);
+            inventory.get(slots[c]).shrink(resource.altar().catalysts().get(c).count());
+        }
+        progress = maxProgress / 2;
+        fizzleTicks = ModConfigs.getInt(ModConfigs.SERVER.altarFizzleSeconds) * 20;
+        status = AltarStatus.FIZZLED;
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.2F);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);
+    }
+
+    /** Sets this altar's own fizzle odds (GameTests); {@code Quirks.NONE} goes back to the config. */
+    public void setFizzleChanceOverride(double chance) {
+        fizzleChanceOverride = chance;
+    }
+
+    public int fizzleTicks() {
+        return fizzleTicks;
+    }
+
     /** A stream of the resource's colour from the altar's top to the sheep. */
     private static void beam(ServerLevel level, BlockPos pos, LivingEntity sheep, SheepResource resource) {
         Vec3 from = Vec3.atCenterOf(pos).add(0, 0.6, 0);
@@ -370,6 +414,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in); // its modules: energy, upgrades, slots
         progress = in.getIntOr("progress", 0);
+        fizzleTicks = in.getIntOr("fizzle_ticks", 0);
         ready = in.getBooleanOr("ready", false);
         showArea = in.getBooleanOr("show_area", false);
     }
@@ -378,6 +423,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out); // its modules
         out.putInt("progress", progress);
+        out.putInt("fizzle_ticks", fizzleTicks);
         out.putBoolean("ready", ready);
         out.putBoolean("show_area", showArea);
     }

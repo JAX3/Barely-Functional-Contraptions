@@ -154,6 +154,7 @@ public final class ModGameTests {
         TESTS.put("sheep_stats_yield_endurance_growth", ModGameTests::sheepStatsEffects);
         TESTS.put("infusion_altar_infuses_a_wither_sheep", ModGameTests::altarWither);
         TESTS.put("infusion_altar_waits_for_what_it_needs", ModGameTests::altarWaits);
+        TESTS.put("infusion_altar_ritual_fizzles", ModGameTests::altarFizzles);
         TESTS.put("old_config_gets_faster_machine_timings", ModGameTests::timingMigration);
         TESTS.put("upgrade_cards_change_time_and_power", ModGameTests::upgradeNumbers);
         TESTS.put("speed_upgrade_separates_sooner_for_more_power", ModGameTests::speedUpgradeSeparator);
@@ -234,6 +235,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("crate_controller_puts_items_where_they_belong", ModGameTests::controllerRoutes);
         ECHO_TESTS.put("crate_controller_links_far_crates_with_their_neighbours", ModGameTests::controllerLinks);
         ECHO_TESTS.put("crate_controller_leaves_another_controllers_crates", ModGameTests::controllerTaken);
+        ECHO_TESTS.put("crate_controller_window_lists_and_locks_crates", ModGameTests::controllerWindow);
         ECHO_TESTS.put("crate_controller_strains_a_full_crate_and_reports_it", ModGameTests::controllerFull);
         ECHO_TESTS.put("crate_controller_fills_from_a_hopper", ModGameTests::controllerHopper);
         ECHO_TESTS.put("crate_controller_crates_go_free_when_it_goes", ModGameTests::controllerGone);
@@ -274,6 +276,7 @@ public final class ModGameTests {
         TESTS.put("energy_meter_measures_what_passes_through", ModGameTests::energyMeter);
         TESTS.put("energy_meter_faces_the_right_way_when_placed", ModGameTests::energyMeterPlacement);
         TESTS.put("glow_panel_runs_on_glow_ink_sheep", ModGameTests::glowPanel);
+        TESTS.put("glow_panel_gathers_dust_a_brush_cleans", ModGameTests::glowPanelDust);
         TESTS.put("recipe_support_wool_ingredient_and_fuel_data_map", ModGameTests::recipeSupport);
         TESTS.put("melon_slice_gives_a_sheep_the_skin", ModGameTests::melonSliceSkin);
         TESTS.put("blaze_furnace_heats_from_blaze_sheep", ModGameTests::blazeFurnaceHeat);
@@ -281,6 +284,7 @@ public final class ModGameTests {
         TESTS.put("blaze_furnace_heat_sources_are_data", ModGameTests::blazeFurnaceData);
         TESTS.put("machines_show_their_working_area", ModGameTests::machineAreaToggle);
         TESTS.put("wool_packer_presses_nine_wool_into_a_bale", ModGameTests::woolPackerPresses);
+        TESTS.put("wool_packer_packs_loose_bales", ModGameTests::woolPackerLoose);
         TESTS.put("wool_packer_pauses_and_works_with_hoppers", ModGameTests::woolPackerPausesAndHoppers);
         TESTS.put("wool_bale_separates_for_more", ModGameTests::woolBaleSeparationNumbers);
         TESTS.put("wool_bale_block_keeps_its_wool", ModGameTests::woolBaleBlock);
@@ -2241,6 +2245,89 @@ public final class ModGameTests {
         h.assertTrue(h.getBlockState(new BlockPos(2, 1, 1)).getValue(TAGGED) && h.getBlockState(new BlockPos(3, 2, 1)).getValue(TAGGED), "with brass tags");
         h.assertFalse(h.getBlockState(new BlockPos(5, 1, 1)).getValue(TAGGED), "the one across the gap stays out");
         h.assertTrue(c.empties() == 3 && c.capacity() == 3 * 2048, "three empty crates of 2,048: " + c.capacity());
+        h.succeed();
+    }
+
+    /**
+     * The altar's quirk: with fizzling certain, the ritual fizzles. One catalyst is used up, the Nether Stars stay,
+     * the sheep isn't infused, progress falls to half and the altar reads Fizzled.
+     */
+    private static void altarFizzles(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 1, 2);
+        var be = altar(h, pos, true, new ItemStack(Items.NETHER_STAR, 2), new ItemStack(Items.SOUL_SAND, 5),
+                new ItemStack(Items.BONE_BLOCK, 2), new ItemStack(Items.WITHER_ROSE, 1));
+        be.setFizzleChanceOverride(1.0);
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 2), null);
+        h.succeedWhen(() -> {
+            h.assertTrue(be.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AltarStatus.FIZZLED, "it fizzles, was " + be.status());
+            h.assertFalse(SheepInfusionEvents.getInfusion(sheep).isInfused(), "the sheep isn't infused");
+            h.assertTrue(be.getItem(0).getCount() == 2, "the Nether Stars stay, left " + be.getItem(0));
+            int used = (5 - be.getItem(1).getCount() == 4 ? 1 : 0) + (be.getItem(2).isEmpty() ? 1 : 0) + (be.getItem(3).isEmpty() ? 1 : 0);
+            h.assertTrue(used == 1, "exactly one catalyst is used up: " + be.getItem(1) + ", " + be.getItem(2) + ", " + be.getItem(3));
+            h.assertTrue(be.progress() == be.maxProgress() / 2 && be.fizzleTicks() > 0, "progress falls to half and it smokes: " + be.progress());
+        });
+    }
+
+    /** The packer's quirk: with loose bales certain, each bale takes one more wool, which is lost as fluff. */
+    private static void woolPackerLoose(GameTestHelper h) {
+        var be = packer(h, new BlockPos(1, 1, 1), ResourceWoolItem.create(IRON, 19), true);
+        be.setLooseChanceOverride(1.0);
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(isBaleOf(be.output(), IRON, 1), "one bale, got " + be.output());
+            h.assertTrue(be.input().getCount() == 9 && be.fluffLost() == 1, "10 wool went in, one lost to fluff: left " + be.input() + ", lost " + be.fluffLost());
+        });
+        h.runAfterDelay(60, () -> {
+            h.assertTrue(isBaleOf(be.output(), IRON, 2) && be.input().isEmpty(), "the last 9 make a bale too, left " + be.input());
+            h.assertTrue(be.fluffLost() == 1, "with 9 wool left it can't pack loose: lost " + be.fluffLost());
+            h.succeed();
+        });
+    }
+
+    /** The panel's quirk: a fully dusty panel makes half; a Brush cleans it (and wears a little). */
+    private static void glowPanelDust(GameTestHelper h) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        h.setBlock(pos, ModBlocks.GLOW_PANEL.get());
+        h.setBlock(pos.above(3), Blocks.STONE);
+        sheepAt(h, pos.above(), ResourcefulSheep.id("glow_ink"));
+        var panel = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.class);
+        int rate = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.glowPanelLightRate);
+        panel.setDust(100);
+        h.runAfterDelay(25, () -> {
+            int dusty = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.afterDust(rate, 100);
+            h.assertTrue(panel.generating() == dusty && dusty < rate, "a dusty panel makes " + dusty + " of " + rate + ", got " + panel.generating());
+            Player player = h.makeMockPlayer(GameType.SURVIVAL);
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+            h.useBlock(pos, player);
+            h.assertTrue(panel.dust() == 0, "a Brush cleans it");
+            h.assertTrue(player.getMainHandItem().getDamageValue() == 1, "and wears a little");
+        });
+        h.runAfterDelay(30, () -> {
+            h.assertTrue(panel.generating() == rate, "clean, it makes the full " + rate + " again, got " + panel.generating());
+            h.succeed();
+        });
+    }
+
+    /** The controller's window lists the crates in its store with what they hold, and clicking one locks it. */
+    private static void controllerWindow(GameTestHelper h) {
+        var c = controller(h, new BlockPos(1, 1, 1));
+        var cobble = crate(h, new BlockPos(2, 1, 1));
+        crate(h, new BlockPos(3, 1, 1));
+        cobble.add(new ItemStack(Items.COBBLESTONE, 40));
+        c.refresh(h.getLevel());
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        var menu = new com.jax3.barelyfunctionalcontraptions.sheep.menu.CrateControllerMenu(1, player.getInventory(), c);
+        var view = menu.refreshView();
+        h.assertTrue(view.crates().size() == 2, "both crates listed: " + view.crates().size());
+        int index = -1;
+        for (int i = 0; i < view.crates().size(); i++) {
+            if (view.crates().get(i).item().is(Items.COBBLESTONE)) index = i;
+        }
+        h.assertTrue(index >= 0 && view.crates().get(index).count() == 40, "the cobblestone crate shows 40");
+        h.assertFalse(cobble.locked(), "not locked yet");
+        h.assertTrue(menu.clickMenuButton(player, index), "clicking it works");
+        h.assertTrue(cobble.locked(), "clicking a crate locks it");
+        h.assertTrue(menu.refreshView().crates().get(index).has(com.jax3.barelyfunctionalcontraptions.sheep.network.CrateControllerSyncPayload.LOCKED),
+                "and the window shows it locked");
         h.succeed();
     }
 

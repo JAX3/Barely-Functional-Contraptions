@@ -186,6 +186,9 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
                 if (output.isEmpty()) inventory.set(0, new ItemStack(Items.ICE));
                 else output.grow(1);
                 if (!muffled()) level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.4F);
+                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
+                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.CHILLER);
             }
             setChanged();
         }

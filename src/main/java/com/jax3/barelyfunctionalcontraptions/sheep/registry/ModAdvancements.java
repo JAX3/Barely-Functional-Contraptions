@@ -28,6 +28,8 @@ public final class ModAdvancements {
     public static final String AUTO_SHEAR = "contraptions/auto_shear";
     /** A Blaze Sheep Furnace starting to make power from heat within {@link #AUTO_SHEAR_RADIUS} blocks of you. */
     public static final String BLAZE_FURNACE = "contraptions/blaze_furnace";
+    /** A Snow Sheep Chiller freezing its first Ice near you. */
+    public static final String CHILLER = "contraptions/chiller";
     public static final String ZERO_POINT_DEATH = "contraptions/zero_point_death";
     /** A sheep starting to walk a Sheep Treadmill within {@link #AUTO_SHEAR_RADIUS} blocks of you. */
     public static final String SHEEP_TREADMILL = "contraptions/sheep_treadmill";

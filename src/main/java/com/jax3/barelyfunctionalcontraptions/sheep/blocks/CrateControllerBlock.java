@@ -3,7 +3,6 @@ package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.util.PlacementFacing;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -69,8 +68,10 @@ public class CrateControllerBlock extends FacingMachineBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof CrateControllerBlockEntity be) {
             be.refresh(server);
-            player.sendOverlayMessage(Component.translatable("message.barelyfunctionalcontraptions.crate_controller.summary",
-                    be.crateCount(), String.format(java.util.Locale.ROOT, "%,d", be.stored()), be.percent(), be.empties()).withStyle(ChatFormatting.GRAY));
+            // Its window: every crate in the store (CrateControllerMenu).
+            player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                    (id, inventory, p) -> new com.jax3.barelyfunctionalcontraptions.sheep.menu.CrateControllerMenu(id, inventory, be),
+                    Component.translatable("block.barelyfunctionalcontraptions.crate_controller")), pos);
         }
         return InteractionResult.SUCCESS;
     }

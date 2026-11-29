@@ -74,7 +74,9 @@
         "- Under block light it makes up to 40 FE/t.",
         "- A Glow Ink sheep standing on it, or on the panels around it (up to two blocks above), gives the full 40 FE/t, day or night, even underground. Fence one in over a row of panels.",
         "Its cells glow brighter the more it makes: dim at dawn, dusk or in rain, half lit under a Glow Ink sheep at night, fully lit in the midday sun, and dark when it makes nothing.",
-        "It pushes its energy into blocks beside and below it."
+        "It pushes its energy into blocks beside and below it.",
+        "## Dust",
+        "Panels gather dust: over half an hour a panel loses up to half its power. Rain on it washes it clean, and a Brush cleans it at once. Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then."
       ]
     },
     {
@@ -299,6 +301,7 @@
       "text": [
         "The Wool Packer presses 9 of the same resource wool into one Wool Bale. Each bale takes 1,000 FE over 1 second.",
         "Right-click it with resource wool, put wool in the left slot of its window, or feed it with a hopper or pipe. The nine pips light up as the wool for the next bale comes in. Hoppers and pipes take the bales out of any side, but never the wool.",
+        "Now and then it packs a bale loose: one more wool goes in and puffs away as fluff, so that bale costs 10. It only happens with 10 or more wool in, and Jade shows how much it has lost.",
         "## Separating bales",
         "Put a whole bale in the Mechanical Separator. It takes 15 times the power of one wool, more than its 9 wool would, and as long as those 9 one at a time. In return it gives 12 wool's worth of everything: a third more resources.",
         "An Iron Wool Bale, for example, gives 24-48 raw iron and 24 string for about 300,000 FE, where its 9 wool would give 18-36 raw iron.",
@@ -349,6 +352,7 @@
         "## Keeping an eye on it",
         "Its front shows how many crates are in its store and how full it all is: green, amber when it's nearly full or has no empty crates, red when a linked crate is missing or a full crate could burst. A comparator reads how full it all is.",
         "Link it to a Machine Status Panel and the whole store takes one line there, and its problems set off the panel's alarm.",
+        "Right-click it with an empty hand for its window: every crate in its store, what each holds and how full it is, with locked, strapped and at-risk crates marked. Click a crate there to lock or unlock it.",
         "## Config",
         "Its range and how many crates it holds are in the [crate_controller] section of the server config."
       ],
@@ -414,6 +418,7 @@
         "Tier 2 takes 200,000 FE over 2.5 seconds.",
         "The catalysts still needed show faded in the empty slots, and the Recipes tab lists every sheep's. Hoppers and pipes can feed it from any side, so it can infuse a pen without you. The spyglass button in its window, or a sneak-right-click with an empty hand, outlines the area the sheep must stand in.",
         "When the resource and all its catalysts are in, the altar gives a one-tick redstone pulse on every side, so a dispenser or piston can bring the next sheep, or a circuit can stop the hoppers. A comparator reads its progress.",
+        "Now and then a ritual fizzles (one in ten): one of its catalysts is used up, the resource and the rest stay, the sheep isn't infused, and the altar smokes for 5 seconds before carrying on from half way.",
         "Data packs set a resource's tier, catalysts and power in its \"altar\" block."
       ]
     },
@@ -570,62 +575,6 @@
         "Cards stay with a machine when you break it or pick it up with the wrench. Hoppers and pipes never touch them.",
         "## Config",
         "Each card's numbers are in the [upgrades] section of the server config."
-      ]
-    },
-    {
-      "title": "Work in Progress",
-      "icon": "minecraft:scaffolding",
-      "tab": "wip",
-      "text": [
-        "Features still being built are written up here as they arrive, so you can see what's coming.",
-        "Here are the planned late-game generators, which make a lot of power but need looking after, and the Quantum Sheep. None of them can be built yet, and their numbers may change. Back up your world before trying anything here once it arrives. (The Hume Field Generator has arrived: it's in the Power tab now.)"
-      ]
-    },
-    {
-      "title": "Lightning Array",
-      "icon": "minecraft:lightning_rod",
-      "tab": "wip",
-      "text": [
-        "Planned. Not in the game yet; the numbers may change.",
-        "A tall copper mast, barely grounded, that catches lightning and stores it.",
-        "## Power",
-        "- Each strike gives a huge burst, around 5,000,000 FE, into Hume Energy Cubes that drain it out slowly.",
-        "## Upkeep",
-        "- It only works in thunderstorms, unless you call a strike with a Trident or a Charged Creeper head.",
-        "- Each strike oxidises the mast one stage. Scrape it with an axe or wax it; fully oxidised, it stops working.",
-        "- Sheep near a strike become Charged sheep with a crackling fleece, worth more in the Mechanical Separator."
-      ]
-    },
-    {
-      "title": "Fleece Fusion",
-      "icon": "minecraft:blast_furnace",
-      "tab": "wip",
-      "text": [
-        "Planned. Not in the game yet; the numbers may change.",
-        "Fuses two different resource wools into power, such as Iron and Gold, or Coal and Netherite.",
-        "## Power",
-        "- Set by the pair: from about 5,000 FE/t for common pairs up to 50,000 FE/t for Dragon and Warden.",
-        "- The pairs and their power will be data, like the Blaze Sheep Furnace's heat sources.",
-        "## Upkeep",
-        "- A steady flow of resource wool or Wool Bales, so it keeps a sheep farm busy.",
-        "- Lint builds up in its chamber. Clear it out with shears every so often; it comes out as plain wool."
-      ]
-    },
-    {
-      "title": "Quantum Sheep",
-      "icon": "minecraft:popped_chorus_fruit",
-      "tab": "wip",
-      "text": [
-        "Planned. Not in the game yet; how it works may change.",
-        "A sheep that isn't sure whether it exists. Nobody is quite sure what it's infused with either, least of all the sheep.",
-        "## What it does",
-        "- Now and then it blinks out of existence for a few seconds, then pops back a few blocks away, or in the same place as if it never left.",
-        "- Each time it comes back, its wool may have changed to another resource at random.",
-        "- Shear it and every piece of wool can be a different resource, so one shearing can give Iron, Diamond and Coal Wool at once.",
-        "## The catch",
-        "- You can't choose what it gives, and the rarer resources turn up less often.",
-        "- It can't be relied on for an Automatic Shears farm: if it isn't there when the blades come round, nothing is sheared.",
-        "- Breeding two Quantum Sheep might give a Quantum lamb, a normal sheep, or both and neither."
       ]
     }
   ]

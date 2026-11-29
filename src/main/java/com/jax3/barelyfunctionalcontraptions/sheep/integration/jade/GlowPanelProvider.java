@@ -21,10 +21,11 @@ public final class GlowPanelProvider {
 
     private GlowPanelProvider() {}
 
-    public record Data(int generating, int source) {
+    public record Data(int generating, int source, int dust) {
         static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, Data::generating,
                 ByteBufCodecs.VAR_INT, Data::source,
+                ByteBufCodecs.VAR_INT, Data::dust,
                 Data::new);
     }
 
@@ -33,7 +34,7 @@ public final class GlowPanelProvider {
 
         @Override
         public @Nullable Data streamData(BlockAccessor accessor) {
-            return accessor.getBlockEntity() instanceof GlowPanelBlockEntity be ? new Data(be.generating(), be.source().ordinal()) : null;
+            return accessor.getBlockEntity() instanceof GlowPanelBlockEntity be ? new Data(be.generating(), be.source().ordinal(), be.dust()) : null;
         }
 
         @Override
@@ -57,6 +58,9 @@ public final class GlowPanelProvider {
             var source = GlowPanelBlockEntity.Source.values()[Math.floorMod(data.source(), GlowPanelBlockEntity.Source.values().length)];
             tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.glow_panel." + source.name().toLowerCase(Locale.ROOT), data.generating())
                     .withColor(data.generating() > 0 ? 0x5EE8D6 : 0xAAAAAA));
+            if (data.dust() > 0) {
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.glow_panel.dust", data.dust()).withColor(0xC9B48A));
+            }
         }
 
         @Override
