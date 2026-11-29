@@ -119,6 +119,7 @@ Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas 
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
+| Vacuum Sheep | 2026-11-29 | Breeze Rod infusion (2 Hoppers, Golden Apple). Pulls loose items within 4 blocks into its fleece (9 stacks, puffs up as it fills); shearing empties it, so Automatic Shears pipe the haul away. Quirk: sneezes the whole bag out when full. Rule 2: Automatic Shears, and tidies Implosion Chamber spills. Watch for lag, duplication and grief. |
 
 ## Extras for finished machines
 
