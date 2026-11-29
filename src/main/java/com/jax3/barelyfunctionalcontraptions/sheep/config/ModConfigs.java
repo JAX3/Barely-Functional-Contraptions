@@ -280,6 +280,8 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue implosionSparkInterval;
         public final ModConfigSpec.IntValue implosionSparkEnergy;
         public final ModConfigSpec.IntValue implosionBatch;
+        public final ModConfigSpec.DoubleValue implosionSpillChance;
+        public final ModConfigSpec.IntValue implosionSpillCount;
         public final ModConfigSpec.IntValue implosionCapacity;
         public final ModConfigSpec.IntValue implosionMaxInput;
         public final ModConfigSpec.IntValue explosiveRegrowSeconds;
@@ -790,6 +792,11 @@ public final class ModConfigs {
                     .defineInRange("sparkEnergy", 1_000, 0, 1_000_000);
             implosionBatch = b.comment("Items one blast cracks a step: cobblestone into gravel, and gravel into sand.")
                     .defineInRange("batch", 8, 1, 64);
+            implosionSpillChance = b.comment("Chance (0-1) that a blast spills some of what it cracked onto the floor of its pen. Nothing spills while a",
+                            "hopper or pipe is right under it. 0 = it never spills.")
+                    .defineInRange("spillChance", 0.25, 0.0, 1.0);
+            implosionSpillCount = b.comment("Most items one spill throws out.")
+                    .defineInRange("spillCount", 2, 1, 64);
             implosionCapacity = b.comment("Its energy buffer, in FE.")
                     .defineInRange("capacity", 20_000, 0, 10_000_000);
             implosionMaxInput = b.comment("Most FE it takes in a tick.")

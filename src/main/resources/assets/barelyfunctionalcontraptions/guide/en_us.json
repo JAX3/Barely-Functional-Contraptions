@@ -476,6 +476,7 @@
         "- A popped sheep can't blast again until its wool grows back. Explosive sheep regrow their wool on their own, in about 20 seconds; a Grass Seeder in the pen helps the rest.",
         "- A sheep lit any other way in its pen (fire, or your flint and steel) counts too.",
         "Load it by right-clicking it with Cobblestone or Gravel, or with a hopper or pipe; take Sand and Gravel out the same way. Power comes in on every side. Right-click it with an empty hand to open its window: its slots, a fuse to its next spark, its sheep and the Gravel button, which makes it stop at Gravel. Sneak-right-click it to show its pen. A comparator reads how full its output is.",
+        "It rattles when it blasts: now and then (one blast in four) a couple of what it cracked spill out onto the floor of its pen. A hopper or pipe right under it catches everything, so nothing spills.",
         "## Making it",
         "- Blue Steel, Obsidian, Blue Steel on top; Explosive Wool, a Functional Machine Block, Explosive Wool in the middle; Blue Steel, a Piston, Blue Steel at the bottom.",
         "## Config",

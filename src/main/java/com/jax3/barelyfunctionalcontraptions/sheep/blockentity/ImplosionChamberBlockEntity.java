@@ -15,6 +15,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.animal.sheep.Sheep;
@@ -121,6 +122,10 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
     private boolean showArea;
     private long blasts;
     private long cracked;
+    /** Items its blasts have spilled onto the floor (its quirk); saved, shown by Jade. */
+    private long spilled;
+    /** Spill odds for this chamber alone (GameTests); {@link com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks#NONE} uses the config. */
+    private double spillChanceOverride = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.NONE;
     private int lastSignal = -1;
     /** Explosive sheep in its pen at the last spark: ready (fleece on) and regrowing their wool. */
     private int readySheep, regrowingSheep;
@@ -351,6 +356,7 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
                 done += n;
             }
         }
+        if (done > 0) spill(level);
         blasts++;
         cracked += done;
         flash = FLASH_TICKS;
@@ -364,6 +370,44 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
         }
         setChanged();
         return done;
+    }
+
+    /**
+     * Its quirk: now and then a blast spills a little of its output (up to {@code spillCount}) onto the floor of its pen.
+     * A hopper or pipe right under it (anything that takes items from its top) stops it.
+     */
+    private void spill(ServerLevel level) {
+        double chance = com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks.chance(
+                ModConfigs.getDouble(ModConfigs.SERVER.implosionSpillChance), spillChanceOverride);
+        if (chance <= 0 || level.getRandom().nextDouble() >= chance || catchesSpills(level, worldPosition)) return;
+        ItemStack out = inventory.get(OUTPUT);
+        int n = Math.min(out.getCount(), ModConfigs.getInt(ModConfigs.SERVER.implosionSpillCount));
+        if (n <= 0) return;
+        ItemStack thrown = out.split(n);
+        if (out.isEmpty()) inventory.set(OUTPUT, ItemStack.EMPTY);
+        spilled += n;
+        // Onto the floor somewhere in its pen, beside the chamber.
+        Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(level.getRandom());
+        Vec3 at = Vec3.atBottomCenterOf(worldPosition.relative(side)).add(0, 0.3, 0);
+        net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, at.x, at.y, at.z, thrown,
+                side.getStepX() * 0.15, 0.2, side.getStepZ() * 0.15);
+        item.setDefaultPickUpDelay();
+        level.addFreshEntity(item);
+        level.playSound(null, worldPosition, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 0.8F, 0.8F);
+    }
+
+    /** Whether something under the chamber catches what it would spill: a hopper, a pipe, anything taking items from its top. */
+    public static boolean catchesSpills(ServerLevel level, BlockPos pos) {
+        return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, pos.below(), Direction.UP) != null;
+    }
+
+    public long spilled() {
+        return spilled;
+    }
+
+    /** Sets this chamber's own spill odds (GameTests); {@code Quirks.NONE} goes back to the config. */
+    public void setSpillChanceOverride(double chance) {
+        spillChanceOverride = chance;
     }
 
     private int room(Item item) {
@@ -526,6 +570,7 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
         target = Target.byId(in.getIntOr("target", 0));
         blasts = in.getLongOr("blasts", 0L);
         cracked = in.getLongOr("cracked_total", 0L);
+        spilled = in.getLongOr("spilled", 0L);
         showArea = in.getBooleanOr("show_area", false);
     }
 
@@ -535,6 +580,7 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
         out.putInt("target", target.ordinal());
         out.putLong("blasts", blasts);
         out.putLong("cracked_total", cracked);
+        out.putLong("spilled", spilled);
         out.putBoolean("show_area", showArea);
     }
 

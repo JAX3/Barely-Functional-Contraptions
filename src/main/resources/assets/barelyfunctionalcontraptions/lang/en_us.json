@@ -1190,6 +1190,7 @@
   "jade.barelyfunctionalcontraptions.implosion_chamber.making": "Making %s",
   "jade.barelyfunctionalcontraptions.implosion_chamber.cracked": "%s Gravel waiting to crack again",
   "jade.barelyfunctionalcontraptions.implosion_chamber.blasts": "Blasts: %s · Cracked: %s",
+  "jade.barelyfunctionalcontraptions.implosion_chamber.spilled": "Spilled on the floor: %s (a hopper under it stops it)",
   "status_panel.barelyfunctionalcontraptions.state.cracking": "Cracking",
   "status_panel.barelyfunctionalcontraptions.state.jammed": "Jammed",
   "status_panel.barelyfunctionalcontraptions.state.fizzled": "Fizzled",

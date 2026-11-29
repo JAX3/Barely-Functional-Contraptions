@@ -808,7 +808,8 @@ I P I      P = Piston
 - **Comparator:** how full its output is.
 - **Machine Status Panel:** *Cracking* (with how much it has cracked), *Regrowing*, *No sheep*, *Nothing to crack*, *Output full* or *No power*.
 - **JEI:** a page for each step (Cobblestone to Gravel, Gravel to Sand) with an Explosive sheep, and an information page. **Jade:** its status, what it's making, the Gravel waiting to crack again, and its blasts and items cracked.
-- Mine it with a pickaxe. **Config:** `[implosion_chamber]`: `radius` (2), `sparkInterval` (100), `sparkEnergy` (1,000), `batch` (8), `capacity` (20,000), `maxInput` (1,000), `explosiveRegrowSeconds` (20).
+- **Spills:** it's barely functional. One blast in four (`spillChance`) rattles up to **2** of what it cracked (`spillCount`) out onto the floor of its pen, with a crunch of gravel. A **hopper or pipe right under it** catches everything, so nothing spills. Jade shows how much it has spilled.
+- Mine it with a pickaxe. **Config:** `[implosion_chamber]`: `radius` (2), `sparkInterval` (100), `sparkEnergy` (1,000), `batch` (8), `spillChance` (0.25), `spillCount` (2), `capacity` (20,000), `maxInput` (1,000), `explosiveRegrowSeconds` (20).
 
 | Its pen: Explosive sheep round it | Jade |
 |---|---|

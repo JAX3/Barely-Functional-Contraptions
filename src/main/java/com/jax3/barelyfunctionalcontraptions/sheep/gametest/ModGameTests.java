@@ -184,6 +184,8 @@ public final class ModGameTests {
         ECHO_TESTS.put("echo_chamber_counts_its_warden_sheep", ModGameTests::echoCountsHerd);
         ECHO_TESTS.put("implosion_chamber_cracks_cobble_to_gravel_to_sand", ModGameTests::implosionCracks);
         ECHO_TESTS.put("implosion_chamber_can_stop_at_gravel", ModGameTests::implosionGravel);
+        ECHO_TESTS.put("implosion_chamber_spills_on_the_floor", ModGameTests::implosionSpills);
+        ECHO_TESTS.put("implosion_chamber_hopper_under_it_stops_spills", ModGameTests::implosionHopperStopsSpills);
         ECHO_TESTS.put("implosion_chamber_needs_sheep_power_and_stone", ModGameTests::implosionNeeds);
         ECHO_TESTS.put("implosion_chamber_on_the_status_panel", ModGameTests::implosionReport);
         ECHO_TESTS.put("implosion_chamber_takes_speed_range_and_muffler_cards", ModGameTests::implosionCards);
@@ -3197,6 +3199,43 @@ public final class ModGameTests {
     }
 
     // ------------------------------------------------------------------ implosion chamber
+
+    /** Its quirk: with spilling certain, a blast throws 2 of the 8 Gravel it made onto the floor of its pen. */
+    private static void implosionSpills(GameTestHelper h) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        var be = implosionAt(h, at);
+        be.setSpillChanceOverride(1.0);
+        be.setTarget(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Target.GRAVEL);
+        be.insertInput(new ItemStack(Items.COBBLESTONE, 16));
+        h.runAfterDelay(2, () -> {
+            be.catchBlast(h.getLevel());
+            ItemStack out = be.inventory().get(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.OUTPUT);
+            h.assertTrue(out.is(Items.GRAVEL) && out.getCount() == 6, "6 of the 8 Gravel stay in, got " + out);
+            h.assertTrue(be.spilled() == 2, "it counts 2 spilled, got " + be.spilled());
+            var near = new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(2);
+            int onFloor = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, near, e -> e.getItem().is(Items.GRAVEL))
+                    .stream().mapToInt(e -> e.getItem().getCount()).sum();
+            h.assertTrue(onFloor == 2, "2 Gravel on the floor beside it, found " + onFloor);
+            h.succeed();
+        });
+    }
+
+    /** A hopper under the chamber catches everything: even with spilling certain, nothing spills. */
+    private static void implosionHopperStopsSpills(GameTestHelper h) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        var be = implosionAt(h, at);
+        h.setBlock(at.below(), Blocks.HOPPER);
+        be.setSpillChanceOverride(1.0);
+        be.setTarget(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Target.GRAVEL);
+        be.insertInput(new ItemStack(Items.COBBLESTONE, 16));
+        h.runAfterDelay(2, () -> {
+            be.catchBlast(h.getLevel());
+            h.assertTrue(be.spilled() == 0, "nothing spills over a hopper, spilled " + be.spilled());
+            var near = new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(2);
+            h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, near).isEmpty(), "no items on the floor");
+            h.succeed();
+        });
+    }
 
     private static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity implosionAt(GameTestHelper h, BlockPos pos) {
         var be = implosionAt(h, pos, true);

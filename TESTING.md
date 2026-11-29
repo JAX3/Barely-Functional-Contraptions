@@ -7,12 +7,12 @@ Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.1
 | Check | Command | Result |
 |---|---|---|
 | Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each, unit tests included (25/25 on each), producing the three `1.5.8` jars |
-| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 228 required tests passed** on each |
-| New GameTests | `infusion_altar_ritual_fizzles`, `wool_packer_packs_loose_bales`, `glow_panel_gathers_dust_a_brush_cleans`, `crate_controller_window_lists_and_locks_crates` | ✅ A certain fizzle uses exactly one catalyst, keeps the Nether Stars, doesn't infuse the sheep and drops progress to half. A certain loose bale takes 10 wool, but never with exactly 9 in. A fully dusty panel makes its reduced rate, a Brush cleans it (one use) and it makes the full rate again. The controller's window lists both crates with the right counts, and clicking a crate locks it |
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 230 required tests passed** on each |
+| New GameTests | `infusion_altar_ritual_fizzles`, `wool_packer_packs_loose_bales`, `glow_panel_gathers_dust_a_brush_cleans`, `crate_controller_window_lists_and_locks_crates`, `implosion_chamber_spills_on_the_floor`, `implosion_chamber_hopper_under_it_stops_spills` | ✅ A certain fizzle uses exactly one catalyst, keeps the Nether Stars, doesn't infuse the sheep and drops progress to half. A certain loose bale takes 10 wool, but never with exactly 9 in. A fully dusty panel makes its reduced rate, a Brush cleans it (one use) and it makes the full rate again. The controller's window lists both crates with the right counts, and clicking a crate locks it. A certain spill leaves 6 of 8 Gravel in the chamber and puts 2 on the floor beside it; with a hopper under it nothing spills |
 | Crate Controller window in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=crate_controller` | ✅ Opened with an empty hand on the controller: 7 of 64 crates, 34% full, each crate's item, count and fill bar, the full unstrapped crate outlined red, the locked emerald crate marked, and "1 may burst"; hovering a crate shows its count, position and the lock hint ([`112_crate_controller_window.png`](docs/screenshots/112_crate_controller_window.png)) |
 | Show all infusions button (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=altar` | ✅ The button shows next to the area button with its tooltip, and pressing it opens JEI's Infusion Altar page (28 infusions) |
 
-Not checked in a real client this release: the fizzle, loose-bale and dust effects (particles and sounds), the new JEI info pages and the two new Jade lines. They are covered by the GameTests above and compile on every version.
+Not checked in a real client this release: the fizzle, loose-bale, dust and spill effects (particles and sounds), the new JEI info pages and the two new Jade lines. They are covered by the GameTests above and compile on every version.
 
 ## Results for the merged mod
 

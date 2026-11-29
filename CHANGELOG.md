@@ -12,7 +12,8 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Theme: finishing and polish.
   Sheep Chiller, Static Generator, Thermal Reaction Chamber and Echo Chamber only call their sheep back with one fitted.
 - **Every machine now has a quirk:** an Infusion Altar ritual sometimes fizzles (a catalyst is lost, the sheep isn't
   infused); the Wool Packer sometimes packs a bale loose and loses a wool; Glow Panels gather dust until rain or a
-  Brush cleans them.
+  Brush cleans them; an Implosion Chamber blast sometimes spills a couple of items onto the floor, unless a hopper is
+  under it.
 - **Crate Controller window:** right-click it to see every crate in its store, and click one to lock or unlock it.
 - **Infusion Altar:** with JEI installed, a *Show all infusions* button opens every infusion recipe.
 - JEI pages for the Blaze Sheep Furnace, Snow Sheep Chiller, Automatic Shears, Glow Panel, Sheep Treadmill, Zero Point

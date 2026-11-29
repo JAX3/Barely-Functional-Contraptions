@@ -27,7 +27,7 @@ public final class ImplosionChamberProvider {
 
     private ImplosionChamberProvider() {}
 
-    public record Data(int status, int target, int cracked, long blasts, long total, boolean area) {
+    public record Data(int status, int target, int cracked, long blasts, long total, boolean area, long spilled) {
         static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.of(
                 (buf, d) -> {
                     ByteBufCodecs.VAR_INT.encode(buf, d.status);
@@ -36,9 +36,11 @@ public final class ImplosionChamberProvider {
                     ByteBufCodecs.VAR_LONG.encode(buf, d.blasts);
                     ByteBufCodecs.VAR_LONG.encode(buf, d.total);
                     ByteBufCodecs.BOOL.encode(buf, d.area);
+                    ByteBufCodecs.VAR_LONG.encode(buf, d.spilled);
                 },
                 buf -> new Data(ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
-                        ByteBufCodecs.VAR_LONG.decode(buf), ByteBufCodecs.VAR_LONG.decode(buf), ByteBufCodecs.BOOL.decode(buf)));
+                        ByteBufCodecs.VAR_LONG.decode(buf), ByteBufCodecs.VAR_LONG.decode(buf), ByteBufCodecs.BOOL.decode(buf),
+                        ByteBufCodecs.VAR_LONG.decode(buf)));
     }
 
     public enum Server implements StreamServerDataProvider<BlockAccessor, Data> {
@@ -48,7 +50,7 @@ public final class ImplosionChamberProvider {
         public @Nullable Data streamData(BlockAccessor accessor) {
             if (!(accessor.getBlockEntity() instanceof ImplosionChamberBlockEntity be)) return null;
             return new Data(be.status().ordinal(), be.target().ordinal(), be.inventory().get(ImplosionChamberBlockEntity.CRACKED).getCount(),
-                    be.blasts(), be.crackedTotal(), be.showsArea());
+                    be.blasts(), be.crackedTotal(), be.showsArea(), be.spilled());
         }
 
         @Override
@@ -77,6 +79,7 @@ public final class ImplosionChamberProvider {
                     + Target.byId(d.target()).name().toLowerCase(Locale.ROOT))).withColor(EMBER));
             if (d.cracked() > 0) tooltip.add(Component.translatable(key + "cracked", d.cracked()).withColor(GREY));
             if (d.blasts() > 0) tooltip.add(Component.translatable(key + "blasts", d.blasts(), d.total()).withColor(GREY));
+            if (d.spilled() > 0) tooltip.add(Component.translatable(key + "spilled", d.spilled()).withColor(GREY));
             if (d.area()) tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.area").withColor(GREY));
         }
 

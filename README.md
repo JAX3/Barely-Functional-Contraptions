@@ -74,7 +74,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Snow Sheep Chiller:** Snow sheep freeze water into Ice with no power; *left full, it frosts over*.
 - **Grass Seeder:** keeps a pen green so sheared sheep regrow four times sooner; *left running, it overgrows*.
 - **Fleece Trawler:** Tide sheep power a winch that fishes up the resource of its wool lure; *its net tangles*.
-- **Implosion Chamber:** Explosive sheep's blasts crack Cobblestone into Gravel and Gravel into Sand; *it waits while its sheep regrow their wool*.
+- **Implosion Chamber:** Explosive sheep's blasts crack Cobblestone into Gravel and Gravel into Sand; *now and then a blast spills some onto the floor, unless a hopper is under it*.
 - **Fluid Reservoir:** draws a bucket of water a second from an infinite source.
 
 | | |

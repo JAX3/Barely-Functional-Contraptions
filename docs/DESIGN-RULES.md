@@ -98,7 +98,7 @@ Stop adding features and polish what's there when you notice any of these:
 - Rework, not a new feature: sheep attraction moved out of five machines into the **Sheep Attractor** support block
   (it passes rules 1 and 2: it makes the Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction
   Chamber and Echo Chamber easier to run, and turns a hidden behaviour into one the player chooses).
-- Polish (rule 4 and rule 3 gaps): quirks for the Infusion Altar, Wool Packer and Glow Panel; JEI pages, Jade lines and
+- Polish (rule 4 and rule 3 gaps): quirks for the Infusion Altar, Wool Packer, Glow Panel and Implosion Chamber; JEI pages, Jade lines and
   a Chiller advancement where they were missing; the Infusion Altar's *Show all infusions* button.
 - Docs (rules 6 and 9): the README is down to one line a feature, and the manual no longer shows parked ideas.
 
@@ -125,8 +125,8 @@ Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas 
 Small ways to deepen what's already there (rule 5). These don't need the two-week wait.
 
 ### Needs a quirk (rule 3)
-Every machine has one now. The Infusion Altar's rituals fizzle, the Wool Packer packs loose bales and the Glow Panel
-gathers dust (1.5.8); before them the Mechanical Separator jams, the Automatic Shears nick, the Snow Sheep Chiller
+Every machine has one now. The Infusion Altar's rituals fizzle, the Wool Packer packs loose bales, the Glow Panel
+gathers dust and the Implosion Chamber spills (1.5.8); before them the Mechanical Separator jams, the Automatic Shears nick, the Snow Sheep Chiller
 frosts over and the Blaze Sheep Furnace throws sparks. Cut instead (rule 8): the Wool Burner, the Powered Furnace and
 the Woollen Beanie, Jumper and Leggings; the Mycelial Generator's networks and wrench links, and the Zero Point beam's
 looting and player kills.
