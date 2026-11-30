@@ -697,7 +697,7 @@ A generator that makes Forge Energy from the **heat of Blaze sheep** standing ar
   | ![The Blaze Sheep Furnace window: an empty energy gauge, a full heat column with four lit pips, +520 FE/t, Sources: 4/4, Boost x2: 21s, Burning, boosted, and 4 Blaze Rods in the boost slot](screenshots/74_blaze_furnace_gui.png) | ![The same window with one sheep sheared: the heat column three-quarters full with three pips lit, +420 FE/t, Sources: 3/4](screenshots/75_blaze_furnace_gui_three_sheep.png) |
 - **Info:** its front glows, flickers and crackles while it runs, and small flames drift from each sheep heating it into it. Jade shows what it makes (for example *520 FE/t from 4 heat sources, boosted x2 for 27s, 4 x Blaze Rod waiting*). A **comparator** reads one level per 20 FE/t.
 - **Show the area:** click the spyglass button in its window, or **sneak-right-click** it with an empty hand, to draw its area as an orange box. Do it again to hide it.
-- **Recipe:** nether bricks and iron bars across the top, Blaze Rods either side of a Functional Machine Block, and redstone either side of a Blast Furnace. Mine it with a pickaxe; any loaded Blaze Rods drop.
+- **Recipe:** Blue Steel and iron bars across the top, Blaze Wool either side of a Functional Machine Block, and redstone either side of a Blast Furnace. Mine it with a pickaxe; any loaded Blaze Rods drop.
 - **Sparks:** its sheep burn, and now and then (a **2%** chance every half second while it has heat, `fireChance`) a spark lands beside something **flammable** in or just round its area (wood, wool, leaves, a fence) and lights a fire there. Build it in stone, or keep flammable blocks more than a block outside its area.
 - Every number is in `[blaze_furnace]` in the synced config.
 

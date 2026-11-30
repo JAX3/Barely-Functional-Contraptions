@@ -135,6 +135,10 @@ public final class DevScreenshotHarness {
             perfTick(mc, server);
             return;
         }
+        if ("vacuum_world_check".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            vacuumWorldCheckTick(mc, server);
+            return;
+        }
         if ("world_tour".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             worldTourTick(mc, server);
             return;
@@ -1698,7 +1702,20 @@ public final class DevScreenshotHarness {
             {"hume field sculk", 3, 6},
             // Then attraction moved into the Sheep Attractor: fit one to every machine that used to call its sheep.
             {"fit sheep attractors", 2, 3},
+            // Then the Vacuum sheep: one beside the two Explosive sheep lit by hand in the Implosion Chamber's cell, to
+            // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="vacuum sheep").
+            {"vacuum sheep", 4, 6},
     };
+
+    /**
+     * The scenes extend_world runs: all of {@link #EXTRA_SCENES}, or with {@code -PharnessExtendOnly=<name>} only the
+     * ones of that name (so a new scene can be added without building the older ones again).
+     */
+    private static Object[][] extraScenes() {
+        String only = System.getProperty("barelyfunctionalcontraptions.screenshotHarness.extendOnly");
+        if (only == null || only.isBlank()) return EXTRA_SCENES;
+        return java.util.Arrays.stream(EXTRA_SCENES).filter(scene -> only.equals(scene[0])).toArray(Object[][]::new);
+    }
     /** Rows of cells on the platform now: the seventh was added south of the first six, for the crates. */
     private static final int PLATFORM_ROWS = 7;
 
@@ -2093,6 +2110,38 @@ public final class DevScreenshotHarness {
      * wirelessly, smelting Cobblestone from a chest above into a chest in the floor. Added to the cell without
      * rebuilding it; the furnace is more than 8 blocks from the other generators' blocks, so their states don't change.
      */
+    /**
+     * The Implosion Chamber's cell (4, 6): a Vacuum sheep standing between the two Explosive sheep that are lit by hand,
+     * east of the pen, to sweep up the wool they pop off, with a label. Run again it replaces the sheep and label.
+     */
+    private static void vacuumSheepWorldScene(MinecraftServer server) {
+        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+        ServerLevel level = player.level();
+        origin = player.blockPosition();
+        BlockPos chamber = origin.offset(0, 0, -3).offset(-3, 0, -1); // as implosionWorldScene places it
+        BlockPos spot = chamber.offset(9, 0, -2);
+        var vacuum = ResourcefulSheep.id("vacuum");
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(spot).inflate(2, 3, 2),
+                e -> e instanceof net.minecraft.world.entity.Display.TextDisplay
+                        || (e instanceof net.minecraft.world.entity.animal.sheep.Sheep sh && com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isVacuumSheep(sh)))) e.discard();
+        int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(vacuum).orElseThrow().effectiveInfusionUses();
+        var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        sheep.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 180, 0); // facing south, towards the Explosive sheep
+        sheep.setPersistenceRequired();
+        sheep.setNoAi(true); // stays put between them, like they do
+        level.addFreshEntity(sheep);
+        com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setInfusion(sheep,
+                com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(vacuum, uses));
+        // A block above the Explosive sheep's labels, three blocks south, so they don't overlap.
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(spot).inflate(0.5, 6, 0.5),
+                e -> e instanceof net.minecraft.world.entity.Display.TextDisplay)) e.discard();
+        label(server, spot.above(4), "Vacuum sheep: sweeps up the wool they pop off", "aqua");
+        label(server, spot.above(3), "Shear it to get it all back. Full, it sneezes", "gray");
+        ResourcefulSheep.LOGGER.info("EXTEND vacuum sheep at {}, {} from the Explosive sheep at {} and {}", sheep.position(),
+                String.format(java.util.Locale.ROOT, "%.1f", sheep.position().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(chamber).add(7.5, 0, 0.5))),
+                chamber.offset(8, 0, 1), chamber.offset(10, 0, 1));
+    }
+
     private static void energySheepWorldScene(MinecraftServer server) {
         ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
         ServerLevel level = player.level();
@@ -4652,6 +4701,48 @@ public final class DevScreenshotHarness {
     }
 
     /** Photographs each scene {@code extend_world} added (open a copy of the world: it moves the player). */
+    /**
+     * Checks the test world's Vacuum sheep (open a copy with -PharnessWorld): lights one of the two Explosive sheep beside
+     * it, shoots the wool flying and the sheep taking it in, logs what's in its fleece, then shoots Jade on it:
+     * {@code -PharnessScene=vacuum_world_check}.
+     */
+    private static void vacuumWorldCheckTick(Minecraft mc, MinecraftServer server) {
+        BlockPos spot = new BlockPos(135, 35, 174), explosive = new BlockPos(134, 35, 177);
+        java.util.function.Supplier<Sheep> vacuumSheep = () -> server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(spot).inflate(1.5),
+                com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep::isVacuumSheep).stream().findFirst().orElse(null);
+        switch (tick) {
+            case 40 -> {
+                command(server, "time set noon");
+                command(server, "gamemode spectator @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f -15 32", spot.getX() - 0.5, spot.getY() + 3.2, spot.getZ() - 2.5));
+            }
+            case 50 -> setHudHidden(mc, true);
+            case 80 -> server.execute(() -> {
+                var lit = server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(explosive).inflate(1.2),
+                        com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::hasFuse).stream().findFirst();
+                ResourcefulSheep.LOGGER.info("VACUUM CHECK vacuum sheep {}, lit an Explosive sheep: {}", vacuumSheep.get(),
+                        lit.map(com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::light).orElse(false));
+            });
+            case 116 -> shot(mc, "119_vacuum_sheep_world_pop");
+            case 200 -> {
+                shot(mc, "119_vacuum_sheep_world");
+                server.execute(() -> {
+                    Sheep sheep = vacuumSheep.get();
+                    ResourcefulSheep.LOGGER.info("VACUUM CHECK fleece {}, loose wool left {}", sheep == null ? null : com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep),
+                            server.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(6)).size());
+                });
+            }
+            case 202 -> {
+                command(server, "gamemode creative @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 0 30", spot.getX() + 0.5, spot.getY() + 0.0, spot.getZ() - 1.3));
+            }
+            case 206 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
+            case 230 -> shot(mc, "119_vacuum_sheep_world_jade");
+            case 234 -> mc.stop();
+            default -> {}
+        }
+    }
+
     private static void worldTourTick(Minecraft mc, MinecraftServer server) {
         // The whole square platform from above its south edge and from straight overhead, then the latest scene.
         String[] tps = {"tp @a 73.5 95 218.5 180 40", "tp @a 73.5 185 108 180 90", "tp @a 129.5 38 162.5 180 12", "tp @a 45.5 40 184.5 180 32",
@@ -5036,8 +5127,9 @@ public final class DevScreenshotHarness {
     private static float extendYaw, extendPitch;
 
     private static void extendWorldTick(Minecraft mc, MinecraftServer server) {
+        Object[][] scenes = extraScenes();
         int start = 60, per = 80;
-        int end = start + EXTRA_SCENES.length * per;
+        int end = start + scenes.length * per;
         if (tick == start) {
             server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
@@ -5052,7 +5144,7 @@ public final class DevScreenshotHarness {
         }
         if (tick >= start && tick < end) {
             int i = (tick - start) / per, step = (tick - start) % per;
-            int[] cell = cellCentre((Integer) EXTRA_SCENES[i][1], (Integer) EXTRA_SCENES[i][2], 1);
+            int[] cell = cellCentre((Integer) scenes[i][1], (Integer) scenes[i][2], 1);
             // The scenes build round the player, from 12 blocks north of them to 5 south: stand so that's the cell's middle.
             int x = cell[0], z = cell[1] + 3;
             if (step == 0) {
@@ -5071,7 +5163,7 @@ public final class DevScreenshotHarness {
                     // poweredFurnaceScene, woollenArmorScene, sheepTreadmillScene, oreLineScene, thermalWorldScene,
                     // echoWorldScene (then echoWorldKick, two ticks later) and staticWorldScene, all since moved onto
                     // the square platform by squareWorld, and seederWorldScene.
-                    switch ((String) EXTRA_SCENES[i][0]) {
+                    switch ((String) scenes[i][0]) {
                         case "grass seeder" -> seederWorldScene(server);
                         case "herd counter" -> herdWorldScene(server);
                         case "status panel" -> panelWorldScene(server);
@@ -5090,9 +5182,10 @@ public final class DevScreenshotHarness {
                         case "glow ink for lamps" -> glowInkForLamps(server);
                         case "after the cuts" -> afterTheCuts(server);
                         case "fit sheep attractors" -> fitSheepAttractors(server);
-                        default -> throw new IllegalStateException("no builder for " + EXTRA_SCENES[i][0]);
+                        case "vacuum sheep" -> vacuumSheepWorldScene(server);
+                        default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
-                    ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", EXTRA_SCENES[i][0], origin);
+                    ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);
                 });
             }
         }

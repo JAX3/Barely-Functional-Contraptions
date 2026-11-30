@@ -72,6 +72,10 @@ neoForge {
                 if (project.hasProperty('harnessWorld')) {
                     systemProperty 'barelyfunctionalcontraptions.screenshotHarness.world', project.property('harnessWorld')
                 }
+                // -PharnessExtendOnly=<scene>: extend_world builds only that scene of its list
+                if (project.hasProperty('harnessExtendOnly')) {
+                    systemProperty 'barelyfunctionalcontraptions.screenshotHarness.extendOnly', project.property('harnessExtendOnly')
+                }
                 // -PharnessJfr=<file>: record a Java Flight Recorder profile of the run (scene perf)
                 if (project.hasProperty('harnessJfr')) {
                     jvmArgument "-XX:StartFlightRecording=filename=${project.property('harnessJfr')},settings=profile"

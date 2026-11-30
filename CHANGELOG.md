@@ -13,6 +13,10 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
   with its wool. When full, and now and then anyway, it sneezes everything out and rests for 30 seconds. Its wool
   separates into Breeze Rods and Wind Charges.
 
+### Changed
+- The **Blaze Sheep Furnace** recipe takes 2 Blaze Wool where it took 2 Blaze Rods, and 2 Blue Steel where it took 2
+  Nether Bricks.
+
 ## 1.5.8 (27–29 November 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Theme: finishing and polish.
