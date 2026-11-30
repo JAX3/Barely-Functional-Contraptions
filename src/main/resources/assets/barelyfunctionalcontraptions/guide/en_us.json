@@ -378,7 +378,7 @@
       "title": "Themed Sheep",
       "icon": "minecraft:nether_star",
       "text": [
-        "Fourteen resources turn sheep into little versions of the mob (or place) they come from:",
+        "Fifteen resources turn sheep into little versions of the mob (or place) they come from:",
         "- Hay Bale: a hay fleece (wheat).",
         "- Snow Block: a snowy fleece, and it leaves snow wherever it walks, like a Snow Golem (snowballs).",
         "- Nether Star: two Wither Skeleton Skulls beside its head (nether stars).",
@@ -392,6 +392,7 @@
         "- Prismarine Crystals: a fin and gills; it breathes underwater and drives the Fleece Trawler (prismarine shards).",
         "- TNT: a TNT fleece with a fuse on its back. Fire, lava, lightning or flint and steel light it: it hisses and pops its fleece off as wool, breaking nothing (gunpowder).",
         "- Hume Energy Cube: a fleece of cube, crackling with sparks. It drains Hume Energy Cubes within 3 blocks and charges machines and players' powered tools within 8, wirelessly (redstone).",
+        "- Breeze Rod (with 2 Hoppers and a Golden Apple at the altar): a funnel snout. It pulls loose items within 4 blocks into its fleece, which puffs up as it fills (9 stacks). Shear it, or let Automatic Shears shear it, to get everything back with its wool. When its fleece is full, and now and then anyway, it sneezes it all back out and rests for 30 seconds (breeze rods).",
         "Each one has its own advancement, and collecting every wool is a challenge."
       ],
       "tab": "production"

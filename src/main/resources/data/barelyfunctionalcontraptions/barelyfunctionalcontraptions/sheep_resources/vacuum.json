@@ -1,0 +1,40 @@
+{
+  "feeding_item": "minecraft:breeze_rod",
+  "feeding_amount": 1,
+  "wool_color": "#E6EBF2",
+  "accent_color": "#7FD8E8",
+  "category": "material",
+  "wool_drop_count": 1,
+  "infusion_uses": 1,
+  "separator": {
+    "primary_output": "minecraft:breeze_rod",
+    "primary_count": {
+      "min": 2,
+      "max": 4
+    },
+    "secondary_output": "minecraft:wind_charge",
+    "secondary_count": 2,
+    "energy_cost": 40000,
+    "processing_ticks": 160
+  },
+  "growth_item": "minecraft:hopper",
+  "appearance": {
+    "features": [
+      "vacuum"
+    ],
+    "feature_color": "#9AA4B0"
+  },
+  "altar": {
+    "tier": 1,
+    "catalysts": [
+      {
+        "ingredient": "minecraft:hopper",
+        "count": 2
+      },
+      {
+        "ingredient": "minecraft:golden_apple",
+        "count": 1
+      }
+    ]
+  }
+}

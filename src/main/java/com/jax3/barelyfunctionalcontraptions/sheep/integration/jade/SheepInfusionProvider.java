@@ -57,6 +57,14 @@ public enum SheepInfusionProvider implements IEntityComponentProvider {
                 tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.sheep_paused").withStyle(ChatFormatting.GRAY));
             }
         }
+        // A Vacuum sheep: what's in its fleece.
+        if (resource.map(r -> r.appearance().has(com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature.VACUUM)).orElse(false)) {
+            var bag = com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(entity);
+            tooltip.add((bag.isEmpty() ? Component.translatable("jade.barelyfunctionalcontraptions.sheep_bag_empty")
+                    : Component.translatable("jade.barelyfunctionalcontraptions.sheep_bag",
+                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.itemCount(entity)),
+                    bag.size(), com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bagStacks())).withColor(0x7FD8E8));
+        }
     }
 
     @Override

@@ -325,6 +325,10 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
+        if ("vacuum_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            vacuumSheepTick(mc, server);
+            return;
+        }
         if ("energy_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             energySheepTick(mc, server);
             return;
@@ -2620,6 +2624,60 @@ public final class DevScreenshotHarness {
      * An Energy sheep beside a charged bank of Hume Energy Cubes, sparks arcing from it to two Wool Packers a few
      * blocks off; then Jade on the sheep and on a furnace: {@code -PharnessScene=energy_sheep}.
      */
+    /**
+     * Three Vacuum sheep in a row: an empty one pulling in a scatter of loose items, one half full and one nearly full
+     * (their fleeces puffed up to match), then Jade on the half-full one: {@code -PharnessScene=vacuum_sheep}.
+     */
+    private static void vacuumSheepTick(Minecraft mc, MinecraftServer server) {
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamemode spectator @a"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, 0, -12), origin.offset(14, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, -1, -12), origin.offset(14, -1, 2))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+                var vacuum = ResourcefulSheep.id("vacuum");
+                int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(vacuum).orElseThrow().effectiveInfusionUses();
+                int[] stacks = {0, 5, 8};
+                for (int i = 0; i < 3; i++) {
+                    var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                    sheep.snapTo(origin.getX() - 8.5 + i * 8, origin.getY(), origin.getZ() - 6.5, 160, 0);
+                    sheep.setNoAi(true);
+                    level.addFreshEntity(sheep);
+                    com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setInfusion(sheep,
+                            com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(vacuum, uses));
+                    if (stacks[i] > 0) com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks[i]));
+                }
+                // Loose items round the empty one, to pull in.
+                net.minecraft.world.item.Item[] loose = {Items.FEATHER, Items.MUTTON, Items.IRON_NUGGET, Items.STRING, Items.WHEAT, Items.BONE};
+                for (int k = 0; k < loose.length; k++) {
+                    double a = k * Math.PI * 2 / loose.length;
+                    var item = new net.minecraft.world.entity.item.ItemEntity(level, origin.getX() - 8.5 + Math.cos(a) * 3.2, origin.getY() + 0.2,
+                            origin.getZ() - 6.5 + Math.sin(a) * 3.2, new ItemStack(loose[k], 3));
+                    item.setPickUpDelay(30);
+                    level.addFreshEntity(item);
+                }
+            });
+            case 62 -> setHudHidden(mc, true);
+            case 64 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 22", origin.getX() - 0.5, origin.getY() + 2.6, origin.getZ() + 1.5));
+            case 98 -> shot(mc, "119_vacuum_sheep_pulling");
+            case 140 -> shot(mc, "119_vacuum_sheep");
+            case 142 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 205 12", origin.getX() - 3.0, origin.getY() + 0.6, origin.getZ() - 3.2));
+            case 170 -> shot(mc, "119_vacuum_sheep_close");
+            case 172 -> {
+                command(server, "gamemode creative @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 30", origin.getX() - 0.5, origin.getY() + 0.0, origin.getZ() - 3.8));
+            }
+            case 176 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
+            case 200 -> shot(mc, "119_vacuum_sheep_jade");
+            case 204 -> mc.stop();
+            default -> {}
+        }
+    }
+
     private static void energySheepTick(Minecraft mc, MinecraftServer server) {
         switch (tick) {
             case 60 -> server.execute(() -> {

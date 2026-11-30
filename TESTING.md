@@ -2,6 +2,17 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.9
+
+| Check | Command | Result |
+|---|---|---|
+| Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each, unit tests included |
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 234 required tests passed** on each |
+| Vacuum sheep GameTests | `vacuum_sheep_pulls_in_loose_items`, `vacuum_sheep_shearing_empties_its_fleece`, `vacuum_sheep_sneezes_when_full`, `vacuum_sheep_drops_its_fleece_when_it_dies` | ✅ It takes in 5 loose amethyst shards from two blocks away and leaves dirt that can't be picked up yet. Shearing (through `IShearable`, as Automatic Shears do) gives its 70 cobblestone with its wool and empties its fleece. With a full fleece, one more item makes it sneeze everything out (all 577 on the ground) and rest. Killed, it drops its 12 redstone. The themed-sheep and advancement tests now include it (29 wools in the challenge) |
+| Vacuum sheep in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=vacuum_sheep` | ✅ Three sheep: the empty one pulls in a ring of loose items (all taken within about 4 seconds), the half-full and nearly-full ones puffed up to match; the funnel snout and the swirl show, and Jade reads *Fleece: 320 items, 5 / 9 stacks* ([`119_vacuum_sheep_pulling.png`](docs/screenshots/119_vacuum_sheep_pulling.png)) |
+
+Not checked in a real client: the sneeze (sound, gust and knockback) and shearing it with Automatic Shears; both are covered by the GameTests.
+
 ## Results for 1.5.8
 
 | Check | Command | Result |

@@ -91,7 +91,15 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.8
+## Current release: 1.5.9
+
+**Theme:** one new sheep.
+- **Vacuum sheep** (new). Built early, on 2026-11-30, a day after it was parked: rule 9's two-week wait was skipped
+  at the owner's request. It passes rules 1 to 3: the sheep does a job (pulling loose items in); it improves the
+  Automatic Shears (which empty it into pipes) and tidies up after the Implosion Chamber and hand shearing; and its
+  quirk is the sneeze.
+
+## Previous release: 1.5.8
 
 **Theme:** finishing and polish.
 - Crate Controller window (done).
@@ -119,7 +127,6 @@ Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas 
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
-| Vacuum Sheep | 2026-11-29 | Breeze Rod infusion (2 Hoppers, Golden Apple). Pulls loose items within 4 blocks into its fleece (9 stacks, puffs up as it fills); shearing empties it, so Automatic Shears pipe the haul away. Quirk: sneezes the whole bag out when full. Rule 2: Automatic Shears, and tidies Implosion Chamber spills. Watch for lag, duplication and grief. |
 
 ## Extras for finished machines
 

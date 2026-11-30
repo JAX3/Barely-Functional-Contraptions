@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.9 (30 November 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### New
+- **Vacuum sheep:** infused with a Breeze Rod (2 Hoppers and a Golden Apple at the altar). It pulls loose items within
+  4 blocks into its fleece (9 stacks), which puffs up as it fills; shearing it, or Automatic Shears, gives them back
+  with its wool. When full, and now and then anyway, it sneezes everything out and rests for 30 seconds. Its wool
+  separates into Breeze Rods and Wind Charges.
+
 ## 1.5.8 (27–29 November 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Theme: finishing and polish.

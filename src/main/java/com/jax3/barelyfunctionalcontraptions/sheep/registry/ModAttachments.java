@@ -1,5 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.registry;
 
+import java.util.List;
+
 import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import java.util.function.Supplier;
@@ -57,6 +59,13 @@ public final class ModAttachments {
             () -> AttachmentType.builder(() -> false)
                     .serialize(com.mojang.serialization.Codec.BOOL.fieldOf("paused"), paused -> paused)
                     .sync(net.minecraft.network.codec.ByteBufCodecs.BOOL)
+                    .build());
+
+    /** The items a Vacuum sheep has pulled into its fleece. Persisted while it holds any, and synced (its puffed-up fleece, Jade). */
+    public static final Supplier<AttachmentType<List<net.minecraft.world.item.ItemStack>>> SHEEP_BAG = REGISTER.register("sheep_bag",
+            () -> AttachmentType.<List<net.minecraft.world.item.ItemStack>>builder(() -> List.of())
+                    .serialize(net.minecraft.world.item.ItemStack.CODEC.listOf().fieldOf("items"), bag -> !bag.isEmpty())
+                    .sync(net.minecraft.world.item.ItemStack.OPTIONAL_LIST_STREAM_CODEC)
                     .build());
 
     private ModAttachments() {}

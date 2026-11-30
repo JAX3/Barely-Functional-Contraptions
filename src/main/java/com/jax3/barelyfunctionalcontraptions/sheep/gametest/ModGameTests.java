@@ -195,6 +195,10 @@ public final class ModGameTests {
         ECHO_TESTS.put("energy_sheep_does_nothing_sheared", ModGameTests::energySheepSheared);
         ECHO_TESTS.put("energy_sheep_glows_with_its_charge", ModGameTests::energySheepGlows);
         ECHO_TESTS.put("energy_sheep_pauses_with_the_wrench", ModGameTests::energySheepPauses);
+        ECHO_TESTS.put("vacuum_sheep_pulls_in_loose_items", ModGameTests::vacuumSheepPulls);
+        ECHO_TESTS.put("vacuum_sheep_shearing_empties_its_fleece", ModGameTests::vacuumSheepSheared);
+        ECHO_TESTS.put("vacuum_sheep_sneezes_when_full", ModGameTests::vacuumSheepSneezes);
+        ECHO_TESTS.put("vacuum_sheep_drops_its_fleece_when_it_dies", ModGameTests::vacuumSheepDies);
         ECHO_TESTS.put("echo_chamber_power_follows_the_noise", ModGameTests::echoPower);
         ECHO_TESTS.put("echo_chamber_hears_vibrations_but_not_through_wool", ModGameTests::echoHearing);
         ECHO_TESTS.put("echo_chamber_pushes_power_out_of_its_port", ModGameTests::echoPort);
@@ -754,6 +758,7 @@ public final class ModGameTests {
         expected.put("tide", List.of(Feature.FINS));
         expected.put("explosive", List.of(Feature.FUSE));
         expected.put("energy", List.of(Feature.CHARGED));
+        expected.put("vacuum", List.of(Feature.VACUUM));
         expected.forEach((name, features) -> {
             SheepResource resource = registry.byId(ResourcefulSheep.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
             for (var feature : features) {
@@ -766,6 +771,81 @@ public final class ModGameTests {
         // Resources without an appearance block (the original 14) are unchanged.
         h.assertTrue(registry.byId(IRON).orElseThrow().appearance().isEmpty(), "iron has no extra features");
         h.succeed();
+    }
+
+    // ------------------------------------------------------------------ Vacuum sheep
+
+    private static final Identifier VACUUM = ResourcefulSheep.id("vacuum");
+
+    private static net.minecraft.world.entity.item.ItemEntity looseItem(GameTestHelper h, net.minecraft.world.phys.Vec3 rel, ItemStack stack, int pickupDelay) {
+        var at = h.absoluteVec(rel);
+        var item = new net.minecraft.world.entity.item.ItemEntity(h.getLevel(), at.x, at.y, at.z, stack);
+        item.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        item.setPickUpDelay(pickupDelay);
+        h.getLevel().addFreshEntity(item);
+        return item;
+    }
+
+    private static int loose(GameTestHelper h, Sheep sheep, net.minecraft.world.item.Item item) {
+        return h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, sheep.getBoundingBox().inflate(6), e -> e.getItem().is(item))
+                .stream().mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    /** It draws loose amethyst shards in from a couple of blocks away into its fleece, but leaves items that can't be picked up yet. */
+    private static void vacuumSheepPulls(GameTestHelper h) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isVacuumSheep(sheep), "a Breeze Rod makes a Vacuum sheep");
+        looseItem(h, new net.minecraft.world.phys.Vec3(1.5, 1.1, 3.5), new ItemStack(Items.AMETHYST_SHARD, 5), 0);
+        looseItem(h, new net.minecraft.world.phys.Vec3(5.5, 1.1, 3.5), new ItemStack(Items.DIRT, 3), 6000);
+        h.succeedWhen(() -> {
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.itemCount(sheep) == 5, "it takes the 5 amethyst shards in, holds "
+                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep));
+            h.assertTrue(loose(h, sheep, Items.AMETHYST_SHARD) == 0, "none left on the ground");
+            h.assertTrue(loose(h, sheep, Items.DIRT) == 3, "dirt that can't be picked up yet stays where it is");
+        });
+    }
+
+    /** Shearing gives its wool and everything in its fleece, and empties it. */
+    private static void vacuumSheepSheared(GameTestHelper h) {
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
+        com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 70));
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).size() == 2, "70 cobblestone take two stacks");
+        List<ItemStack> drops = ((net.neoforged.neoforge.common.IShearable) sheep).onSheared(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition());
+        int cobble = drops.stream().filter(s -> s.is(Items.COBBLESTONE)).mapToInt(ItemStack::getCount).sum();
+        h.assertTrue(cobble == 70, "shearing gives the 70 cobblestone, got " + drops);
+        h.assertTrue(drops.stream().anyMatch(s -> s.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RESOURCE_WOOL.get())), "and its wool");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).isEmpty(), "its fleece is empty after");
+        h.succeed();
+    }
+
+    /** With a full fleece, one more item makes it sneeze everything out, and it rests from pulling. */
+    private static void vacuumSheepSneezes(GameTestHelper h) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
+        int stacks = com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bagStacks();
+        h.runAfterDelay(2, () -> {
+            com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks));
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.fullness(sheep) == 1F, "its fleece is full");
+            // The item and the pull in the same tick, so no other test's Vacuum sheep can take it first.
+            looseItem(h, sheep.position().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(h.absolutePos(BlockPos.ZERO))).add(0, 0.4, 0),
+                    new ItemStack(Items.COBBLESTONE, 1), 0);
+            com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.pull(h.getLevel(), sheep);
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).isEmpty(), "it sneezed its fleece empty, holds "
+                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).size() + " stacks");
+            h.assertTrue(loose(h, sheep, Items.COBBLESTONE) == 64 * stacks + 1, "everything is on the ground: " + loose(h, sheep, Items.COBBLESTONE));
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isResting(sheep, h.getLevel().getGameTime()), "and it rests from pulling");
+            h.succeed();
+        });
+    }
+
+    /** Killed, it drops what was in its fleece. */
+    private static void vacuumSheepDies(GameTestHelper h) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
+        com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.REDSTONE, 12));
+        sheep.kill(h.getLevel());
+        h.succeedWhen(() -> h.assertTrue(loose(h, sheep, Items.REDSTONE) == 12, "its 12 redstone drop, found " + loose(h, sheep, Items.REDSTONE)));
     }
 
     private static void glowingSheepLight(GameTestHelper h) {
@@ -836,13 +916,13 @@ public final class ModGameTests {
 
     private static void themedAdvancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy")) {
+        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "vacuum")) {
             var adv = server.getAdvancements().get(ResourcefulSheep.id("contraptions/sheep/" + name));
             h.assertTrue(adv != null && adv.value().parent().map(ResourcefulSheep.id("contraptions/infuse_sheep")::equals).orElse(false),
                     "themed advancement " + name + " is loaded under Infuse a Sheep");
         }
         var every = server.getAdvancements().get(ResourcefulSheep.id("contraptions/every_wool"));
-        h.assertTrue(every != null && every.value().criteria().size() == 28, "the every-wool challenge has one criterion per built-in wool");
+        h.assertTrue(every != null && every.value().criteria().size() == 29, "the every-wool challenge has one criterion per built-in wool");
         h.assertTrue(every.value().criteria().keySet().containsAll(SheepResourceRegistry.server().all().stream()
                 .filter(r -> r.id().getNamespace().equals(ResourcefulSheep.MOD_ID)).map(r -> r.id().getPath()).toList()), "every built-in resource is in the challenge");
 

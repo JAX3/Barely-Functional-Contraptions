@@ -120,7 +120,12 @@ public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> fe
          * It drains Hume Energy Cubes near it into its fleece and shares the charge out, wirelessly, to the machines and
          * the powered tools of players round it; it crackles with sparks while it holds charge (see EnergySheep).
          */
-        CHARGED;
+        CHARGED,
+        /**
+         * A funnel snout: it pulls loose items round it into its fleece, which puffs up as it fills; shearing empties
+         * it, and a full fleece is sneezed back out (see VacuumSheep).
+         */
+        VACUUM;
 
         public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
 

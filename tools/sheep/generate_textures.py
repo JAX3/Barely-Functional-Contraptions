@@ -2569,6 +2569,19 @@ def generate_sheep_extras():
     fill((49, 20, 51, 21), lambda x, y, w, h: grey(40))
     fill((48, 21, 52, 29), lambda x, y, w, h: grey(60) if y == 0 else grey(232 if (x + y) % 2 else 186))
 
+    # The Vacuum sheep's snout (texOffs 40,32; a 2x2x2 tube: top/bottom at (42..46,32..34), sides at (40..48,34..36)),
+    # and its funnel (texOffs 40,38; a 4x4x1 mouth: rims at (41..49,38..39), sides at (40..50,39..43), the open front
+    # at (41..45,39..43)): brushed steel in light greys (tinted with feature_color), the mouth dark inside.
+    fill((42, 32, 46, 34), lambda x, y, w, h: grey(214 if (x + y) % 2 else 196))
+    fill((40, 34, 48, 36), lambda x, y, w, h: grey(150 if y == 1 else 206))
+    fill((41, 38, 49, 39), lambda x, y, w, h: grey(232))
+    fill((40, 39, 50, 43), lambda x, y, w, h: grey(176 if y == 3 else 220))
+    def mouth(x, y, w, h):
+        if x in (0, w - 1) or y in (0, h - 1):
+            return grey(236)                     # the rim
+        return grey(48 if (x + y) % 2 else 34)  # dark inside, with a hint of the vents
+    fill((41, 39, 45, 43), mouth)
+
     # Glowing eyes (texOffs 40,8; 6x6 plane on the face): the vanilla sheep's eye pixels, white so the accent tints them.
     for x, y in ((0, 2), (1, 2), (4, 2), (5, 2)):
         img.putpixel((40 + x, 8 + y), (255, 255, 255, 255))

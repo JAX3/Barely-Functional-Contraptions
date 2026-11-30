@@ -379,6 +379,19 @@
           }
         ]
       }
+    },
+    "vacuum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "barelyfunctionalcontraptions:resource_wool",
+            "components": {
+              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:vacuum"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -465,6 +478,9 @@
     ],
     [
       "energy"
+    ],
+    [
+      "vacuum"
     ]
   ],
   "rewards": {
