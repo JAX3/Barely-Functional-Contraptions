@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "N": "minecraft:nether_bricks",
-    "B": "minecraft:blaze_rod",
+    "N": "barelyfunctionalcontraptions:blue_steel",
     "F": "minecraft:blast_furnace",
     "M": "barelyfunctionalcontraptions:functional_machine_block",
     "I": "minecraft:iron_bars",
-    "R": "minecraft:redstone"
+    "R": "minecraft:redstone",
+    "B": {
+      "neoforge:ingredient_type": "barelyfunctionalcontraptions:resource_wool",
+      "resource": "barelyfunctionalcontraptions:blaze"
+    }
   },
   "pattern": [
     "NIN",
