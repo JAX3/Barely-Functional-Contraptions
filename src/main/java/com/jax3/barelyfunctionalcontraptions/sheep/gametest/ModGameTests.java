@@ -195,10 +195,11 @@ public final class ModGameTests {
         ECHO_TESTS.put("energy_sheep_does_nothing_sheared", ModGameTests::energySheepSheared);
         ECHO_TESTS.put("energy_sheep_glows_with_its_charge", ModGameTests::energySheepGlows);
         ECHO_TESTS.put("energy_sheep_pauses_with_the_wrench", ModGameTests::energySheepPauses);
-        ECHO_TESTS.put("vacuum_sheep_pulls_in_loose_items", ModGameTests::vacuumSheepPulls);
-        ECHO_TESTS.put("vacuum_sheep_shearing_empties_its_fleece", ModGameTests::vacuumSheepSheared);
-        ECHO_TESTS.put("vacuum_sheep_sneezes_when_full", ModGameTests::vacuumSheepSneezes);
-        ECHO_TESTS.put("vacuum_sheep_drops_its_fleece_when_it_dies", ModGameTests::vacuumSheepDies);
+        ECHO_TESTS.put("magnet_sheep_pulls_in_loose_items", ModGameTests::magnetSheepPulls);
+        ECHO_TESTS.put("magnet_sheep_shearing_empties_its_fleece", ModGameTests::magnetSheepSheared);
+        ECHO_TESTS.put("magnet_sheep_flips_when_full", ModGameTests::magnetSheepFlips);
+        ECHO_TESTS.put("magnet_sheep_drops_its_fleece_when_it_dies", ModGameTests::magnetSheepDies);
+        ECHO_TESTS.put("vacuum_sheep_load_as_magnet_sheep", ModGameTests::vacuumLoadsAsMagnet);
         ECHO_TESTS.put("echo_chamber_power_follows_the_noise", ModGameTests::echoPower);
         ECHO_TESTS.put("echo_chamber_hears_vibrations_but_not_through_wool", ModGameTests::echoHearing);
         ECHO_TESTS.put("echo_chamber_pushes_power_out_of_its_port", ModGameTests::echoPort);
@@ -759,7 +760,7 @@ public final class ModGameTests {
         expected.put("tide", List.of(Feature.FINS));
         expected.put("explosive", List.of(Feature.FUSE));
         expected.put("energy", List.of(Feature.CHARGED));
-        expected.put("vacuum", List.of(Feature.VACUUM));
+        expected.put("magnet", List.of(Feature.MAGNET));
         expected.forEach((name, features) -> {
             SheepResource resource = registry.byId(ResourcefulSheep.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
             for (var feature : features) {
@@ -774,9 +775,9 @@ public final class ModGameTests {
         h.succeed();
     }
 
-    // ------------------------------------------------------------------ Vacuum sheep
+    // ------------------------------------------------------------------ Magnet sheep
 
-    private static final Identifier VACUUM = ResourcefulSheep.id("vacuum");
+    private static final Identifier MAGNET = ResourcefulSheep.id("magnet");
 
     private static net.minecraft.world.entity.item.ItemEntity looseItem(GameTestHelper h, net.minecraft.world.phys.Vec3 rel, ItemStack stack, int pickupDelay) {
         var at = h.absoluteVec(rel);
@@ -793,58 +794,78 @@ public final class ModGameTests {
     }
 
     /** It draws loose amethyst shards in from a couple of blocks away into its fleece, but leaves items that can't be picked up yet. */
-    private static void vacuumSheepPulls(GameTestHelper h) {
+    private static void magnetSheepPulls(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
-        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isVacuumSheep(sheep), "a Breeze Rod makes a Vacuum sheep");
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), MAGNET);
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sheep), "a Breeze Rod makes a Magnet sheep");
         looseItem(h, new net.minecraft.world.phys.Vec3(1.5, 1.1, 3.5), new ItemStack(Items.AMETHYST_SHARD, 5), 0);
         looseItem(h, new net.minecraft.world.phys.Vec3(5.5, 1.1, 3.5), new ItemStack(Items.DIRT, 3), 6000);
         h.succeedWhen(() -> {
-            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.itemCount(sheep) == 5, "it takes the 5 amethyst shards in, holds "
-                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep));
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.itemCount(sheep) == 5, "it takes the 5 amethyst shards in, holds "
+                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep));
             h.assertTrue(loose(h, sheep, Items.AMETHYST_SHARD) == 0, "none left on the ground");
             h.assertTrue(loose(h, sheep, Items.DIRT) == 3, "dirt that can't be picked up yet stays where it is");
         });
     }
 
     /** Shearing gives its wool and everything in its fleece, and empties it. */
-    private static void vacuumSheepSheared(GameTestHelper h) {
-        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
-        com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 70));
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).size() == 2, "70 cobblestone take two stacks");
+    private static void magnetSheepSheared(GameTestHelper h) {
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), MAGNET);
+        com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 70));
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep).size() == 2, "70 cobblestone take two stacks");
         List<ItemStack> drops = ((net.neoforged.neoforge.common.IShearable) sheep).onSheared(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition());
         int cobble = drops.stream().filter(s -> s.is(Items.COBBLESTONE)).mapToInt(ItemStack::getCount).sum();
         h.assertTrue(cobble == 70, "shearing gives the 70 cobblestone, got " + drops);
         h.assertTrue(drops.stream().anyMatch(s -> s.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RESOURCE_WOOL.get())), "and its wool");
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).isEmpty(), "its fleece is empty after");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep).isEmpty(), "its fleece is empty after");
         h.succeed();
     }
 
-    /** With a full fleece, one more item makes it sneeze everything out, and it rests from pulling. */
-    private static void vacuumSheepSneezes(GameTestHelper h) {
+    /** With a full fleece, one more item makes it flip everything out, and it rests from pulling. */
+    /** Vacuum sheep, wool and spawn eggs saved before the rename load as Magnet ones. */
+    private static void vacuumLoadsAsMagnet(GameTestHelper h) {
+        var vacuum = ResourcefulSheep.id("vacuum");
+        var magnet = ResourcefulSheep.id("magnet");
+        var ops = h.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+        var saved = com.google.gson.JsonParser.parseString("{\"resource\":\"" + vacuum + "\",\"uses_remaining\":40}");
+        var infusion = SheepInfusion.CODEC.codec().parse(ops, saved).getOrThrow();
+        h.assertTrue(infusion.resource().map(magnet::equals).orElse(false), "a saved Vacuum infusion loads as Magnet, got " + infusion.resource());
+        h.assertTrue(infusion.usesRemaining() == 40, "keeping its uses, got " + infusion.usesRemaining());
+        h.assertTrue(SheepResourceRegistry.server().byId(vacuum).map(r -> r.id().equals(magnet)).orElse(false), "the old id finds the Magnet sheep");
+        Sheep sheep = h.spawn(Vanilla.SHEEP, new BlockPos(1, 1, 1));
+        SheepInfusionEvents.setInfusion(sheep, SheepInfusion.NONE.withResource(vacuum, 40));
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sheep), "a sheep still holding the old id is a Magnet sheep");
+        var egg = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(vacuum, 1);
+        var item = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, egg).getOrThrow()).getOrThrow();
+        h.assertTrue(magnet.equals(item.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get())),
+                "a saved Vacuum spawn egg loads as a Magnet one");
+        h.succeed();
+    }
+
+    private static void magnetSheepFlips(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
-        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
-        int stacks = com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bagStacks();
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), MAGNET);
+        int stacks = com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bagStacks();
         h.runAfterDelay(2, () -> {
-            com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks));
-            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.fullness(sheep) == 1F, "its fleece is full");
-            // The item and the pull in the same tick, so no other test's Vacuum sheep can take it first.
+            com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks));
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.fullness(sheep) == 1F, "its fleece is full");
+            // The item and the pull in the same tick, so no other test's Magnet sheep can take it first.
             looseItem(h, sheep.position().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(h.absolutePos(BlockPos.ZERO))).add(0, 0.4, 0),
                     new ItemStack(Items.COBBLESTONE, 1), 0);
-            com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.pull(h.getLevel(), sheep);
-            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).isEmpty(), "it sneezed its fleece empty, holds "
-                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep).size() + " stacks");
+            com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.pull(h.getLevel(), sheep);
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep).isEmpty(), "it flipped its fleece empty, holds "
+                    + com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep).size() + " stacks");
             h.assertTrue(loose(h, sheep, Items.COBBLESTONE) == 64 * stacks + 1, "everything is on the ground: " + loose(h, sheep, Items.COBBLESTONE));
-            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isResting(sheep, h.getLevel().getGameTime()), "and it rests from pulling");
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isResting(sheep, h.getLevel().getGameTime()), "and it rests from pulling");
             h.succeed();
         });
     }
 
     /** Killed, it drops what was in its fleece. */
-    private static void vacuumSheepDies(GameTestHelper h) {
+    private static void magnetSheepDies(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
-        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), VACUUM);
-        com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.REDSTONE, 12));
+        Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), MAGNET);
+        com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.add(sheep, new ItemStack(Items.REDSTONE, 12));
         sheep.kill(h.getLevel());
         h.succeedWhen(() -> h.assertTrue(loose(h, sheep, Items.REDSTONE) == 12, "its 12 redstone drop, found " + loose(h, sheep, Items.REDSTONE)));
     }
@@ -917,7 +938,7 @@ public final class ModGameTests {
 
     private static void themedAdvancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "vacuum")) {
+        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet")) {
             var adv = server.getAdvancements().get(ResourcefulSheep.id("contraptions/sheep/" + name));
             h.assertTrue(adv != null && adv.value().parent().map(ResourcefulSheep.id("contraptions/infuse_sheep")::equals).orElse(false),
                     "themed advancement " + name + " is loaded under Infuse a Sheep");

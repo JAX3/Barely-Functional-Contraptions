@@ -122,10 +122,11 @@ public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> fe
          */
         CHARGED,
         /**
-         * A funnel snout: it pulls loose items round it into its fleece, which puffs up as it fills; shearing empties
-         * it, and a full fleece is sneezed back out (see VacuumSheep).
+         * A magnet: red and blue poles with sparks running along its field lines. It pulls loose items round it into its
+         * fleece, which puffs up as it fills; shearing empties it, and when it is full its poles flip and it throws
+         * everything back out (see MagnetSheep).
          */
-        VACUUM;
+        MAGNET;
 
         public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
 

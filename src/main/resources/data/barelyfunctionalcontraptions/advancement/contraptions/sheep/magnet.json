@@ -5,10 +5,10 @@
       "id": "minecraft:breeze_rod"
     },
     "title": {
-      "translate": "advancements.barelyfunctionalcontraptions.sheep.vacuum.title"
+      "translate": "advancements.barelyfunctionalcontraptions.sheep.magnet.title"
     },
     "description": {
-      "translate": "advancements.barelyfunctionalcontraptions.sheep.vacuum.description"
+      "translate": "advancements.barelyfunctionalcontraptions.sheep.magnet.description"
     },
     "frame": "task"
   },

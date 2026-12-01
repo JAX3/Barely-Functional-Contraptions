@@ -380,14 +380,14 @@
         ]
       }
     },
-    "vacuum": {
+    "magnet": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "barelyfunctionalcontraptions:resource_wool",
             "components": {
-              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:vacuum"
+              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:magnet"
             }
           }
         ]
@@ -480,7 +480,7 @@
       "energy"
     ],
     [
-      "vacuum"
+      "magnet"
     ]
   ],
   "rewards": {

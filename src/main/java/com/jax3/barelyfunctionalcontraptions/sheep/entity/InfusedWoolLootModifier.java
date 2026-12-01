@@ -72,9 +72,9 @@ public final class InfusedWoolLootModifier extends com.jax3.barelyfunctionalcont
             count -= n;
         }
 
-        // A Vacuum sheep's fleece comes off with everything it pulled in.
-        if (resource.get().appearance().has(com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature.VACUUM)) {
-            loot.addAll(VacuumSheep.empty(entity));
+        // A Magnet sheep's fleece comes off with everything it pulled in.
+        if (resource.get().appearance().has(com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature.MAGNET)) {
+            loot.addAll(MagnetSheep.empty(entity));
         }
 
         SheepInfusionEvents.setInfusion(entity, infusion.afterShearing(context.getLevel().getGameTime(),

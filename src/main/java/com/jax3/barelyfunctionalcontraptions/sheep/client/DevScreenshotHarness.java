@@ -135,8 +135,8 @@ public final class DevScreenshotHarness {
             perfTick(mc, server);
             return;
         }
-        if ("vacuum_world_check".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
-            vacuumWorldCheckTick(mc, server);
+        if ("magnet_world_check".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            magnetWorldCheckTick(mc, server);
             return;
         }
         if ("world_tour".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
@@ -329,8 +329,8 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
-        if ("vacuum_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
-            vacuumSheepTick(mc, server);
+        if ("magnet_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            magnetSheepTick(mc, server);
             return;
         }
         if ("energy_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
@@ -1702,9 +1702,9 @@ public final class DevScreenshotHarness {
             {"hume field sculk", 3, 6},
             // Then attraction moved into the Sheep Attractor: fit one to every machine that used to call its sheep.
             {"fit sheep attractors", 2, 3},
-            // Then the Vacuum sheep: one beside the two Explosive sheep lit by hand in the Implosion Chamber's cell, to
-            // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="vacuum sheep").
-            {"vacuum sheep", 4, 6},
+            // Then the Magnet sheep: one beside the two Explosive sheep lit by hand in the Implosion Chamber's cell, to
+            // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="magnet sheep").
+            {"magnet sheep", 4, 6},
     };
 
     /**
@@ -2111,33 +2111,33 @@ public final class DevScreenshotHarness {
      * rebuilding it; the furnace is more than 8 blocks from the other generators' blocks, so their states don't change.
      */
     /**
-     * The Implosion Chamber's cell (4, 6): a Vacuum sheep standing between the two Explosive sheep that are lit by hand,
+     * The Implosion Chamber's cell (4, 6): a Magnet sheep standing between the two Explosive sheep that are lit by hand,
      * east of the pen, to sweep up the wool they pop off, with a label. Run again it replaces the sheep and label.
      */
-    private static void vacuumSheepWorldScene(MinecraftServer server) {
+    private static void magnetSheepWorldScene(MinecraftServer server) {
         ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
         ServerLevel level = player.level();
         origin = player.blockPosition();
         BlockPos chamber = origin.offset(0, 0, -3).offset(-3, 0, -1); // as implosionWorldScene places it
         BlockPos spot = chamber.offset(9, 0, -2);
-        var vacuum = ResourcefulSheep.id("vacuum");
+        var magnet = ResourcefulSheep.id("magnet");
         for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(spot).inflate(2, 3, 2),
                 e -> e instanceof net.minecraft.world.entity.Display.TextDisplay
-                        || (e instanceof net.minecraft.world.entity.animal.sheep.Sheep sh && com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.isVacuumSheep(sh)))) e.discard();
-        int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(vacuum).orElseThrow().effectiveInfusionUses();
+                        || (e instanceof net.minecraft.world.entity.animal.sheep.Sheep sh && com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sh)))) e.discard();
+        int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(magnet).orElseThrow().effectiveInfusionUses();
         var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         sheep.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 180, 0); // facing south, towards the Explosive sheep
         sheep.setPersistenceRequired();
         sheep.setNoAi(true); // stays put between them, like they do
         level.addFreshEntity(sheep);
         com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setInfusion(sheep,
-                com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(vacuum, uses));
+                com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(magnet, uses));
         // A block above the Explosive sheep's labels, three blocks south, so they don't overlap.
         for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(spot).inflate(0.5, 6, 0.5),
                 e -> e instanceof net.minecraft.world.entity.Display.TextDisplay)) e.discard();
-        label(server, spot.above(4), "Vacuum sheep: sweeps up the wool they pop off", "aqua");
-        label(server, spot.above(3), "Shear it to get it all back. Full, it sneezes", "gray");
-        ResourcefulSheep.LOGGER.info("EXTEND vacuum sheep at {}, {} from the Explosive sheep at {} and {}", sheep.position(),
+        label(server, spot.above(4), "Magnet sheep: sweeps up the wool they pop off", "aqua");
+        label(server, spot.above(3), "Shear it to get it all back. Full, its poles flip", "gray");
+        ResourcefulSheep.LOGGER.info("EXTEND magnet sheep at {}, {} from the Explosive sheep at {} and {}", sheep.position(),
                 String.format(java.util.Locale.ROOT, "%.1f", sheep.position().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(chamber).add(7.5, 0, 0.5))),
                 chamber.offset(8, 0, 1), chamber.offset(10, 0, 1));
     }
@@ -2674,10 +2674,10 @@ public final class DevScreenshotHarness {
      * blocks off; then Jade on the sheep and on a furnace: {@code -PharnessScene=energy_sheep}.
      */
     /**
-     * Three Vacuum sheep in a row: an empty one pulling in a scatter of loose items, one half full and one nearly full
-     * (their fleeces puffed up to match), then Jade on the half-full one: {@code -PharnessScene=vacuum_sheep}.
+     * Three Magnet sheep in a row: an empty one pulling in a scatter of loose items, one half full and one nearly full
+     * (their fleeces puffed up to match), then Jade on the half-full one: {@code -PharnessScene=magnet_sheep}.
      */
-    private static void vacuumSheepTick(Minecraft mc, MinecraftServer server) {
+    private static void magnetSheepTick(Minecraft mc, MinecraftServer server) {
         switch (tick) {
             case 60 -> server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
@@ -2688,8 +2688,8 @@ public final class DevScreenshotHarness {
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, 0, -12), origin.offset(14, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, -1, -12), origin.offset(14, -1, 2))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
-                var vacuum = ResourcefulSheep.id("vacuum");
-                int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(vacuum).orElseThrow().effectiveInfusionUses();
+                var magnet = ResourcefulSheep.id("magnet");
+                int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(magnet).orElseThrow().effectiveInfusionUses();
                 int[] stacks = {0, 5, 8};
                 for (int i = 0; i < 3; i++) {
                     var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -2697,8 +2697,8 @@ public final class DevScreenshotHarness {
                     sheep.setNoAi(true);
                     level.addFreshEntity(sheep);
                     com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setInfusion(sheep,
-                            com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(vacuum, uses));
-                    if (stacks[i] > 0) com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks[i]));
+                            com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(magnet, uses));
+                    if (stacks[i] > 0) com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.add(sheep, new ItemStack(Items.COBBLESTONE, 64 * stacks[i]));
                 }
                 // Loose items round the empty one, to pull in.
                 net.minecraft.world.item.Item[] loose = {Items.FEATHER, Items.MUTTON, Items.IRON_NUGGET, Items.STRING, Items.WHEAT, Items.BONE};
@@ -2712,16 +2712,17 @@ public final class DevScreenshotHarness {
             });
             case 62 -> setHudHidden(mc, true);
             case 64 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 22", origin.getX() - 0.5, origin.getY() + 2.6, origin.getZ() + 1.5));
-            case 98 -> shot(mc, "119_vacuum_sheep_pulling");
-            case 140 -> shot(mc, "119_vacuum_sheep");
-            case 142 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 205 12", origin.getX() - 3.0, origin.getY() + 0.6, origin.getZ() - 3.2));
-            case 170 -> shot(mc, "119_vacuum_sheep_close");
+            case 98 -> shot(mc, "119_magnet_sheep_pulling");
+            case 140 -> shot(mc, "119_magnet_sheep");
+            // The half-full one side on: red north pole at its head, blue south pole at its rump, its field lines.
+            case 142 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 100 14", origin.getX() + 2.4, origin.getY() + 0.5, origin.getZ() - 6.0));
+            case 170 -> shot(mc, "119_magnet_sheep_close");
             case 172 -> {
                 command(server, "gamemode creative @a");
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 30", origin.getX() - 0.5, origin.getY() + 0.0, origin.getZ() - 3.8));
             }
             case 176 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
-            case 200 -> shot(mc, "119_vacuum_sheep_jade");
+            case 200 -> shot(mc, "119_magnet_sheep_jade");
             case 204 -> mc.stop();
             default -> {}
         }
@@ -4734,14 +4735,14 @@ public final class DevScreenshotHarness {
 
     /** Photographs each scene {@code extend_world} added (open a copy of the world: it moves the player). */
     /**
-     * Checks the test world's Vacuum sheep (open a copy with -PharnessWorld): lights one of the two Explosive sheep beside
+     * Checks the test world's Magnet sheep (open a copy with -PharnessWorld): lights one of the two Explosive sheep beside
      * it, shoots the wool flying and the sheep taking it in, logs what's in its fleece, then shoots Jade on it:
-     * {@code -PharnessScene=vacuum_world_check}.
+     * {@code -PharnessScene=magnet_world_check}.
      */
-    private static void vacuumWorldCheckTick(Minecraft mc, MinecraftServer server) {
+    private static void magnetWorldCheckTick(Minecraft mc, MinecraftServer server) {
         BlockPos spot = new BlockPos(135, 35, 174), explosive = new BlockPos(134, 35, 177);
-        java.util.function.Supplier<Sheep> vacuumSheep = () -> server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(spot).inflate(1.5),
-                com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep::isVacuumSheep).stream().findFirst().orElse(null);
+        java.util.function.Supplier<Sheep> magnetSheep = () -> server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(spot).inflate(1.5),
+                com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep::isMagnetSheep).stream().findFirst().orElse(null);
         switch (tick) {
             case 40 -> {
                 command(server, "time set noon");
@@ -4752,15 +4753,15 @@ public final class DevScreenshotHarness {
             case 80 -> server.execute(() -> {
                 var lit = server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(explosive).inflate(1.2),
                         com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::hasFuse).stream().findFirst();
-                ResourcefulSheep.LOGGER.info("VACUUM CHECK vacuum sheep {}, lit an Explosive sheep: {}", vacuumSheep.get(),
+                ResourcefulSheep.LOGGER.info("MAGNET CHECK magnet sheep {}, lit an Explosive sheep: {}", magnetSheep.get(),
                         lit.map(com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::light).orElse(false));
             });
-            case 116 -> shot(mc, "119_vacuum_sheep_world_pop");
+            case 116 -> shot(mc, "119_magnet_sheep_world_pop");
             case 200 -> {
-                shot(mc, "119_vacuum_sheep_world");
+                shot(mc, "119_magnet_sheep_world");
                 server.execute(() -> {
-                    Sheep sheep = vacuumSheep.get();
-                    ResourcefulSheep.LOGGER.info("VACUUM CHECK fleece {}, loose wool left {}", sheep == null ? null : com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.bag(sheep),
+                    Sheep sheep = magnetSheep.get();
+                    ResourcefulSheep.LOGGER.info("MAGNET CHECK fleece {}, loose wool left {}", sheep == null ? null : com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep),
                             server.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(6)).size());
                 });
             }
@@ -4769,7 +4770,7 @@ public final class DevScreenshotHarness {
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 0 30", spot.getX() + 0.5, spot.getY() + 0.0, spot.getZ() - 1.3));
             }
             case 206 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
-            case 230 -> shot(mc, "119_vacuum_sheep_world_jade");
+            case 230 -> shot(mc, "119_magnet_sheep_world_jade");
             case 234 -> mc.stop();
             default -> {}
         }
@@ -5214,7 +5215,7 @@ public final class DevScreenshotHarness {
                         case "glow ink for lamps" -> glowInkForLamps(server);
                         case "after the cuts" -> afterTheCuts(server);
                         case "fit sheep attractors" -> fitSheepAttractors(server);
-                        case "vacuum sheep" -> vacuumSheepWorldScene(server);
+                        case "magnet sheep" -> magnetSheepWorldScene(server);
                         default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
                     ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);

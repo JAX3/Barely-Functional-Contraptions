@@ -2,6 +2,20 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.11
+
+| Check | Command | Result |
+|---|---|---|
+| Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each, unit tests included |
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 236 required tests passed** on each |
+| Magnet sheep GameTests | `magnet_sheep_pulls_in_loose_items`, `magnet_sheep_shearing_empties_its_fleece`, `magnet_sheep_flips_when_full`, `magnet_sheep_drops_its_fleece_when_it_dies` | ✅ The Vacuum sheep's tests, renamed: it still pulls, empties when sheared, throws everything out when its poles flip, and drops its fleece when killed |
+| Old Vacuum sheep load as Magnet sheep | GameTest `vacuum_sheep_load_as_magnet_sheep` | ✅ A saved infusion of `vacuum` loads as `magnet` with its 40 uses; the old id finds the Magnet sheep; a sheep still holding the old id is a Magnet sheep; a saved Vacuum spawn egg loads as a Magnet one |
+| Magnet sheep in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=magnet_sheep` | ✅ Red head end and blue rump split across the middle of the body, steel legs, no snout and no sparkle dots; red and blue sparks run between the poles, a few on the empty one and many on the nearly full one; Jade reads *Infused: Magnet*, *Fleece: 320 items, 5 / 9 stacks* in red ([`119_magnet_sheep_close.png`](docs/screenshots/119_magnet_sheep_close.png)) |
+| Old test world in the real client | `magnet_world_check` on an unzipped copy of the 1.5.10 *BFC Test World* | ✅ Its Vacuum sheep loaded as a Magnet sheep (red and blue, Jade *Infused: Magnet*) and took in the wool the lit Explosive sheep popped off: 1 Explosive Wool in its fleece, none left on the floor |
+| Test world | `extend_world -PharnessExtendOnly="magnet sheep"` on *BFC Test World* | ✅ Its sheep and labels replaced; the saved world holds one `magnet` sheep, the *Magnet sheep* label and no `vacuum` ids |
+
+Not checked in a real client: the pole flip's sparks and sound, and the dust on items being pulled in; the flip itself is covered by the GameTests.
+
 ## Results for 1.5.9
 
 | Check | Command | Result |

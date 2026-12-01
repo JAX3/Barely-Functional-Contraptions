@@ -20,7 +20,7 @@ public record SheepInfusion(Optional<Identifier> resource, int usesRemaining, lo
     public static final SheepInfusion NONE = new SheepInfusion(Optional.empty(), 0, 0L);
 
     public static final MapCodec<SheepInfusion> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Identifier.CODEC.optionalFieldOf("resource").forGetter(SheepInfusion::resource),
+            com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.ID_CODEC.optionalFieldOf("resource").forGetter(SheepInfusion::resource),
             Codec.INT.optionalFieldOf("uses_remaining", 0).forGetter(SheepInfusion::usesRemaining),
             Codec.LONG.optionalFieldOf("cooldown_until", 0L).forGetter(SheepInfusion::cooldownUntil)
     ).apply(i, SheepInfusion::new));

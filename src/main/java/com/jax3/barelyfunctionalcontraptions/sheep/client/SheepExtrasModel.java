@@ -54,7 +54,6 @@ public class SheepExtrasModel extends EntityModel<SheepRenderState> {
     private final ModelPart leftGill;
     private final ModelPart rightGill;
     private final ModelPart fuse;
-    private final ModelPart snout;
 
     private SheepExtrasModel(ModelPart root, boolean eyesOnly) {
         super(root, eyesOnly ? RenderTypes::eyes : RenderTypes::entityCutout);
@@ -74,7 +73,6 @@ public class SheepExtrasModel extends EntityModel<SheepRenderState> {
         this.leftGill = head.getChild("left_gill");
         this.rightGill = head.getChild("right_gill");
         this.fuse = root.getChild("fuse");
-        this.snout = head.getChild("snout");
     }
 
     /** The body parts, drawn in the resource's {@code feature_color}. */
@@ -130,10 +128,6 @@ public class SheepExtrasModel extends EntityModel<SheepRenderState> {
         // The Explosive sheep's fuse: a short wick sticking up out of the fleece over its rump, leaning back.
         root.addOrReplaceChild("fuse", CubeListBuilder.create().texOffs(48, 20).addBox(-0.5F, -8.0F, -0.5F, 1.0F, 8.0F, 1.0F),
                 PartPose.offsetAndRotation(0.0F, 4.75F, 4.0F, 0.35F, 0.0F, 0.0F));
-        // The Vacuum sheep's snout: a short tube out of its face ending in a wider funnel mouth.
-        PartDefinition snout = head.addOrReplaceChild("snout", CubeListBuilder.create().texOffs(40, 32).addBox(-1.0F, -1.0F, -8.0F, 2.0F, 2.0F, 2.0F),
-                PartPose.offset(0.0F, 0.5F, 0.0F));
-        snout.addOrReplaceChild("funnel", CubeListBuilder.create().texOffs(40, 38).addBox(-2.0F, -2.0F, -9.0F, 4.0F, 4.0F, 1.0F), PartPose.ZERO);
         root.addOrReplaceChild("dorsal_fin", CubeListBuilder.create().texOffs(0, 46).addBox(0.0F, -6.0F, -6.0F, 0.0F, 6.0F, 12.0F),
                 PartPose.offset(0.0F, 4.5F, 1.0F));
         head.addOrReplaceChild("left_gill", CubeListBuilder.create().texOffs(28, 46).addBox(0.0F, -1.5F, 0.0F, 0.0F, 3.0F, 2.0F),
@@ -191,10 +185,6 @@ public class SheepExtrasModel extends EntityModel<SheepRenderState> {
         boolean fuse = parts && appearance.has(Feature.FUSE);
         this.fuse.visible = fuse;
         this.fuse.zRot = Mth.sin(t * 0.2F) * 0.08F; // it wobbles a little
-        boolean snout = parts && appearance.has(Feature.VACUUM);
-        this.snout.visible = snout;
-        // It snuffles: the funnel twitches a little.
-        this.snout.yRot = Mth.sin(t * 0.3F) * 0.05F;
         boolean fins = parts && appearance.has(Feature.FINS);
         dorsalFin.visible = fins;
         leftGill.visible = fins;

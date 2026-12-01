@@ -61,7 +61,7 @@ public final class ModAttachments {
                     .sync(net.minecraft.network.codec.ByteBufCodecs.BOOL)
                     .build());
 
-    /** The items a Vacuum sheep has pulled into its fleece. Persisted while it holds any, and synced (its puffed-up fleece, Jade). */
+    /** The items a Magnet sheep has pulled into its fleece. Persisted while it holds any, and synced (its puffed-up fleece, Jade). */
     public static final Supplier<AttachmentType<List<net.minecraft.world.item.ItemStack>>> SHEEP_BAG = REGISTER.register("sheep_bag",
             () -> AttachmentType.<List<net.minecraft.world.item.ItemStack>>builder(() -> List.of())
                     .serialize(net.minecraft.world.item.ItemStack.CODEC.listOf().fieldOf("items"), bag -> !bag.isEmpty())

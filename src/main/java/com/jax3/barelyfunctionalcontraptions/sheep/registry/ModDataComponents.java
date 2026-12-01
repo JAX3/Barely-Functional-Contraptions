@@ -13,7 +13,7 @@ public final class ModDataComponents {
 
     /** Which sheep resource a piece of {@code barelyfunctionalcontraptions:resource_wool} contains. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> SHEEP_RESOURCE = REGISTER.registerComponentType(
-            "sheep_resource", b -> b.persistent(Identifier.CODEC).networkSynchronized(Identifier.STREAM_CODEC).cacheEncoding());
+            "sheep_resource", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.ID_CODEC).networkSynchronized(Identifier.STREAM_CODEC).cacheEncoding());
 
     /** A creative tab's section banner or padding placeholder (see {@link com.jax3.barelyfunctionalcontraptions.registry.TabSection}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.registry.TabSection>> TAB_SECTION = REGISTER.registerComponentType(

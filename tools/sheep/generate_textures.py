@@ -2415,6 +2415,46 @@ def generate_snow_wool():
     img.save(out("entity/sheep/snow_wool.png"))
 
 
+def generate_magnet_wool():
+    """Magnet fleece in the vanilla sheep wool layout: a red north pole at the head end and a blue south pole at the
+    rump, split across the middle of the body like a bar magnet, with steel legs."""
+    rnd = random.Random(5150)
+    img = Image.new("RGBA", (64, 32), CLEAR)
+    red = [hexc("#E8302C"), hexc("#D0261F"), hexc("#B81E1A"), hexc("#F2524A")]
+    blue = [hexc("#2E6BE6"), hexc("#2459C8"), hexc("#1C47A6"), hexc("#4C86F0")]
+    steel = [hexc("#C9CED6"), hexc("#B3B9C3"), hexc("#9AA1AD"), hexc("#DDE1E7")]
+
+    def wool(pal, x, y):
+        c = pal[min(3, int(rnd.random() * 2.2) + ((x * 3 + y * 5) % 11 == 0))]
+        if (x + 2 * y) % 5 == 0:
+            c = shade(c, 0.88)  # curls
+        return c
+
+    def fill(rect, pal_at, mask=None):
+        x0, y0, x1, y1 = rect
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if mask and not mask(x - x0, y - y0, x1 - x0, y1 - y0):
+                    continue
+                img.putpixel((x, y), wool(pal_at(x - x0, y - y0, x1 - x0, y1 - y0), x, y))
+
+    head = box_faces(0, 0, 6, 6, 6)
+    for face in ("top", "east", "west", "south"):
+        fill(head[face], lambda x, y, w, h: red)
+    fill(head["north"], lambda x, y, w, h: red, lambda x, y, w, h: y < 2 or (y < 3 and x in (0, w - 1)))
+    body = box_faces(28, 8, 8, 16, 6)
+    half = lambda x, y, w, h: red if y < h // 2 else blue
+    for face in ("east", "west", "north", "south"):
+        fill(body[face], half)
+    fill(body["top"], lambda x, y, w, h: red)       # its chest: the north pole's end
+    fill(body["bottom"], lambda x, y, w, h: blue)   # its rump: the south pole's end
+    legs = box_faces(0, 16, 4, 6, 4)
+    fill(legs["top"], lambda x, y, w, h: steel)
+    for face in ("east", "north", "west", "south"):
+        fill(legs[face], lambda x, y, w, h: steel, lambda x, y, w, h: y < 4)
+    img.save(out("entity/sheep/magnet_wool.png"))
+
+
 def generate_melon_wool():
     """Melon-rind fleece in the vanilla sheep wool layout: green rind with dark stripes running along the body."""
     rnd = random.Random(6262)
@@ -2568,19 +2608,6 @@ def generate_sheep_extras():
     # sides at (48..51, 21..28)): twisted hemp in light greys (tinted with feature_color), its top end charred black.
     fill((49, 20, 51, 21), lambda x, y, w, h: grey(40))
     fill((48, 21, 52, 29), lambda x, y, w, h: grey(60) if y == 0 else grey(232 if (x + y) % 2 else 186))
-
-    # The Vacuum sheep's snout (texOffs 40,32; a 2x2x2 tube: top/bottom at (42..46,32..34), sides at (40..48,34..36)),
-    # and its funnel (texOffs 40,38; a 4x4x1 mouth: rims at (41..49,38..39), sides at (40..50,39..43), the open front
-    # at (41..45,39..43)): brushed steel in light greys (tinted with feature_color), the mouth dark inside.
-    fill((42, 32, 46, 34), lambda x, y, w, h: grey(214 if (x + y) % 2 else 196))
-    fill((40, 34, 48, 36), lambda x, y, w, h: grey(150 if y == 1 else 206))
-    fill((41, 38, 49, 39), lambda x, y, w, h: grey(232))
-    fill((40, 39, 50, 43), lambda x, y, w, h: grey(176 if y == 3 else 220))
-    def mouth(x, y, w, h):
-        if x in (0, w - 1) or y in (0, h - 1):
-            return grey(236)                     # the rim
-        return grey(48 if (x + y) % 2 else 34)  # dark inside, with a hint of the vents
-    fill((41, 39, 45, 43), mouth)
 
     # Glowing eyes (texOffs 40,8; 6x6 plane on the face): the vanilla sheep's eye pixels, white so the accent tints them.
     for x, y in ((0, 2), (1, 2), (4, 2), (5, 2)):
@@ -5186,6 +5213,7 @@ def main():
     generate_hay_wool()
     generate_snow_wool()
     generate_melon_wool()
+    generate_magnet_wool()
     generate_sheep_bones()
     generate_sheep_extras()
     generate_block()

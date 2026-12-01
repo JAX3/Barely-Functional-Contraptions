@@ -290,11 +290,11 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue energySheepDrainPerTick;
         public final ModConfigSpec.IntValue energySheepChargeRadius;
         public final ModConfigSpec.IntValue energySheepChargePerTick;
-        public final ModConfigSpec.IntValue vacuumSheepRadius;
-        public final ModConfigSpec.IntValue vacuumSheepBagStacks;
-        public final ModConfigSpec.DoubleValue vacuumSheepSneezeChance;
-        public final ModConfigSpec.IntValue vacuumSheepRestSeconds;
-        public final ModConfigSpec.BooleanValue vacuumSheepPullsPlayerDrops;
+        public final ModConfigSpec.IntValue magnetSheepRadius;
+        public final ModConfigSpec.IntValue magnetSheepBagStacks;
+        public final ModConfigSpec.DoubleValue magnetSheepFlipChance;
+        public final ModConfigSpec.IntValue magnetSheepRestSeconds;
+        public final ModConfigSpec.BooleanValue magnetSheepPullsPlayerDrops;
         public final ModConfigSpec.IntValue crateControllerRange;
         public final ModConfigSpec.IntValue crateControllerMaxCrates;
         public final ModConfigSpec.DoubleValue speedUpgradeTime;
@@ -823,16 +823,16 @@ public final class ModConfigs {
                     .defineInRange("chargePerTick", 2_000, 0, 1_000_000);
             b.pop();
 
-            b.comment("Vacuum sheep (infused with a Breeze Rod: pulls loose items round it into its fleece; shearing empties it)").push("vacuum_sheep");
-            vacuumSheepRadius = b.comment("How far from it the loose items it pulls in can be, in blocks.")
+            b.comment("Magnet sheep (infused with a Breeze Rod: pulls loose items round it into its fleece; shearing empties it)").push("magnet_sheep");
+            magnetSheepRadius = b.comment("How far from it the loose items it pulls in can be, in blocks.")
                     .defineInRange("radius", 4, 1, 8);
-            vacuumSheepBagStacks = b.comment("How many stacks its fleece holds before it sneezes them all out.")
+            magnetSheepBagStacks = b.comment("How many stacks its fleece holds before its poles flip and it throws them all back out.")
                     .defineInRange("bagStacks", 9, 1, 27);
-            vacuumSheepSneezeChance = b.comment("Chance (0-1) it sneezes its bag out anyway, each time it pulls something in. 0 = only when full.")
-                    .defineInRange("sneezeChance", 0.05, 0.0, 1.0);
-            vacuumSheepRestSeconds = b.comment("Seconds it pulls nothing after a sneeze, so it doesn't suck the same items straight back up.")
+            magnetSheepFlipChance = b.comment("Chance (0-1) its poles flip anyway, throwing out what it holds, each time it pulls something in. 0 = only when full.")
+                    .defineInRange("flipChance", 0.05, 0.0, 1.0);
+            magnetSheepRestSeconds = b.comment("Seconds it pulls nothing after its poles flip, so it doesn't pull the same items straight back in.")
                     .defineInRange("restSeconds", 30, 1, 3_600);
-            vacuumSheepPullsPlayerDrops = b.comment("Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers.")
+            magnetSheepPullsPlayerDrops = b.comment("Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers.")
                     .define("pullsPlayerDrops", true);
             b.pop();
 

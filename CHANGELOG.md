@@ -3,6 +3,20 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.11 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **The Vacuum sheep is now the Magnet sheep.** It looks like a bar magnet: a red north pole at its head end and a
+  blue south pole at its rump, with red and blue sparks running along field lines between them. More lines light up
+  as its fleece fills, and all of them, crackling, when it's full. The funnel snout is gone, and Lodestones grow on
+  its back instead of Hoppers. It works as before (still infused with a Breeze Rod); its quirk is now a pole flip
+  that throws everything it holds back out. New advancement name: *Animal Magnetism*.
+- Config: the `[vacuum_sheep]` section is now `[magnet_sheep]`, and `sneezeChance` is `flipChance`. Old values
+  aren't carried over, so set them again if you changed them.
+- Vacuum sheep, wool and spawn eggs in existing worlds load as Magnet ones.
+
 ## 1.5.10 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

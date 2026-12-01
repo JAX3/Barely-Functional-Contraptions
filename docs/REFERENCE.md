@@ -287,7 +287,7 @@ The **Infusion Altar** is a powered pedestal. Put the feeding item in its **cent
 | Tide | Prismarine Crystals | 2 Prismarine, 1 Nautilus Shell | 20,000 FE |
 | Explosive | TNT | 2 Gunpowder, 1 Fire Charge | 20,000 FE |
 | Energy | Hume Energy Cube | 2 Lightning Rods | 20,000 FE |
-| Vacuum | Breeze Rod | 2 Hoppers, 1 Golden Apple | 20,000 FE |
+| Magnet | Breeze Rod | 2 Hoppers, 1 Golden Apple | 20,000 FE |
 | Common: Stone, Wood, Coal, Copper, Hay, Snow, Red and Brown Mushroom | the resource | 2 of its blocks (Stone, logs, Block of Coal, Block of Copper, Hay Bales, Snow Blocks, mushroom blocks), 1 Wheat | 20,000 FE |
 | Uncommon: Iron, Gold, Redstone, Lapis, Quartz, Glow Ink, Spider, Skeleton | the resource | 2 of its blocks (Blocks of Iron, Gold, Redstone, Lapis, Quartz; Glowstone; Cobwebs; Bone Blocks), 1 Golden Carrot | 20,000 FE |
 | Rare: Diamond, Emerald, Blaze, Ghast | the resource | 2 of its blocks (Blocks of Diamond, Emerald; Magma Blocks; Soul Sand), 1 Golden Apple | 20,000 FE |
@@ -775,20 +775,20 @@ I H I      H = Hopper
 - **Advancement:** *Reel Ewe In*, for being near one when it hauls up a resource on a lure.
 - Mine it with a pickaxe. **Config:** `[fleece_trawler]`: `haulTicks` (600), `maxSheep` (4), `minPool` (18), `lureChance` (0.3), `lureUses` (8), `tangleChance` (0.04), `straySheepChance` (0.005), `waterBonus` and `rainBonus` (1.25).
 
-### Vacuum sheep
-A themed sheep infused with a **Breeze Rod** (2 Hoppers and a Golden Apple round it at the altar). Its pale fleece has a steel funnel snout and little hoppers on its back, and a soft swirl of air is drawn in towards its snout while it works.
+### Magnet sheep
+A themed sheep infused with a **Breeze Rod** (2 Hoppers and a Golden Apple round it at the altar). It's built like a bar magnet: its fleece is a **red north pole** at its head end and a **blue south pole** at its rump, split across the middle of its body, with steel-grey legs and little Lodestones on its back. Red and blue sparks run along its field lines from pole to pole, and the fuller its fleece, the more field lines light up; when it's full every line shows and its poles crackle. Items it's pulling glow with the colour of the nearer pole. (It was the Vacuum sheep until 1.5.11; Vacuum sheep, wool and spawn eggs in old worlds load as Magnet ones.)
 
 - **Pulls:** every half second it draws the loose items within **4 blocks** of it (`radius`) towards it, and takes the ones that reach it into its fleece, which holds **9 stacks** (`bagStacks`). The fleece puffs up as it fills. It leaves items that can't be picked up yet (just dropped or thrown), never takes items out of containers or pipes, and with `pullsPlayerDrops` off leaves anything a player threw. It handles at most 16 items a pull.
 - Only a grown sheep with its fleece on pulls.
 - **Emptying it:** shearing it (by hand, a dispenser or **Automatic Shears**) gives everything in its fleece along with its wool, so Automatic Shears with a hopper or pipe under them send the haul on to a chest or a Wool-Lined Crate. Killed, it drops what it held.
-- **Sneezing:** it's barely functional. When its fleece is full, and now and then anyway (**5%** of the times it pulls something in, `sneezeChance`), it **sneezes**: everything in its fleece blows out in every direction (no one can pick it up for 2 seconds), things right beside it are knocked back, and it pulls nothing for **30 seconds** (`restSeconds`). Keep it sheared and it never fills.
+- **Pole flip:** it's barely functional. When its fleece is full, and now and then anyway (**5%** of the times it pulls something in, `flipChance`), its **poles flip** and it repels what it held: everything in its fleece is thrown out in every direction (no one can pick it up for 2 seconds) in a burst of red and blue sparks, things right beside it are knocked back, and it pulls nothing for **30 seconds** (`restSeconds`). Keep it sheared and it never fills.
 - Use it to tidy a pen: the wool dropped by hand shearing, or the gravel an Implosion Chamber spills.
-- **Jade** shows how much is in its fleece. Its wool separates into Breeze Rods and Wind Charges. **Advancement:** *Sheep Sucker*.
-- **Config:** `[vacuum_sheep]`: `radius` (4), `bagStacks` (9), `sneezeChance` (0.05), `restSeconds` (30), `pullsPlayerDrops` (true).
+- **Jade** shows how much is in its fleece. Its wool separates into Breeze Rods and Wind Charges. **Advancement:** *Animal Magnetism*.
+- **Config:** `[magnet_sheep]`: `radius` (4), `bagStacks` (9), `flipChance` (0.05), `restSeconds` (30), `pullsPlayerDrops` (true).
 
 | Pulling in loose items | Close up | Jade |
 |---|---|---|
-| ![Three Vacuum sheep: the empty one on the left drawing in loose items, the middle one half full and the right one nearly full, their fleeces puffed up](screenshots/119_vacuum_sheep_pulling.png) | ![A Vacuum sheep close up, its steel funnel snout and hoppers on its back](screenshots/119_vacuum_sheep_close.png) | ![Jade on a Vacuum sheep: Infused Vacuum, Fleece: 320 items, 5 / 9 stacks](screenshots/119_vacuum_sheep_jade.png) |
+| ![Three Magnet sheep: the empty one on the left drawing in loose items, the middle one half full and the right one nearly full, their fleeces puffed up](screenshots/119_magnet_sheep_pulling.png) | ![A Magnet sheep side on: its red head end and blue rump, Lodestones on its back and red and blue sparks between its poles](screenshots/119_magnet_sheep_close.png) | ![Jade on a Magnet sheep: Infused Magnet, Fleece: 320 items, 5 / 9 stacks](screenshots/119_magnet_sheep_jade.png) |
 
 ### Energy sheep
 A themed sheep infused with a **Hume Energy Cube** (2 Lightning Rods round it at the altar). Its fleece is made of Hume Energy Cube, with little cubes on its back, and it crackles with sparks while it holds charge. It's a **wireless charger on legs**:

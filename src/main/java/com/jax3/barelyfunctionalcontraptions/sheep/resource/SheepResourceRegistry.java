@@ -67,8 +67,21 @@ public final class SheepResourceRegistry {
     }
 
     public Optional<SheepResource> byId(@Nullable Identifier id) {
-        return id == null ? Optional.empty() : Optional.ofNullable(byId.get(id));
+        return id == null ? Optional.empty() : Optional.ofNullable(byId.get(renamed(id)));
     }
+
+    /** Built-in sheep that were renamed, old id to new: the Vacuum sheep became the Magnet sheep in 1.5.11. */
+    private static final Map<Identifier, Identifier> RENAMED = Map.of(
+            Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "vacuum"),
+            Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "magnet"));
+
+    /** The id a sheep resource goes by now: old ids saved in worlds (sheep, wool, spawn eggs) load as the new one. */
+    public static Identifier renamed(Identifier id) {
+        return RENAMED.getOrDefault(id, id);
+    }
+
+    /** {@link Identifier#CODEC}, loading old resource ids as their new names. */
+    public static final com.mojang.serialization.Codec<Identifier> ID_CODEC = Identifier.CODEC.xmap(SheepResourceRegistry::renamed, id -> id);
 
     /** Finds the resource whose feeding ingredient accepts the given stack. */
     public Optional<SheepResource> byFeedingItem(ItemStack stack) {

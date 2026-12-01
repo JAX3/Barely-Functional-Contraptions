@@ -1,8 +1,8 @@
 {
   "feeding_item": "minecraft:breeze_rod",
   "feeding_amount": 1,
-  "wool_color": "#E6EBF2",
-  "accent_color": "#7FD8E8",
+  "wool_color": "#FFFFFF",
+  "accent_color": "#E8EEF5",
   "category": "material",
   "wool_drop_count": 1,
   "infusion_uses": 1,
@@ -17,12 +17,13 @@
     "energy_cost": 40000,
     "processing_ticks": 160
   },
-  "growth_item": "minecraft:hopper",
+  "growth_item": "minecraft:lodestone",
   "appearance": {
+    "wool_texture": "barelyfunctionalcontraptions:textures/entity/sheep/magnet_wool.png",
     "features": [
-      "vacuum"
+      "magnet"
     ],
-    "feature_color": "#9AA4B0"
+    "feature_color": "#FFFFFF"
   },
   "altar": {
     "tier": 1,

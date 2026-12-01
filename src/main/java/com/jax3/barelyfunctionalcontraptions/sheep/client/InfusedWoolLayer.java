@@ -98,7 +98,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
     /** {@code charge}: how full an Energy sheep's fleece is, 0 to 1 (it glows brighter the fuller it is); 0 for others. */
     /**
      * @param charge an Energy sheep's charge, 0 to 1
-     * @param puff   how full a Vacuum sheep's fleece is, 0 to 1 (it puffs up)
+     * @param puff   how full a Magnet sheep's fleece is, 0 to 1 (it puffs up)
      */
     public record Colors(int wool, int accent, ItemStackRenderState growth, int growthCount, SheepAppearance appearance, float charge, float puff) {
         public Colors(int wool, int accent, ItemStackRenderState growth, int growthCount, SheepAppearance appearance) {
@@ -106,7 +106,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
         }
     }
 
-    /** How much bigger a full Vacuum sheep's fleece is drawn. */
+    /** How much bigger a full Magnet sheep's fleece is drawn. */
     private static final float MAX_PUFF = 0.2F;
 
     // ---------------------------------------------------------------- blocks: small blocks clustered in the fleece
@@ -152,6 +152,8 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             return;
         }
         int accent = ModConfigs.getBool(ModConfigs.CLIENT.showSheepSparkleOverlay) ? ARGB.opaque(resource.get().accentColor()) : 0;
+        // A Magnet sheep's poles stay solid red and blue: sparkle dots on the red read as a mushroom.
+        if (resource.get().appearance().has(Feature.MAGNET)) accent = 0;
 
         ItemStackRenderState growth = new ItemStackRenderState();
         int count = 0;
@@ -194,7 +196,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             int capacity = com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.capacity();
             charge = capacity <= 0 ? 0F : Mth.clamp(com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.charge(sheep) / (float) capacity, 0F, 1F);
         }
-        float puff = appearance.has(Feature.VACUUM) ? com.jax3.barelyfunctionalcontraptions.sheep.entity.VacuumSheep.fullness(sheep) : 0F;
+        float puff = appearance.has(Feature.MAGNET) ? com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.fullness(sheep) : 0F;
         state.setRenderData(INFUSED_WOOL, new Colors(wool, accent, growth, count, appearance, charge, puff));
         state.isSheared = true; // hides the vanilla wool layer; the undercoat layer is unaffected
     }
@@ -216,7 +218,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             woolLight = charged(lightCoords, colors.charge());
             accentLight = woolLight;
         }
-        // A Vacuum sheep's fleece puffs up as it fills: drawn bigger about the middle of its body.
+        // A Magnet sheep's fleece puffs up as it fills: drawn bigger about the middle of its body.
         boolean puffed = colors.puff() > 0;
         if (puffed) {
             float scale = 1F + MAX_PUFF * colors.puff();
@@ -260,7 +262,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
         }
         if (appearance.has(Feature.WINGS) || appearance.has(Feature.EXTRA_LEGS)
                 || appearance.has(Feature.TENTACLES) || appearance.has(Feature.SCULK) || appearance.has(Feature.FINS)
-                || appearance.has(Feature.FUSE) || appearance.has(Feature.VACUUM)) {
+                || appearance.has(Feature.FUSE)) {
             int light = appearance.has(Feature.GLOWING) ? LightCoordsUtil.FULL_BRIGHT : lightCoords;
             coloredCutoutModelCopyLayerRender(extras, EXTRAS_TEXTURE, poseStack, collector, light, state, tint, 1);
         }

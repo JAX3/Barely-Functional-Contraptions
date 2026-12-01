@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -25,7 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
- * The Vacuum sheep (any sheep whose resource has the {@link Feature#VACUUM vacuum} feature), infused with a Breeze Rod.
+ * The Magnet sheep (any sheep whose resource has the {@link Feature#MAGNET magnet} feature), infused with a Breeze Rod.
  *
  * <ul>
  *     <li><b>Pulls:</b> every {@link #INTERVAL} ticks a grown sheep with its fleece on draws the loose items within
@@ -35,15 +36,15 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  *     containers or pipes.</li>
  *     <li><b>Empties:</b> shearing it (by hand, a dispenser or Automatic Shears) gives everything in its fleece along
  *     with its wool ({@link InfusedWoolLootModifier}); dying drops it.</li>
- *     <li><b>Its quirk, the sneeze:</b> when the fleece is full, or now and then after pulling something in
- *     ({@code sneezeChance}), it sneezes: everything in it blows out in every direction, things right next to it are
+ *     <li><b>Its quirk, the flip:</b> when the fleece is full, or now and then after pulling something in
+ *     ({@code flipChance}), it flips: everything in it blows out in every direction, things right next to it are
  *     knocked back, and it pulls nothing for {@code restSeconds} (30).</li>
  * </ul>
  * At most {@link #MAX_PER_PULL} items are handled a pull, and nothing is looked for while it rests, so a pen of them
  * stays cheap.
  */
-public final class VacuumSheep {
-    private VacuumSheep() {}
+public final class MagnetSheep {
+    private MagnetSheep() {}
 
     /** Ticks between its pulls. */
     public static final int INTERVAL = 10;
@@ -51,16 +52,16 @@ public final class VacuumSheep {
     public static final int MAX_PER_PULL = 16;
     /** How close an item must come to be taken in: within this many blocks of the sheep's body. */
     public static final double TAKE_REACH = 0.9;
-    /** Ticks an item it sneezes out can't be picked up (by anyone). */
-    public static final int SNEEZE_PICKUP_DELAY = 40;
+    /** Ticks an item it flips out can't be picked up (by anyone). */
+    public static final int FLIP_PICKUP_DELAY = 40;
 
-    /** Sneezing sheep, and the game time they may pull again. Not saved: a reloaded sheep simply starts pulling. */
+    /** Sheep whose poles flipped, and the game time they may pull again. Not saved: a reloaded sheep simply starts pulling. */
     private static final Map<Sheep, Long> RESTING = new WeakHashMap<>();
-    /** Sneeze odds for one sheep alone (GameTests). */
-    private static final Map<Sheep, Double> SNEEZE_OVERRIDE = new WeakHashMap<>();
+    /** Flip odds for one sheep alone (GameTests). */
+    private static final Map<Sheep, Double> FLIP_OVERRIDE = new WeakHashMap<>();
 
-    public static boolean isVacuumSheep(Entity entity) {
-        return SheepFeatureEvents.has(entity, Feature.VACUUM);
+    public static boolean isMagnetSheep(Entity entity) {
+        return SheepFeatureEvents.has(entity, Feature.MAGNET);
     }
 
     /** What's in its fleece. */
@@ -84,7 +85,7 @@ public final class VacuumSheep {
     }
 
     public static int bagStacks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.vacuumSheepBagStacks);
+        return ModConfigs.getInt(ModConfigs.SERVER.magnetSheepBagStacks);
     }
 
     /** How full its fleece is, 0 to 1, by stacks used (what makes it puff up). */
@@ -101,10 +102,10 @@ public final class VacuumSheep {
         return items;
     }
 
-    /** Sets one sheep's own sneeze odds (GameTests); a negative value goes back to the config. */
-    public static void setSneezeChanceOverride(Sheep sheep, double chance) {
-        if (chance < 0) SNEEZE_OVERRIDE.remove(sheep);
-        else SNEEZE_OVERRIDE.put(sheep, chance);
+    /** Sets one sheep's own flip odds (GameTests); a negative value goes back to the config. */
+    public static void setFlipChanceOverride(Sheep sheep, double chance) {
+        if (chance < 0) FLIP_OVERRIDE.remove(sheep);
+        else FLIP_OVERRIDE.put(sheep, chance);
     }
 
     public static boolean isResting(Sheep sheep, long now) {
@@ -112,22 +113,16 @@ public final class VacuumSheep {
         return until != null && now < until;
     }
 
-    /** Whether it pulls this tick: a grown Vacuum sheep with its fleece on, not resting from a sneeze. */
+    /** Whether it pulls this tick: a grown Magnet sheep with its fleece on, not resting from a flip. */
     private static boolean pulls(Sheep sheep, long now) {
-        return !sheep.isBaby() && !sheep.isSheared() && sheep.isAlive() && isVacuumSheep(sheep) && !isResting(sheep, now);
+        return !sheep.isBaby() && !sheep.isSheared() && sheep.isAlive() && isMagnetSheep(sheep) && !isResting(sheep, now);
     }
 
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Sheep sheep)) return;
         if (sheep.level().isClientSide()) {
-            // A soft swirl drawn in towards its snout while it's working.
-            if (!sheep.isSheared() && !sheep.isBaby() && sheep.getRandom().nextInt(6) == 0 && isVacuumSheep(sheep)) {
-                Vec3 mouth = mouth(sheep);
-                double a = sheep.getRandom().nextDouble() * Math.PI * 2, r = 1.0 + sheep.getRandom().nextDouble();
-                double x = mouth.x + Math.cos(a) * r, z = mouth.z + Math.sin(a) * r, y = mouth.y + sheep.getRandom().nextDouble() * 0.6 - 0.3;
-                sheep.level().addParticle(ParticleTypes.WHITE_SMOKE, x, y, z, (mouth.x - x) * 0.1, (mouth.y - y) * 0.1, (mouth.z - z) * 0.1);
-            }
+            if (!sheep.isSheared() && !sheep.isBaby() && !sheep.isInvisible() && isMagnetSheep(sheep)) fieldLines(sheep);
             return;
         }
         if (!(sheep.level() instanceof ServerLevel level)) return;
@@ -135,16 +130,53 @@ public final class VacuumSheep {
         pull(level, sheep);
     }
 
-    /** Where its snout is, roughly: in front of its head. */
-    private static Vec3 mouth(Sheep sheep) {
-        Vec3 look = Vec3.directionFromRotation(0, sheep.getYHeadRot());
-        return sheep.position().add(look.x * 0.75, sheep.getBbHeight() * 0.75, look.z * 0.75);
+    /** Its north pole's red, at its head end, and its south pole's blue, at its rump. */
+    public static final int NORTH_RED = 0xE8302C;
+    public static final int SOUTH_BLUE = 0x2E6BE6;
+    /**
+     * Its field lines, as (sideways bulge, height) in blocks: arcs from its head end over and round its body to its
+     * rump. The first is always shown; the rest come in as its fleece fills, all of them when it is full.
+     */
+    private static final double[][] FIELD_LINES = {
+            {0.0, 0.45}, {0.5, 0.25}, {-0.5, 0.25}, {0.0, 0.8}, {0.85, 0.1}, {-0.85, 0.1}, {0.35, 0.6}, {-0.35, 0.6},
+    };
+
+    /** Where its poles are: over its head end ({@code north}) or its rump, a little above the fleece's middle. */
+    private static Vec3 pole(Sheep sheep, boolean north) {
+        Vec3 forward = Vec3.directionFromRotation(0, sheep.yBodyRot);
+        double along = (north ? 0.55 : -0.55) * sheep.getScale();
+        return sheep.position().add(forward.x * along, sheep.getBbHeight() * 0.8, forward.z * along);
+    }
+
+    /**
+     * Client: sparks running along its field lines from pole to pole (red leaving the north pole, blue reaching the south), a line more for each part of its
+     * fleece that fills, every line lit when it is full.
+     */
+    private static void fieldLines(Sheep sheep) {
+        if ((sheep.tickCount & 1) != 0) return;
+        Vec3 north = pole(sheep, true), south = pole(sheep, false);
+        Vec3 forward = Vec3.directionFromRotation(0, sheep.yBodyRot);
+        Vec3 side = new Vec3(-forward.z, 0, forward.x);
+        double size = sheep.getScale();
+        int lines = 1 + Math.round(fullness(sheep) * (FIELD_LINES.length - 1));
+        for (int i = 0; i < lines; i++) {
+            // Each line carries a spark from north to south; the sparks are staggered so the lines don't pulse together.
+            double t = ((sheep.tickCount + sheep.getId() * 7) * 0.045 + i * 0.37) % 1.0;
+            double bulge = Math.sin(Math.PI * t);
+            Vec3 at = north.lerp(south, t).add(side.scale(FIELD_LINES[i][0] * bulge * size)).add(0, FIELD_LINES[i][1] * bulge * size, 0);
+            sheep.level().addParticle(new DustParticleOptions(t < 0.5 ? NORTH_RED : SOUTH_BLUE, 0.8F), at.x, at.y, at.z, 0, 0, 0);
+        }
+        // When it's full, its poles crackle.
+        if (lines == FIELD_LINES.length && sheep.getRandom().nextInt(4) == 0) {
+            Vec3 at = sheep.getRandom().nextBoolean() ? north : south;
+            sheep.level().addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0.05, 0);
+        }
     }
 
     /** One pull: draws loose items in, and takes those close enough into its fleece. */
     public static void pull(ServerLevel level, Sheep sheep) {
-        int radius = ModConfigs.getInt(ModConfigs.SERVER.vacuumSheepRadius);
-        boolean playerDrops = ModConfigs.getBool(ModConfigs.SERVER.vacuumSheepPullsPlayerDrops);
+        int radius = ModConfigs.getInt(ModConfigs.SERVER.magnetSheepRadius);
+        boolean playerDrops = ModConfigs.getBool(ModConfigs.SERVER.magnetSheepPullsPlayerDrops);
         AABB area = sheep.getBoundingBox().inflate(radius);
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, area,
                 e -> e.isAlive() && !e.hasPickUpDelay() && !e.getItem().isEmpty() && (playerDrops || !(e.getOwner() instanceof Player)));
@@ -163,7 +195,7 @@ public final class VacuumSheep {
                 else {
                     item.setItem(left);
                     // It couldn't take it all: its fleece is full.
-                    sneeze(level, sheep);
+                    flip(level, sheep);
                     return;
                 }
             } else {
@@ -172,17 +204,19 @@ public final class VacuumSheep {
                 double distance = offset.length();
                 Vec3 flat = new Vec3(offset.x, 0, offset.z).normalize().scale(Math.min(0.45, 0.15 + distance * 0.08));
                 item.setDeltaMovement(flat.x, 0.18, flat.z);
+                boolean nearNorth = item.distanceToSqr(pole(sheep, true)) < item.distanceToSqr(pole(sheep, false));
+                level.sendParticles(new DustParticleOptions(nearNorth ? NORTH_RED : SOUTH_BLUE, 0.7F), item.getX(), item.getY() + 0.2, item.getZ(), 1, 0.05, 0.05, 0.05, 0);
             }
         }
         if (took) {
-            level.playSound(null, sheep, SoundEvents.BREEZE_INHALE, SoundSource.NEUTRAL, 0.35F, 1.5F + sheep.getRandom().nextFloat() * 0.3F);
+            level.playSound(null, sheep, SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 0.4F, 1.4F + sheep.getRandom().nextFloat() * 0.3F);
             if (bag(sheep).size() >= bagStacks() && isFull(sheep)) {
-                sneeze(level, sheep);
+                flip(level, sheep);
                 return;
             }
-            double chance = Quirks.chance(ModConfigs.getDouble(ModConfigs.SERVER.vacuumSheepSneezeChance),
-                    SNEEZE_OVERRIDE.getOrDefault(sheep, Quirks.NONE));
-            if (chance > 0 && sheep.getRandom().nextDouble() < chance) sneeze(level, sheep);
+            double chance = Quirks.chance(ModConfigs.getDouble(ModConfigs.SERVER.magnetSheepFlipChance),
+                    FLIP_OVERRIDE.getOrDefault(sheep, Quirks.NONE));
+            if (chance > 0 && sheep.getRandom().nextDouble() < chance) flip(level, sheep);
         }
     }
 
@@ -216,16 +250,17 @@ public final class VacuumSheep {
     }
 
     /**
-     * Its quirk: it sneezes. Everything in its fleece blows out in every direction (no one can pick it up for a moment),
-     * things right next to it are knocked back, and it rests from pulling for {@code restSeconds}.
+     * Its quirk: its poles flip. What it held is repelled: everything in its fleece is thrown out in every direction (no
+     * one can pick it up for a moment), things right next to it are knocked back, and it rests from pulling for
+     * {@code restSeconds}.
      */
-    public static void sneeze(ServerLevel level, Sheep sheep) {
+    public static void flip(ServerLevel level, Sheep sheep) {
         Vec3 from = sheep.position().add(0, sheep.getBbHeight() * 0.6, 0);
         for (ItemStack stack : empty(sheep)) {
             ItemEntity item = new ItemEntity(level, from.x, from.y, from.z, stack);
             double a = sheep.getRandom().nextDouble() * Math.PI * 2;
             item.setDeltaMovement(Math.cos(a) * 0.35, 0.3 + sheep.getRandom().nextDouble() * 0.2, Math.sin(a) * 0.35);
-            item.setPickUpDelay(SNEEZE_PICKUP_DELAY);
+            item.setPickUpDelay(FLIP_PICKUP_DELAY);
             level.addFreshEntity(item);
         }
         for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, sheep.getBoundingBox().inflate(1.5), e -> e != sheep && e.isAlive())) {
@@ -234,9 +269,10 @@ public final class VacuumSheep {
             near.push(push.x, 0.25, push.z);
         }
         level.playSound(null, sheep, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.NEUTRAL, 0.8F, 1.3F);
-        level.sendParticles(ParticleTypes.GUST, from.x, from.y, from.z, 1, 0, 0, 0, 0);
-        level.sendParticles(ParticleTypes.CLOUD, from.x, from.y, from.z, 16, 0.4, 0.3, 0.4, 0.08);
-        RESTING.put(sheep, level.getGameTime() + ModConfigs.getInt(ModConfigs.SERVER.vacuumSheepRestSeconds) * 20L);
+        level.sendParticles(new DustParticleOptions(NORTH_RED, 1.0F), from.x, from.y, from.z, 14, 0.5, 0.3, 0.5, 0);
+        level.sendParticles(new DustParticleOptions(SOUTH_BLUE, 1.0F), from.x, from.y, from.z, 14, 0.5, 0.3, 0.5, 0);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, from.x, from.y, from.z, 12, 0.4, 0.3, 0.4, 0.3);
+        RESTING.put(sheep, level.getGameTime() + ModConfigs.getInt(ModConfigs.SERVER.magnetSheepRestSeconds) * 20L);
     }
 
     /** Dying drops what's in its fleece. */
