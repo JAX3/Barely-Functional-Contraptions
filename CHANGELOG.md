@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.10 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Fixed
+- **Grass Seeder:** its window's ground map was blank once its area was bigger than 7x7 (a Range card, or a bigger
+  radius). It now shows any size: a square a block up to 15x15, and on a bigger area each square shares a few blocks
+  and shows the one that most needs tending. The grass line switches to a percentage when "174/181 grass" won't fit.
+
 ## 1.5.9 (30 November 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

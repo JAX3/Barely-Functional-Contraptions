@@ -1645,5 +1645,7 @@
   "advancements.barelyfunctionalcontraptions.some_assembly_required.title": "Some Assembly Required",
   "advancements.barelyfunctionalcontraptions.some_assembly_required.description": "Put an upgrade card in a machine",
   "advancements.barelyfunctionalcontraptions.maximum_overdrive.title": "Maximum Overdrive",
-  "advancements.barelyfunctionalcontraptions.maximum_overdrive.description": "Put two Speed Upgrades in one machine"
+  "advancements.barelyfunctionalcontraptions.maximum_overdrive.description": "Put two Speed Upgrades in one machine",
+  "gui.barelyfunctionalcontraptions.grass_seeder.map.shared": "Each square is about %sx%s blocks, showing the one that most needs tending.",
+  "gui.barelyfunctionalcontraptions.grass_seeder.grass.percent": "%s%% grass"
 }

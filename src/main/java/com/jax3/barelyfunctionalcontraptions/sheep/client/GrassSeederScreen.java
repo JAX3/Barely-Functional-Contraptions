@@ -29,7 +29,7 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
     private static final int ENERGY_X = 9, WATER_X = 27, GAUGE_Y = 19, GAUGE_W = 14, GAUGE_H = 64, ENERGY_U = 176, WATER_U = 192;
     private static final int MAP_X = 47, MAP_Y = 19, MAP_SIZE = 51;
     private static final int BAR_X = 47, BAR_Y = 75, BAR_W = 51, BAR_H = 8;
-    private static final int INFO_CENTRE = 136;
+    private static final int INFO_CENTRE = 136, INFO_WIDTH = 62;
     private static final int LAMP_X = 9, LAMP_Y = 87, LAMP_U = 186, LAMP_V = 194;
     private static final int AREA_X = 154, AREA_Y = 4, TRIM_X = 135, BUTTON_SIZE = 16, BUTTON_U = 176, BUTTON_V = 146;
     private static final int TEXT_COLOR = 0xFFDFE4F5, TEXT_DIM = 0xFFAEB4C6, ENERGY_TEXT = 0xFFFFD27F, WATER_TEXT = 0xFF7FB8FF;
@@ -60,23 +60,19 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         gauge(graphics, x + ENERGY_X, y + GAUGE_Y, ENERGY_U, menu.getEnergy() / (float) menu.getCapacity());
         gauge(graphics, x + WATER_X, y + GAUGE_Y, WATER_U, menu.getWater() / (float) menu.getTankCapacity());
 
-        // The ground map: a tile for each block it tends, the seeder in the middle.
-        int size = menu.getRadius() * 2 + 1;
-        if (size <= GrassSeederBlockEntity.MAP_MAX) {
-            int tile = MAP_SIZE / size, offset = (MAP_SIZE - tile * size) / 2;
-            int[] map = menu.getMap();
-            for (int row = 0; row < size; row++) {
-                for (int col = 0; col < size; col++) {
-                    int tx = x + MAP_X + offset + col * tile, ty = y + MAP_Y + offset + row * tile;
-                    if (row == size / 2 && col == size / 2) {
-                        seeder(graphics, tx, ty, tile);
-                    } else {
-                        tile(graphics, tx, ty, tile, GrassSeederBlockEntity.tile(map, row * size + col), row * 7 + col * 3);
-                    }
+        // The ground map: a tile for each block it tends (or each few blocks, on a big area), the seeder in the middle.
+        int size = menu.getRadius() * 2 + 1, cells = GrassSeederBlockEntity.mapCells(size);
+        int tile = MAP_SIZE / cells, offset = (MAP_SIZE - tile * cells) / 2, centre = GrassSeederBlockEntity.mapCell(size / 2, size);
+        int[] map = menu.getMap();
+        for (int row = 0; row < cells; row++) {
+            for (int col = 0; col < cells; col++) {
+                int tx = x + MAP_X + offset + col * tile, ty = y + MAP_Y + offset + row * tile;
+                if (row == centre && col == centre) {
+                    seeder(graphics, tx, ty, tile);
+                } else {
+                    tile(graphics, tx, ty, tile, GrassSeederBlockEntity.tile(map, row * cells + col), row * 7 + col * 3);
                 }
             }
-        } else {
-            graphics.fill(x + MAP_X, y + MAP_Y, x + MAP_X + MAP_SIZE, y + MAP_Y + MAP_SIZE, OTHER);
         }
 
         // How green the ground is: grass (short grass lighter), then bare dirt.
@@ -105,7 +101,7 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         switch (kind) {
             case GrassSeederBlockEntity.TILE_DIRT -> {
                 graphics.fill(tx, ty, tx + inner, ty + inner, DIRT);
-                for (int k = 0; k < 3; k++) {
+                for (int k = 0; k < (inner > 2 ? 3 : 0); k++) {
                     int sx = (seed * 5 + k * 7) % inner, sy = (seed * 3 + k * 5) % inner;
                     graphics.fill(tx + sx, ty + sy, tx + sx + 1, ty + sy + 1, DIRT_DARK);
                 }
@@ -113,7 +109,10 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
             case GrassSeederBlockEntity.TILE_GRASS, GrassSeederBlockEntity.TILE_SHORT -> {
                 graphics.fill(tx, ty, tx + inner, ty + inner, GRASS);
                 graphics.fill(tx, ty, tx + inner, ty + 1, GRASS_LIGHT);
-                if (kind == GrassSeederBlockEntity.TILE_SHORT) {
+                if (kind == GrassSeederBlockEntity.TILE_SHORT && inner < 6) {
+                    // Too small for blades: a lighter speck.
+                    graphics.fill(tx + inner / 2, ty + inner / 2, tx + inner / 2 + 1, ty + inner / 2 + 1, TUFT);
+                } else if (kind == GrassSeederBlockEntity.TILE_SHORT) {
                     int cx = tx + inner / 2, cy = ty + inner / 2;
                     graphics.fill(cx - 2, cy, cx - 1, cy + 3, TUFT);
                     graphics.fill(cx, cy - 2, cx + 1, cy + 3, TUFT);
@@ -123,7 +122,9 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
             case GrassSeederBlockEntity.TILE_TALL -> {
                 // Overgrown: dark grass, crowded with tall blades.
                 graphics.fill(tx, ty, tx + inner, ty + inner, TALL);
-                for (int k = 1; k < inner - 1; k += 2) graphics.fill(tx + k, ty + 1 + (k + seed) % 3, tx + k + 1, ty + inner - 1, TALL_BLADE);
+                for (int k = 1; k < inner - 1; k += 2) {
+                    graphics.fill(tx + k, ty + Math.min(inner - 2, 1 + (k + seed) % 3), tx + k + 1, ty + inner - 1, TALL_BLADE);
+                }
             }
             default -> graphics.fill(tx, ty, tx + inner, ty + inner, OTHER);
         }
@@ -131,8 +132,12 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
 
     /** The seeder itself, in the middle of the map: a little blue-steel box with its brass sprinkler. */
     private static void seeder(GuiGraphicsExtractor graphics, int tx, int ty, int size) {
-        int inner = size - 1;
+        int inner = Math.max(1, size - 1);
         graphics.fill(tx, ty, tx + inner, ty + inner, 0xFF3F4766);
+        if (inner < 4) {
+            graphics.fill(tx, ty, tx + inner, ty + inner, 0xFFF2B24A);
+            return;
+        }
         graphics.fill(tx + 1, ty + 1, tx + inner - 1, ty + inner - 1, 0xFF5D6687);
         int c = inner / 2;
         graphics.fill(tx + 1, ty + c, tx + inner - 1, ty + c + 1, 0xFFF2B24A);
@@ -160,8 +165,12 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         graphics.text(font, title, titleLabelX, titleLabelY, TEXT_COLOR, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT_DIM, false);
         centred(graphics, Component.translatable(key + "charges", menu.getBoneCharges()), 43, menu.getBoneCharges() > 0 ? TEXT_COLOR : TEXT_DIM);
-        centred(graphics, Component.translatable(key + "grass", menu.getGrass(), menu.getGrass() + menu.getDirt()), 54,
-                menu.getDirt() == 0 && menu.getGrass() > 0 ? GREEN_TEXT : TEXT_COLOR);
+        // "174/181 grass" is too wide for the panel on a big area: then the share instead.
+        Component grassLine = Component.translatable(key + "grass", menu.getGrass(), menu.getGrass() + menu.getDirt());
+        if (font.width(grassLine) > INFO_WIDTH) {
+            grassLine = Component.translatable(key + "grass.percent", menu.getGrass() * 100 / Math.max(1, menu.getGrass() + menu.getDirt()));
+        }
+        centred(graphics, grassLine, 54, menu.getDirt() == 0 && menu.getGrass() > 0 ? GREEN_TEXT : TEXT_COLOR);
         if (menu.getTallGrass() > 0) centred(graphics, Component.translatable(key + "tall", menu.getTallGrass()), 64, OVERGROWN_TEXT);
         else centred(graphics, Component.translatable(key + "tufts", menu.getShortGrass()), 64, TEXT_DIM);
         centred(graphics, Component.translatable(key + "grazing", menu.getGrazing()), 74, menu.getGrazing() > 0 ? TEXT_COLOR : TEXT_DIM);
@@ -192,12 +201,12 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
             lines.add(Component.translatable(key + "water", fmt(menu.getWater()), fmt(menu.getTankCapacity())).withColor(WATER_TEXT));
             lines.add(Component.translatable(key + "water.desc", water).withStyle(ChatFormatting.GRAY));
         } else if (isHovering(MAP_X, MAP_Y, MAP_SIZE, MAP_SIZE, mouseX, mouseY)) {
-            int size = menu.getRadius() * 2 + 1;
-            if (size <= GrassSeederBlockEntity.MAP_MAX) {
-                int tile = MAP_SIZE / size, offset = (MAP_SIZE - tile * size) / 2;
-                int col = (mouseX - leftPos - MAP_X - offset) / tile, row = (mouseY - topPos - MAP_Y - offset) / tile;
-                if (col >= 0 && row >= 0 && col < size && row < size) {
-                    String kind = row == size / 2 && col == size / 2 ? "seeder" : switch (GrassSeederBlockEntity.tile(menu.getMap(), row * size + col)) {
+            int size = menu.getRadius() * 2 + 1, cells = GrassSeederBlockEntity.mapCells(size);
+            {
+                int tile = MAP_SIZE / cells, offset = (MAP_SIZE - tile * cells) / 2, centre = GrassSeederBlockEntity.mapCell(size / 2, size);
+                int col = Math.floorDiv(mouseX - leftPos - MAP_X - offset, tile), row = Math.floorDiv(mouseY - topPos - MAP_Y - offset, tile);
+                if (col >= 0 && row >= 0 && col < cells && row < cells) {
+                    String kind = row == centre && col == centre ? "seeder" : switch (GrassSeederBlockEntity.tile(menu.getMap(), row * cells + col)) {
                         case GrassSeederBlockEntity.TILE_DIRT -> "dirt";
                         case GrassSeederBlockEntity.TILE_GRASS -> "grass";
                         case GrassSeederBlockEntity.TILE_SHORT -> "short";
@@ -208,6 +217,10 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
                 }
             }
             lines.add(Component.translatable(key + "map.desc", size, size).withStyle(ChatFormatting.GRAY));
+            if (cells < size) {
+                int per = (size + cells - 1) / cells;
+                lines.add(Component.translatable(key + "map.shared", per, per).withStyle(ChatFormatting.DARK_GRAY));
+            }
         } else if (isHovering(BAR_X - 1, BAR_Y - 1, BAR_W + 2, BAR_H + 2, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "bar", menu.getGrass(), menu.getGrass() + menu.getDirt(), menu.getShortGrass()).withColor(GREEN_TEXT));
             if (menu.getTallGrass() > 0) lines.add(Component.translatable(key + "bar.tall", menu.getTallGrass()).withColor(OVERGROWN_TEXT));

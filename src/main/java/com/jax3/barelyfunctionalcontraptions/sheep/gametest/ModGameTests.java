@@ -217,6 +217,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("grass_seeder_grows_short_grass_then_rests", ModGameTests::seederShortGrass);
         ECHO_TESTS.put("grass_seeder_gets_sheared_sheep_grazing", ModGameTests::seederGrazing);
         ECHO_TESTS.put("grass_seeder_overgrows_unless_trimmed", ModGameTests::seederOvergrowth);
+        ECHO_TESTS.put("grass_seeder_map_covers_big_areas", ModGameTests::seederBigMap);
         ECHO_TESTS.put("automatic_shears_cant_see_sheep_in_tall_grass", ModGameTests::shearsTallGrass);
         ECHO_TESTS.put("herd_counter_counts_its_pen", ModGameTests::herdCounterCounts);
         ECHO_TESTS.put("herd_counter_full_mode_waits_for_its_target", ModGameTests::herdCounterFull);
@@ -1802,6 +1803,47 @@ public final class ModGameTests {
         h.getLevel().setBlockAndUpdate(at, ModBlocks.GRASS_SEEDER.get().defaultBlockState());
         for (int[] d : dirt) h.getLevel().setBlockAndUpdate(at.offset(d[0], -1, d[1]), Blocks.DIRT.defaultBlockState());
         return (com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity) h.getLevel().getBlockEntity(at);
+    }
+
+    /**
+     * Its window's map works for any area: at 9x9 (radius 4) a cell a block, dirt in the corners where it is; at 17x17
+     * (radius 8) 15x15 cells shared between blocks, each showing dirt if any of its blocks is dirt.
+     */
+    private static void seederBigMap(GameTestHelper h) {
+        var radius = ModConfigs.SERVER.seederRadius;
+        int old = radius.get();
+        try {
+            for (int[] test : new int[][]{{4}, {8}}) {
+                int r = test[0], size = r * 2 + 1;
+                radius.set(r);
+                for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(size - 1, 0, size - 1))) h.setBlock(p, Blocks.GRASS_BLOCK);
+                for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(size - 1, 2, size - 1))) h.setBlock(p, Blocks.AIR);
+                BlockPos at = h.absolutePos(new BlockPos(r, 1, r));
+                h.getLevel().setBlockAndUpdate(at, ModBlocks.GRASS_SEEDER.get().defaultBlockState());
+                var be = (com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity) h.getLevel().getBlockEntity(at);
+                h.getLevel().setBlockAndUpdate(at.offset(-r, -1, -r), Blocks.DIRT.defaultBlockState());
+                h.getLevel().setBlockAndUpdate(at.offset(r, -1, r), Blocks.DIRT.defaultBlockState());
+                h.getLevel().setBlockAndUpdate(at.offset(3, -1, 0), Blocks.DIRT.defaultBlockState());
+                be.work(h.getLevel(), at);
+                h.assertTrue(be.reach() == r, "reach " + r + ", got " + be.reach());
+                int cells = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.mapCells(size);
+                h.assertTrue(cells == Math.min(size, 15), size + " across: " + cells + " cells");
+                int[] map = be.mapForTests();
+                java.util.function.BiFunction<Integer, Integer, Integer> cell = (dx, dz) -> com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.tile(map,
+                        com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.mapCell(dz + r, size) * cells
+                                + com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.mapCell(dx + r, size));
+                int dirt = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.TILE_DIRT;
+                int grass = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.TILE_GRASS;
+                h.assertTrue(cell.apply(-r, -r) == dirt, size + "x" + size + ": the north-west corner shows dirt, got " + cell.apply(-r, -r));
+                h.assertTrue(cell.apply(r, r) == dirt, size + "x" + size + ": the south-east corner shows dirt, got " + cell.apply(r, r));
+                h.assertTrue(cell.apply(3, 0) == dirt, size + "x" + size + ": the dirt east of it shows, got " + cell.apply(3, 0));
+                h.assertTrue(cell.apply(-r, 0) == grass, size + "x" + size + ": grass shows as grass, got " + cell.apply(-r, 0));
+                h.getLevel().setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+            }
+        } finally {
+            radius.set(old);
+        }
+        h.succeed();
     }
 
     /** With no fuel it leaves eaten dirt bare; a Bone Meal regrasses it, a block every turn, eight blocks to the Bone Meal. */

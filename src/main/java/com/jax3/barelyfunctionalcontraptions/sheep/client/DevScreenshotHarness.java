@@ -4201,7 +4201,39 @@ public final class DevScreenshotHarness {
             case 322 -> server.execute(() -> ResourcefulSheep.LOGGER.warn("SEEDER Keep Off the Grass: {}",
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
                             com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.KEEP_OFF_THE_GRASS)));
-            case 326 -> mc.stop();
+            // Range cards to 9x9, then (a bigger radius as well) 17x17: its map at both sizes.
+            case 326 -> server.execute(() -> {
+                ServerLevel level = server.overworld();
+                if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity be) {
+                    for (int slot = 0; slot < be.upgrades().getContainerSize() && be.reach() < 4; slot++) {
+                        be.upgrades().setItem(slot, new ItemStack(ModItems.RANGE_UPGRADE.get()));
+                    }
+                    for (BlockPos p : BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, -1, 4))) {
+                        if ((p.getX() * 7 + p.getZ() * 3 & 7) == 0 && !p.equals(at.below())) level.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
+                    }
+                    be.work(level, at);
+                    ResourcefulSheep.LOGGER.warn("SEEDER reach for the 9x9 shot: {}", be.reach());
+                }
+            });
+            case 330 -> openSeederWindow(server, at);
+            case 336 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
+            case 344 -> shot(mc, "108_grass_seeder_gui_9x9");
+            case 346 -> {
+                McClient.setScreen(mc, null);
+                server.execute(() -> {
+                    ServerLevel level = server.overworld();
+                    if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity be) {
+                        com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.seederRadius.set(8 - (be.reach() - com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.radius()));
+                        be.work(level, at);
+                        ResourcefulSheep.LOGGER.warn("SEEDER reach for the big shot: {}", be.reach());
+                    }
+                });
+            }
+            case 350 -> openSeederWindow(server, at);
+            case 356 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
+            case 364 -> shot(mc, "108_grass_seeder_gui_17x17");
+            case 366 -> com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.seederRadius.set(2);
+            case 370 -> mc.stop();
             default -> {}
         }
     }

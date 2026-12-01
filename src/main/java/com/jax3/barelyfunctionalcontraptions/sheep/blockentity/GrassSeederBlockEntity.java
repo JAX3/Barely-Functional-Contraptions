@@ -44,8 +44,11 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
         implements com.jax3.barelyfunctionalcontraptions.sheep.machine.InventoryHolder, AreaDisplay, net.minecraft.world.MenuProvider,
         com.jax3.barelyfunctionalcontraptions.sheep.upgrade.Upgradeable {
     public static final int AREA_COLOR = 0xFF6FCF4A;
-    /** The ground map in its window covers areas up to 7x7 (radius 3), three bits a block, five blocks to a value. */
-    public static final int MAP_MAX = 7, MAP_VALUES = 10, MAP_PER_VALUE = 5, MAP_BITS = 3;
+    /**
+     * The ground map in its window: up to 15x15 cells, three bits a cell, five cells to a value. An area up to 15
+     * across gets a cell a block; a bigger one (a big radius, Range cards) shares each cell between a few blocks.
+     */
+    public static final int MAP_MAX = 15, MAP_VALUES = (MAP_MAX * MAP_MAX + 4) / 5, MAP_PER_VALUE = 5, MAP_BITS = 3;
     /** What a block on the ground map is. */
     public static final int TILE_OTHER = 0, TILE_DIRT = 1, TILE_GRASS = 2, TILE_SHORT = 3, TILE_TALL = 4;
     /** Where the ground map starts in its synced values. */
@@ -319,14 +322,35 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
         updateMap(level, pos);
     }
 
-    /** What each block of its ground is, for the map in its window (areas up to {@link #MAP_MAX} across). */
+    /** Cells across the ground map for an area {@code size} blocks across. */
+    public static int mapCells(int size) {
+        return Math.min(size, MAP_MAX);
+    }
+
+    /** The map cell (along one side) block {@code index} of {@code size} falls in. */
+    public static int mapCell(int index, int size) {
+        return index * mapCells(size) / size;
+    }
+
+    /** Which tile a shared cell shows: the one that matters most (tall grass, then dirt, short grass, grass). */
+    private static int rank(int tile) {
+        return switch (tile) {
+            case TILE_TALL -> 4;
+            case TILE_DIRT -> 3;
+            case TILE_SHORT -> 2;
+            case TILE_GRASS -> 1;
+            default -> 0;
+        };
+    }
+
+    /** What each block (or group of blocks) of its ground is, for the map in its window. */
     private void updateMap(ServerLevel level, BlockPos pos) {
         java.util.Arrays.fill(map, 0);
-        int r = reach();
-        if (r * 2 + 1 > MAP_MAX) return;
-        int i = 0;
+        int r = reach(), size = r * 2 + 1, cells = mapCells(size);
+        int[] shown = new int[cells * cells];
+        boolean[] any = new boolean[cells * cells];
         for (int dz = -r; dz <= r; dz++) {
-            for (int dx = -r; dx <= r; dx++, i++) {
+            for (int dx = -r; dx <= r; dx++) {
                 if (dx == 0 && dz == 0) continue;
                 BlockPos p = pos.offset(dx, -1, dz);
                 BlockState state = level.getBlockState(p);
@@ -334,9 +358,17 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
                 boolean ground = state.is(Blocks.DIRT) || state.is(Blocks.GRASS_BLOCK);
                 int tile = !ground ? TILE_OTHER : above.is(Blocks.TALL_GRASS) ? TILE_TALL : state.is(Blocks.DIRT) ? TILE_DIRT
                         : above.is(Blocks.SHORT_GRASS) ? TILE_SHORT : TILE_GRASS;
-                map[i / MAP_PER_VALUE] |= tile << ((i % MAP_PER_VALUE) * MAP_BITS);
+                int c = mapCell(dz + r, size) * cells + mapCell(dx + r, size);
+                if (!any[c] || rank(tile) > rank(shown[c])) shown[c] = tile;
+                any[c] = true;
             }
         }
+        for (int c = 0; c < shown.length; c++) map[c / MAP_PER_VALUE] |= shown[c] << ((c % MAP_PER_VALUE) * MAP_BITS);
+    }
+
+    /** A copy of its packed ground map (tests). */
+    public int[] mapForTests() {
+        return map.clone();
     }
 
     /** The tile at {@code index} (row by row from the north-west) of a packed ground map. */
