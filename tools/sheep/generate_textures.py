@@ -2415,6 +2415,27 @@ def generate_snow_wool():
     img.save(out("entity/sheep/snow_wool.png"))
 
 
+def generate_magnet_items():
+    """The Magnet sheep's wool and spawn egg, coloured like its fleece: the greyscale ball and egg recoloured red on the
+    top-left (its north pole) and blue on the bottom-right (its south pole), split along the wool's diagonal."""
+    red, blue = hexc("#E8302C"), hexc("#2E6BE6")
+
+    def recolour(src, dst, outline_below=70):
+        img = Image.open(out(src)).convert("RGBA")
+        for y in range(16):
+            for x in range(16):
+                r, g, b, a = img.getpixel((x, y))
+                if a == 0 or g < outline_below:
+                    continue  # transparent, or the dark outline
+                pole = red if x + y < 15 else blue
+                f = min(1.25, g / 205.0)
+                img.putpixel((x, y), (min(255, int(pole[0] * f)), min(255, int(pole[1] * f)), min(255, int(pole[2] * f)), a))
+        img.save(out(dst))
+
+    recolour("item/resource_wool_base.png", "item/magnet_wool.png")
+    recolour("item/resource_sheep_spawn_egg_base.png", "item/magnet_sheep_spawn_egg_base.png")
+
+
 def generate_magnet_wool():
     """Magnet fleece in the vanilla sheep wool layout: a red north pole at the head end and a blue south pole at the
     rump, split across the middle of the body like a bar magnet, with steel legs."""
@@ -5214,6 +5235,7 @@ def main():
     generate_snow_wool()
     generate_melon_wool()
     generate_magnet_wool()
+    generate_magnet_items()
     generate_sheep_bones()
     generate_sheep_extras()
     generate_block()

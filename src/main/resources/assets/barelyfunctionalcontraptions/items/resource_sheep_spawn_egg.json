@@ -1,12 +1,26 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "barelyfunctionalcontraptions:item/resource_sheep_spawn_egg",
-    "tints": [
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "barelyfunctionalcontraptions:sheep_resource",
+    "cases": [
       {
-        "type": "barelyfunctionalcontraptions:resource_wool",
-        "channel": "wool"
+        "when": "barelyfunctionalcontraptions:magnet",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/magnet_sheep_spawn_egg"
+        }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "barelyfunctionalcontraptions:item/resource_sheep_spawn_egg",
+      "tints": [
+        {
+          "type": "barelyfunctionalcontraptions:resource_wool",
+          "channel": "wool"
+        }
+      ]
+    }
   }
 }

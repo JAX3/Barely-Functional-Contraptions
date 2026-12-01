@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.12 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Magnet sheep items** match the sheep: Magnet Wool and the Magnet Sheep Spawn Egg are red and blue, split corner
+  to corner, and Magnet Wool Bales are red at one end and blue at the other (in the hand and placed). Its name in chat,
+  Jade and tooltips is red where it was white.
+- Data packs: a resource's `appearance` can set `second_wool_color` for a two-coloured fleece (see the reference).
+
 ## 1.5.11 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

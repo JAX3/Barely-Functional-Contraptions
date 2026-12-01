@@ -35,12 +35,16 @@ import net.minecraft.util.StringRepresentable;
  *                     as plain resource sheep do: the Explosive sheep's fleece is TNT. Default false.
  * @param sounds       sounds played instead of the sheep's bleat, hurt and death sounds while it is infused (even when
  *                     sheared)
+ * @param secondWoolColor a second wool colour, for a fleece drawn in two colours (the Magnet sheep's red and blue
+ *                     poles): Wool Bales made of it are {@code wool_color} at one end and this at the other. A sheep
+ *                     with one shows its {@code wool_texture} as drawn, untinted.
  */
 public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> features, int featureColor, double scale,
-                              Optional<Identifier> skullTexture, Sounds sounds, boolean blockWool) {
+                              Optional<Identifier> skullTexture, Sounds sounds, boolean blockWool,
+                              Optional<Integer> secondWoolColor) {
     public static final double MIN_SCALE = 0.25;
     public static final double MAX_SCALE = 4.0;
-    public static final SheepAppearance NONE = new SheepAppearance(Optional.empty(), List.of(), 0xFFFFFF, 1.0, Optional.empty(), Sounds.NONE, false);
+    public static final SheepAppearance NONE = new SheepAppearance(Optional.empty(), List.of(), 0xFFFFFF, 1.0, Optional.empty(), Sounds.NONE, false, Optional.empty());
 
     public static final Codec<SheepAppearance> CODEC = RecordCodecBuilder.create(i -> i.group(
             Identifier.CODEC.optionalFieldOf("wool_texture").forGetter(SheepAppearance::woolTexture),
@@ -49,12 +53,13 @@ public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> fe
             Codec.doubleRange(MIN_SCALE, MAX_SCALE).optionalFieldOf("scale", 1.0).forGetter(SheepAppearance::scale),
             Identifier.CODEC.optionalFieldOf("skull_texture").forGetter(SheepAppearance::skullTexture),
             Sounds.CODEC.optionalFieldOf("sounds", Sounds.NONE).forGetter(SheepAppearance::sounds),
-            Codec.BOOL.optionalFieldOf("block_wool", false).forGetter(SheepAppearance::blockWool)
+            Codec.BOOL.optionalFieldOf("block_wool", false).forGetter(SheepAppearance::blockWool),
+            SheepResource.COLOR_CODEC.optionalFieldOf("second_wool_color").forGetter(SheepAppearance::secondWoolColor)
     ).apply(i, SheepAppearance::new));
 
     /** The same appearance with another fleece texture. */
     public SheepAppearance withWoolTexture(Identifier texture) {
-        return new SheepAppearance(Optional.of(texture), features, featureColor, scale, skullTexture, sounds, blockWool);
+        return new SheepAppearance(Optional.of(texture), features, featureColor, scale, skullTexture, sounds, blockWool, secondWoolColor);
     }
 
     public boolean has(Feature feature) {

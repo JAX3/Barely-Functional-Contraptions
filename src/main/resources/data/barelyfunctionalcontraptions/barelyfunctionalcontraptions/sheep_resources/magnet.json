@@ -1,7 +1,7 @@
 {
   "feeding_item": "minecraft:breeze_rod",
   "feeding_amount": 1,
-  "wool_color": "#FFFFFF",
+  "wool_color": "#E8302C",
   "accent_color": "#E8EEF5",
   "category": "material",
   "wool_drop_count": 1,
@@ -23,7 +23,8 @@
     "features": [
       "magnet"
     ],
-    "feature_color": "#FFFFFF"
+    "feature_color": "#FFFFFF",
+    "second_wool_color": "#2E6BE6"
   },
   "altar": {
     "tier": 1,

@@ -28,8 +28,8 @@ public record ResourceWoolTintSource(Channel channel) implements ItemTintSource 
         // Resource wool and Wool Bales both carry the resource component.
         return com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.client()
                 .byId(stack.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get()))
-                .map(r -> ARGB.opaque(channel == Channel.WOOL ? r.woolColor() : r.accentColor()))
-                .orElse(channel == Channel.WOOL ? 0xFFE6E6E6 : 0xFFFFFFFF);
+                .map(r -> ARGB.opaque(colorOf(r, channel)))
+                .orElse(channel == Channel.ACCENT ? 0xFFFFFFFF : 0xFFE6E6E6);
     }
 
     @Override
@@ -38,17 +38,23 @@ public record ResourceWoolTintSource(Channel channel) implements ItemTintSource 
     }
 
     public enum Channel implements StringRepresentable {
-        WOOL, ACCENT;
+        WOOL, ACCENT,
+        /** The second wool colour of a two-coloured fleece, else the wool colour (a Wool Bale's other end). */
+        SECOND_WOOL;
 
         public static final com.mojang.serialization.Codec<Channel> CODEC = StringRepresentable.fromEnum(Channel::values);
 
         @Override
         public String getSerializedName() {
-            return this == WOOL ? "wool" : "accent";
+            return this == WOOL ? "wool" : this == ACCENT ? "accent" : "second_wool";
         }
     }
 
     static int colorOf(SheepResource r, Channel c) {
-        return c == Channel.WOOL ? r.woolColor() : r.accentColor();
+        return switch (c) {
+            case WOOL -> r.woolColor();
+            case ACCENT -> r.accentColor();
+            case SECOND_WOOL -> r.appearance().secondWoolColor().orElse(r.woolColor());
+        };
     }
 }

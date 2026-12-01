@@ -44,7 +44,7 @@ public final class ResourcefulSheepClient {
         });
         modBus.addListener(ResourcefulSheepClient::registerTintSources);
         modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(
-                java.util.List.of(WoolBaleTint.INSTANCE), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.WOOL_BALE.get()));
+                java.util.List.of(WoolBaleTint.INSTANCE, WoolBaleTint.SECOND), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.WOOL_BALE.get()));
         modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(
                 java.util.List.of(CrateLiningTint.INSTANCE), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.CRATE.get()));
         modBus.addListener(ResourcefulSheepClient::registerRenderStateModifiers);

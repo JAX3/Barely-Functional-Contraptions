@@ -151,6 +151,8 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             state.isSheared = true;
             return;
         }
+        // A fleece drawn in two colours (the Magnet sheep's poles) is shown as drawn.
+        if (resource.get().appearance().secondWoolColor().isPresent() && resource.get().appearance().woolTexture().isPresent()) wool = -1;
         int accent = ModConfigs.getBool(ModConfigs.CLIENT.showSheepSparkleOverlay) ? ARGB.opaque(resource.get().accentColor()) : 0;
         // A Magnet sheep's poles stay solid red and blue: sparkle dots on the red read as a mushroom.
         if (resource.get().appearance().has(Feature.MAGNET)) accent = 0;

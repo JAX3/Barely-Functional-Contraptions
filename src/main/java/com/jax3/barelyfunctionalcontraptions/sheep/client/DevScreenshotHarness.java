@@ -2723,7 +2723,31 @@ public final class DevScreenshotHarness {
             }
             case 176 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 200 -> shot(mc, "119_magnet_sheep_jade");
-            case 204 -> mc.stop();
+            // Its items: Magnet Wool, a Wool Bale and the spawn egg in the hotbar (with Iron's to compare), and Magnet
+            // Wool Bales placed on each axis beside an Iron one.
+            case 202 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                var magnet = ResourcefulSheep.id("magnet");
+                var iron = ResourcefulSheep.id("iron");
+                net.minecraft.core.Direction.Axis[] axes = {net.minecraft.core.Direction.Axis.Y, net.minecraft.core.Direction.Axis.X, net.minecraft.core.Direction.Axis.Z, net.minecraft.core.Direction.Axis.Y};
+                for (int i = 0; i < 4; i++) {
+                    BlockPos at = origin.offset(-3 + i * 2, 0, -3);
+                    level.setBlock(at, ModBlocks.WOOL_BALE.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolBaleBlock.AXIS, axes[i]), 3);
+                    if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) bale.setResource(i < 3 ? magnet : iron);
+                }
+                var inv = player.getInventory();
+                inv.setItem(0, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(magnet, 16));
+                inv.setItem(1, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(magnet, 4));
+                inv.setItem(2, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(magnet, 1));
+                inv.setItem(4, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(iron, 16));
+                inv.setItem(5, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(iron, 4));
+                inv.setItem(6, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(iron, 1));
+                inv.setSelectedSlot(8);
+            });
+            case 204 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 28", origin.getX() + 0.5, origin.getY() + 0.2, origin.getZ() + 1.0));
+            case 226 -> { McClient.clearChat(mc); shot(mc, "119_magnet_sheep_items"); }
+            case 230 -> mc.stop();
             default -> {}
         }
     }

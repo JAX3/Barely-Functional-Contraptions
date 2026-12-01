@@ -87,6 +87,13 @@
           "type": "minecraft:model",
           "model": "barelyfunctionalcontraptions:item/quartz_wool"
         }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:magnet",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/magnet_wool"
+        }
       }
     ],
     "fallback": {

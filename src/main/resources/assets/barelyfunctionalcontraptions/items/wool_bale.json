@@ -6,6 +6,10 @@
       {
         "type": "barelyfunctionalcontraptions:resource_wool",
         "channel": "wool"
+      },
+      {
+        "type": "barelyfunctionalcontraptions:resource_wool",
+        "channel": "second_wool"
       }
     ]
   }

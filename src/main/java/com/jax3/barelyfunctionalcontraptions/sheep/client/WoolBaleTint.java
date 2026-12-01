@@ -8,9 +8,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Tint layer 0 of a placed Wool Bale: the wool colour of the resource it is made of. */
+/**
+ * Tint layers of a placed Wool Bale: 0 is the wool colour of the resource it is made of, 1 (its upper half) the
+ * resource's second wool colour if it has one (the Magnet sheep's blue), else the same wool colour.
+ */
 public enum WoolBaleTint implements BlockTintSource {
-    INSTANCE;
+    INSTANCE, SECOND;
 
     private static final int BLANK = 0xFFE6E6E6;
 
@@ -22,7 +25,7 @@ public enum WoolBaleTint implements BlockTintSource {
     @Override
     public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof WoolBaleBlockEntity be) {
-            return SheepResourceRegistry.client().byId(be.resource()).map(r -> ARGB.opaque(r.woolColor())).orElse(BLANK);
+            return SheepResourceRegistry.client().byId(be.resource()).map(r -> ARGB.opaque(this == SECOND ? r.appearance().secondWoolColor().orElse(r.woolColor()) : r.woolColor())).orElse(BLANK);
         }
         return BLANK;
     }
