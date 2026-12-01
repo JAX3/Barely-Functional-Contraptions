@@ -7,10 +7,10 @@
   "wool_drop_count": 1,
   "infusion_uses": 1,
   "separator": {
-    "primary_output": "minecraft:iron_nugget",
+    "primary_output": "minecraft:compass",
     "primary_count": {
-      "min": 2,
-      "max": 4
+      "min": 1,
+      "max": 2
     },
     "secondary_output": "minecraft:redstone",
     "secondary_count": 1,
@@ -18,10 +18,10 @@
     "processing_ticks": 160,
     "bonus_output": {
       "item": {
-        "id": "minecraft:compass",
+        "id": "minecraft:iron_nugget",
         "count": 1
       },
-      "chance": 0.05
+      "chance": 0.1
     }
   },
   "growth_item": "minecraft:lodestone",
