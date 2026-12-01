@@ -2,7 +2,7 @@
   "parent": "barelyfunctionalcontraptions:contraptions/infuse_sheep",
   "display": {
     "icon": {
-      "id": "minecraft:breeze_rod"
+      "id": "minecraft:lodestone"
     },
     "title": {
       "translate": "advancements.barelyfunctionalcontraptions.sheep.magnet.title"

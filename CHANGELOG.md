@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.13 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Magnet sheep recipe:** it's infused with a **Lodestone** (was a Breeze Rod), with 2 Compasses and a Block of Iron
+  round it at the altar (were 2 Hoppers and a Golden Apple). Its wool separates into 2 to 4 Iron Nuggets and a
+  Redstone Dust, with a 5% chance of a Compass (were Breeze Rods and Wind Charges). Magnet sheep you already have
+  keep working; a Breeze Rod no longer makes one.
+
 ## 1.5.12 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

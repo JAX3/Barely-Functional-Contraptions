@@ -2,6 +2,15 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.13
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 236 required tests passed** on each. `magnet_sheep_pulls_in_loose_items` now also checks that a Lodestone is the Magnet sheep's feeding item; `separator_output_rolls_two_to_four` covers its new 2 to 4 Iron Nuggets |
+| Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each |
+
+Not checked in a real client: the new altar and separator pages in JEI.
+
 ## Results for 1.5.12
 
 | Check | Command | Result |

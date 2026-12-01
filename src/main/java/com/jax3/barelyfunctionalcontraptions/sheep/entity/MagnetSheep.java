@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 /**
- * The Magnet sheep (any sheep whose resource has the {@link Feature#MAGNET magnet} feature), infused with a Breeze Rod.
+ * The Magnet sheep (any sheep whose resource has the {@link Feature#MAGNET magnet} feature), infused with a Lodestone Rod.
  *
  * <ul>
  *     <li><b>Pulls:</b> every {@link #INTERVAL} ticks a grown sheep with its fleece on draws the loose items within

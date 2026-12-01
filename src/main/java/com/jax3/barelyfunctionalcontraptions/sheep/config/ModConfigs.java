@@ -823,7 +823,7 @@ public final class ModConfigs {
                     .defineInRange("chargePerTick", 2_000, 0, 1_000_000);
             b.pop();
 
-            b.comment("Magnet sheep (infused with a Breeze Rod: pulls loose items round it into its fleece; shearing empties it)").push("magnet_sheep");
+            b.comment("Magnet sheep (infused with a Lodestone: pulls loose items round it into its fleece; shearing empties it)").push("magnet_sheep");
             magnetSheepRadius = b.comment("How far from it the loose items it pulls in can be, in blocks.")
                     .defineInRange("radius", 4, 1, 8);
             magnetSheepBagStacks = b.comment("How many stacks its fleece holds before its poles flip and it throws them all back out.")

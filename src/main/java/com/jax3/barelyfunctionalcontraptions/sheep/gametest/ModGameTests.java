@@ -797,7 +797,9 @@ public final class ModGameTests {
     private static void magnetSheepPulls(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
         Sheep sheep = sheepAt(h, new BlockPos(3, 1, 3), MAGNET);
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sheep), "a Breeze Rod makes a Magnet sheep");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sheep), "it's a Magnet sheep");
+        h.assertTrue(SheepResourceRegistry.server().byFeedingItem(new ItemStack(Items.LODESTONE)).map(r -> r.id().equals(MAGNET)).orElse(false),
+                "a Lodestone is what makes a Magnet sheep");
         looseItem(h, new net.minecraft.world.phys.Vec3(1.5, 1.1, 3.5), new ItemStack(Items.AMETHYST_SHARD, 5), 0);
         looseItem(h, new net.minecraft.world.phys.Vec3(5.5, 1.1, 3.5), new ItemStack(Items.DIRT, 3), 6000);
         h.succeedWhen(() -> {

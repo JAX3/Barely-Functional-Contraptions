@@ -1,5 +1,5 @@
 {
-  "feeding_item": "minecraft:breeze_rod",
+  "feeding_item": "minecraft:lodestone",
   "feeding_amount": 1,
   "wool_color": "#E8302C",
   "accent_color": "#E8EEF5",
@@ -7,15 +7,22 @@
   "wool_drop_count": 1,
   "infusion_uses": 1,
   "separator": {
-    "primary_output": "minecraft:breeze_rod",
+    "primary_output": "minecraft:iron_nugget",
     "primary_count": {
       "min": 2,
       "max": 4
     },
-    "secondary_output": "minecraft:wind_charge",
-    "secondary_count": 2,
+    "secondary_output": "minecraft:redstone",
+    "secondary_count": 1,
     "energy_cost": 40000,
-    "processing_ticks": 160
+    "processing_ticks": 160,
+    "bonus_output": {
+      "item": {
+        "id": "minecraft:compass",
+        "count": 1
+      },
+      "chance": 0.05
+    }
   },
   "growth_item": "minecraft:lodestone",
   "appearance": {
@@ -30,11 +37,11 @@
     "tier": 1,
     "catalysts": [
       {
-        "ingredient": "minecraft:hopper",
+        "ingredient": "minecraft:compass",
         "count": 2
       },
       {
-        "ingredient": "minecraft:golden_apple",
+        "ingredient": "minecraft:iron_block",
         "count": 1
       }
     ]
