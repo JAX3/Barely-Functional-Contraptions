@@ -3,6 +3,17 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.15 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Config screen labels tidied.** Every option in Mods > Config now has its own readable name: 145 showed their raw
+  key name (whole sections such as the Echo Chamber, Static Generator, Treadmill and Fleece Trawler, and the newer
+  quirk and spawn options), and options that shared a key name shared one label, so the Magnet sheep's pull range
+  read "Heating Radius" and the Glow Panel's FE output read "mB/t". Labels now follow one style (Title Case, units
+  in brackets, chances marked 0-1) and all fit without being cut off. The config files themselves are unchanged.
+
 ## 1.5.14 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

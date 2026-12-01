@@ -332,6 +332,25 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
+        if ("config_audit".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            // The audit, then a few config screens with the longest labels.
+            String[][] screens = {{"sheep-synced", null}, {"sheep-synced", "Sheep Stats"}, {"sheep-synced", "Snow Sheep Chiller"},
+                    {"sheep-synced", "Thermal Reaction Chamber"}, {"sheep-synced", "Wild Wood and Stone Sheep"}, {"sheep-synced", "Magnet Sheep"},
+                    {"mycelial-synced", "Mycelium Spreading"}, {"sheep-client", null}};
+            if (tick == 40) configAudit();
+            int i = (tick - 60) / 30, step = (tick - 60) % 30;
+            if (tick >= 60 && i < screens.length) {
+                if (step == 0) {
+                    openConfig(mc, "barelyfunctionalcontraptions-" + screens[i][0] + ".toml");
+                    if (screens[i][1] != null) pressButton(mc, screens[i][1]);
+                } else if (step == 20) {
+                    shot(mc, "config_" + i);
+                }
+            } else if (tick >= 60) {
+                mc.stop();
+            }
+            return;
+        }
         if ("wild_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             wildSheepTick(mc, server);
             return;
@@ -691,6 +710,58 @@ public final class DevScreenshotHarness {
                 mc.stop();
             }
             default -> {}
+        }
+    }
+
+    /**
+     * Lists every entry of the mod's config files as the in-game config screen labels it (the value's own translation
+     * key, a section's level key, else {@code <modid>.configuration.<key>}), whether that key is translated, and the
+     * text shown, to {@code config_audit.json} in the run folder: {@code -PharnessScene=config_audit}.
+     */
+    private static void configAudit() {
+        com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
+        for (var entry : net.neoforged.fml.config.ModConfigs.getFileMap().entrySet()) {
+            var config = entry.getValue();
+            if (!config.getModId().equals(ResourcefulSheep.MOD_ID) || !(config.getSpec() instanceof net.neoforged.neoforge.common.ModConfigSpec spec)) continue;
+            auditLevel(rows, entry.getKey(), spec, spec.getSpec(), new java.util.ArrayList<>());
+        }
+        try {
+            java.nio.file.Files.writeString(java.nio.file.Path.of("config_audit.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(rows));
+            ResourcefulSheep.LOGGER.warn("CONFIG AUDIT wrote {} entries", rows.size());
+        } catch (IOException e) {
+            ResourcefulSheep.LOGGER.error("CONFIG AUDIT failed", e);
+        }
+    }
+
+    private static void auditLevel(com.google.gson.JsonArray rows, String file, net.neoforged.neoforge.common.ModConfigSpec spec,
+                                   com.electronwill.nightconfig.core.UnmodifiableConfig level, java.util.List<String> path) {
+        for (var e : level.entrySet()) {
+            java.util.List<String> keyPath = new java.util.ArrayList<>(path);
+            keyPath.add(e.getKey());
+            Object value = e.getRawValue();
+            String key;
+            String comment;
+            boolean section = value instanceof com.electronwill.nightconfig.core.UnmodifiableConfig;
+            if (value instanceof net.neoforged.neoforge.common.ModConfigSpec.ValueSpec vs) {
+                key = vs.getTranslationKey();
+                comment = vs.getComment();
+            } else {
+                key = spec.getLevelTranslationKey(keyPath);
+                comment = spec.getLevelComment(keyPath);
+            }
+            if (key == null) key = ResourcefulSheep.MOD_ID + ".configuration." + e.getKey();
+            com.google.gson.JsonObject row = new com.google.gson.JsonObject();
+            row.addProperty("file", file);
+            row.addProperty("path", String.join(".", keyPath));
+            row.addProperty("section", section);
+            row.addProperty("key", key);
+            row.addProperty("translated", net.minecraft.locale.Language.getInstance().has(key));
+            row.addProperty("label", net.minecraft.locale.Language.getInstance().getOrDefault(key));
+            row.addProperty("width", net.minecraft.client.Minecraft.getInstance().font.width(net.minecraft.locale.Language.getInstance().getOrDefault(key)));
+            row.addProperty("tooltip", net.minecraft.locale.Language.getInstance().has(key + ".tooltip") ? net.minecraft.locale.Language.getInstance().getOrDefault(key + ".tooltip") : null);
+            row.addProperty("comment", comment);
+            rows.add(row);
+            if (section) auditLevel(rows, file, spec, (com.electronwill.nightconfig.core.UnmodifiableConfig) value, keyPath);
         }
     }
 

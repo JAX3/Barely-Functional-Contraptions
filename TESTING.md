@@ -2,6 +2,14 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.15
+
+| Check | Command | Result |
+|---|---|---|
+| Config labels | `./gradlew runClient -PscreenshotHarness -PharnessScene=config_audit` (walks every entry of the four config files as the config screen labels it, writes `run/config_audit.json`, then shoots eight config screens) | ✅ Before: 145 of 365 entries untranslated and 14 key names shared between sections. After: all 365 translated, each with its own key, no label repeated on a screen, and none wider than fits (150 px for options, 140 for sections, measured with the game font). Screens checked by eye: the main list, Sheep Stats, Snow Sheep Chiller, Thermal Reaction Chamber, Wild Wood and Stone Sheep, Magnet Sheep, Mycelium Spreading and the client file |
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 238 required tests passed** on each |
+| Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each |
+
 ## Results for 1.5.14
 
 | Check | Command | Result |

@@ -79,27 +79,27 @@ public final class ServerConfig {
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
-        b.comment("General machine behaviour.").push("general");
+        b.comment("General machine behaviour.").translation("barelyfunctionalcontraptions.configuration.general").push("general");
         REQUIRE_WATER = b.comment("If true, a generator only runs while its tank holds enough water for its next consumption.",
                         "If false, water is still consumed when present but its absence never stops the generator.")
-                .define("requireWater", true);
+                .translation("barelyfunctionalcontraptions.configuration.general.requireWater").define("requireWater", true);
         PAUSE_WHEN_ENERGY_FULL = b.comment("If true, a generator whose energy buffer is full pauses: it keeps its fuel progress and",
                         "consumes no mushrooms or water until energy is extracted. If false, it keeps burning and the",
                         "energy that does not fit is discarded.")
-                .define("pauseWhenEnergyFull", true);
+                .translation("barelyfunctionalcontraptions.configuration.general.pauseWhenEnergyFull").define("pauseWhenEnergyFull", true);
         ACTIVE_LIGHT_LEVEL = b.comment("Light level emitted by a running generator (0 disables light).")
-                .defineInRange("activeLightLevel", 10, 0, 15);
+                .translation("barelyfunctionalcontraptions.configuration.general.activeLightLevel").defineInRange("activeLightLevel", 10, 0, 15);
         ALLOW_BUCKET_INTERACTION = b.comment("If true, right-clicking the generator with a water bucket or other fluid container fills its tank.")
-                .define("allowBucketInteraction", true);
+                .translation("barelyfunctionalcontraptions.configuration.general.allowBucketInteraction").define("allowBucketInteraction", true);
         b.pop();
 
-        b.comment("Energy generation, storage and output.").push("energy");
+        b.comment("Energy generation, storage and output.").translation("barelyfunctionalcontraptions.configuration.energy").push("energy");
         BASE_GENERATION = b.comment("FE/t produced by one running generator, before its fuel's energy multiplier.")
-                .defineInRange("baseGeneration", 200.0D, 0.0D, 1_000_000.0D);
+                .translation("barelyfunctionalcontraptions.configuration.energy.baseGeneration").defineInRange("baseGeneration", 200.0D, 0.0D, 1_000_000.0D);
         MAX_ENERGY_STORAGE = b.comment("Internal energy buffer of each generator, in FE.")
-                .defineInRange("maxEnergyStorage", 100_000, 1, Integer.MAX_VALUE);
+                .translation("barelyfunctionalcontraptions.configuration.energy.maxEnergyStorage").defineInRange("maxEnergyStorage", 100_000, 1, Integer.MAX_VALUE);
         OUTPUT_TRANSFER_RATE = b.comment("Maximum FE per tick each generator pushes to (or lets be pulled by) neighbouring blocks.")
-                .defineInRange("outputTransferRate", 4_000, 0, Integer.MAX_VALUE);
+                .translation("barelyfunctionalcontraptions.configuration.energy.outputTransferRate").defineInRange("outputTransferRate", 4_000, 0, Integer.MAX_VALUE);
         AUTO_OUTPUT = b.comment("If true, generators actively push energy into adjacent energy receivers (cables, machines).",
                         "If false, energy must be pulled out by the neighbouring block.")
                 .translation("barelyfunctionalcontraptions.configuration.energy.autoOutput").define("autoOutput", true);
@@ -107,13 +107,13 @@ public final class ServerConfig {
                         "ACCUMULATE = carry fractions between ticks (exact long-run output),",
                         "NEAREST = round each tick, FLOOR = round down, CEILING = round up.",
                         "The window shows NEAREST for ACCUMULATE and the chosen mode otherwise.")
-                .defineEnum("rounding", EnergyRounding.ACCUMULATE);
+                .translation("barelyfunctionalcontraptions.configuration.energy.rounding").defineEnum("rounding", EnergyRounding.ACCUMULATE);
         b.pop();
 
-        b.comment("The Barely Functional Wrench.").push("wrench");
+        b.comment("The Barely Functional Wrench.").translation("barelyfunctionalcontraptions.configuration.wrench").push("wrench");
         WRENCH_DISMANTLE = b.comment("Hitting any of this mod's blocks with the wrench breaks it at once and puts it, and anything that",
                         "spills out of it, straight into the player's inventory. Dismantling doesn't use up the wrench.")
-                .define("dismantle_blocks", true);
+                .translation("barelyfunctionalcontraptions.configuration.wrench.dismantle_blocks").define("dismantle_blocks", true);
         b.pop();
 
         b.comment("Mushroom fuels. Each entry is a string: \"<item id or #tag>;burn=<ticks>;energy=<x>;water=<x>;mycelium=<x>;scaling=<x>\"",
@@ -122,9 +122,9 @@ public final class ServerConfig {
                 "  water    multiplier on water consumption (default 1.0)",
                 "  mycelium multiplier on the mycelium chance increase per failed attempt (default 1.0)",
                 "  scaling  no longer used (generators no longer form networks); accepted and ignored",
-                "Exact item entries take priority over tag entries. Example for another mod: \"#c:mushrooms;burn=400\"").push("fuel");
+                "Exact item entries take priority over tag entries. Example for another mod: \"#c:mushrooms;burn=400\"").translation("barelyfunctionalcontraptions.configuration.fuel").push("fuel");
         FUELS = b.comment("Accepted mushroom fuels.")
-                .defineListAllowEmpty("fuels",
+                .translation("barelyfunctionalcontraptions.configuration.fuel.fuels").defineListAllowEmpty("fuels",
                         List.of(
                                 "minecraft:brown_mushroom;burn=400;energy=1.0;water=1.0;mycelium=1.0",
                                 "minecraft:red_mushroom;burn=600;energy=1.25;water=1.0;mycelium=1.0"),
@@ -132,82 +132,82 @@ public final class ServerConfig {
                         FuelEntryParser::isValid);
         b.pop();
 
-        b.comment("Water tank and consumption.").push("water");
+        b.comment("Water tank and consumption.").translation("barelyfunctionalcontraptions.configuration.water").push("water");
         TANK_CAPACITY = b.comment("Water tank capacity of each generator in mB. Lowering it discards water above the new capacity.")
-                .defineInRange("tankCapacity", 8_000, 1_000, 1_000_000);
+                .translation("barelyfunctionalcontraptions.configuration.water.tankCapacity").defineInRange("tankCapacity", 8_000, 1_000, 1_000_000);
         WATER_PER_INTERVAL = b.comment("mB of water a running generator consumes every 'consumptionInterval' ticks (before fuel multipliers).")
-                .defineInRange("consumptionAmount", 10, 0, 100_000);
+                .translation("barelyfunctionalcontraptions.configuration.water.consumptionAmount").defineInRange("consumptionAmount", 10, 0, 100_000);
         WATER_INTERVAL = b.comment("Ticks between water consumptions.")
-                .defineInRange("consumptionInterval", 20, 1, 72_000);
+                .translation("barelyfunctionalcontraptions.configuration.water.consumptionInterval").defineInRange("consumptionInterval", 20, 1, 72_000);
         ACCEPTED_FLUIDS = b.comment("Fluids accepted into the tank. Fluid ids or #tags.")
-                .defineListAllowEmpty("acceptedFluids", List.of("minecraft:water"), () -> "minecraft:water", ServerConfig::isResourceIdOrTag);
+                .translation("barelyfunctionalcontraptions.configuration.water.acceptedFluids").defineListAllowEmpty("acceptedFluids", List.of("minecraft:water"), () -> "minecraft:water", ServerConfig::isResourceIdOrTag);
         ALLOW_FLUID_EXTRACTION = b.comment("If true, pipes and buckets may drain water back out of a generator.")
-                .define("allowFluidExtraction", false);
+                .translation("barelyfunctionalcontraptions.configuration.water.allowFluidExtraction").define("allowFluidExtraction", false);
         b.pop();
 
         b.comment("Mycelium spreading. While running, a generator periodically tries to turn a nearby block into mycelium.",
                 "Each eligible attempt (one with at least one valid target) that fails raises the chance; at 100% the next attempt always succeeds.",
-                "All chances are fractions: 0.01 = 1%.").push("mycelium");
+                "All chances are fractions: 0.01 = 1%.").translation("barelyfunctionalcontraptions.configuration.mycelium").push("mycelium");
         MYCELIUM_ENABLED = b.comment("Enable mycelium conversion.").translation("barelyfunctionalcontraptions.configuration.mycelium.enabled").define("enabled", true);
         INITIAL_CHANCE = b.comment("Chance of the first attempt, and the value the chance resets to.")
-                .defineInRange("initialChance", 0.01D, 0.0D, 1.0D);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.initialChance").defineInRange("initialChance", 0.01D, 0.0D, 1.0D);
         CHANCE_INCREASE = b.comment("Increase in chance after each unsuccessful eligible attempt (0.005 = +0.5 percentage points).")
-                .defineInRange("chanceIncrease", 0.005D, 0.0D, 1.0D);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.chanceIncrease").defineInRange("chanceIncrease", 0.005D, 0.0D, 1.0D);
         MAX_CHANCE = b.comment("Upper limit of the chance. With 1.0 the attempt after reaching the limit is guaranteed to succeed.")
-                .defineInRange("maxChance", 1.0D, 0.0D, 1.0D);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.maxChance").defineInRange("maxChance", 1.0D, 0.0D, 1.0D);
         ATTEMPT_INTERVAL = b.comment("Ticks a generator must run between conversion attempts.")
-                .defineInRange("attemptInterval", 100, 1, 72_000);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.attemptInterval").defineInRange("attemptInterval", 100, 1, 72_000);
         SEARCH_RADIUS = b.comment("Radius (in blocks, on every axis) of the cube searched for convertible blocks.")
-                .defineInRange("searchRadius", 4, 0, 8);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.searchRadius").defineInRange("searchRadius", 4, 0, 8);
         MAX_CONVERSIONS = b.comment("Blocks converted by one successful attempt.")
-                .defineInRange("maxConversionsPerAttempt", 1, 1, 64);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.maxConversionsPerAttempt").defineInRange("maxConversionsPerAttempt", 1, 1, 64);
         ONLY_DIRT = b.comment("If true, only minecraft:dirt is converted. If false, the 'convertibleBlocks' list is used instead.")
-                .define("onlyDirt", true);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.onlyDirt").define("onlyDirt", true);
         CONVERTIBLE_BLOCKS = b.comment("Blocks (ids or #tags) that may be converted when onlyDirt = false.")
-                .defineListAllowEmpty("convertibleBlocks", List.of("minecraft:dirt", "minecraft:coarse_dirt", "minecraft:rooted_dirt"),
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.convertibleBlocks").defineListAllowEmpty("convertibleBlocks", List.of("minecraft:dirt", "minecraft:coarse_dirt", "minecraft:rooted_dirt"),
                         () -> "minecraft:dirt", ServerConfig::isResourceIdOrTag);
         RESULT_BLOCK = b.comment("Block placed by a successful conversion.")
-                .define("resultBlock", "minecraft:mycelium", ServerConfig::isResourceId);
-        REQUIRE_AIR_ABOVE = b.comment("If true, the block above the target must be air.").define("requireAirAbove", true);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.resultBlock").define("resultBlock", "minecraft:mycelium", ServerConfig::isResourceId);
+        REQUIRE_AIR_ABOVE = b.comment("If true, the block above the target must be air.").translation("barelyfunctionalcontraptions.configuration.mycelium.requireAirAbove").define("requireAirAbove", true);
         REQUIRE_LIGHT = b.comment("If true, the block above the target must have at least 'minimumLightLevel' light.")
-                .define("requireLight", false);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.requireLight").define("requireLight", false);
         MIN_LIGHT = b.comment("Minimum light level used when requireLight = true (vanilla mycelium spreading uses 9).")
-                .defineInRange("minimumLightLevel", 9, 0, 15);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.minimumLightLevel").defineInRange("minimumLightLevel", 9, 0, 15);
         RESET_ON_SUCCESS = b.comment("If true, the chance resets to initialChance after a successful conversion.")
-                .define("resetChanceOnSuccess", true);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.resetChanceOnSuccess").define("resetChanceOnSuccess", true);
         RESET_ON_STOP = b.comment("If true, the chance resets to initialChance whenever the generator stops running.")
-                .define("resetChanceOnStop", false);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.resetChanceOnStop").define("resetChanceOnStop", false);
         TRACK_CONVERSIONS = b.comment("If true, the GUI shows how many blocks each generator converted since it was loaded.")
-                .define("trackConversions", true);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.trackConversions").define("trackConversions", true);
         HUGE_MUSHROOM_ENABLED = b.comment("If true, a block that was just converted into mycelium may sprout a huge mushroom.")
-                .define("hugeMushroomEnabled", true);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.hugeMushroomEnabled").define("hugeMushroomEnabled", true);
         HUGE_MUSHROOM_CHANCE = b.comment("Chance that each converted block sprouts a huge mushroom (0.05 = 5%).",
                         "The mushroom only grows if it has room and every chunk it would touch is loaded.")
-                .defineInRange("hugeMushroomChance", 0.05D, 0.0D, 1.0D);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.hugeMushroomChance").defineInRange("hugeMushroomChance", 0.05D, 0.0D, 1.0D);
         HUGE_MUSHROOM_RED_RATIO = b.comment("Share of huge mushrooms that are red (the rest are brown). 0.5 = half and half.")
-                .defineInRange("hugeMushroomRedRatio", 0.5D, 0.0D, 1.0D);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.hugeMushroomRedRatio").defineInRange("hugeMushroomRedRatio", 0.5D, 0.0D, 1.0D);
         HUGE_MUSHROOM_MIN_DISTANCE = b.comment("Minimum horizontal distance (in blocks) between the generator and a huge mushroom's stem,",
                         "so caps do not wall in the machine. Converted blocks closer than this never sprout one.")
-                .defineInRange("hugeMushroomMinDistance", 3, 0, 8);
+                .translation("barelyfunctionalcontraptions.configuration.mycelium.hugeMushroomMinDistance").defineInRange("hugeMushroomMinDistance", 3, 0, 8);
         b.pop();
 
-        b.comment("Performance tuning.").push("performance");
+        b.comment("Performance tuning.").translation("barelyfunctionalcontraptions.configuration.performance").push("performance");
         GUI_SYNC_INTERVAL = b.comment("Ticks between GUI updates sent to players viewing a generator.")
-                .defineInRange("guiSyncInterval", 5, 1, 100);
+                .translation("barelyfunctionalcontraptions.configuration.performance.guiSyncInterval").defineInRange("guiSyncInterval", 5, 1, 100);
         CONTAINER_INTERVAL = b.comment("Ticks between attempts to empty fluid containers placed in the bucket slot.")
-                .defineInRange("containerProcessInterval", 10, 1, 200);
+                .translation("barelyfunctionalcontraptions.configuration.performance.containerProcessInterval").defineInRange("containerProcessInterval", 10, 1, 200);
         OUTPUT_INTERVAL = b.comment("Ticks between energy pushes to neighbours. Each push sends up to outputTransferRate x interval FE.")
-                .defineInRange("energyOutputInterval", 1, 1, 20);
+                .translation("barelyfunctionalcontraptions.configuration.performance.energyOutputInterval").defineInRange("energyOutputInterval", 1, 1, 20);
         b.pop();
 
-        b.comment("Compatibility with other mods.").push("compatibility");
+        b.comment("Compatibility with other mods.").translation("barelyfunctionalcontraptions.configuration.compatibility").push("compatibility");
         FIRE_PLACE_EVENTS = b.comment("If true, each mycelium conversion fires a block place event as a fake player so protection",
                         "mods (claims, regions) can cancel it.")
-                .define("firePlaceEvents", true);
+                .translation("barelyfunctionalcontraptions.configuration.compatibility.firePlaceEvents").define("firePlaceEvents", true);
         RESPECT_SPAWN_PROTECTION = b.comment("If true, conversions never happen inside vanilla spawn protection or outside the world border.")
-                .define("respectSpawnProtection", true);
+                .translation("barelyfunctionalcontraptions.configuration.compatibility.respectSpawnProtection").define("respectSpawnProtection", true);
         FAKE_PLAYER_NAME = b.comment("Name of the fake player used for protection checks.")
-                .define("fakePlayerName", "[MycelialPower]");
+                .translation("barelyfunctionalcontraptions.configuration.compatibility.fakePlayerName").define("fakePlayerName", "[MycelialPower]");
         b.pop();
 
         SPEC = b.build();

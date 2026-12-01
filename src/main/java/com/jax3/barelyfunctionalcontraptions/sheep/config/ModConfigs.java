@@ -381,612 +381,612 @@ public final class ModConfigs {
 
         Server(ModConfigSpec.Builder b) {
             b.comment("Resource infusion of sheep. Per-resource settings live in data/<namespace>/barelyfunctionalcontraptions/sheep_resources/*.json")
-                    .push("sheep");
+                    .translation("barelyfunctionalcontraptions.configuration.sheep").push("sheep");
             feedingEnabled = b.comment("Allow players to infuse sheep by right-clicking them with a resource.")
-                    .define("feedingEnabled", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.feedingEnabled").define("feedingEnabled", true);
             feedingAmountOverride = b.comment("Items consumed per feeding. -1 uses each resource definition's 'feeding_amount'.")
-                    .defineInRange("feedingAmountOverride", -1, -1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.feedingAmountOverride").defineInRange("feedingAmountOverride", -1, -1, 64);
             allowBabies = b.comment("Allow lambs to be infused (their wool is only dropped once grown).")
-                    .define("allowBabies", false);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.allowBabies").define("allowBabies", false);
             breedingKeepsInfusion = b.comment("Lambs bred from infused sheep are born infused with a parent's resource, with a full set of",
                             "shearings. Two parents with different resources pass on one of the two at random.")
-                    .define("breedingKeepsInfusion", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.breedingKeepsInfusion").define("breedingKeepsInfusion", true);
             breedingNeedsBothParents = b.comment("Only pass the infusion on when both parents are infused (otherwise one infused parent is enough).")
-                    .define("breedingNeedsBothParents", false);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.breedingNeedsBothParents").define("breedingNeedsBothParents", false);
             allowFeedingShearedSheep = b.comment("Allow infusing a sheep that is currently sheared; its wool regrows infused.")
-                    .define("allowFeedingShearedSheep", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.allowFeedingShearedSheep").define("allowFeedingShearedSheep", true);
             allowReplacingInfusion = b.comment("Allow feeding a different resource to an already-infused sheep, replacing the old infusion (the old one is lost).")
-                    .define("allowReplacingInfusion", false);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.allowReplacingInfusion").define("allowReplacingInfusion", false);
             sameResourceRefreshesUses = b.comment("Feeding the same resource again tops the remaining shear count back up to full.")
-                    .define("sameResourceRefreshesUses", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.sameResourceRefreshesUses").define("sameResourceRefreshesUses", true);
             infusionConsumedByShearing = b.comment("If true, each shearing uses up one 'use' of the infusion; when none remain the sheep returns to normal.",
                             "If false, infusions are PERMANENT (turns sheep into an unlimited generator - not recommended for survival packs).")
-                    .define("infusionConsumedByShearing", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.infusionConsumedByShearing").define("infusionConsumedByShearing", true);
             infusionUsesOverride = b.comment("Shearings every infusion lasts, for every wool type (built-in, generated and data-pack ones).",
                             "-1 uses each resource definition's own 'infusion_uses' (9 for blocks, 1 for gems...). The multiplier below still applies.")
-                    .defineInRange("infusionUsesOverride", 100, -1, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.infusionUsesOverride").defineInRange("infusionUsesOverride", 100, -1, 1_000_000);
             infusionUsesMultiplier = b.comment("Multiplier applied to each resource's 'infusion_uses' (number of shearings an infusion lasts). Result is rounded, minimum 1.")
-                    .defineInRange("infusionUsesMultiplier", 1.0, 0.01, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.infusionUsesMultiplier").defineInRange("infusionUsesMultiplier", 1.0, 0.01, 100.0);
             woolDropCountOverride = b.comment("Infused wool items dropped per shearing. -1 uses each resource definition's 'wool_drop_count'.")
-                    .defineInRange("woolDropCountOverride", -1, -1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.woolDropCountOverride").defineInRange("woolDropCountOverride", -1, -1, 64);
             shearingBonusChance = b.comment("Chance (0-1) for a shearing to drop bonus infused wool.")
-                    .defineInRange("shearingBonusChance", 0.0, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.shearingBonusChance").defineInRange("shearingBonusChance", 0.0, 0.0, 1.0);
             shearingBonusAmount = b.comment("Number of bonus infused wool items when the shearing bonus triggers.")
-                    .defineInRange("shearingBonusAmount", 1, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.shearingBonusAmount").defineInRange("shearingBonusAmount", 1, 0, 64);
             killDropsEnabled = b.comment("Killing an infused sheep that still has its wool drops its resource wool and the resource itself, a little more than shearing it.")
-                    .define("killDropsEnabled", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.killDropsEnabled").define("killDropsEnabled", true);
             killWoolBonus = b.comment("Extra resource wool a killed infused sheep drops on top of what one shearing gives.")
-                    .defineInRange("killWoolBonus", 1, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.killWoolBonus").defineInRange("killWoolBonus", 1, 0, 64);
             killDropsResource = b.comment("Whether a killed infused sheep also drops the resource itself (one Mechanical Separator roll of its primary output, e.g. 2-4 Raw Gold).")
-                    .define("killDropsResource", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.killDropsResource").define("killDropsResource", true);
             preserveWoolColour = b.comment("If true an infused sheep's wool keeps a hint of its dye colour; if false it shows only the resource colour.")
-                    .define("preserveWoolColour", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.preserveWoolColour").define("preserveWoolColour", true);
             feedingParticles = b.comment("Show resource-coloured particles and play a sound when a sheep is infused.")
-                    .define("feedingParticles", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.feedingParticles").define("feedingParticles", true);
             infusionCooldownTicks = b.comment("Ticks after an infusion runs out before the sheep can be infused again. 0 disables.")
-                    .defineInRange("infusionCooldownTicks", 0, 0, 24000 * 10);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.infusionCooldownTicks").defineInRange("infusionCooldownTicks", 0, 0, 24000 * 10);
             creativeConsumesItems = b.comment("Whether feeding consumes items for players in creative mode.")
-                    .define("creativeConsumesItems", false);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.creativeConsumesItems").define("creativeConsumesItems", false);
             creativeIgnoresCooldown = b.comment("Whether creative-mode players bypass the infusion cooldown and replacement restrictions.")
-                    .define("creativeIgnoresCooldown", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.creativeIgnoresCooldown").define("creativeIgnoresCooldown", true);
             sneakToInspect = b.comment("Sneak + right-click a sheep with an empty hand to see its infusion in the action bar.")
-                    .define("sneakToInspect", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep.sneakToInspect").define("sneakToInspect", true);
             b.pop();
 
-            b.comment("Wood and Stone sheep found in the wild, already infused for their full shearings.").push("natural_spawns");
+            b.comment("Wood and Stone sheep found in the wild, already infused for their full shearings.").translation("barelyfunctionalcontraptions.configuration.natural_spawns").push("natural_spawns");
             woodSheepChance = b.comment("Chance (0-1) that a sheep spawning naturally in a forest or taiga (biome tag barelyfunctionalcontraptions:wood_sheep_spawn_in) is a Wood sheep. 0 = never.")
-                    .defineInRange("woodSheepChance", 0.2, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.natural_spawns.woodSheepChance").defineInRange("woodSheepChance", 0.2, 0.0, 1.0);
             caveSheepSeconds = b.comment("Every this many seconds each player gets one try at Stone sheep appearing on a stone cave floor 24 to 48 blocks away (biome tag barelyfunctionalcontraptions:stone_sheep_spawn_in). 0 = never.")
-                    .defineInRange("caveSheepSeconds", 30, 0, 3_600);
+                    .translation("barelyfunctionalcontraptions.configuration.natural_spawns.caveSheepSeconds").defineInRange("caveSheepSeconds", 30, 0, 3_600);
             caveSheepMaxNearby = b.comment("No more Stone sheep appear where this many are already within 48 blocks.")
-                    .defineInRange("caveSheepMaxNearby", 3, 1, 32);
+                    .translation("barelyfunctionalcontraptions.configuration.natural_spawns.caveSheepMaxNearby").defineInRange("caveSheepMaxNearby", 3, 1, 32);
             b.pop();
 
-            b.comment("Bookkeeping: which machine-speed pass this file has had. Leave it alone.").push("revision");
+            b.comment("Bookkeeping: which machine-speed pass this file has had. Leave it alone.").translation("barelyfunctionalcontraptions.configuration.revision").push("revision");
             timingRevision = b.comment("How many of the machines' speed-ups have been applied (2 = both): settings still at their old defaults were moved to the new ones; anything you had changed was left as it was.")
-                    .defineInRange("timingRevision", 0, 0, 100);
+                    .translation("barelyfunctionalcontraptions.configuration.revision.timingRevision").defineInRange("timingRevision", 0, 0, 100);
             b.pop();
 
-            b.comment("Sheep attraction: a Blaze Sheep Furnace, Snow Sheep Chiller, Thermal Reaction Chamber, Echo Chamber or Static Generator with a Sheep Attractor fitted calls its sheep back into its working area when one wanders a little way out").push("sheep_attraction");
+            b.comment("Sheep attraction: a Blaze Sheep Furnace, Snow Sheep Chiller, Thermal Reaction Chamber, Echo Chamber or Static Generator with a Sheep Attractor fitted calls its sheep back into its working area when one wanders a little way out").translation("barelyfunctionalcontraptions.configuration.sheep_attraction").push("sheep_attraction");
             attractionEnabled = b.comment("Whether Sheep Attractors work at all.")
-                    .define("enabled", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_attraction.enabled").define("enabled", true);
             attractionRange = b.comment("How far outside the working area, in blocks, a sheep is still called back. The area outline shows it faintly.")
-                    .defineInRange("range", 4, 0, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_attraction.range").defineInRange("range", 4, 0, 16);
             b.pop();
 
-            b.comment("Mechanical Separator machine").push("separator");
+            b.comment("Mechanical Separator machine").translation("barelyfunctionalcontraptions.configuration.separator").push("separator");
             energyCapacity = b.comment("Internal FE buffer size.")
                     .translation("barelyfunctionalcontraptions.configuration.separator.energyCapacity").defineInRange("energyCapacity", 100_000, 1, Integer.MAX_VALUE);
             maxEnergyInput = b.comment("Maximum FE accepted per tick (per insertion call).")
                     .translation("barelyfunctionalcontraptions.configuration.separator.maxEnergyInput").defineInRange("maxEnergyInput", 1_000, 1, Integer.MAX_VALUE);
             defaultEnergyCost = b.comment("Total FE to separate one wool when a resource/recipe does not specify 'energy_cost'.")
-                    .defineInRange("defaultEnergyCost", 20_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.defaultEnergyCost").defineInRange("defaultEnergyCost", 20_000, 0, Integer.MAX_VALUE);
             energyPerTickOverride = b.comment("If > 0, the machine always uses exactly this much FE per tick (total = this x processing ticks),",
                             "ignoring per-recipe energy costs. 0 = derive per-tick usage from each recipe's total energy cost.")
-                    .defineInRange("energyPerTickOverride", 0, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.energyPerTickOverride").defineInRange("energyPerTickOverride", 0, 0, Integer.MAX_VALUE);
             defaultProcessingTicks = b.comment("Processing time in ticks when a resource/recipe does not specify 'processing_ticks'.")
-                    .defineInRange("defaultProcessingTicks", 100, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.defaultProcessingTicks").defineInRange("defaultProcessingTicks", 100, 1, 72_000);
             defaultStringOutput = b.comment("String produced per wool when a resource does not specify 'secondary_count'.")
-                    .defineInRange("defaultStringOutput", 2, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.defaultStringOutput").defineInRange("defaultStringOutput", 2, 0, 64);
             primaryOutputMultiplier = b.comment("Multiplier on the primary (resource) output. Fractions are applied as a chance for one extra item.")
-                    .defineInRange("primaryOutputMultiplier", 1.0, 0.0, 64.0);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.primaryOutputMultiplier").defineInRange("primaryOutputMultiplier", 1.0, 0.0, 64.0);
             bonusPrimaryChance = b.comment("Global chance (0-1) to produce one extra primary output per operation, in addition to any per-resource bonus.")
-                    .defineInRange("bonusPrimaryChance", 0.0, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.bonusPrimaryChance").defineInRange("bonusPrimaryChance", 0.0, 0.0, 1.0);
             energyCostMultiplier = b.comment("Efficiency multiplier on total energy cost. 0.5 = half the FE per operation.")
-                    .defineInRange("energyCostMultiplier", 1.0, 0.0, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.energyCostMultiplier").defineInRange("energyCostMultiplier", 1.0, 0.0, 100.0);
             processingSpeedMultiplier = b.comment("Speed multiplier. 2.0 = operations take half as many ticks as each wool's processing_ticks (total energy is unchanged).")
-                    .defineInRange("processingSpeedMultiplier", 2.0, 0.01, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.processingSpeedMultiplier").defineInRange("processingSpeedMultiplier", 2.0, 0.01, 100.0);
             resetProgressWhenUnpowered = b.comment("If true, progress resets when the machine runs out of energy instead of pausing.")
-                    .define("resetProgressWhenUnpowered", false);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.resetProgressWhenUnpowered").define("resetProgressWhenUnpowered", false);
             separatorJamChance = b.comment("Chance (0-1) that the separator jams when it starts on a different wool from the last one: lint from",
                             "the old wool clogs it. 0 = it never jams.")
-                    .defineInRange("jamChance", 0.1, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.jamChance").defineInRange("jamChance", 0.1, 0.0, 1.0);
             separatorJamSeconds = b.comment("Seconds a jam lasts before it shakes itself clear. Shears on the separator clear it at once.")
-                    .defineInRange("jamSeconds", 10, 1, 3600);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.jamSeconds").defineInRange("jamSeconds", 10, 1, 3600);
             String sideHelp = "Valid values: FRONT, BACK, LEFT, RIGHT, TOP, BOTTOM (relative to the machine's front face).";
             energyInputSides = b.comment("Sides that accept FE.", sideHelp)
-                    .defineListAllowEmpty("energyInputSides", List.of("BACK", "LEFT", "RIGHT", "TOP", "BOTTOM"), () -> "BACK", ModConfigs::isSide);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.energyInputSides").defineListAllowEmpty("energyInputSides", List.of("BACK", "LEFT", "RIGHT", "TOP", "BOTTOM"), () -> "BACK", ModConfigs::isSide);
             itemInputSides = b.comment("Sides through which hoppers/pipes may insert wool.", sideHelp)
-                    .defineListAllowEmpty("itemInputSides", List.of("TOP", "BACK", "LEFT", "RIGHT"), () -> "TOP", ModConfigs::isSide);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.itemInputSides").defineListAllowEmpty("itemInputSides", List.of("TOP", "BACK", "LEFT", "RIGHT"), () -> "TOP", ModConfigs::isSide);
             itemOutputSides = b.comment("Sides through which hoppers/pipes may extract outputs, and that outputs are auto-pushed into.", sideHelp)
-                    .defineListAllowEmpty("itemOutputSides", List.of("BOTTOM"), () -> "BOTTOM", ModConfigs::isSide);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.itemOutputSides").defineListAllowEmpty("itemOutputSides", List.of("BOTTOM"), () -> "BOTTOM", ModConfigs::isSide);
             extractFromAnySide = b.comment("Whether pipes (and other mods' item handlers) may take outputs from every side that has one, input sides",
                             "included, like the Automatic Shears. Off: only from itemOutputSides. Automatic pushing always uses itemOutputSides.")
-                    .define("pipesTakeOutputsFromAnySide", true);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.pipesTakeOutputsFromAnySide").define("pipesTakeOutputsFromAnySide", true);
             autoPushOutputs = b.comment("Automatically push outputs into inventories adjacent to output sides.")
-                    .define("autoPushOutputs", true);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.autoPushOutputs").define("autoPushOutputs", true);
             autoPushInterval = b.comment("Ticks between automatic output pushes.")
-                    .defineInRange("autoPushInterval", 10, 1, 1200);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.autoPushInterval").defineInRange("autoPushInterval", 10, 1, 1200);
             redstoneControlEnabled = b.comment("Allow players to change the redstone mode from the GUI. If false every machine uses defaultRedstoneMode.")
-                    .define("redstoneControlEnabled", true);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.redstoneControlEnabled").define("redstoneControlEnabled", true);
             defaultRedstoneMode = b.comment("Redstone mode for newly placed machines.")
-                    .defineEnum("defaultRedstoneMode", RedstoneMode.IGNORED);
+                    .translation("barelyfunctionalcontraptions.configuration.separator.defaultRedstoneMode").defineEnum("defaultRedstoneMode", RedstoneMode.IGNORED);
             b.pop();
 
-            b.comment("Creative Generator (creative-only infinite FE source for testing)").push("creative_generator");
+            b.comment("Creative Generator (creative-only infinite FE source for testing)").translation("barelyfunctionalcontraptions.configuration.creative_generator").push("creative_generator");
             creativeGeneratorOutput = b.comment("FE pushed into each adjacent energy receiver per tick (receivers still apply their own input limits). 0 disables pushing.")
-                    .defineInRange("creativeGeneratorOutput", 1_000_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.creative_generator.creativeGeneratorOutput").defineInRange("creativeGeneratorOutput", 1_000_000, 0, Integer.MAX_VALUE);
             b.pop();
 
-            b.comment("Glow Panel (makes FE from sunlight, or from block light or a Glow Ink sheep over it)").push("glow_panel");
+            b.comment("Glow Panel (makes FE from sunlight, or from block light or a Glow Ink sheep over it)").translation("barelyfunctionalcontraptions.configuration.glow_panel").push("glow_panel");
             glowPanelSunRate = b.comment("FE/t in full sunlight. Scales down with the sky light (time of day, weather, shade).")
-                    .defineInRange("sunRate", 60, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.sunRate").defineInRange("sunRate", 60, 0, 1_000_000);
             glowPanelLightRate = b.comment("FE/t under block light 15 (glowstone, or a Glow Ink sheep over it). Scales with the light level; the panel uses whichever of sun or block light gives more.")
-                    .defineInRange("lightRate", 40, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.lightRate").defineInRange("lightRate", 40, 0, 1_000_000);
             glowPanelCapacity = b.comment("FE each panel stores.")
-                    .defineInRange("capacity", 10_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.capacity").defineInRange("capacity", 10_000, 1, Integer.MAX_VALUE);
             glowPanelOutput = b.comment("Most FE a panel pushes into the blocks beside and below it per tick, in total.")
-                    .defineInRange("outputPerTick", 1_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.outputPerTick").defineInRange("outputPerTick", 1_000, 0, Integer.MAX_VALUE);
             glowPanelDustMinutes = b.comment("Minutes for a panel to gather a full coat of dust. Rain on it washes it clean, and so does a Brush. 0 = no dust.")
-                    .defineInRange("dustMinutes", 30, 0, 100_000);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.dustMinutes").defineInRange("dustMinutes", 30, 0, 100_000);
             glowPanelDustLoss = b.comment("Share of its power a fully dusty panel loses (0-1); a half-dusty one loses half that.")
-                    .defineInRange("dustLoss", 0.5, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.glow_panel.dustLoss").defineInRange("dustLoss", 0.5, 0.0, 1.0);
             b.pop();
 
             b.comment("Hume Field Generator (late game, 2x2x3). Every ticksPerRoll ticks its field rolls a random amount of FE per tick",
                     "between minPerTick and maxPerTick, and pushes that much each tick straight into whatever touches it. It has no buffer:",
-                    "whatever isn't taken that tick is lost. Every pulseInterval ticks its field pulses (sparks and a hum, just for show).").push("hume_field_generator");
+                    "whatever isn't taken that tick is lost. Every pulseInterval ticks its field pulses (sparks and a hum, just for show).").translation("barelyfunctionalcontraptions.configuration.hume_field_generator").push("hume_field_generator");
             humeFieldMinPerTick = b.comment("Least FE it makes in a tick.")
-                    .defineInRange("minPerTick", 200, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.minPerTick").defineInRange("minPerTick", 200, 0, 1_000_000);
             humeFieldMaxPerTick = b.comment("Most FE it makes in a tick (if it's below minPerTick, the two are swapped).")
-                    .defineInRange("maxPerTick", 1_200, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.maxPerTick").defineInRange("maxPerTick", 1_200, 0, 1_000_000);
             humeFieldTicksPerRoll = b.comment("Ticks each random amount lasts before its field rolls a new one (20 = a second; 1 = a new one every tick).")
-                    .defineInRange("ticksPerRoll", 20, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.ticksPerRoll").defineInRange("ticksPerRoll", 20, 1, 72_000);
             humeFieldPulseInterval = b.comment("Ticks between its field's pulses, a burst of sparks and a hum (20 = a second). 0: it never pulses.")
-                    .defineInRange("pulseInterval", 100, 0, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.pulseInterval").defineInRange("pulseInterval", 100, 0, 72_000);
             humeFieldSculkRadius = b.comment("How far round the machine (in blocks) Sculk sheep steady its field.")
-                    .defineInRange("sculkRadius", 4, 0, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.sculkRadius").defineInRange("sculkRadius", 4, 0, 16);
             humeFieldMaxSculk = b.comment("Most Sculk sheep that count. 0: sheep don't steady it.")
-                    .defineInRange("maxSculkSheep", 4, 0, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.maxSculkSheep").defineInRange("maxSculkSheep", 4, 0, 16);
             humeFieldSculkSteady = b.comment("How much each Sculk sheep narrows the random range towards its middle (0.2 = a fifth).",
                             "The range never narrows to nothing: at most 95%.")
-                    .defineInRange("sculkSteadyPerSheep", 0.2, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.sculkSteadyPerSheep").defineInRange("sculkSteadyPerSheep", 0.2, 0.0, 1.0);
             b.pop();
 
-            b.comment("Sheep stats from breeding: Yield, Growth and Endurance, each 1 (wild) to maxStat. A lamb gets its parents' average, with a chance of one more.").push("sheep_stats");
+            b.comment("Sheep stats from breeding: Yield, Growth and Endurance, each 1 (wild) to maxStat. A lamb gets its parents' average, with a chance of one more.").translation("barelyfunctionalcontraptions.configuration.sheep_stats").push("sheep_stats");
             statsEnabled = b.comment("Whether bred stats are passed on and have any effect. Off: every sheep acts like a wild one (stats already bred are kept).")
-                    .define("enabled", true);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.enabled").define("enabled", true);
             statsMax = b.comment("Highest a stat can reach.")
-                    .defineInRange("maxStat", 10, 1, 100);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.maxStat").defineInRange("maxStat", 10, 1, 100);
             statsIncreaseChance = b.comment("Chance (0-1) that each of a lamb's stats comes out one higher than its parents' average.")
-                    .defineInRange("increaseChance", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.increaseChance").defineInRange("increaseChance", 0.25, 0.0, 1.0);
             statsDecreaseChance = b.comment("Chance (0-1) that each of a lamb's stats comes out one lower than its parents' average.")
-                    .defineInRange("decreaseChance", 0.05, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.decreaseChance").defineInRange("decreaseChance", 0.05, 0.0, 1.0);
             statsYieldPerPoint = b.comment("Yield: extra wool per shearing for each point above 1, as a share of the normal amount. 0.15 = Yield 10 shears 2.35 times as much (fractions are a chance of one more).")
-                    .defineInRange("yieldPerPoint", 0.15, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.yieldPerPoint").defineInRange("yieldPerPoint", 0.15, 0.0, 10.0);
             statsGrowthPerPoint = b.comment("Growth: chance per second, for each point above 1, that a sheared sheep regrows its wool on its own without eating grass. 0.01 = Growth 10 regrows in about 11 seconds on average.")
-                    .defineInRange("growthPerPoint", 0.01, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.growthPerPoint").defineInRange("growthPerPoint", 0.01, 0.0, 1.0);
             statsEndurancePerPoint = b.comment("Endurance: extra shearings an infusion lasts for each point above 1, as a share of its normal uses. 0.1 = Endurance 10 lasts 1.9 times as long.")
-                    .defineInRange("endurancePerPoint", 0.1, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_stats.endurancePerPoint").defineInRange("endurancePerPoint", 0.1, 0.0, 10.0);
             b.pop();
 
-            b.comment("Infusion Altar (FE-powered; infuses the sheep beside it, with catalysts for the higher tiers; each resource's tier and catalysts are in its definition's 'altar' block)").push("infusion_altar");
+            b.comment("Infusion Altar (FE-powered; infuses the sheep beside it, with catalysts for the higher tiers; each resource's tier and catalysts are in its definition's 'altar' block)").translation("barelyfunctionalcontraptions.configuration.infusion_altar").push("infusion_altar");
             // Replaces altarOnlyFromTier (tier 2 and up altar-only), under a new name so older config files pick up the new default.
             handFeedingMaxTier = b.comment("The highest tier of sheep that can still be fed by hand; everything above it is infused at an Infusion Altar. Most sheep are tier 1; the Wither, Dragon and Warden sheep are tier 2.",
                             "0 = every sheep needs the altar (the default). 1 = tier 1 sheep can be fed by hand again, as before. 3 = every sheep can be fed by hand.")
-                    .defineInRange("handFeedingMaxTier", 0, 0, 3);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.handFeedingMaxTier").defineInRange("handFeedingMaxTier", 0, 0, 3);
             altarBaseEnergy = b.comment("FE a tier 1 infusion takes at the altar, when its definition doesn't say.")
-                    .defineInRange("baseEnergy", 20_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.baseEnergy").defineInRange("baseEnergy", 20_000, 0, Integer.MAX_VALUE);
             altarHighTierEnergy = b.comment("FE a tier 2 or 3 infusion takes, when its definition doesn't say.")
-                    .defineInRange("highTierEnergy", 200_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.highTierEnergy").defineInRange("highTierEnergy", 200_000, 0, Integer.MAX_VALUE);
             altarTicks = b.comment("Ticks one infusion takes at the altar (the energy is spread over them).")
-                    .defineInRange("ticks", 50, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.ticks").defineInRange("ticks", 50, 1, 72_000);
             altarFizzleChance = b.comment("Chance (0-1) that a finished infusion fizzles instead of taking: one of its catalysts is used up, the",
                             "resource isn't, the sheep isn't infused, and progress falls back to half. 0 = it never fizzles.")
-                    .defineInRange("fizzleChance", 0.1, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.fizzleChance").defineInRange("fizzleChance", 0.1, 0.0, 1.0);
             altarFizzleSeconds = b.comment("Seconds the altar smokes after a fizzle before it carries on.")
-                    .defineInRange("fizzleSeconds", 5, 0, 3600);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.fizzleSeconds").defineInRange("fizzleSeconds", 5, 0, 3600);
             altarCapacity = b.comment("FE the altar stores.")
-                    .defineInRange("energyCapacity", 250_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.energyCapacity").defineInRange("energyCapacity", 250_000, 1, Integer.MAX_VALUE);
             altarMaxInput = b.comment("Most FE the altar accepts per tick.")
-                    .defineInRange("maxEnergyInput", 5_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.maxEnergyInput").defineInRange("maxEnergyInput", 5_000, 1, Integer.MAX_VALUE);
             altarSlowness = b.comment("Level of Slowness on the sheep while the altar infuses it, so it doesn't wander off; taken off when the infusion ends. Only the sheep is slowed. 5 = nearly still, 0 = off.")
-                    .defineInRange("sheepSlowness", 5, 0, 10);
+                    .translation("barelyfunctionalcontraptions.configuration.infusion_altar.sheepSlowness").defineInRange("sheepSlowness", 5, 0, 10);
             b.pop();
 
-            b.comment("Wool Packer (FE-powered; presses 9 of the same resource wool into a Wool Bale) and Wool Bales in the Mechanical Separator").push("wool_packer");
+            b.comment("Wool Packer (FE-powered; presses 9 of the same resource wool into a Wool Bale) and Wool Bales in the Mechanical Separator").translation("barelyfunctionalcontraptions.configuration.wool_packer").push("wool_packer");
             woolPackerCapacity = b.comment("FE each Wool Packer stores.")
-                    .defineInRange("energyCapacity", 20_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.energyCapacity").defineInRange("energyCapacity", 20_000, 1, Integer.MAX_VALUE);
             woolPackerMaxInput = b.comment("Most FE a Wool Packer accepts per tick.")
-                    .defineInRange("maxEnergyInput", 1_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.maxEnergyInput").defineInRange("maxEnergyInput", 1_000, 1, Integer.MAX_VALUE);
             woolPackerEnergyPerBale = b.comment("FE to press one bale. 0 = the packer needs no power.")
-                    .defineInRange("energyPerBale", 1_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.energyPerBale").defineInRange("energyPerBale", 1_000, 0, Integer.MAX_VALUE);
             woolPackerTicksPerBale = b.comment("Ticks to press one bale (20 = one second).")
-                    .defineInRange("ticksPerBale", 20, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.ticksPerBale").defineInRange("ticksPerBale", 20, 1, 72_000);
             woolPackerLooseChance = b.comment("Chance (0-1) that a bale is packed loose: one more wool goes into it and puffs away as fluff (only",
                             "when there are 10 or more wool in). 0 = it never packs loose.")
-                    .defineInRange("looseChance", 0.05, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.looseChance").defineInRange("looseChance", 0.05, 0.0, 1.0);
             baleYield = b.comment("What separating one bale gives, in pieces of wool's worth of outputs. One bale holds 9 wool, so above 9 is the reward for baling: 12 = a third more of every output. Counts are capped at a stack so a bale never jams the separator.")
-                    .defineInRange("baleYield", 12.0, 1.0, 64.0);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.baleYield").defineInRange("baleYield", 12.0, 1.0, 64.0);
             baleEnergy = b.comment("FE to separate one bale, in pieces of wool's worth: 15 = 15 times the wool's energy cost, more than its 9 wool would take.")
-                    .defineInRange("baleEnergy", 15.0, 0.0, 1_000.0);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.baleEnergy").defineInRange("baleEnergy", 15.0, 0.0, 1_000.0);
             baleTime = b.comment("Time to separate one bale, in pieces of wool's worth: 9 = as long as its 9 wool one at a time.")
-                    .defineInRange("baleTime", 9.0, 0.05, 1_000.0);
+                    .translation("barelyfunctionalcontraptions.configuration.wool_packer.baleTime").defineInRange("baleTime", 9.0, 0.05, 1_000.0);
             b.pop();
 
-            b.comment("Blaze Sheep Furnace (makes FE from the heat of Blaze sheep in the area around and above it; heat sources are data-driven, see furnace_heat)").push("blaze_furnace");
+            b.comment("Blaze Sheep Furnace (makes FE from the heat of Blaze sheep in the area around and above it; heat sources are data-driven, see furnace_heat)").translation("barelyfunctionalcontraptions.configuration.blaze_furnace").push("blaze_furnace");
             blazeFurnaceRadius = b.comment("How far out the heating area reaches from the furnace, in blocks: 1 = the 3x3 columns around it, 2 = 5x5 (default), and so on. It always covers the furnace's own level and the block above. The area outline follows it.")
-                    .defineInRange("radius", 2, 0, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.radius").defineInRange("radius", 2, 0, 8);
             blazeFurnaceMaxHeaters = b.comment("Most heat sources (sheep) one furnace counts; the hottest are used.")
-                    .defineInRange("maxHeatSources", 4, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.maxHeatSources").defineInRange("maxHeatSources", 4, 1, 64);
             blazeFurnaceFalloff = b.comment("How much less each extra heat source adds: the 2nd gives (1 - falloff) of its power, the 3rd (1 - 2 x falloff) and so on. 0 = no falloff.")
-                    .defineInRange("falloff", 0.125, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.falloff").defineInRange("falloff", 0.125, 0.0, 1.0);
             blazeFurnaceCapacity = b.comment("FE each furnace stores.")
-                    .defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.capacity").defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
             blazeFurnaceFireChance = b.comment("Chance (0-1), every half second while Blaze sheep heat it, that a spark lights a fire beside a",
                             "flammable block (wood, wool, leaves...) near it. 0 = it never does. Keep it in stone.")
-                    .defineInRange("fireChance", 0.02, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.fireChance").defineInRange("fireChance", 0.02, 0.0, 1.0);
             blazeFurnaceOutput = b.comment("Most FE a furnace pushes into the blocks around it per tick, in total.")
-                    .defineInRange("outputPerTick", 1_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.blaze_furnace.outputPerTick").defineInRange("outputPerTick", 1_000, 0, Integer.MAX_VALUE);
             b.pop();
 
-            b.comment("Sheep Treadmill (a sheep walks its belt for wheat and makes FE)").push("sheep_treadmill");
+            b.comment("Sheep Treadmill (a sheep walks its belt for wheat and makes FE)").translation("barelyfunctionalcontraptions.configuration.sheep_treadmill").push("sheep_treadmill");
             treadmillPower = b.comment("FE/t while a sheep walks it, before the bonuses below.")
-                    .defineInRange("power", 20, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.power").defineInRange("power", 20, 0, 1_000_000);
             treadmillAttractRadius = b.comment("How far away, in blocks, a treadmill with food in it calls a grown sheep over to its belt. 0 = it doesn't.")
-                    .defineInRange("attractRadius", 8, 0, 32);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.attractRadius").defineInRange("attractRadius", 8, 0, 32);
             treadmillTicksPerWheat = b.comment("Ticks of walking one Wheat feeds (600 = 30 seconds). A Hay Bale feeds nine times as long.")
-                    .defineInRange("ticksPerWheat", 600, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.ticksPerWheat").defineInRange("ticksPerWheat", 600, 1, 72_000);
             treadmillWalkTicks = b.comment("Ticks a sheep walks before it's worn out and needs a rest (2400 = 2 minutes), for a sheep with 1 Endurance.")
-                    .defineInRange("walkTicks", 2400, 1, 720_000);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.walkTicks").defineInRange("walkTicks", 2400, 1, 720_000);
             treadmillRestTicks = b.comment("Ticks a worn-out sheep rests before it will walk again (600 = 30 seconds).")
-                    .defineInRange("restTicks", 600, 0, 720_000);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.restTicks").defineInRange("restTicks", 600, 0, 720_000);
             treadmillEnduranceBonus = b.comment("How much longer a sheep walks for each Endurance point above 1: 0.25 = 25% longer per point.")
-                    .defineInRange("enduranceBonus", 0.25, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.enduranceBonus").defineInRange("enduranceBonus", 0.25, 0.0, 10.0);
             treadmillSpeedBonus = b.comment("Extra power for each level of Speed the sheep has: 0.2 = 20% more per level. Slowness takes as much off.")
-                    .defineInRange("speedBonus", 0.2, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.speedBonus").defineInRange("speedBonus", 0.2, 0.0, 10.0);
             treadmillShearedBonus = b.comment("Extra power while the sheep is sheared and running light: 0.25 = 25% more.")
-                    .defineInRange("shearedBonus", 0.25, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.shearedBonus").defineInRange("shearedBonus", 0.25, 0.0, 10.0);
             treadmillCapacity = b.comment("FE it stores.")
-                    .defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.capacity").defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
             treadmillOutput = b.comment("Most FE it pushes into the blocks around it per tick.")
-                    .defineInRange("output", 200, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.sheep_treadmill.output").defineInRange("output", 200, 0, Integer.MAX_VALUE);
             b.pop();
 
-            b.comment("Thermal Reaction Chamber (late-game generator: Blaze sheep against its hot side, Snow sheep against its cold side, water through the middle)").push("thermal_reaction_chamber");
+            b.comment("Thermal Reaction Chamber (late-game generator: Blaze sheep against its hot side, Snow sheep against its cold side, water through the middle)").translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber").push("thermal_reaction_chamber");
             thermalPowerPerPair = b.comment("FE/t from the first pair (a Blaze sheep matched by a Snow sheep). Each pair after it adds less, see falloff.")
-                    .defineInRange("powerPerPair", 2_500, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.powerPerPair").defineInRange("powerPerPair", 2_500, 0, 1_000_000);
             thermalFalloff = b.comment("How much less each extra pair adds: the 2nd gives (1 - falloff), the 3rd (1 - 2 x falloff) and so on. 0 = no falloff.")
-                    .defineInRange("falloff", 0.13, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.falloff").defineInRange("falloff", 0.13, 0.0, 1.0);
             thermalMaxPairs = b.comment("Most pairs one chamber counts.")
-                    .defineInRange("maxPairs", 6, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.maxPairs").defineInRange("maxPairs", 6, 1, 64);
             thermalRadius = b.comment("Size of each pen beside it: 2 = 5x5 (default), 1 = 3x3. A pen sits against its side face and covers the chamber's level and the block above.")
-                    .defineInRange("radius", 2, 0, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.radius").defineInRange("radius", 2, 0, 8);
             thermalWaterPerTick = b.comment("mB of water it uses each tick while it reacts. Without water it stops and vents scalding steam out of its front.")
-                    .defineInRange("waterPerTick", 250, 0, 100_000);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.waterPerTick").defineInRange("waterPerTick", 250, 0, 100_000);
             thermalTankCapacity = b.comment("mB of water it holds.")
-                    .defineInRange("tankCapacity", 16_000, 1_000, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.tankCapacity").defineInRange("tankCapacity", 16_000, 1_000, 1_000_000);
             thermalBoostTicks = b.comment("Ticks one Blaze Rod (hot slot) or Blue Ice (cold slot) burns (600 = 30 seconds).")
-                    .defineInRange("boostTicks", 600, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.boostTicks").defineInRange("boostTicks", 600, 1, 72_000);
             thermalBoostMultiplier = b.comment("Output multiplier while both boosts burn. One boost alone tips the balance instead, like an extra sheep on that side.")
-                    .defineInRange("boostMultiplier", 2.0, 1.0, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.boostMultiplier").defineInRange("boostMultiplier", 2.0, 1.0, 100.0);
             thermalImbalancePenalty = b.comment("Output lost for each step the balance is off: 0.25 = a quarter less for each unpaired sheep (or lone boost).")
-                    .defineInRange("imbalancePenalty", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.imbalancePenalty").defineInRange("imbalancePenalty", 0.25, 0.0, 1.0);
             thermalUnstableTicks = b.comment("Ticks it can run hot or cold before it melts down or freezes solid (600 = 30 seconds). Running balanced counts it back down.")
-                    .defineInRange("unstableTicks", 600, 20, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.unstableTicks").defineInRange("unstableTicks", 600, 20, 72_000);
             thermalMeltdownExplodes = b.comment("Whether a meltdown explodes. If false it only singes the hot side's sheep and shuts down until it cools.")
-                    .define("meltdownExplodes", true);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.meltdownExplodes").define("meltdownExplodes", true);
             thermalMeltdownPower = b.comment("Size of the meltdown explosion (TNT is 4).")
-                    .defineInRange("meltdownPower", 4.0, 0.0, 16.0);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.meltdownPower").defineInRange("meltdownPower", 4.0, 0.0, 16.0);
             thermalFatigueTicks = b.comment("Ticks a sheep can react before its fleece is spent and it must be re-infused (72000 = an hour). 0 = never.")
-                    .defineInRange("fatigueTicks", 72_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.fatigueTicks").defineInRange("fatigueTicks", 72_000, 0, Integer.MAX_VALUE);
             thermalCapacity = b.comment("FE it stores.")
-                    .defineInRange("capacity", 2_000_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.capacity").defineInRange("capacity", 2_000_000, 1, Integer.MAX_VALUE);
             thermalOutput = b.comment("Most FE it pushes into the blocks around it per tick, in total.")
-                    .defineInRange("output", 40_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.output").defineInRange("output", 40_000, 0, Integer.MAX_VALUE);
             thermalHotSources = b.comment("Sheep resources whose sheep heat its hot side (with their fleece on).")
-                    .defineListAllowEmpty("hotSources", List.of("barelyfunctionalcontraptions:blaze"), () -> "barelyfunctionalcontraptions:blaze", o -> o instanceof String);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.hotSources").defineListAllowEmpty("hotSources", List.of("barelyfunctionalcontraptions:blaze"), () -> "barelyfunctionalcontraptions:blaze", o -> o instanceof String);
             thermalColdSources = b.comment("Sheep resources whose sheep chill its cold side (with their fleece on).")
-                    .defineListAllowEmpty("coldSources", List.of("barelyfunctionalcontraptions:snow"), () -> "barelyfunctionalcontraptions:snow", o -> o instanceof String);
+                    .translation("barelyfunctionalcontraptions.configuration.thermal_reaction_chamber.coldSources").defineListAllowEmpty("coldSources", List.of("barelyfunctionalcontraptions:snow"), () -> "barelyfunctionalcontraptions:snow", o -> o instanceof String);
             b.pop();
 
-            b.comment("Echo Chamber (late-game generator, 3x3x3: Warden sheep in front of its dish turn the vibrations they hear into power)").push("echo_chamber");
+            b.comment("Echo Chamber (late-game generator, 3x3x3: Warden sheep in front of its dish turn the vibrations they hear into power)").translation("barelyfunctionalcontraptions.configuration.echo_chamber").push("echo_chamber");
             echoPowerPerSheep = b.comment("FE/t from the first Warden sheep, with the noise in the sweet spot and perfectly steady. Each sheep after it adds less, see falloff.")
-                    .defineInRange("powerPerSheep", 8_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.powerPerSheep").defineInRange("powerPerSheep", 8_000, 0, 1_000_000);
             echoFalloff = b.comment("How much less each extra sheep adds: the 2nd gives (1 - falloff), the 3rd (1 - 2 x falloff) and so on. 0.25 with 4 sheep = 20,000 FE/t.")
-                    .defineInRange("falloff", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.falloff").defineInRange("falloff", 0.25, 0.0, 1.0);
             echoMaxSheep = b.comment("Most Warden sheep one chamber counts.")
-                    .defineInRange("maxSheep", 4, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.maxSheep").defineInRange("maxSheep", 4, 1, 64);
             echoRadius = b.comment("Size of the listening pen in front of its dish: 2 = 5x5 (default), 1 = 3x3. It covers the chamber's bottom level and the block above.")
-                    .defineInRange("radius", 2, 0, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.radius").defineInRange("radius", 2, 0, 8);
             echoListenRadius = b.comment("How far it hears vibrations from, in blocks, measured from the middle of its dish (a sculk sensor hears 8).")
-                    .defineInRange("listenRadius", 8, 1, 32);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.listenRadius").defineInRange("listenRadius", 8, 1, 32);
             echoWindowTicks = b.comment("Ticks of noise the noise level averages over (200 = 10 seconds). The level is vibrations per 5 seconds; steadiness compares the five fifths of this window.")
-                    .defineInRange("windowTicks", 200, 20, 6_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.windowTicks").defineInRange("windowTicks", 200, 20, 6_000);
             echoQuietBelow = b.comment("Noise levels below this are too quiet: the output falls away towards nothing in silence.")
-                    .defineInRange("quietBelow", 5, 1, 15);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.quietBelow").defineInRange("quietBelow", 5, 1, 15);
             echoLoudAbove = b.comment("Noise levels above this are too loud: the output falls by a fifth for each level over, to nothing five levels above.")
-                    .defineInRange("loudAbove", 10, 1, 15);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.loudAbove").defineInRange("loudAbove", 10, 1, 15);
             echoSleepTicks = b.comment("Ticks of noise below the sweet spot before its Warden sheep fall asleep and it stops (600 = 30 seconds). Back in the sweet spot, the drowsiness wears off twice as fast.")
-                    .defineInRange("sleepTicks", 600, 20, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.sleepTicks").defineInRange("sleepTicks", 600, 20, 72_000);
             echoWakeTicks = b.comment("Ticks the Warden sheep take to settle after the noise wakes them, making nothing (100 = 5 seconds).")
-                    .defineInRange("wakeTicks", 100, 0, 6_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.wakeTicks").defineInRange("wakeTicks", 100, 0, 6_000);
             echoShriekTicks = b.comment("Ticks of noise above the sweet spot before the room shrieks (200 = 10 seconds). Below it, the shriek meter drains again.")
-                    .defineInRange("shriekTicks", 200, 20, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.shriekTicks").defineInRange("shriekTicks", 200, 20, 72_000);
             echoShriekCooldown = b.comment("Ticks it stops for after it shrieks (1200 = a minute).")
-                    .defineInRange("shriekCooldown", 1_200, 0, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.shriekCooldown").defineInRange("shriekCooldown", 1_200, 0, 72_000);
             echoShriekRadius = b.comment("How far from its dish players get Darkness when it shrieks, in blocks. 0 = no Darkness.")
-                    .defineInRange("shriekRadius", 16, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.shriekRadius").defineInRange("shriekRadius", 16, 0, 64);
             echoDarknessTicks = b.comment("How long that Darkness lasts (200 = 10 seconds).")
-                    .defineInRange("darknessTicks", 200, 1, 6_000);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.darknessTicks").defineInRange("darknessTicks", 200, 1, 6_000);
             echoCapacity = b.comment("FE it stores.")
-                    .defineInRange("capacity", 2_000_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.capacity").defineInRange("capacity", 2_000_000, 1, Integer.MAX_VALUE);
             echoOutput = b.comment("Most FE it pushes out of its power port (the middle of its back) per tick.")
-                    .defineInRange("output", 40_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.output").defineInRange("output", 40_000, 0, Integer.MAX_VALUE);
             echoSources = b.comment("Sheep resources whose sheep listen for it (with their fleece on).")
-                    .defineListAllowEmpty("sources", List.of("barelyfunctionalcontraptions:warden"), () -> "barelyfunctionalcontraptions:warden", o -> o instanceof String);
+                    .translation("barelyfunctionalcontraptions.configuration.echo_chamber.sources").defineListAllowEmpty("sources", List.of("barelyfunctionalcontraptions:warden"), () -> "barelyfunctionalcontraptions:warden", o -> o instanceof String);
             b.pop();
 
-            b.comment("Static Generator (mid-game generator: sheep rubbing against Copper Combs in its pen build static, which its dome arcs into power)").push("static_generator");
+            b.comment("Static Generator (mid-game generator: sheep rubbing against Copper Combs in its pen build static, which its dome arcs into power)").translation("barelyfunctionalcontraptions.configuration.static_generator").push("static_generator");
             staticPowerPerSheep = b.comment("FE/t of charge from a sheep against a fresh comb, unless sheepPower lists its resource: six plain sheep make 600 FE/t.")
-                    .defineInRange("powerPerSheep", 100, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.powerPerSheep").defineInRange("powerPerSheep", 100, 0, 1_000_000);
             staticFalloff = b.comment("How much less each extra sheep adds: the 2nd gives (1 - falloff), the 3rd (1 - 2 x falloff) and so on. 0 (default): every sheep counts in full.")
-                    .defineInRange("falloff", 0.0, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.falloff").defineInRange("falloff", 0.0, 0.0, 1.0);
             staticMaxSheep = b.comment("Most sheep one generator counts.")
-                    .defineInRange("maxSheep", 6, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.maxSheep").defineInRange("maxSheep", 6, 1, 64);
             staticRadius = b.comment("Size of its pen, centred on it: 2 = 5x5 (default). Combs and sheep count anywhere in it, at its level and the one above.")
-                    .defineInRange("radius", 2, 1, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.radius").defineInRange("radius", 2, 1, 8);
             staticMaxCombs = b.comment("Most Copper Combs one generator uses (the nearest).")
-                    .defineInRange("maxCombs", 4, 1, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.maxCombs").defineInRange("maxCombs", 4, 1, 16);
             staticCombReach = b.comment("How close a sheep must stand to a comb to be rubbed by it, in blocks from the comb's centre.")
-                    .defineInRange("combReach", 1.5, 0.5, 4.0);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.combReach").defineInRange("combReach", 1.5, 0.5, 4.0);
             staticSheepPower = b.comment("FE/t of charge from sheep of particular resources, as \"resource=power\".")
-                    .defineListAllowEmpty("sheepPower", List.of("barelyfunctionalcontraptions:copper=150", "barelyfunctionalcontraptions:redstone=125"),
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.sheepPower").defineListAllowEmpty("sheepPower", List.of("barelyfunctionalcontraptions:copper=150", "barelyfunctionalcontraptions:redstone=125"),
                             () -> "barelyfunctionalcontraptions:copper=150", o -> o instanceof String str && str.contains("="));
             staticArcTicks = b.comment("Ticks between arcs, when its dome discharges into its buffer (60 = 3 seconds).")
-                    .defineInRange("arcTicks", 60, 1, 6_000);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.arcTicks").defineInRange("arcTicks", 60, 1, 6_000);
             staticDomeCapacity = b.comment("FE of charge its dome holds. With its buffer full the dome keeps charging, up to this.")
-                    .defineInRange("domeCapacity", 100_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.domeCapacity").defineInRange("domeCapacity", 100_000, 1, Integer.MAX_VALUE);
             staticShockAt = b.comment("How full its dome is (0-1) before it starts shocking anything in its pen: players and mobs get knocked back. Sheep don't.")
-                    .defineInRange("shockAt", 0.5, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.shockAt").defineInRange("shockAt", 0.5, 0.0, 1.0);
             staticShockStrength = b.comment("How hard a shock knocks things back. Each piece of Woollen Armour takes a quarter off; a full set stops it.")
-                    .defineInRange("shockStrength", 1.2, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.shockStrength").defineInRange("shockStrength", 1.2, 0.0, 10.0);
             staticWearTicks = b.comment("Ticks a comb can be worked before it oxidises a stage (24000 = 20 minutes). Waxed combs don't age.")
-                    .defineInRange("wearTicks", 24_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.wearTicks").defineInRange("wearTicks", 24_000, 1, Integer.MAX_VALUE);
             staticWaxedEfficiency = b.comment("How much charge a waxed comb gives, against a fresh one: the wax insulates a little.")
-                    .defineInRange("waxedEfficiency", 0.85, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.waxedEfficiency").defineInRange("waxedEfficiency", 0.85, 0.0, 1.0);
             staticCapacity = b.comment("FE it stores.")
-                    .defineInRange("capacity", 500_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.capacity").defineInRange("capacity", 500_000, 1, Integer.MAX_VALUE);
             staticOutput = b.comment("Most FE it pushes into the blocks around its base per tick, in total.")
-                    .defineInRange("output", 2_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.static_generator.output").defineInRange("output", 2_000, 0, Integer.MAX_VALUE);
             b.pop();
 
-            b.comment("Machine Status Panel (a wall screen showing how the machines linked to it with the Barely Functional Wrench are doing)").push("status_panel");
+            b.comment("Machine Status Panel (a wall screen showing how the machines linked to it with the Barely Functional Wrench are doing)").translation("barelyfunctionalcontraptions.configuration.status_panel").push("status_panel");
             statusPanelRows = b.comment("Machines one panel shows.")
-                    .defineInRange("rowsPerPanel", 4, 1, 4);
+                    .translation("barelyfunctionalcontraptions.configuration.status_panel.rowsPerPanel").defineInRange("rowsPerPanel", 4, 1, 4);
             statusPanelRange = b.comment("How far from the panel a machine can be, in blocks.")
-                    .defineInRange("range", 200, 1, 356);
+                    .translation("barelyfunctionalcontraptions.configuration.status_panel.range").defineInRange("range", 200, 1, 356);
             statusPanelRefresh = b.comment("Ticks between reads of its machines (20 = every second).")
-                    .defineInRange("refreshTicks", 20, 1, 1_200);
+                    .translation("barelyfunctionalcontraptions.configuration.status_panel.refreshTicks").defineInRange("refreshTicks", 20, 1, 1_200);
             statusPanelMaxWidth = b.comment("Most panels across that join into one screen.")
-                    .defineInRange("maxWidth", 3, 1, 3);
+                    .translation("barelyfunctionalcontraptions.configuration.status_panel.maxWidth").defineInRange("maxWidth", 3, 1, 3);
             statusPanelMaxHeight = b.comment("Most panels high that join into one screen.")
-                    .defineInRange("maxHeight", 3, 1, 3);
+                    .translation("barelyfunctionalcontraptions.configuration.status_panel.maxHeight").defineInRange("maxHeight", 3, 1, 3);
             b.pop();
 
-            b.comment("Wool-Lined Crate (holds lots of one kind of item and shows it on its front; bulges when nearly full, and may burst)").push("crate");
+            b.comment("Wool-Lined Crate (holds lots of one kind of item and shows it on its front; bulges when nearly full, and may burst)").translation("barelyfunctionalcontraptions.configuration.crate").push("crate");
             crateStacks = b.comment("Stacks of its item a crate holds (32 = 2,048 of an item that stacks to 64).")
-                    .defineInRange("stacks", 32, 1, 1_024);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.stacks").defineInRange("stacks", 32, 1, 1_024);
             crateStacksPerBale = b.comment("Stacks each Wool Bale packed into it adds.")
-                    .defineInRange("stacksPerBale", 32, 0, 1_024);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.stacksPerBale").defineInRange("stacksPerBale", 32, 0, 1_024);
             crateMaxBales = b.comment("Most Wool Bales one crate takes.")
-                    .defineInRange("maxBales", 4, 0, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.maxBales").defineInRange("maxBales", 4, 0, 16);
             crateBursting = b.comment("Whether a full crate pushed for more can burst.")
-                    .define("bursting", true);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.bursting").define("bursting", true);
             crateBurstChance = b.comment("Chance a full crate bursts each time a player pushes more at it, or each second a pipe or hopper does.")
-                    .defineInRange("burstChance", 0.02, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.burstChance").defineInRange("burstChance", 0.02, 0.0, 1.0);
             crateBurstItems = b.comment("Items a bursting crate scatters.")
-                    .defineInRange("burstItems", 8, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.crate.burstItems").defineInRange("burstItems", 8, 0, 64);
             b.pop();
 
-            b.comment("Fleece Trawler (fishes the pool in front of it, powered by Tide sheep swimming in it)").push("fleece_trawler");
+            b.comment("Fleece Trawler (fishes the pool in front of it, powered by Tide sheep swimming in it)").translation("barelyfunctionalcontraptions.configuration.fleece_trawler").push("fleece_trawler");
             trawlerHaulTicks = b.comment("Ticks one haul takes with one Tide sheep in a full-size pool (600 = 30 seconds); more sheep, a bigger pool, ocean or river water and rain make it quicker.")
-                    .defineInRange("haulTicks", 600, 20, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.haulTicks").defineInRange("haulTicks", 600, 20, 72_000);
             trawlerMaxSheep = b.comment("Most Tide sheep that count.")
-                    .defineInRange("maxSheep", 4, 1, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.maxSheep").defineInRange("maxSheep", 4, 1, 16);
             trawlerMinPool = b.comment("Fewest water source blocks its pool needs (18 = 3x3, 2 deep).")
-                    .defineInRange("minPool", 18, 1, 196);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.minPool").defineInRange("minPool", 18, 1, 196);
             trawlerLureChance = b.comment("Chance a haul with resource wool in its lure slot brings up that resource instead of fish.")
-                    .defineInRange("lureChance", 0.3, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.lureChance").defineInRange("lureChance", 0.3, 0.0, 1.0);
             trawlerLureUses = b.comment("Resource hauls one resource wool lure lasts.")
-                    .defineInRange("lureUses", 8, 1, 1_000);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.lureUses").defineInRange("lureUses", 8, 1, 1_000);
             trawlerTangleChance = b.comment("Chance a haul tangles its net (it stops until it's cut free with shears).")
-                    .defineInRange("tangleChance", 0.04, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.tangleChance").defineInRange("tangleChance", 0.04, 0.0, 1.0);
             trawlerStraySheepChance = b.comment("Chance a haul drags up a confused sheep.")
-                    .defineInRange("straySheepChance", 0.005, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.straySheepChance").defineInRange("straySheepChance", 0.005, 0.0, 1.0);
             trawlerWaterBonus = b.comment("Speed in ocean or river biomes.")
-                    .defineInRange("waterBonus", 1.25, 1.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.waterBonus").defineInRange("waterBonus", 1.25, 1.0, 10.0);
             trawlerRainBonus = b.comment("Speed while it's raining on it.")
-                    .defineInRange("rainBonus", 1.25, 1.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.rainBonus").defineInRange("rainBonus", 1.25, 1.0, 10.0);
             b.pop();
 
-            b.comment("Implosion Chamber (cracks cobblestone into gravel and gravel into sand with the blasts of Explosive sheep in its pen)").push("implosion_chamber");
+            b.comment("Implosion Chamber (cracks cobblestone into gravel and gravel into sand with the blasts of Explosive sheep in its pen)").translation("barelyfunctionalcontraptions.configuration.implosion_chamber").push("implosion_chamber");
             implosionRadius = b.comment("How far its pen reaches out from it on each side (2 = 5x5, centred on it).")
-                    .defineInRange("radius", 2, 1, 4);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.radius").defineInRange("radius", 2, 1, 4);
             implosionSparkInterval = b.comment("Ticks between the sparks it lights an Explosive sheep's fuse with (100 = 5 seconds).")
-                    .defineInRange("sparkInterval", 100, 20, 12_000);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.sparkInterval").defineInRange("sparkInterval", 100, 20, 12_000);
             implosionSparkEnergy = b.comment("FE each spark takes. 0 = runs without power.")
-                    .defineInRange("sparkEnergy", 1_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.sparkEnergy").defineInRange("sparkEnergy", 1_000, 0, 1_000_000);
             implosionBatch = b.comment("Items one blast cracks a step: cobblestone into gravel, and gravel into sand.")
-                    .defineInRange("batch", 8, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.batch").defineInRange("batch", 8, 1, 64);
             implosionSpillChance = b.comment("Chance (0-1) that a blast spills some of what it cracked onto the floor of its pen. Nothing spills while a",
                             "hopper or pipe is right under it. 0 = it never spills.")
-                    .defineInRange("spillChance", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.spillChance").defineInRange("spillChance", 0.25, 0.0, 1.0);
             implosionSpillCount = b.comment("Most items one spill throws out.")
-                    .defineInRange("spillCount", 2, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.spillCount").defineInRange("spillCount", 2, 1, 64);
             implosionCapacity = b.comment("Its energy buffer, in FE.")
-                    .defineInRange("capacity", 20_000, 0, 10_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.capacity").defineInRange("capacity", 20_000, 0, 10_000_000);
             implosionMaxInput = b.comment("Most FE it takes in a tick.")
-                    .defineInRange("maxInput", 1_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.maxInput").defineInRange("maxInput", 1_000, 0, 1_000_000);
             explosiveRegrowSeconds = b.comment("About how many seconds a popped (or sheared) Explosive sheep takes to regrow its wool on its own, without grass. 0 = only by grazing, like any sheep.")
-                    .defineInRange("explosiveRegrowSeconds", 20, 0, 3_600);
+                    .translation("barelyfunctionalcontraptions.configuration.implosion_chamber.explosiveRegrowSeconds").defineInRange("explosiveRegrowSeconds", 20, 0, 3_600);
             b.pop();
 
-            b.comment("Energy sheep (infused with a Hume Energy Cube: drains cubes near it and charges machines and powered tools round it, wirelessly)").push("energy_sheep");
+            b.comment("Energy sheep (infused with a Hume Energy Cube: drains cubes near it and charges machines and powered tools round it, wirelessly)").translation("barelyfunctionalcontraptions.configuration.energy_sheep").push("energy_sheep");
             energySheepCapacity = b.comment("FE its fleece holds.")
-                    .defineInRange("capacity", 100_000, 1, 100_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_sheep.capacity").defineInRange("capacity", 100_000, 1, 100_000_000);
             energySheepDrainRadius = b.comment("How far from it the Hume Energy Cubes it drains can be, in blocks.")
-                    .defineInRange("drainRadius", 3, 1, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_sheep.drainRadius").defineInRange("drainRadius", 3, 1, 8);
             energySheepDrainPerTick = b.comment("Most FE a tick it draws from cubes.")
-                    .defineInRange("drainPerTick", 2_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_sheep.drainPerTick").defineInRange("drainPerTick", 2_000, 0, 1_000_000);
             energySheepChargeRadius = b.comment("How far from it the machines and players it charges can be, in blocks.")
-                    .defineInRange("chargeRadius", 8, 1, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_sheep.chargeRadius").defineInRange("chargeRadius", 8, 1, 16);
             energySheepChargePerTick = b.comment("Most FE a tick it shares out, between everything it charges.")
-                    .defineInRange("chargePerTick", 2_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_sheep.chargePerTick").defineInRange("chargePerTick", 2_000, 0, 1_000_000);
             b.pop();
 
-            b.comment("Magnet sheep (infused with a Lodestone: pulls loose items round it into its fleece; shearing empties it)").push("magnet_sheep");
+            b.comment("Magnet sheep (infused with a Lodestone: pulls loose items round it into its fleece; shearing empties it)").translation("barelyfunctionalcontraptions.configuration.magnet_sheep").push("magnet_sheep");
             magnetSheepRadius = b.comment("How far from it the loose items it pulls in can be, in blocks.")
-                    .defineInRange("radius", 4, 1, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.radius").defineInRange("radius", 4, 1, 8);
             magnetSheepBagStacks = b.comment("How many stacks its fleece holds before its poles flip and it throws them all back out.")
-                    .defineInRange("bagStacks", 9, 1, 27);
+                    .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.bagStacks").defineInRange("bagStacks", 9, 1, 27);
             magnetSheepFlipChance = b.comment("Chance (0-1) its poles flip anyway, throwing out what it holds, each time it pulls something in. 0 = only when full.")
-                    .defineInRange("flipChance", 0.05, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.flipChance").defineInRange("flipChance", 0.05, 0.0, 1.0);
             magnetSheepRestSeconds = b.comment("Seconds it pulls nothing after its poles flip, so it doesn't pull the same items straight back in.")
-                    .defineInRange("restSeconds", 30, 1, 3_600);
+                    .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.restSeconds").defineInRange("restSeconds", 30, 1, 3_600);
             magnetSheepPullsPlayerDrops = b.comment("Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers.")
-                    .define("pullsPlayerDrops", true);
+                    .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.pullsPlayerDrops").define("pullsPlayerDrops", true);
             b.pop();
 
-            b.comment("Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)").push("crate_controller");
+            b.comment("Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)").translation("barelyfunctionalcontraptions.configuration.crate_controller").push("crate_controller");
             crateControllerRange = b.comment("How far from the controller a crate linked with the wrench can be, in blocks.")
-                    .defineInRange("range", 200, 1, 356);
+                    .translation("barelyfunctionalcontraptions.configuration.crate_controller.range").defineInRange("range", 200, 1, 356);
             crateControllerMaxCrates = b.comment("Most crates one controller's store holds.")
-                    .defineInRange("maxCrates", 64, 1, 1_024);
+                    .translation("barelyfunctionalcontraptions.configuration.crate_controller.maxCrates").defineInRange("maxCrates", 64, 1, 1_024);
             b.pop();
 
             b.comment("Upgrade cards: two slots in the Mechanical Separator, Wool Packer, Powered Furnace, Infusion Altar, Automatic Shears",
                     "and Snow Sheep Chiller. Speed and Efficiency multiply a job's time and its total FE; Capacity the energy buffer;",
-                    "Range grows the working area; Yield adds to a separation's outputs; Muffler silences a machine.").push("upgrades");
+                    "Range grows the working area; Yield adds to a separation's outputs; Muffler silences a machine.").translation("barelyfunctionalcontraptions.configuration.upgrades").push("upgrades");
             speedUpgradeTime = b.comment("Speed card: its job time (0.6 = 60% of the time).")
-                    .defineInRange("speedTime", 0.6, 0.05, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.speedTime").defineInRange("speedTime", 0.6, 0.05, 10.0);
             speedUpgradeEnergy = b.comment("Speed card: its FE a job (1.5 = half as much again).")
-                    .defineInRange("speedEnergy", 1.5, 0.0, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.speedEnergy").defineInRange("speedEnergy", 1.5, 0.0, 100.0);
             efficiencyUpgradeTime = b.comment("Efficiency card: its job time (1.15 = 15% longer).")
-                    .defineInRange("efficiencyTime", 1.15, 0.05, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.efficiencyTime").defineInRange("efficiencyTime", 1.15, 0.05, 10.0);
             efficiencyUpgradeEnergy = b.comment("Efficiency card: its FE a job (0.75 = three quarters).")
-                    .defineInRange("efficiencyEnergy", 0.75, 0.0, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.efficiencyEnergy").defineInRange("efficiencyEnergy", 0.75, 0.0, 100.0);
             secondUpgradeStrength = b.comment("How much of its effect a second card of the same kind has (0.5 = half; 1 = as much as the first).")
-                    .defineInRange("secondCardStrength", 0.5, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.secondCardStrength").defineInRange("secondCardStrength", 0.5, 0.0, 1.0);
             capacityUpgradeMultiplier = b.comment("Capacity card: its energy buffer and the most FE it takes in a tick (4 = four times).")
-                    .defineInRange("capacityMultiplier", 4.0, 1.0, 1_000.0);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.capacityMultiplier").defineInRange("capacityMultiplier", 4.0, 1.0, 1_000.0);
             rangeUpgradeBlocks = b.comment("Range card: blocks added to the working area on every side.")
-                    .defineInRange("rangeBlocks", 1, 0, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.rangeBlocks").defineInRange("rangeBlocks", 1, 0, 8);
             yieldUpgradeBonus = b.comment("Yield card: extra of each output a separation gives (its main output and its second one).")
-                    .defineInRange("yieldBonus", 1, 0, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.upgrades.yieldBonus").defineInRange("yieldBonus", 1, 0, 64);
             b.pop();
 
-            b.comment("Herd Counter (counts the sheep in a pen in front of its screen, and puts any count on a comparator; needs no power)").push("herd_counter");
+            b.comment("Herd Counter (counts the sheep in a pen in front of its screen, and puts any count on a comparator; needs no power)").translation("barelyfunctionalcontraptions.configuration.herd_counter").push("herd_counter");
             herdRadius = b.comment("How far its area reaches: 3 = the 7x7 in front of its screen (default).")
-                    .defineInRange("radius", 3, 1, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.radius").defineInRange("radius", 3, 1, 8);
             herdInterval = b.comment("Ticks between counts (20 = every second).")
-                    .defineInRange("interval", 20, 1, 1_200);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.interval").defineInRange("interval", 20, 1, 1_200);
             herdSignalPerSheep = b.comment("Comparator strength each sheep counted adds (up to 15), in every mode but Full.")
-                    .defineInRange("signalPerSheep", 1, 1, 15);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.signalPerSheep").defineInRange("signalPerSheep", 1, 1, 15);
             herdLowInfusion = b.comment("A sheep counts as low on infusion below this share of its infusion's uses (0.25 = a quarter).")
-                    .defineInRange("lowInfusion", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.lowInfusion").defineInRange("lowInfusion", 0.25, 0.0, 1.0);
             herdFullTarget = b.comment("How many sheep a new Herd Counter's Full mode waits for.")
-                    .defineInRange("fullTarget", 6, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.fullTarget").defineInRange("fullTarget", 6, 1, 64);
             herdDoubleCount = b.comment("Whether it's barely functional: a sheep dashing past its screen (running, or knocked back) is now and then counted twice for a moment. Steady, in its window, smooths it out.")
-                    .define("doubleCount", true);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.doubleCount").define("doubleCount", true);
             herdSteadySeconds = b.comment("With Steady on, how many seconds of counts it averages: steadier, but slower to follow the pen.")
-                    .defineInRange("steadySeconds", 5, 1, 60);
+                    .translation("barelyfunctionalcontraptions.configuration.herd_counter.steadySeconds").defineInRange("steadySeconds", 5, 1, 60);
             b.pop();
 
-            b.comment("Grass Seeder (turns the dirt its sheep have eaten back to grass, grows short grass, and gets sheared sheep grazing sooner)").push("grass_seeder");
+            b.comment("Grass Seeder (turns the dirt its sheep have eaten back to grass, grows short grass, and gets sheared sheep grazing sooner)").translation("barelyfunctionalcontraptions.configuration.grass_seeder").push("grass_seeder");
             seederRadius = b.comment("How far out its area reaches: 2 = the 5x5 around it (default). It tends the ground it stands on.")
-                    .defineInRange("radius", 2, 1, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.radius").defineInRange("radius", 2, 1, 8);
             seederInterval = b.comment("Ticks between the blocks it tends (40 = 2 seconds): one block each time.")
-                    .defineInRange("tickInterval", 40, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.tickInterval").defineInRange("tickInterval", 40, 1, 72_000);
             seederBoneMealBlocks = b.comment("Blocks one Bone Meal tends.")
-                    .defineInRange("boneMealBlocks", 8, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.boneMealBlocks").defineInRange("boneMealBlocks", 8, 1, 64);
             seederEnergyPerTick = b.comment("FE a tick while it tends, instead of Bone Meal (with water): taken for each block it tends, so 20 x 40 = 800 FE a block.")
-                    .defineInRange("energyPerTick", 20, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.energyPerTick").defineInRange("energyPerTick", 20, 0, 1_000_000);
             seederWaterPerBlock = b.comment("mB of water each block takes when it runs on FE.")
-                    .defineInRange("waterPerBlock", 10, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.waterPerBlock").defineInRange("waterPerBlock", 10, 0, 1_000_000);
             seederGrazeMultiplier = b.comment("How much sooner sheared sheep in its area graze (and so regrow their wool) than on plain grass: 4 = four times as often. 1 = no boost.")
-                    .defineInRange("grazeMultiplier", 4.0, 1.0, 100.0);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.grazeMultiplier").defineInRange("grazeMultiplier", 4.0, 1.0, 100.0);
             seederShortGrass = b.comment("Share of the grass in its area it keeps short grass growing on, for the sheep to eat (0.4 = 40%). 0 = none.")
-                    .defineInRange("shortGrass", 0.4, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.shortGrass").defineInRange("shortGrass", 0.4, 0.0, 1.0);
             seederOvergrowth = b.comment("Whether it overgrows: with nothing to tend and Trim off, its short grass shoots up into tall grass, which sheep can't eat and Automatic Shears can't see them in. Trim, in its window, keeps it short.")
-                    .define("overgrowth", true);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.overgrowth").define("overgrowth", true);
             seederOvergrowthChance = b.comment("Chance on each turn with nothing else to do that a tuft of short grass grows tall (0.25 = about every 8 seconds).")
-                    .defineInRange("overgrowthChance", 0.25, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.overgrowthChance").defineInRange("overgrowthChance", 0.25, 0.0, 1.0);
             seederCapacity = b.comment("FE it stores.")
-                    .defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.capacity").defineInRange("capacity", 20_000, 1, Integer.MAX_VALUE);
             seederMaxInput = b.comment("FE it takes in per tick.")
-                    .defineInRange("maxInput", 200, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.maxInput").defineInRange("maxInput", 200, 1, Integer.MAX_VALUE);
             seederTankCapacity = b.comment("mB of water it holds.")
-                    .defineInRange("tankCapacity", 4_000, 100, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.grass_seeder.tankCapacity").defineInRange("tankCapacity", 4_000, 100, 1_000_000);
             b.pop();
 
-            b.comment("Woollen Armour (crafted from wool, in the wool's colour)").push("woollen_armor");
+            b.comment("Woollen Armour (crafted from wool, in the wool's colour)").translation("barelyfunctionalcontraptions.configuration.woollen_armor").push("woollen_armor");
             woollenBootsMuffle = b.comment("Whether Woollen Boots give the Muffled effect while worn (no sounds from the wearer).")
-                    .define("bootsMuffle", true);
+                    .translation("barelyfunctionalcontraptions.configuration.woollen_armor.bootsMuffle").define("bootsMuffle", true);
             muffleVibrations = b.comment("Whether Muffled also hides the wearer's vibrations from sculk sensors, shriekers and Wardens.")
-                    .define("muffleVibrations", true);
+                    .translation("barelyfunctionalcontraptions.configuration.woollen_armor.muffleVibrations").define("muffleVibrations", true);
             b.pop();
 
-            b.comment("Snow Sheep Chiller (freezes water into Ice with the cold of Snow sheep in the area around and above it; needs no power)").push("chiller");
+            b.comment("Snow Sheep Chiller (freezes water into Ice with the cold of Snow sheep in the area around and above it; needs no power)").translation("barelyfunctionalcontraptions.configuration.chiller").push("chiller");
             chillerRadius = b.comment("How far out the chilling area reaches, in blocks: 2 = the 5x5 columns around it (default). It covers the chiller's own level and the block above.")
-                    .defineInRange("radius", 2, 0, 8);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.radius").defineInRange("radius", 2, 0, 8);
             chillerMaxSources = b.comment("Most Snow sheep one chiller counts.")
-                    .defineInRange("maxColdSources", 4, 1, 64);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.maxColdSources").defineInRange("maxColdSources", 4, 1, 64);
             chillerFalloff = b.comment("How much less each extra Snow sheep adds to the speed: the 2nd gives (1 - falloff), the 3rd (1 - 2 x falloff) and so on. 0 = no falloff.")
-                    .defineInRange("falloff", 0.125, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.falloff").defineInRange("falloff", 0.125, 0.0, 1.0);
             chillerTicksPerIce = b.comment("Ticks to freeze one Ice with one Snow sheep (100 = 5 seconds). More sheep freeze faster.")
-                    .defineInRange("ticksPerIce", 100, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.ticksPerIce").defineInRange("ticksPerIce", 100, 1, 72_000);
             chillerWaterPerIce = b.comment("mB of water each Ice takes (1000 = a bucket).")
-                    .defineInRange("waterPerIce", 1_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.waterPerIce").defineInRange("waterPerIce", 1_000, 0, 1_000_000);
             chillerTankCapacity = b.comment("mB of water a chiller holds.")
-                    .defineInRange("tankCapacity", 8_000, 1_000, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.tankCapacity").defineInRange("tankCapacity", 8_000, 1_000, 1_000_000);
             chillerColdSources = b.comment("Sheep resources whose sheep chill it (with their fleece on).")
-                    .defineListAllowEmpty("coldSources", List.of("barelyfunctionalcontraptions:snow"), () -> "barelyfunctionalcontraptions:snow", o -> o instanceof String);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.coldSources").defineListAllowEmpty("coldSources", List.of("barelyfunctionalcontraptions:snow"), () -> "barelyfunctionalcontraptions:snow", o -> o instanceof String);
             chillerFrostSeconds = b.comment("Seconds its Snow sheep can keep chilling it with the Ice slot full before it frosts over. 0 = it never does.")
-                    .defineInRange("frostSeconds", 60, 0, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.frostSeconds").defineInRange("frostSeconds", 60, 0, 72_000);
             chillerThawSeconds = b.comment("Seconds a frosted-over chiller takes to thaw once its Ice slot has room again. A Blaze sheep in its",
                             "area thaws it at once.")
-                    .defineInRange("thawSeconds", 30, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.chiller.thawSeconds").defineInRange("thawSeconds", 30, 1, 72_000);
             b.pop();
 
-            b.comment("Automatic Shears (FE-powered; shears sheep in the 3x3 area in front of it into its inventory)").push("automatic_shears");
+            b.comment("Automatic Shears (FE-powered; shears sheep in the 3x3 area in front of it into its inventory)").translation("barelyfunctionalcontraptions.configuration.automatic_shears").push("automatic_shears");
             automaticShearsInterval = b.comment("Ticks between shearing sweeps (10 = half a second). Each sweep shears every ready sheep in the area.")
-                    .defineInRange("shearInterval", 10, 1, 72_000);
+                    .translation("barelyfunctionalcontraptions.configuration.automatic_shears.shearInterval").defineInRange("shearInterval", 10, 1, 72_000);
             automaticShearsEnergyPerShear = b.comment("FE used for each sheep sheared. 0 = runs without power.")
-                    .defineInRange("energyPerShear", 2_000, 0, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.automatic_shears.energyPerShear").defineInRange("energyPerShear", 2_000, 0, Integer.MAX_VALUE);
             automaticShearsEnergyCapacity = b.comment("FE buffer.")
                     .translation("barelyfunctionalcontraptions.configuration.automatic_shears.energyCapacity").defineInRange("energyCapacity", 50_000, 1, Integer.MAX_VALUE);
             automaticShearsMaxEnergyInput = b.comment("FE accepted per tick (every face except the front).")
                     .translation("barelyfunctionalcontraptions.configuration.automatic_shears.maxEnergyInput").defineInRange("maxEnergyInput", 1_000, 1, Integer.MAX_VALUE);
             automaticShearsNickChance = b.comment("Chance (0-1) that the blades nick a sheep as they shear it: half a heart, never enough to kill it.",
                             "0 = they never slip.")
-                    .defineInRange("nickChance", 0.05, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.automatic_shears.nickChance").defineInRange("nickChance", 0.05, 0.0, 1.0);
             b.pop();
 
-            b.comment("Fluid Reservoir (makes water while placed directly on top of an infinite water source)").push("fluid_reservoir");
+            b.comment("Fluid Reservoir (makes water while placed directly on top of an infinite water source)").translation("barelyfunctionalcontraptions.configuration.fluid_reservoir").push("fluid_reservoir");
             reservoirWaterPerSecond = b.comment("mB of water made per second (1000 = one bucket a second).")
-                    .defineInRange("waterPerSecond", 1_000, 1, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.fluid_reservoir.waterPerSecond").defineInRange("waterPerSecond", 1_000, 1, 1_000_000);
             reservoirCapacity = b.comment("Internal tank size in mB (10000 = 10 buckets).")
-                    .defineInRange("capacity", 10_000, 1_000, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.fluid_reservoir.capacity").defineInRange("capacity", 10_000, 1_000, 1_000_000);
             reservoirRequireInfinite = b.comment("Only make water over an infinite source: a water source with at least two neighbouring",
                             "water sources and something solid (or more water) under it, i.e. one that refills itself. false = any water source works.")
-                    .define("requireInfiniteSource", true);
+                    .translation("barelyfunctionalcontraptions.configuration.fluid_reservoir.requireInfiniteSource").define("requireInfiniteSource", true);
             reservoirOutputPerTick = b.comment("mB pushed each tick into neighbouring tanks (sides and top), e.g. a Mycelial Generator. 0 = no pushing.")
-                    .defineInRange("outputPerTick", 1_000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.fluid_reservoir.outputPerTick").defineInRange("outputPerTick", 1_000, 0, 1_000_000);
             b.pop();
 
-            b.comment("Hume Energy Cube (FE storage; touching cubes join into one battery)").push("energy_cube");
+            b.comment("Hume Energy Cube (FE storage; touching cubes join into one battery)").translation("barelyfunctionalcontraptions.configuration.energy_cube").push("energy_cube");
             energyCubeCapacityPerCube = b.comment("FE each cube adds to its group's buffer.")
-                    .defineInRange("capacityPerCube", 1_000_000, 1_000, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_cube.capacityPerCube").defineInRange("capacityPerCube", 1_000_000, 1_000, Integer.MAX_VALUE);
             energyCubeTransferPerCube = b.comment("FE/t each cube adds to its group's transfer rate (in, out and pushing).")
-                    .defineInRange("transferPerCube", 10_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_cube.transferPerCube").defineInRange("transferPerCube", 10_000, 1, Integer.MAX_VALUE);
             energyCubeMaxGroupSize = b.comment("Most cubes that join one group. Cubes beyond this form another group.")
-                    .defineInRange("maxGroupSize", 64, 1, 4096);
+                    .translation("barelyfunctionalcontraptions.configuration.energy_cube.maxGroupSize").defineInRange("maxGroupSize", 64, 1, 4096);
             energyCubeAutoOutput = b.comment("Push energy into machines and cables touching the group every tick. false = they must pull it.")
                     .translation("barelyfunctionalcontraptions.configuration.energy_cube.autoOutput").define("autoOutput", true);
             b.pop();
 
-            b.comment("Fluid Tank (stores one fluid; touching tanks join into one tank)").push("fluid_tank");
+            b.comment("Fluid Tank (stores one fluid; touching tanks join into one tank)").translation("barelyfunctionalcontraptions.configuration.fluid_tank").push("fluid_tank");
             tankCapacityPerTank = b.comment("mB each tank adds to its group's capacity (16000 = 16 buckets).")
                     .translation("barelyfunctionalcontraptions.configuration.fluid_tank.capacityPerTank")
                     .defineInRange("capacityPerTank", 16_000, 1_000, 100_000_000);
@@ -1002,33 +1002,33 @@ public final class ModConfigs {
                     .define("autoOutput", true);
             b.pop();
 
-            b.comment("Zero Point Energy Module (two modules in one column, facing each other, generate FE across the gap)").push("zero_point_energy_module");
+            b.comment("Zero Point Energy Module (two modules in one column, facing each other, generate FE across the gap)").translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module").push("zero_point_energy_module");
             zpeEnergyPerBlock = b.comment("FE/t a linked pair makes for every block of open space between the modules.",
                             "The two modules share one pool, so all of it can be taken from either module.",
                             "Default: a 10-block gap makes 10,000 FE/t.")
-                    .defineInRange("energyPerBlock", 1000, 0, 1_000_000);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.energyPerBlock").defineInRange("energyPerBlock", 1000, 0, 1_000_000);
             zpeMinGap = b.comment("Fewest blocks of open space needed between the two modules before they link.")
-                    .defineInRange("minGap", 1, 1, 256);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.minGap").defineInRange("minGap", 1, 1, 256);
             zpeMaxRange = b.comment("Furthest apart (in blocks) two modules can be and still link.")
-                    .defineInRange("maxRange", 64, 2, 384);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxRange").defineInRange("maxRange", 64, 2, 384);
             zpeCapacity = b.comment("FE each module adds to the pair's shared buffer (a linked pair holds twice this).")
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.energyCapacity").defineInRange("energyCapacity", 50_000, 1, Integer.MAX_VALUE);
             zpeMaxOutput = b.comment("Most FE/t each module pushes into the machines and cables touching it (and that they can pull).",
                             "A linked module can always give out at least its pair's whole output, even when that is more than this,",
                             "so all of the pair's power can be taken from either module.")
-                    .defineInRange("maxOutput", 100_000, 1, Integer.MAX_VALUE);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxOutput").defineInRange("maxOutput", 100_000, 1, Integer.MAX_VALUE);
             zpeBeamDamage = b.comment("Damage the beam does to anything living that touches it (2 = one heart), at most twice a second",
                             "while it stays in the beam (the usual hurt cooldown). 0 = the beam is harmless and doesn't burn.")
-                    .defineInRange("beamDamage", 4.0, 0.0, 1_000.0);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.beamDamage").defineInRange("beamDamage", 4.0, 0.0, 1_000.0);
             zpeBeamBurnSeconds = b.comment("Seconds the beam sets things on fire for. 0 = no fire, only the beam's own damage.")
-                    .defineInRange("beamBurnSeconds", 5, 0, 600);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.beamBurnSeconds").defineInRange("beamBurnSeconds", 5, 0, 600);
             zpeMaxDragons = b.comment("Most Dragon sheep standing in the beam that boost it. 0: sheep don't boost it.")
-                    .defineInRange("maxDragonSheep", 4, 0, 16);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxDragonSheep").defineInRange("maxDragonSheep", 4, 0, 16);
             zpeDragonBonus = b.comment("Extra output for each Dragon sheep standing in the beam (0.25 = +25%). The beam doesn't burn them.")
-                    .defineInRange("dragonBonus", 0.25, 0.0, 10.0);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.dragonBonus").defineInRange("dragonBonus", 0.25, 0.0, 10.0);
             b.pop();
 
-            b.comment("Energy Cable (touching cables form one network that carries FE between generators, cubes and machines)").push("energy_cable");
+            b.comment("Energy Cable (touching cables form one network that carries FE between generators, cubes and machines)").translation("barelyfunctionalcontraptions.configuration.energy_cable").push("energy_cable");
             cableTransferRate = b.comment("Most FE/t one cable network carries in total, however many cables and blocks are on it.")
                     .translation("barelyfunctionalcontraptions.configuration.energy_cable.transferRate").defineInRange("transferRate", 100_000, 1, Integer.MAX_VALUE);
             cableMaxNetworkSize = b.comment("Most cables in one network. Longer runs split into separate networks, which still pass",
@@ -1036,7 +1036,7 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.energy_cable.maxNetworkSize").defineInRange("maxNetworkSize", 4096, 1, 1_000_000);
             b.pop();
 
-            b.comment("Fluid Pipe (touching pipes form one network that carries fluids between tanks)").push("fluid_pipe");
+            b.comment("Fluid Pipe (touching pipes form one network that carries fluids between tanks)").translation("barelyfunctionalcontraptions.configuration.fluid_pipe").push("fluid_pipe");
             pipeTransferRate = b.comment("Most mB per tick one pipe network carries in total, however many pipes and blocks are on it.")
                     .translation("barelyfunctionalcontraptions.configuration.fluid_pipe.transferRate").defineInRange("transferRate", 4_000, 1, Integer.MAX_VALUE);
             pipeMaxNetworkSize = b.comment("Most pipes in one network. Longer runs split into separate networks, which only pass",
@@ -1044,7 +1044,7 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.fluid_pipe.maxNetworkSize").defineInRange("maxNetworkSize", 4096, 1, 1_000_000);
             b.pop();
 
-            b.comment("Item Pipe (touching pipes form one network that carries items between inventories)").push("item_pipe");
+            b.comment("Item Pipe (touching pipes form one network that carries items between inventories)").translation("barelyfunctionalcontraptions.configuration.item_pipe").push("item_pipe");
             itemPipeTransferRate = b.comment("Most items per tick one pipe network carries in total, however many pipes and blocks are on it.")
                     .translation("barelyfunctionalcontraptions.configuration.item_pipe.transferRate").defineInRange("transferRate", 16, 1, Integer.MAX_VALUE);
             itemPipeMaxNetworkSize = b.comment("Most pipes in one network. Longer runs split into separate networks, which only pass",
@@ -1053,14 +1053,14 @@ public final class ModConfigs {
             b.pop();
 
             b.comment("Which items /bfc generate may turn into wool types (feeding items and separator outputs).",
-                    "Applies to generate, generate all, preview, material, item and hand. Existing definitions are not touched.").push("generator");
+                    "Applies to generate, generate all, preview, material, item and hand. Existing definitions are not touched.").translation("barelyfunctionalcontraptions.configuration.generator").push("generator");
             generatorAllowedTabs = b.comment("Creative tabs an item must appear in. Default: Building Blocks, Ingredients and Food & Drinks.",
                             "Modded items count when their mod adds them to one of these tabs. Empty = any creative tab.")
-                    .defineListAllowEmpty("allowedCreativeTabs",
+                    .translation("barelyfunctionalcontraptions.configuration.generator.allowedCreativeTabs").defineListAllowEmpty("allowedCreativeTabs",
                             List.of("minecraft:building_blocks", "minecraft:ingredients", "minecraft:food_and_drinks"),
                             () -> "minecraft:ingredients", o -> o instanceof String str && net.minecraft.resources.Identifier.tryParse(str) != null);
             generatorRequireStackable = b.comment("Blacklist every item that does not stack (max stack size 1): tools, armour, buckets, potions, stews...")
-                    .define("requireStackable", true);
+                    .translation("barelyfunctionalcontraptions.configuration.generator.requireStackable").define("requireStackable", true);
             b.pop();
         }
 
@@ -1085,20 +1085,20 @@ public final class ModConfigs {
 
         Client(ModConfigSpec.Builder b) {
             ambientParticles = b.comment("Occasionally emit resource-coloured particles from infused sheep.")
-                    .define("ambientParticles", true);
+                    .translation("barelyfunctionalcontraptions.configuration.ambientParticles").define("ambientParticles", true);
             dyeTintStrength = b.comment("How strongly a sheep's dye colour shows through infused wool (0 = pure resource colour, 1 = pure dye colour).",
                             "Only applies when the server option preserveWoolColour is enabled.")
-                    .defineInRange("dyeTintStrength", 0.3, 0.0, 1.0);
+                    .translation("barelyfunctionalcontraptions.configuration.dyeTintStrength").defineInRange("dyeTintStrength", 0.3, 0.0, 1.0);
             showSheepSparkleOverlay = b.comment("Render the glinting accent overlay on infused sheep wool.")
-                    .define("showSheepSparkleOverlay", true);
+                    .translation("barelyfunctionalcontraptions.configuration.showSheepSparkleOverlay").define("showSheepSparkleOverlay", true);
             showResourceGrowths = b.comment("Render small blocks of the infused resource growing out of the sheep's fleece (fewer as the infusion is used up).")
-                    .define("showResourceGrowths", true);
+                    .translation("barelyfunctionalcontraptions.configuration.showResourceGrowths").define("showResourceGrowths", true);
             blockTexturedWool = b.comment("Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour.")
-                    .define("blockTexturedWool", true);
+                    .translation("barelyfunctionalcontraptions.configuration.blockTexturedWool").define("blockTexturedWool", true);
             detailedWoolTooltips = b.comment("Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift).")
-                    .define("detailedWoolTooltips", false);
+                    .translation("barelyfunctionalcontraptions.configuration.detailedWoolTooltips").define("detailedWoolTooltips", false);
             detailedMachineTooltips = b.comment("Show extended status tooltips (energy per tick, recipe time) in the Mechanical Separator GUI.")
-                    .define("detailedMachineTooltips", true);
+                    .translation("barelyfunctionalcontraptions.configuration.detailedMachineTooltips").define("detailedMachineTooltips", true);
         }
     }
 
