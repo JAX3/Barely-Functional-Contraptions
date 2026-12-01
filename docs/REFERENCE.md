@@ -784,7 +784,7 @@ A themed sheep infused with a **Lodestone** (2 Compasses and a Block of Iron rou
 - **Emptying it:** shearing it (by hand, a dispenser or **Automatic Shears**) gives everything in its fleece along with its wool, so Automatic Shears with a hopper or pipe under them send the haul on to a chest or a Wool-Lined Crate. Killed, it drops what it held.
 - **Pole flip:** it's barely functional. When its fleece is full, and now and then anyway (**5%** of the times it pulls something in, `flipChance`), its **poles flip** and it repels what it held: everything in its fleece is thrown out in every direction (no one can pick it up for 2 seconds) in a burst of red and blue sparks, things right beside it are knocked back, and it pulls nothing for **30 seconds** (`restSeconds`). Keep it sheared and it never fills.
 - Use it to tidy a pen: the wool dropped by hand shearing, or the gravel an Implosion Chamber spills.
-- **Jade** shows how much is in its fleece. Its wool separates into 2 to 4 Iron Nuggets and a Redstone Dust, with a 5% chance of a Compass. **Advancement:** *Animal Magnetism*.
+- **Jade** shows how much is in its fleece. Its wool separates into 1 or 2 Compasses and a Redstone Dust, with a 10% chance of an Iron Nugget (the only wool that doesn't give 2 to 4 of its main output). **Advancement:** *Animal Magnetism*.
 - **Config:** `[magnet_sheep]`: `radius` (4), `bagStacks` (9), `flipChance` (0.05), `restSeconds` (30), `pullsPlayerDrops` (true).
 
 | Pulling in loose items | Close up | Jade |

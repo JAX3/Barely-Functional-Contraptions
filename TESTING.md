@@ -9,6 +9,7 @@ Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.1
 | Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each |
 | GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 238 required tests passed** on each. New: `wood_sheep_spawn_in_forests` (forest and taiga sheep under the chance are Wood sheep; plains and egg sheep never) and `stone_sheep_spawn_in_caves` (a stone floor under a roof is a cave spot, open sky and grass aren't; one Stone sheep spawns with its full shearings, then the crowd limit stops more). The cave test once failed on 26.2 by checking before the light under its roof had settled; it now waits for it, and passed on all three |
 | In a freshly generated world (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=wild_sheep` (normal terrain, seed 42) | ✅ In a dark forest, 15 sheep generated with the world, 3 of them Wood sheep. In a cave below dripstone caves, with tries sped up to one a second for a minute, 4 Stone sheep appeared, all on deepslate (one later walked onto sulfur) with no sky; the sheep on the surface above were plain or Wood. Shot of one: [`wild_stone_sheep.png`](docs/screenshots/wild_stone_sheep.png) |
+| Magnet wool's new outputs | `separator_output_rolls_two_to_four` | ✅ Now names the Magnet sheep as its one exception: 1 or 2 Compasses over 1,000 rolls; every other wool still gives 2 to 4 |
 
 ## Results for 1.5.13
 

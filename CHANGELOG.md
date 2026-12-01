@@ -14,6 +14,10 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
   Config: `[natural_spawns]` (`woodSheepChance`, `caveSheepSeconds`, `caveSheepMaxNearby`); biome tags
   `wood_sheep_spawn_in` and `stone_sheep_spawn_in`.
 
+### Changed
+- **Magnet sheep wool** separates into 1 or 2 Compasses and a Redstone Dust, with a 10% chance of an Iron Nugget
+  (was 2 to 4 Iron Nuggets and a 5% chance of a Compass).
+
 ## 1.5.13 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

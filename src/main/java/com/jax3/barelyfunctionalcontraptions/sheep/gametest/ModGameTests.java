@@ -5748,6 +5748,15 @@ public final class ModGameTests {
         net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(42);
         for (SheepResource r : SheepResourceRegistry.server().all()) {
             Separation s = r.separation();
+            if (r.id().equals(MAGNET)) {
+                // The one exception, by design: Magnet wool gives back 1 or 2 whole Compasses.
+                h.assertTrue(s.primaryLabel().equals("1-2") && s.maxPrimaryCount() == 2, "magnet should output 1-2, label " + s.primaryLabel());
+                for (int i = 0; i < 1000; i++) {
+                    int n = s.rollPrimaryCount(random);
+                    h.assertTrue(n >= 1 && n <= 2, "magnet rolled " + n);
+                }
+                continue;
+            }
             h.assertTrue(s.primaryLabel().equals("2-4"), r.id() + " should output 2-4, label " + s.primaryLabel());
             h.assertTrue(s.maxPrimaryCount() == 4, r.id() + " machine reserves room for 4");
             for (int i = 0; i < 1000; i++) {
