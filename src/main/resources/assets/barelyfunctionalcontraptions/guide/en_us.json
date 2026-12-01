@@ -367,6 +367,7 @@
         "- Each infusion lasts 100 shearings by default.",
         "- Breed infused sheep with wheat and the lamb is born infused too.",
         "- Kill an infused sheep with its wool for a little extra.",
+        "- Some sheep are found already infused: Wood sheep among the sheep of forests and taigas, and Stone sheep wandering on cave floors.",
         "- In creative, the Resource Wool tab has a spawn egg for every sheep, which spawns it already infused.",
         "Right-clicking a sheep with a resource does nothing now; wheat, dyes and shears behave as usual. A server can bring hand feeding back in the config ([infusion_altar] handFeedingMaxTier).",
         "## More resources",

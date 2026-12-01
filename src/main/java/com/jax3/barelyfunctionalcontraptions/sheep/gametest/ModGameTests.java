@@ -200,6 +200,8 @@ public final class ModGameTests {
         ECHO_TESTS.put("magnet_sheep_flips_when_full", ModGameTests::magnetSheepFlips);
         ECHO_TESTS.put("magnet_sheep_drops_its_fleece_when_it_dies", ModGameTests::magnetSheepDies);
         ECHO_TESTS.put("vacuum_sheep_load_as_magnet_sheep", ModGameTests::vacuumLoadsAsMagnet);
+        ECHO_TESTS.put("wood_sheep_spawn_in_forests", ModGameTests::woodSheepInForests);
+        ECHO_TESTS.put("stone_sheep_spawn_in_caves", ModGameTests::stoneSheepInCaves);
         ECHO_TESTS.put("echo_chamber_power_follows_the_noise", ModGameTests::echoPower);
         ECHO_TESTS.put("echo_chamber_hears_vibrations_but_not_through_wool", ModGameTests::echoHearing);
         ECHO_TESTS.put("echo_chamber_pushes_power_out_of_its_port", ModGameTests::echoPort);
@@ -824,6 +826,54 @@ public final class ModGameTests {
     }
 
     /** With a full fleece, one more item makes it flip everything out, and it rests from pulling. */
+    /** Naturally spawning sheep in forests and taigas are Wood sheep at woodSheepChance (0.2); nowhere else, and not from eggs. */
+    private static void woodSheepInForests(GameTestHelper h) {
+        var biomes = h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        var forest = biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.FOREST);
+        var taiga = biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.TAIGA);
+        var plains = biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
+        var natural = net.minecraft.world.entity.EntitySpawnReason.NATURAL;
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isWoodSheep(forest, natural, 0.1), "a forest sheep rolling 0.1 is a Wood sheep");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isWoodSheep(taiga, net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION, 0.1), "so is a taiga sheep made with the world");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isWoodSheep(forest, natural, 0.5), "rolling 0.5 it stays plain");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isWoodSheep(plains, natural, 0.0), "plains sheep are never Wood sheep");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isWoodSheep(forest, net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE, 0.0), "nor are sheep from eggs");
+        h.succeed();
+    }
+
+    /** Stone sheep appear on a stone floor under a roof, not under the sky or on grass, and stop at caveSheepMaxNearby. */
+    private static void stoneSheepInCaves(GameTestHelper h) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 3, 0), new BlockPos(3, 3, 6))) h.setBlock(p, Blocks.DEEPSLATE); // a roof over the west half
+        h.setBlock(new BlockPos(5, 0, 5), Blocks.GRASS_BLOCK);
+        boolean[] done = {false};
+        h.succeedWhen(() -> { // waits for the sky light to settle under the roof, then checks everything once
+            if (done[0]) return;
+            var level = h.getLevel();
+            BlockPos cave = h.absolutePos(new BlockPos(1, 1, 3));
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isCaveSpot(level, cave), "stone floor under a roof is a cave spot");
+            done[0] = true;
+            h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isCaveSpot(level, h.absolutePos(new BlockPos(5, 1, 3))), "under the sky it isn't");
+            h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.isCaveSpot(level, h.absolutePos(new BlockPos(5, 1, 5))), "nor on grass");
+            int old = ModConfigs.SERVER.caveSheepMaxNearby.get();
+            try {
+                int near = com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.stoneSheepNear(level, cave);
+                ModConfigs.SERVER.caveSheepMaxNearby.set(Math.min(32, near + 1));
+                int spawned = com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.trySpawnCaveSheep(level, cave);
+                h.assertTrue(spawned == 1, "with room for one more, one Stone sheep spawns, got " + spawned);
+                h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.trySpawnCaveSheep(level, cave) == 0, "then it's crowded and no more come");
+            } finally {
+                ModConfigs.SERVER.caveSheepMaxNearby.set(old);
+            }
+            var sheep = level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(cave).inflate(1));
+            h.assertTrue(sheep.size() == 1, "one sheep in the cave, got " + sheep.size());
+            var infusion = SheepInfusionEvents.getInfusion(sheep.get(0));
+            h.assertTrue(infusion.resource().map(ResourcefulSheep.id("stone")::equals).orElse(false), "it's a Stone sheep, got " + infusion.resource());
+            h.assertTrue(infusion.usesRemaining() == SheepInfusionEvents.infusionUses(sheep.get(0), SheepResourceRegistry.server().byId(ResourcefulSheep.id("stone")).orElseThrow()),
+                    "infused for its full shearings, has " + infusion.usesRemaining());
+        });
+    }
+
     /** Vacuum sheep, wool and spawn eggs saved before the rename load as Magnet ones. */
     private static void vacuumLoadsAsMagnet(GameTestHelper h) {
         var vacuum = ResourcefulSheep.id("vacuum");

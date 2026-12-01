@@ -67,6 +67,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 ## Production
 
 - **Infusion Altar:** infuses a sheep with a resource, two of its blocks and a rarity item, and grows resource wool; *now and then a ritual fizzles*.
+- **Wild sheep:** Wood sheep turn up among forest sheep, and Stone sheep wander cave floors, already infused.
 - **Themed sheep:** fifteen resources make little mob sheep, from Dragon wings to the Explosive sheep's TNT fleece.
 - **Magnet Sheep:** a red and blue magnet that pulls loose items into its fleece for shears to collect; *when full its poles flip and it throws them all back out*.
 - **Breeding:** lambs inherit Yield, Growth and Endurance, so breeding your best sheep raises a line toward 10.

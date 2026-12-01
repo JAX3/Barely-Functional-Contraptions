@@ -78,7 +78,10 @@ public final class DevScreenshotHarness {
                 LevelSettings settings = new LevelSettings("FR Harness", GameType.CREATIVE, LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
                 String folder = FileUtil.findAvailableName(mc.getLevelSource().getBaseDir(), "FR Harness", "");
                 mc.createWorldOpenFlows().createFreshLevel(folder, settings, new WorldOptions(42L, false, false),
-                        McTest::testWorldDimensions, new net.minecraft.client.gui.screens.TitleScreen());
+                        // The wild_sheep scene needs real terrain (forests, caves); every other scene a flat test world.
+                        "wild_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))
+                                ? net.minecraft.world.level.levelgen.presets.WorldPresets::createNormalWorldDimensions : McTest::testWorldDimensions,
+                        new net.minecraft.client.gui.screens.TitleScreen());
             } catch (IOException e) {
                 ResourcefulSheep.LOGGER.error("Harness could not create world", e);
             }
@@ -327,6 +330,10 @@ public final class DevScreenshotHarness {
         }
         if ("energy_glow".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             energyGlowTick(mc, server);
+            return;
+        }
+        if ("wild_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            wildSheepTick(mc, server);
             return;
         }
         if ("magnet_sheep".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
@@ -2748,6 +2755,81 @@ public final class DevScreenshotHarness {
             case 204 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 28", origin.getX() + 0.5, origin.getY() + 0.2, origin.getZ() + 1.0));
             case 226 -> { McClient.clearChat(mc); shot(mc, "119_magnet_sheep_items"); }
             case 230 -> mc.stop();
+            default -> {}
+        }
+    }
+
+    private static BlockPos wildForest, wildCave;
+    private static int wildCaveSecondsWas;
+
+    /** Infusion id of a sheep, or "plain". */
+    private static String infusionOf(Sheep sheep) {
+        return com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.getInfusion(sheep).resource().map(Object::toString).orElse("plain");
+    }
+
+    /**
+     * Wood and Stone sheep in a fresh world: finds a forest, lets its chunks generate and counts its sheep; then sits in a
+     * dripstone cave with Stone sheep trying every second for a minute and counts those, with shots of each:
+     * {@code -PharnessScene=wild_sheep}.
+     */
+    private static void wildSheepTick(Minecraft mc, MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamemode creative @a", "effect give @a minecraft:night_vision infinite 0 true"}) command(server, c);
+                var found = level.findClosestBiome3d(b -> b.is(net.minecraft.tags.BiomeTags.IS_FOREST), player.blockPosition(), 6400, 32, 64);
+                wildForest = found == null ? player.blockPosition() : found.getFirst();
+                ResourcefulSheep.LOGGER.info("WILD forest at {} ({})", wildForest, found == null ? "none" : found.getSecond().getRegisteredName());
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %d 140 %d 0 60", wildForest.getX(), wildForest.getZ()));
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            });
+            case 400 -> server.execute(() -> {
+                var sheep = level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(wildForest).inflate(160, 200, 160));
+                java.util.Map<String, Integer> counts = new java.util.TreeMap<>();
+                int forestSheep = 0;
+                for (Sheep sh : sheep) {
+                    counts.merge(infusionOf(sh), 1, Integer::sum);
+                    if (level.getBiome(sh.blockPosition()).is(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.WOOD_SHEEP_BIOMES)) forestSheep++;
+                }
+                ResourcefulSheep.LOGGER.info("WILD forest sheep: {} in all, {} in forest/taiga biomes, by infusion {}", sheep.size(), forestSheep, counts);
+                sheep.stream().filter(sh -> infusionOf(sh).endsWith(":wood")).findFirst().ifPresent(sh -> {
+                    sh.setNoAi(true);
+                    origin = sh.blockPosition();
+                    command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 25", sh.getX() + 3.0, sh.getY() + 1.6, sh.getZ() + 1.0, 108F));
+                });
+            });
+            case 440 -> { McClient.clearChat(mc); setHudHidden(mc, true); }
+            case 460 -> shot(mc, "wild_wood_sheep");
+            case 462 -> server.execute(() -> {
+                setHudHidden(mc, false);
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                var found = level.findClosestBiome3d(b -> b.is(net.minecraft.world.level.biome.Biomes.DRIPSTONE_CAVES), player.blockPosition(), 6400, 32, 32);
+                wildCave = found == null ? player.blockPosition().atY(0) : found.getFirst();
+                ResourcefulSheep.LOGGER.info("WILD dripstone caves at {}", wildCave);
+                wildCaveSecondsWas = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.get();
+                com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.set(1);
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %d %d %d", wildCave.getX(), wildCave.getY(), wildCave.getZ()));
+            });
+            case 1700 -> server.execute(() -> {
+                com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.set(wildCaveSecondsWas);
+                var sheep = level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(wildCave).inflate(80));
+                java.util.Map<String, Integer> counts = new java.util.TreeMap<>();
+                for (Sheep sh : sheep) {
+                    counts.merge(infusionOf(sh), 1, Integer::sum);
+                    ResourcefulSheep.LOGGER.info("WILD cave sheep {} at {} on {}, sky {}", infusionOf(sh), sh.blockPosition(),
+                            level.getBlockState(sh.blockPosition().below()).getBlock(), level.canSeeSky(sh.blockPosition()));
+                }
+                ResourcefulSheep.LOGGER.info("WILD cave sheep near {}: {} in all, by infusion {}", wildCave, sheep.size(), counts);
+                sheep.stream().filter(sh -> infusionOf(sh).endsWith(":stone")).findFirst().ifPresent(sh -> {
+                    sh.setNoAi(true);
+                    command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing entity %s", sh.getX() + 2.5, sh.getY() + 1.0, sh.getZ() + 1.5, sh.getStringUUID()));
+                });
+            });
+            case 1730 -> { McClient.clearChat(mc); setHudHidden(mc, true); }
+            case 1750 -> shot(mc, "wild_stone_sheep");
+            case 1754 -> mc.stop();
             default -> {}
         }
     }

@@ -131,6 +131,9 @@ public final class ModConfigs {
         public final ModConfigSpec.BooleanValue creativeConsumesItems;
         public final ModConfigSpec.BooleanValue creativeIgnoresCooldown;
         public final ModConfigSpec.BooleanValue sneakToInspect;
+        public final ModConfigSpec.DoubleValue woodSheepChance;
+        public final ModConfigSpec.IntValue caveSheepSeconds;
+        public final ModConfigSpec.IntValue caveSheepMaxNearby;
 
         // ---------------------------------------------------------------- separator
         public final ModConfigSpec.IntValue energyCapacity;
@@ -428,6 +431,15 @@ public final class ModConfigs {
                     .define("creativeIgnoresCooldown", true);
             sneakToInspect = b.comment("Sneak + right-click a sheep with an empty hand to see its infusion in the action bar.")
                     .define("sneakToInspect", true);
+            b.pop();
+
+            b.comment("Wood and Stone sheep found in the wild, already infused for their full shearings.").push("natural_spawns");
+            woodSheepChance = b.comment("Chance (0-1) that a sheep spawning naturally in a forest or taiga (biome tag barelyfunctionalcontraptions:wood_sheep_spawn_in) is a Wood sheep. 0 = never.")
+                    .defineInRange("woodSheepChance", 0.2, 0.0, 1.0);
+            caveSheepSeconds = b.comment("Every this many seconds each player gets one try at Stone sheep appearing on a stone cave floor 24 to 48 blocks away (biome tag barelyfunctionalcontraptions:stone_sheep_spawn_in). 0 = never.")
+                    .defineInRange("caveSheepSeconds", 30, 0, 3_600);
+            caveSheepMaxNearby = b.comment("No more Stone sheep appear where this many are already within 48 blocks.")
+                    .defineInRange("caveSheepMaxNearby", 3, 1, 32);
             b.pop();
 
             b.comment("Bookkeeping: which machine-speed pass this file has had. Leave it alone.").push("revision");

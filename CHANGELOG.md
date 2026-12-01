@@ -3,6 +3,17 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.14 (1 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### New
+- **Wood and Stone sheep in the wild.** A sheep that spawns naturally in a forest or taiga is a Wood sheep 20% of the
+  time. Stone sheep turn up on stone cave floors: every 30 seconds each player gets one try at a spot 24 to 48 blocks
+  away, and one or two appear unless 3 are already within 48 blocks. Both come infused for their full shearings.
+  Config: `[natural_spawns]` (`woodSheepChance`, `caveSheepSeconds`, `caveSheepMaxNearby`); biome tags
+  `wood_sheep_spawn_in` and `stone_sheep_spawn_in`.
+
 ## 1.5.13 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
