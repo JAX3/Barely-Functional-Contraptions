@@ -1034,7 +1034,7 @@
   "block.barelyfunctionalcontraptions.static_generator": "Static Generator",
   "block.barelyfunctionalcontraptions.copper_comb": "Copper Comb",
   "block.barelyfunctionalcontraptions.sheep_attractor": "Sheep Attractor",
-  "tooltip.barelyfunctionalcontraptions.sheep_attractor": "Clip it onto a sheep machine (any face) and the machine calls its sheep back when they wander a few blocks out of its area.",
+  "tooltip.barelyfunctionalcontraptions.sheep_attractor": "Right-click a sheep machine with it to clip it on (top or side) and the machine calls its sheep back when they wander a few blocks out of its area.",
   "jei.barelyfunctionalcontraptions.info.sheep_attractor": "A half-slab lure. Clip it onto any face of a Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber: while it is fitted, the machine calls the sheep it uses back into its working area when one wanders up to 4 blocks out of it, as sheep follow wheat. It only calls as many as the machine has room for. Without one, the machine leaves its sheep to wander.",
   "jade.barelyfunctionalcontraptions.sheep_attractor.fitted": "Calling sheep for the %s (up to %s blocks out)",
   "jade.barelyfunctionalcontraptions.sheep_attractor.loose": "Not on a sheep machine: clip it onto one",

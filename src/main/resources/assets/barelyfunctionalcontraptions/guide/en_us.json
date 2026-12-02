@@ -504,7 +504,7 @@
       "tab": "utility",
       "text": [
         "A half-slab lure, a horseshoe magnet on a steel plate, that clips onto a sheep machine.",
-        "- Place it against any face of a Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber (any of its blocks).",
+        "- Right-click any face of a Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber with it (top or side, any of its blocks): it fits there instead of opening the machine's window.",
         "- While it's fitted, the machine calls the sheep it uses back into its area when one wanders up to 4 blocks out, as sheep follow wheat. It only calls as many as it has room for, and two machines never pull the same sheep.",
         "- Without one, a machine leaves its sheep to wander. One attractor is enough; more do nothing extra.",
         "- The faint dashed box round a machine's area shows how far it calls, while an attractor is fitted.",

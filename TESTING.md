@@ -2,6 +2,13 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.18
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 237 required tests passed** on each. New: `sheep_attractor_clicks_onto_a_machine` posts the right-click event as the game does: holding an attractor, a Blaze Sheep Furnace's side and top and a Static Generator's upper half place it (the machine's own click is skipped); plain stone, or the furnace with a stick in hand, are left alone |
+| Real clicks in the client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=attractor_sides` (right-clicks, not sneaking, on the south side and the top of each of the five machines) | ✅ Before the fix (run with it switched off): all ten clicks opened the machine's window and placed nothing. With it: all ten placed an attractor (on the Echo Chamber, on its back wall and its roof) and no window opened |
+
 ## Results for 1.5.17
 
 | Check | Command | Result |

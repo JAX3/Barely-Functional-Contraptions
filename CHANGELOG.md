@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.18 (2 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Fixed
+- **Sheep Attractor:** right-clicking a Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction
+  Chamber or Echo Chamber with one now fits it to the face you clicked, top or side, instead of opening the machine's
+  window. Before, it only went on while sneaking.
+
 ## 1.5.17 (2 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

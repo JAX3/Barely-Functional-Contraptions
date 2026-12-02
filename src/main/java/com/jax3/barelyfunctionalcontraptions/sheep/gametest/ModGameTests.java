@@ -258,6 +258,7 @@ public final class ModGameTests {
         TESTS.put("thermal_reaction_chamber_keeps_its_balance_when_full", ModGameTests::thermalFull);
         TESTS.put("chiller_calls_a_stray_snow_sheep_back", ModGameTests::chillerAttracts);
         TESTS.put("sheep_attractor_turns_attraction_on", ModGameTests::sheepAttractor);
+        TESTS.put("sheep_attractor_clicks_onto_a_machine", ModGameTests::sheepAttractorClick);
         TESTS.put("wrench_has_its_common_tags", ModGameTests::wrenchTags);
         TESTS.put("thermal_reaction_chamber_calls_a_stray_back_to_even_its_herds", ModGameTests::thermalAttracts);
         SOLO_TESTS.put("thermal_reaction_chamber_melts_down_when_hot", ModGameTests::thermalMeltdown);
@@ -3950,6 +3951,36 @@ public final class ModGameTests {
             h.assertTrue(chiller.coldSourceCount() == 0, "the stray was left where it was");
             h.succeed();
         });
+    }
+
+    /**
+     * Right-clicking a machine that takes an attractor, with one in hand, fits it (top or side) rather than opening the
+     * machine's window; with anything else in hand, or on a block that isn't such a machine, the click is left alone.
+     */
+    private static void sheepAttractorClick(GameTestHelper h) {
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(7, 0, 7))) h.setBlock(p, Blocks.STONE);
+        BlockPos furnace = new BlockPos(1, 1, 1);
+        h.setBlock(furnace, ModBlocks.BLAZE_FURNACE.get());
+        BlockPos gen = new BlockPos(5, 1, 1);
+        h.setBlock(gen, ModBlocks.STATIC_GENERATOR.get().defaultBlockState());
+        h.setBlock(gen.above(), ModBlocks.STATIC_GENERATOR.get().defaultBlockState()
+                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.StaticGeneratorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        java.util.function.BiFunction<BlockPos, Direction, net.minecraft.util.TriState> click = (at, face) -> {
+            BlockPos abs = h.absolutePos(at);
+            var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(abs), face, abs, false);
+            var event = new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, abs, hit);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+            return event.getUseBlock();
+        };
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SHEEP_ATTRACTOR.get()));
+        h.assertTrue(click.apply(furnace, Direction.EAST) == net.minecraft.util.TriState.FALSE, "on a furnace's side it places, not opens the window");
+        h.assertTrue(click.apply(furnace, Direction.UP) == net.minecraft.util.TriState.FALSE, "and on its top");
+        h.assertTrue(click.apply(gen.above(), Direction.WEST) == net.minecraft.util.TriState.FALSE, "and on the side of a Static Generator's upper half");
+        h.assertTrue(click.apply(new BlockPos(3, 0, 3), Direction.UP) == net.minecraft.util.TriState.DEFAULT, "plain stone is left alone");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        h.assertTrue(click.apply(furnace, Direction.EAST) == net.minecraft.util.TriState.DEFAULT, "with something else in hand the furnace still opens");
+        h.succeed();
     }
 
     /** With a Sheep Attractor fitted, a Snow sheep a few blocks outside a chiller's area walks back into it and is counted. */

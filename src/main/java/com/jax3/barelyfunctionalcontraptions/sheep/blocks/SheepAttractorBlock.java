@@ -105,7 +105,15 @@ public class SheepAttractorBlock extends Block {
     public static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.@Nullable AreaDisplay machine(BlockGetter level, BlockPos pos) {
         BlockState attractor = level.getBlockState(pos);
         if (!(attractor.getBlock() instanceof SheepAttractorBlock)) return null;
-        BlockPos start = fittedTo(attractor, pos);
+        return machineAt(level, fittedTo(attractor, pos));
+    }
+
+    /**
+     * The sheep machine {@code start} is a block of (the block itself, or for a machine of several blocks the one of
+     * them holding its block entity), or null if it isn't part of a machine that takes an attractor.
+     */
+    public static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.@Nullable AreaDisplay machineAt(BlockGetter level, BlockPos start) {
+        start = start.immutable();
         Block kind = level.getBlockState(start).getBlock();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -114,12 +122,23 @@ public class SheepAttractorBlock extends Block {
         while (!queue.isEmpty()) {
             BlockPos part = queue.poll();
             if (level.getBlockEntity(part) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AreaDisplay display
-                    && display.attractsSheep()) return display;
+                    && display.takesAttractor()) return display;
             for (Direction dir : Direction.values()) {
                 BlockPos next = part.relative(dir);
                 if (level.getBlockState(next).is(kind) && seen.size() < MAX_PARTS && seen.add(next)) queue.add(next);
             }
         }
         return null;
+    }
+
+    /**
+     * Right-clicking a machine that calls its sheep with an attractor in hand fits the attractor to the face clicked,
+     * top or side, instead of opening the machine's window (which would otherwise need sneaking).
+     */
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onRightClick(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_ATTRACTOR.get())) return;
+        if (machineAt(event.getLevel(), event.getPos()) == null) return;
+        event.setUseBlock(net.minecraft.util.TriState.FALSE);
     }
 }

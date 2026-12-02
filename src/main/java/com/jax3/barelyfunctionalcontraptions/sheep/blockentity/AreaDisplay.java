@@ -34,6 +34,11 @@ public interface AreaDisplay {
         return false;
     }
 
+    /** Whether a Sheep Attractor can be fitted to it (it calls its sheep back once one is). */
+    default boolean takesAttractor() {
+        return false;
+    }
+
     default boolean toggleArea() {
         setShowsArea(!showsArea());
         return showsArea();

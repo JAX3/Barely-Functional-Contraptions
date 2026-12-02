@@ -349,6 +349,11 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
 
     /** It calls its sheep back only while a Sheep Attractor is fitted to it. */
     @Override
+    public boolean takesAttractor() {
+        return true;
+    }
+
+    @Override
     public boolean attractsSheep() {
         return level != null && com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock.fitted(level, worldPosition);
     }

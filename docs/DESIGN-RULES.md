@@ -102,6 +102,9 @@ Stop adding features and polish what's there when you notice any of these:
   last of the Woollen Armour that rule 8 already started cutting. So they're cut. What depended on them: the Muffler
   card's recipe now takes two of any wool instead (Upgrade Base, 2 wool, Black Wool), and the Static Generator's shock
   is no longer halved by them (its sheep are still never shocked). Textures are kept.
+- **1.5.18, a fix (it doesn't count towards the three features):** a plain right-click with a Sheep Attractor on a
+  machine opened the machine's window instead of fitting the attractor, so it only went on while sneaking. Now the
+  click fits it to the face clicked, top or side.
 
 ## Previous release: 1.5.16
 

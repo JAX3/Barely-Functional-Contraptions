@@ -328,6 +328,10 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
+        if ("attractor_sides".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            attractorSidesTick(mc, server);
+            return;
+        }
         if ("muffler_recipe".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             mufflerRecipeTick(mc, server);
             return;
@@ -2395,6 +2399,69 @@ public final class DevScreenshotHarness {
         }
         command(server, "forceload remove 0 24 146 192");
         ResourcefulSheep.LOGGER.info("EXTEND glow ink for lamps: {} sheep", placed);
+    }
+
+    private static final String[] ATTRACTOR_MACHINES = {"blaze_furnace", "chiller", "static_generator", "thermal_reaction_chamber", "echo_chamber"};
+    // The side shot is the first machine's; the Echo Chamber's is taken too, being the one with 27 blocks.
+
+    /**
+     * Places Sheep Attractors with real right-clicks (no sneaking) on the side and the top of each machine that calls
+     * its sheep, and logs whether each was placed and whether a window opened instead: {@code -PharnessScene=attractor_sides}.
+     */
+    private static void attractorSidesTick(Minecraft mc, MinecraftServer server) {
+        int i = (tick - 60) / 40, step = (tick - 60) % 40;
+        if (tick == 40) server.execute(() -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+            ServerLevel level = player.level();
+            origin = player.blockPosition();
+            for (String c : new String[]{"time set noon", "gamemode creative @a"}) command(server, c);
+            for (BlockPos p : BlockPos.betweenClosed(origin.offset(-4, 0, -30), origin.offset(30, 6, -4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            for (int k = 0; k < ATTRACTOR_MACHINES.length; k++) {
+                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(ResourcefulSheep.id(ATTRACTOR_MACHINES[k]));
+                BlockPos at = origin.offset(k * 6, 0, -8);
+                level.setBlock(at, block.defaultBlockState(), 3);
+                if (block.defaultBlockState().getBlock() instanceof net.minecraft.world.level.block.EntityBlock) block.setPlacedBy(level, at, level.getBlockState(at), player, new ItemStack(block));
+            }
+        });
+        if (tick < 60 || i >= ATTRACTOR_MACHINES.length * 2) {
+            if (tick == 60 + ATTRACTOR_MACHINES.length * 2 * 40) mc.stop();
+            return;
+        }
+        int k = i / 2;
+        boolean side = i % 2 == 0;
+        BlockPos machine = origin.offset(k * 6, 0, -8);
+        Direction face = side ? Direction.SOUTH : Direction.UP;
+        if (step == 0) {
+            McClient.setScreen(mc, null);
+            server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                player.closeContainer();
+                player.getInventory().setItem(player.getInventory().getSelectedSlot(), new ItemStack(ModItems.SHEEP_ATTRACTOR.get(), 16));
+            });
+            // Stand back from the face being clicked (the Echo Chamber reaches two blocks further south than its origin).
+            BlockPos outer = machine;
+            while (server.overworld().getBlockState(outer.south()).is(server.overworld().getBlockState(machine).getBlock())) outer = outer.south();
+            command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 %d", outer.getX() + 0.5, outer.getY(), outer.getZ() + 3.5, side ? 10 : 50));
+        } else if (step == 10) {
+            // The top of a tall machine is its highest block of the same kind.
+            BlockPos target = machine;
+            // The outer face: the last block of the machine that way (the Echo Chamber is 3x3x3).
+            while (mc.level.getBlockState(target.relative(face)).is(mc.level.getBlockState(machine).getBlock())) target = target.relative(face);
+            var centre = net.minecraft.world.phys.Vec3.atCenterOf(target).add(face.getStepX() * 0.5, face.getStepY() * 0.5, face.getStepZ() * 0.5);
+            var hit = new net.minecraft.world.phys.BlockHitResult(centre, face, target, false);
+            var result = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+            BlockPos placedAt = target.relative(face);
+            ResourcefulSheep.LOGGER.warn("ATTRACTOR {} {}: click {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", result);
+        } else if (step == 30) {
+            BlockPos target = machine;
+            // The outer face: the last block of the machine that way (the Echo Chamber is 3x3x3).
+            while (mc.level.getBlockState(target.relative(face)).is(mc.level.getBlockState(machine).getBlock())) target = target.relative(face);
+            BlockPos placedAt = target.relative(face);
+            boolean placed = server.overworld().getBlockState(placedAt).getBlock() instanceof com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock;
+            ResourcefulSheep.LOGGER.warn("ATTRACTOR {} {}: placed {}, window open {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", placed,
+                    McClient.screen(mc) == null ? "no" : McClient.screen(mc).getClass().getSimpleName());
+            if ((k == 0 || k == 4) && side) shot(mc, "attractor_side_" + ATTRACTOR_MACHINES[k]);
+        }
     }
 
     /**
