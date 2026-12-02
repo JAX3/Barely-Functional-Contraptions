@@ -28,13 +28,15 @@ on their own: they need a sheep-shaped reason to exist.
 Before building anything, name two features already in the mod that it connects to or makes better. Good examples:
 - the Implosion Chamber uses the Explosive sheep and feeds sand and gravel back into recipes;
 - the Energy sheep drains Hume Energy Cubes and powers every machine;
-- the Grass Seeder speeds up every sheep machine.
+- the Grass Seeder speeds up every sheep machine;
+- the Magnet sheep feeds the Automatic Shears and tidies up after the Implosion Chamber.
 
 If you can't name two, the feature only adds itself. Don't build it.
 
 ### 3. It must have a quirk
 Every machine has one way it barely works: Static Generator combs oxidise and shock things, the Hume Field
-Generator's output is random with no buffer, the Fleece Trawler's net tangles, the Crate bursts when overfilled. A
+Generator's output is random with no buffer, the Fleece Trawler's net tangles, the Crate bursts when overfilled.
+Working sheep follow the same rule: the Magnet sheep's poles flip and throw out everything it pulled in. A
 feature with no quirk is a plain utility, so it should be a card or a config option, not a machine.
 
 ### 4. Count the full cost
@@ -91,28 +93,41 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.9
+## Current release: 1.5.16
 
-**Theme:** one new sheep.
-- **Vacuum sheep** (new). Built early, on 2026-11-30, a day after it was parked: rule 9's two-week wait was skipped
-  at the owner's request. It passes rules 1 to 3: the sheep does a job (pulling loose items in); it improves the
-  Automatic Shears (which empty it into pipes) and tidies up after the Implosion Chamber and hand shearing; and its
-  quirk is the sneeze.
+**Theme:** catching up with the rules.
+- Design rules brought up to date with what shipped in 1.5.10 to 1.5.15 (below).
+- Rule 7 fix: the Magnet sheep's Compass was an exception to "every wool gives 2 to 4". It's now a rule instead:
+  **whole items** (the item tag `barelyfunctionalcontraptions:whole_items`, so far only the Compass) come back
+  exactly 1 a wool, and materials 2 to 4. The separator test checks both, with no named exceptions.
+- Rule 8: Pipe tiers and the Capacitor item cut from Parked ideas. Neither was built; both failed rule 1. Nothing in
+  the mod itself was removed this release, so the next release still owes a real cut.
+
+## Releases 1.5.9 to 1.5.15
+
+These shipped on 30 November and 1 December without a scope written first, which broke rule 10. They're recorded
+here with their themes after the fact.
+- **1.5.9, one new sheep:** the Vacuum sheep. Built a day after it was parked; rule 9's two-week wait was skipped at
+  the owner's request.
+- **1.5.10, fix:** the Grass Seeder's ground map on areas bigger than 7x7.
+- **1.5.11 to 1.5.13, Magnet sheep rework:** the Vacuum sheep became the **Magnet sheep**: a red and blue bar-magnet
+  fleece with field-line sparks, no snout, and a pole flip as its quirk (was the sneeze). Then its wool, bale and egg
+  to match (1.5.12), and a magnetic recipe: a Lodestone, with 2 Compasses and a Block of Iron at the altar (1.5.13).
+  Still passes rules 1 to 3: it pulls loose items in; it improves the Automatic Shears and tidies up after the
+  Implosion Chamber and hand shearing; and its quirk is the pole flip. The rework counts against the warning sign "a
+  decision is reversed soon after it was made": the Vacuum sheep was a day old, and the recipe changed twice in a day.
+- **1.5.14, wild sheep:** Wood sheep spawn among forest sheep and Stone sheep on cave floors. Built the day it was
+  asked for, skipping rule 9 like the Vacuum sheep. It passes rule 2: it gets early-game players their first infused
+  sheep before the Infusion Altar, and Stone sheep feed cobblestone to the Implosion Chamber. It adds no machine, so
+  rule 3 doesn't apply.
+- **1.5.15, polish:** every config option got its own readable label.
 
 ## Previous release: 1.5.8
-
-**Theme:** finishing and polish.
-- Crate Controller window (done).
-- Rework, not a new feature: sheep attraction moved out of five machines into the **Sheep Attractor** support block
-  (it passes rules 1 and 2: it makes the Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction
-  Chamber and Echo Chamber easier to run, and turns a hidden behaviour into one the player chooses).
-- Polish (rule 4 and rule 3 gaps): quirks for the Infusion Altar, Wool Packer, Glow Panel and Implosion Chamber; JEI pages, Jade lines and
-  a Chiller advancement where they were missing; the Infusion Altar's *Show all infusions* button.
-- Docs (rules 6 and 9): the README is down to one line a feature, and the manual no longer shows parked ideas.
-
 ## Parked ideas
 
 Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas that fail are deleted, not kept.
+The ideas below can be started from 2026-12-11. Pipe tiers and the Capacitor item were deleted on 2026-12-02: neither
+had a sheep-shaped reason to exist.
 
 | Idea | Parked | Notes |
 |---|---|---|
@@ -121,9 +136,7 @@ Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas 
 | Fleece Fusion | 2026-11-27 | Fuses two resource wools into power; clear the lint with shears. |
 | Quantum Sheep | 2026-11-27 | Blinks in and out, changes wool type, drops random resource wool. |
 | Backpack Sheep | 2026-11-27 | No design yet. |
-| Pipe tiers | 2026-11-27 | Likely fails rule 1. |
 | Sheep transport | 2026-11-27 | A Sheep Crate or net that keeps a sheep's infusion, skin and stats. |
-| Capacitor item | 2026-11-27 | Likely fails rule 1; the Energy sheep already charges items. |
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |

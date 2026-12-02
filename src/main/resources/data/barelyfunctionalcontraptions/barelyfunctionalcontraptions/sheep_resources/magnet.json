@@ -8,10 +8,7 @@
   "infusion_uses": 1,
   "separator": {
     "primary_output": "minecraft:compass",
-    "primary_count": {
-      "min": 1,
-      "max": 2
-    },
+    "primary_count": 1,
     "secondary_output": "minecraft:redstone",
     "secondary_count": 1,
     "energy_cost": 40000,

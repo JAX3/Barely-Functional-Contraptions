@@ -5743,18 +5743,22 @@ public final class ModGameTests {
         h.succeed();
     }
 
+    /** Separator outputs that are whole items rather than materials (barelyfunctionalcontraptions:whole_items): 1 a wool. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> WHOLE_ITEMS =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourcefulSheep.id("whole_items"));
+
+    /** Materials come out 2 to 4 a wool; whole items (tag whole_items) exactly 1. */
     private static void outputRange(GameTestHelper h) {
         java.util.Set<Integer> seen = new java.util.TreeSet<>();
+        int wholeItems = 0;
         net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(42);
         for (SheepResource r : SheepResourceRegistry.server().all()) {
             Separation s = r.separation();
-            if (r.id().equals(MAGNET)) {
-                // The one exception, by design: Magnet wool gives back 1 or 2 whole Compasses.
-                h.assertTrue(s.primaryLabel().equals("1-2") && s.maxPrimaryCount() == 2, "magnet should output 1-2, label " + s.primaryLabel());
-                for (int i = 0; i < 1000; i++) {
-                    int n = s.rollPrimaryCount(random);
-                    h.assertTrue(n >= 1 && n <= 2, "magnet rolled " + n);
-                }
+            if (s.primary().create().is(WHOLE_ITEMS)) {
+                // Whole items (a Compass, not a material) come back one at a time: exactly 1 a wool.
+                h.assertTrue(s.primaryLabel().equals("1") && s.maxPrimaryCount() == 1, r.id() + " gives a whole item, so exactly 1, label " + s.primaryLabel());
+                for (int i = 0; i < 100; i++) h.assertTrue(s.rollPrimaryCount(random) == 1, r.id() + " rolled more than 1");
+                wholeItems++;
                 continue;
             }
             h.assertTrue(s.primaryLabel().equals("2-4"), r.id() + " should output 2-4, label " + s.primaryLabel());
@@ -5766,6 +5770,7 @@ public final class ModGameTests {
             }
         }
         h.assertTrue(seen.equals(java.util.Set.of(2, 3, 4)), "all of 2, 3 and 4 occur: " + seen);
+        h.assertTrue(wholeItems >= 1, "the Magnet sheep's Compass is checked as a whole item");
         // Plain numbers still work and mean a fixed count.
         var ops = h.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
         var fixed = com.jax3.barelyfunctionalcontraptions.sheep.resource.CountRange.CODEC.parse(ops, new com.google.gson.JsonPrimitive(3)).getOrThrow();

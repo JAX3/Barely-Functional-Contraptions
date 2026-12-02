@@ -71,7 +71,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Themed sheep:** fifteen resources make little mob sheep, from Dragon wings to the Explosive sheep's TNT fleece.
 - **Magnet Sheep:** a red and blue magnet that pulls loose items into its fleece for shears to collect; *when full its poles flip and it throws them all back out*.
 - **Breeding:** lambs inherit Yield, Growth and Endurance, so breeding your best sheep raises a line toward 10.
-- **Mechanical Separator:** turns resource wool back into 2–4 of its resource and string; *it jams when you switch wools*.
+- **Mechanical Separator:** turns resource wool back into 2–4 of its resource (1 of a whole item, like a Compass) and string; *it jams when you switch wools*.
 - **Automatic Shears:** shear every sheep in front of them for 2,000 FE each; *now and then they nick a sheep*.
 - **Snow Sheep Chiller:** Snow sheep freeze water into Ice with no power; *left full, it frosts over*.
 - **Grass Seeder:** keeps a pen green so sheared sheep regrow four times sooner; *left running, it overgrows*.

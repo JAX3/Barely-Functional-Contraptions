@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.16 (2 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Whole items come out 1 a wool.** Wool separates into 2 to 4 of a material, but a whole item (one listed in the
+  new item tag `barelyfunctionalcontraptions:whole_items`) comes out exactly 1. So far that's the Magnet sheep's
+  Compass: its wool now gives 1 Compass (was 1 or 2). A data pack can add items to the tag.
+- Design rules brought up to date: release history for 1.5.9 to 1.5.16, the Magnet sheep, and two parked ideas cut.
+
 ## 1.5.15 (1 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
