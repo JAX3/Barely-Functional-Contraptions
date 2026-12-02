@@ -155,6 +155,7 @@ had a sheep-shaped reason to exist.
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
+| Blue Steel from Iron Wool | 2026-12-02 | Blue Steel takes Iron Wool instead of any wool, tying the Iron sheep to every machine (rule 2). Check first that Iron Wool is reachable without Blue Steel: if Iron sheep can only be infused at the Infusion Altar and the altar needs Blue Steel, players are locked out. (A Blue Steel sheep was considered and rejected: it fails rule 1, as it only drops a different item.) |
 
 ## Extras for finished machines
 
