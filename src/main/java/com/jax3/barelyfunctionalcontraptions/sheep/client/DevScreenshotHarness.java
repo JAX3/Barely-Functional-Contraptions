@@ -328,6 +328,10 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
+        if ("muffler_recipe".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            mufflerRecipeTick(mc, server);
+            return;
+        }
         if ("config_audit".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             // The audit, then a few config screens with the longest labels.
             String[][] screens = {{"sheep-synced", null}, {"sheep-synced", "Sheep Stats"}, {"sheep-synced", "Snow Sheep Chiller"},
@@ -2391,6 +2395,54 @@ public final class DevScreenshotHarness {
         }
         command(server, "forceload remove 0 24 146 192");
         ResourcefulSheep.LOGGER.info("EXTEND glow ink for lamps: {} sheep", placed);
+    }
+
+    /**
+     * The Muffler card's recipe in a real crafting table: Upgrade Base, two different wools and Black Wool (shapeless,
+     * so scattered over the grid), the result logged; then JEI's page for the card: {@code -PharnessScene=muffler_recipe}.
+     */
+    private static void mufflerRecipeTick(Minecraft mc, MinecraftServer server) {
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                player.getInventory().clearContent();
+                BlockPos table = player.blockPosition().above(2);
+                level.setBlock(table, Blocks.CRAFTING_TABLE.defaultBlockState(), 3);
+                player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new net.minecraft.world.inventory.CraftingMenu(
+                        id, inventory, net.minecraft.world.inventory.ContainerLevelAccess.create(level, table)),
+                        net.minecraft.network.chat.Component.translatable("container.crafting")));
+                if (!(player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu)) return;
+                menu.getSlot(1).set(new ItemStack(ModItems.UPGRADE_BASE.get()));
+                menu.getSlot(3).set(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.RED)));
+                menu.getSlot(5).set(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.LIGHT_BLUE)));
+                menu.getSlot(8).set(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.BLACK)));
+                menu.slotsChanged(menu.getSlot(1).container);
+            });
+            case 70 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                if (player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu) {
+                    ResourcefulSheep.LOGGER.warn("MUFFLER RECIPE result with base + red + light blue + black wool: {}", menu.getSlot(0).getItem());
+                    // Without one of the wools it shouldn't match.
+                    var held = menu.getSlot(5).getItem().copy();
+                    menu.getSlot(5).set(ItemStack.EMPTY);
+                    menu.slotsChanged(menu.getSlot(1).container);
+                    ResourcefulSheep.LOGGER.warn("MUFFLER RECIPE result with only one plain wool: {}", menu.getSlot(0).getItem());
+                    menu.getSlot(5).set(held);
+                    menu.slotsChanged(menu.getSlot(1).container);
+                }
+            });
+            case 90 -> { McClient.clearChat(mc); shot(mc, "muffler_recipe_crafting"); }
+            case 92 -> {
+                mc.player.closeContainer();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.MUFFLER_UPGRADE.get()), true);
+                }
+            }
+            case 120 -> shot(mc, "muffler_recipe_jei");
+            case 124 -> mc.stop();
+            default -> {}
+        }
     }
 
     /** Clears the armour stands' cell, (0, 4), to bare floor after the Woollen Boots were cut: stands, labels and all. */

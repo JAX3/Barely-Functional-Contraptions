@@ -10,7 +10,7 @@ Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.1
 | Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each |
 | Test world | `extend_world -PharnessExtendOnly="cut woollen boots"` on *BFC Test World* | ✅ Cell (0, 4) cleared: the four armour stands and their label (5 entities); the saved entities hold no `woollen_boots` |
 
-Not checked in a real client: the Muffler card's new recipe in the crafting grid and JEI.
+| Muffler recipe in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=muffler_recipe` | ✅ In a crafting table, Upgrade Base + Red Wool + Light Blue Wool + Black Wool scattered over the grid (shapeless) make 1 Muffler Upgrade; with one of the plain wools taken out the result slot is empty. JEI's page for the card shows the one crafting recipe: Upgrade Base, two wool slots marked as a tag (any colour, cycling) and Black Wool |
 
 ## Results for 1.5.16
 
