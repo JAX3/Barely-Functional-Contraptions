@@ -2,6 +2,16 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.17
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 236 required tests passed** on each (two fewer: `woollen_armor_takes_the_wool_colour` and `woollen_boots_muffle_the_wearer` went with the boots). The shock test is now `static_generator_shocks_knock_back_but_spare_its_sheep`: an armour stand in the pen is knocked away from the dome, and the generator's sheep stays put. The first runs failed to load vanilla enchantments because deleted tag files were still in the build output folders; with those cleared, nothing refers to the boots |
+| Build, all versions | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ BUILD SUCCESSFUL on each |
+| Test world | `extend_world -PharnessExtendOnly="cut woollen boots"` on *BFC Test World* | ✅ Cell (0, 4) cleared: the four armour stands and their label (5 entities); the saved entities hold no `woollen_boots` |
+
+Not checked in a real client: the Muffler card's new recipe in the crafting grid and JEI.
+
 ## Results for 1.5.16
 
 | Check | Command | Result |

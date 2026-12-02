@@ -71,7 +71,7 @@ Craft a **Contraptions Manual** (a book and a Functional Machine Block) and righ
 - **Power:** the generators, listed in tiers: *Early Game* (Glow Panels, Sheep Treadmill), *Mid Game* (Blaze Sheep Furnace, Mycelial Generator, Static Generator) and *Late Game* (Zero Point Module, Thermal Reaction Chamber, Echo Chamber, Hume Field Generator). A guide chapter's optional `"group"` field sets the heading it is listed under.
 - **Logistics:** cables and the Energy Meter, tanks and pipes, energy storage (the Hume Energy Cube, moved here from Power to make room for the Hume Field Generator), pipe modes and filters, the Wool Packer, and the crates.
 - **Production:** infusing sheep, the themed sheep, the Infusion Altar, breeding stats, the Snow Sheep Chiller, the Mechanical Separator and Automatic Shears, and the Fluid Reservoir.
-- **Utility:** getting started, the wrench, Woollen Boots and the Muffled effect, and data packs and commands.
+- **Utility:** getting started, the wrench, and data packs and commands.
 - **Recipes:** built from the game itself, so it matches any data-pack or modpack changes. *Machines* and *Parts, Tools and Armour* show every crafting recipe of the mod as a 3x3 grid; *Infusion* shows what each sheep is fed and the wool it grows; *Infusion Altar* shows the catalysts round the feeding item, with the tier and power; *Mechanical Separator* shows what every wool separates into, with the power and time; *Wool Bales* shows packing, unpacking and what every bale separates into. Ingredients that take any of several items cycle through them, and hovering over an item shows its tooltip.
 
   A resource pack's guide file can give a chapter a `"fallback_icon"` to show when its `"icon"` item isn't in the game.
@@ -527,7 +527,7 @@ I I I      Copper Comb: I = Copper Wool
 - **Herd:** every half second it counts the grown sheep with their fleece on next to a comb. Each gives 100 FE/t (`powerPerSheep`); Copper sheep give 150 and Redstone sheep 125 (`sheepPower`). Up to six count (`maxSheep`), each in full: 600 FE/t from plain sheep, 900 from Copper sheep. (`falloff`, 0 by default, can make each one after the best add a little less.) Sheared sheep and lambs don't count, so give the pen grass to regrow their wool. It calls back sheep that wander just out of its pen.
 - **Combs:** a comb passes on 100% of a sheep's charge fresh, then 75, 50 and 25% as it oxidises (exposed, weathered, oxidised). Each comb a sheep is rubbing against wears, and after 20 minutes of it (`wearTicks`) it oxidises a stage. An axe takes it back a stage; Honeycomb waxes it, which stops it ageing for good but insulates it a little (85%, `waxedEfficiency`). The axe takes wax off first, as on vanilla copper. Combs only age while they're worked, and a broken comb keeps its stage and wax.
 - **Dome and power:** the charge builds in its dome, which arcs into its buffer every 3 seconds (`arcTicks`), with a crackle of sparks down to a comb. It stores 500,000 FE and pushes up to 2,000 FE/t out of every face of its base but the top.
-- **Shocks:** with nothing taking its power, its buffer fills and the dome keeps charging (up to 100,000 FE, `domeCapacity`). Past half full (`shockAt`) it's *Overcharged*: it shocks every player and mob in its pen (not sheep, not creative players), knocking them back away from the dome (`shockStrength`). **Woollen Boots** take half off a shock. Each shock bleeds a little charge off.
+- **Shocks:** with nothing taking its power, its buffer fills and the dome keeps charging (up to 100,000 FE, `domeCapacity`). Past half full (`shockAt`) it's *Overcharged*: it shocks every player and mob in its pen (not sheep, not creative players), knocking them back away from the dome (`shockStrength`). Each shock bleeds a little charge off.
 - **Window:** the energy gauge, the herd and output, the dome's charge bar with the shock line marked in red, a chip for each comb (coloured by its stage, with a sheen when waxed), and the status. Every part has a tooltip.
 - **Comparator:** reads how charged its dome is, 0-15, for a circuit that keeps people out or switches on a load.
 - **JEI:** a *Static Generator* page (the sheep, the combs, the generator, an axe and Honeycomb, the power for one to six plain or Copper sheep, what each comb stage passes on, and the shock warning), information pages for the generator and the Copper Comb, and its recipes. **Jade:** its status, output, herd, dome charge, its combs (how many, the most worn, how many waxed) and its stored energy, on either half.
@@ -593,7 +593,7 @@ I M I      M = Functional Machine Block
 
 - **Placing it:** the block you place is the middle of its front, and it faces you. The rest fills the 3x3x3 space behind and above (it won't place if any of it is taken). Breaking any block of it removes the whole machine, and it drops one Echo Chamber (with a pickaxe).
 - **Herd:** grown Warden sheep with their fleece on, in the 5x5 *listening pen* that starts one block out from its dish. The first makes 8,000 FE/t and each one after it less, up to four: 8,000 / 14,000 / 18,000 / 20,000 FE/t. It calls back a Warden sheep that wanders just out of the pen.
-- **Hearing:** it hears vibrations the way a sculk sensor does, within 8 blocks of the middle of its dish: note blocks, pistons, doors, footsteps, items landing and so on. Wool between the noise and the dish blocks it, a player wearing Woollen Boots makes none, and its own Warden sheep moving about don't count.
+- **Hearing:** it hears vibrations the way a sculk sensor does, within 8 blocks of the middle of its dish: note blocks, pistons, doors, footsteps, items landing and so on. Wool between the noise and the dish blocks it, and its own Warden sheep moving about don't count.
 - **Noise level:** the vibrations it heard in the last 10 seconds, as vibrations per 5 seconds (0-15). A note block struck once a second is about 5.
 - **Sweet spot:** levels 5-10 give full power. Quieter, the output falls away towards nothing in silence (level 3 gives three fifths); louder, it falls a fifth for each level over 10, to nothing at 15.
 - **Steadiness:** it splits the 10 seconds into fifths. A noise that's the same in each gets full power; an erratic one as little as half.
@@ -947,7 +947,7 @@ Cards that go in a processing machine: to trade time for power or power for time
 | **Capacity Upgrade** | Upgrade Base, Wool Bale (any), Light Blue Wool (shapeless) | – | – |
 | **Range Upgrade** | Upgrade Base, Ender Pearl, Purple Wool (shapeless) | – | – |
 | **Yield Upgrade** | Upgrade Base, Diamond, Yellow Wool (shapeless) | – | – |
-| **Muffler Upgrade** | Upgrade Base, Woollen Boots (any colour), Black Wool (shapeless) | – | – |
+| **Muffler Upgrade** | Upgrade Base, 2 wool (any colour), Black Wool (shapeless) | – | – |
 
 - **Capacity:** **four times** the energy buffer and the most FE it takes in a tick (`capacityMultiplier`); ten times with two. A separator holds 400,000 FE and takes 4,000 a tick. Taking the card out loses any FE over the usual buffer. A machine picked up with its energy and the card keeps all of it. In the five powered machines.
 - **Yield:** each separation gives **one more** of its resource and of its string (`yieldBonus`): Iron Wool gives 3–5 Raw Iron and 3 String. With two cards, one more and a 50% chance of another. The separator only starts a job when there's room for the most it could give, extra included, so nothing ever jams or spills. Only in the Mechanical Separator; it has no catch.
@@ -1198,15 +1198,6 @@ G C I      C = Comparator, I = Blue Steel
 - **Machines it shows:** every generator (Blaze Sheep Furnace, Thermal Reaction Chamber, Echo Chamber, Static Generator, Sheep Treadmill, Glow Panel, Mycelial Generator), the Snow Sheep Chiller, Mechanical Separator, Automatic Shears, Wool Packer, Infusion Altar, Fluid Reservoir, Grass Seeder, Fleece Trawler, Herd Counter, Wool-Lined Crates, Crate Controllers, Hume Energy Cubes, Energy Meter and Zero Point Energy Module.
 - Mine it with a pickaxe. **Config:** `[status_panel]`: `rowsPerPanel` (4), `range` (200), `refreshTicks` (20), `maxWidth` and `maxHeight` (3).
 
-### Woollen Boots and Muffled
-**Woollen Boots**, knitted from wool. (The Beanie, Jumper and Leggings that once made a full set are gone; see the changelog.)
-
-- **Crafting:** 4 wool (`#minecraft:wool`) in the leather boots shape. The recipe type is `barelyfunctionalcontraptions:woollen_armor`, an ordinary shaped recipe whose result takes the wool's colour: one colour gives that colour, mixed wool blends them as dyes do on leather.
-- **Colour:** stored as the vanilla `minecraft:dyed_color` component, so they can be dyed in a crafting grid like leather and washed back to white in a water cauldron.
-- **Protection:** a little better than leather: 1 armour, a 7x durability multiplier (91 uses instead of leather's 65) and enchantability 17. They mend with any wool on an anvil, keep you from freezing in powder snow, and take half the knock off a Static Generator's shock.
-- **Muffled:** worn **Woollen Boots** give the *Muffled* effect, topped up every half second and lasting 2 seconds, so it wears off soon after they come off. A muffled entity makes no sound: sounds it plays (footsteps, landing, swimming, eating, hurt and death sounds) are cancelled on the server and on its own client. Its vibrations don't reach sculk sensors, shriekers or Wardens either. Mobs wearing the boots are muffled too. Sounds from blocks it breaks or places still play.
-- **Config:** `[woollen_armor] bootsMuffle` turns the boots' effect off; `muffleVibrations` lets muffled entities set off sculk again.
-
 ### Creative Generator (testing)
 An endless power source for creative mode, for testing builds without setting up mushroom farms. It's a slate block with a pulsing magenta energy core on every side, and it glows in the dark.
 
@@ -1454,13 +1445,6 @@ Each part can be switched off in Jade's settings under *Plugins → Barely Funct
 |---|---|---|
 | `enabled` | true | Whether Sheep Attractors work: a machine with one fitted calls its sheep back |
 | `range` | 4 | How far outside the working area, in blocks, a sheep is still called back |
-
-**`[woollen_armor]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `bootsMuffle` | true | Whether Woollen Boots give the Muffled effect while worn |
-| `muffleVibrations` | true | Whether Muffled also hides the wearer's vibrations from sculk and Wardens |
 
 **`[grass_seeder]`**
 

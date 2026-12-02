@@ -87,14 +87,6 @@ public final class ModItems {
     public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.GuideBookItem> CONTRAPTIONS_MANUAL = REGISTER.registerItem("contraptions_manual",
             com.jax3.barelyfunctionalcontraptions.sheep.items.GuideBookItem::new, p -> p.stacksTo(1));
 
-    /** Woollen Boots, in the colour of the wool they're crafted from: they muffle the wearer. */
-    public static final DeferredItem<net.minecraft.world.item.Item> WOOLLEN_BOOTS = woollen("woollen_boots", net.minecraft.world.item.equipment.ArmorType.BOOTS);
-
-    private static DeferredItem<net.minecraft.world.item.Item> woollen(String name, net.minecraft.world.item.equipment.ArmorType type) {
-        return REGISTER.registerItem(name, p -> new net.minecraft.world.item.Item(
-                p.humanoidArmor(com.jax3.barelyfunctionalcontraptions.sheep.armor.WoollenArmor.MATERIAL, type)));
-    }
-
     /**
      * An invisible placeholder for the main creative tab's section banners and the blanks after each section; the
      * {@link ModDataComponents#TAB_SECTION} component says which. It's never meant to be held: the tab won't let you

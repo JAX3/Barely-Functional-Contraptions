@@ -72,7 +72,8 @@ isn't settled. Rethink it before building it.
 
 ### 8. Cut something on purpose
 Every release, ask "what would nobody miss?" and remove, merge or simplify at least one thing. Removing the wireless
-power links was the right call, and so was cutting the Wool Burner, the Powered Furnace and the Mycelial networks; do
+power links was the right call, and so was cutting the Wool Burner, the Powered Furnace, the Woollen Armour and the
+Mycelial networks; do
 it again when something stops earning its place.
 
 ### 9. Ideas wait two weeks
@@ -93,7 +94,16 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.16
+## Current release: 1.5.17
+
+**Theme:** a real cut (rule 8).
+- **Woollen Boots cut, and the Muffled effect with them.** The question was cut them or turn them into an enchantment.
+  An enchantment fails rule 1 (it needs no sheep), adds a new kind of thing to the mod (rule 6), and would keep the
+  last of the Woollen Armour that rule 8 already started cutting. So they're cut. What depended on them: the Muffler
+  card's recipe now takes two of any wool instead (Upgrade Base, 2 wool, Black Wool), and the Static Generator's shock
+  is no longer halved by them (its sheep are still never shocked). Textures are kept.
+
+## Previous release: 1.5.16
 
 **Theme:** catching up with the rules.
 - Design rules brought up to date with what shipped in 1.5.10 to 1.5.15 (below).
@@ -101,7 +111,7 @@ Stop adding features and polish what's there when you notice any of these:
   **whole items** (the item tag `barelyfunctionalcontraptions:whole_items`, so far only the Compass) come back
   exactly 1 a wool, and materials 2 to 4. The separator test checks both, with no named exceptions.
 - Rule 8: Pipe tiers and the Capacitor item cut from Parked ideas. Neither was built; both failed rule 1. Nothing in
-  the mod itself was removed this release, so the next release still owes a real cut.
+  the mod itself was removed this release; 1.5.17 makes the real cut.
 
 ## Releases 1.5.9 to 1.5.15
 
@@ -122,7 +132,7 @@ here with their themes after the fact.
   rule 3 doesn't apply.
 - **1.5.15, polish:** every config option got its own readable label.
 
-## Previous release: 1.5.8
+## Release 1.5.8
 ## Parked ideas
 
 Not to be started until they have waited two weeks and pass rules 1 to 3. Ideas that fail are deleted, not kept.
@@ -149,7 +159,7 @@ Small ways to deepen what's already there (rule 5). These don't need the two-wee
 Every machine has one now. The Infusion Altar's rituals fizzle, the Wool Packer packs loose bales, the Glow Panel
 gathers dust and the Implosion Chamber spills (1.5.8); before them the Mechanical Separator jams, the Automatic Shears nick, the Snow Sheep Chiller
 frosts over and the Blaze Sheep Furnace throws sparks. Cut instead (rule 8): the Wool Burner, the Powered Furnace and
-the Woollen Beanie, Jumper and Leggings; the Mycelial Generator's networks and wrench links, and the Zero Point beam's
+all of the Woollen Armour (the Beanie, Jumper and Leggings, then the Boots and their Muffled effect); the Mycelial Generator's networks and wrench links, and the Zero Point beam's
 looting and player kills.
 
 ### Other extras

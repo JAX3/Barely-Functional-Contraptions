@@ -77,7 +77,7 @@ Burns red or brown mushrooms and water for 200–250 FE/t. Each one works on its
 
 ### Static Generator
 
-Two blocks tall, like a Van de Graaff generator. Sheep rubbing against Copper Combs in its pen build up static, and its copper dome arcs it into power: 100 FE/t a sheep, 150 for Copper sheep: 600 FE/t from six plain sheep, 900 from six Copper sheep. The combs oxidise as they're worked, so scrape them with an axe or wax them. If nothing takes its power the dome overcharges and shocks anything in its pen, knocking it back; Woollen Boots halve it.
+Two blocks tall, like a Van de Graaff generator. Sheep rubbing against Copper Combs in its pen build up static, and its copper dome arcs it into power: 100 FE/t a sheep, 150 for Copper sheep: 600 FE/t from six plain sheep, 900 from six Copper sheep. The combs oxidise as they're worked, so scrape them with an axe or wax them. If nothing takes its power the dome overcharges and shocks anything in its pen, knocking it back.
 
 ![A Static Generator with four Copper Combs and five sheep in its outlined pen](https://raw.githubusercontent.com/JAX3/Barely-Functional-Contraptions/main/docs/screenshots/107_static_generator.png)
 
@@ -238,12 +238,6 @@ The mod's creative tab is split into the same sections as the manual, and the Re
 The Barely Functional Wrench links machines to a Machine Status Panel and crates to a Crate Controller. It also sets the sides of pipes, and hitting any contraption with it picks it up at once, straight into your inventory with whatever was inside.
 
 ![A Crate Controller in a wall of crates, a crate across the room linked to it with the wrench, brass tags on every crate in its store](https://raw.githubusercontent.com/JAX3/Barely-Functional-Contraptions/main/docs/screenshots/112_crate_controller_linked.png)
-
-### Woollen Boots
-
-Knit from 4 wool of any colour in the leather boots shape, they take the colour of the wool (mixed wool blends) and can be dyed like leather. They're a little tougher than leather, mend with wool, keep you from freezing in powder snow, and take half the knock off a Static Generator's shock.
-
-While you wear them you're **Muffled**: you make no sound, from footsteps and landing to eating and getting hurt, and sculk sensors, shriekers and Wardens can't hear you. It wears off 2 seconds after you take them off.
 
 ### Data Packs
 

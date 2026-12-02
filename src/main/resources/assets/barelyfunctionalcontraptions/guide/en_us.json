@@ -34,20 +34,6 @@
       "tab": "utility"
     },
     {
-      "title": "Woollen Boots",
-      "icon": "barelyfunctionalcontraptions:woollen_boots",
-      "tab": "utility",
-      "text": [
-        "## Woollen Boots",
-        "Knit them from 4 wool, in the shape of leather boots.",
-        "They take the colour of the wool they're made from. One colour gives that colour; mixed wool blends the colours, as dyes do on leather. You can dye them afterwards like leather, or wash them in a water cauldron to make them white again.",
-        "They're a little better than leather boots: they last longer and take enchantments better. They mend with any wool on an anvil, keep you from freezing in powder snow, and take half the knock off a Static Generator's shock.",
-        "## Muffled",
-        "While you wear Woollen Boots you're Muffled: you make no sound. No footsteps, landings, eating or hurt sounds, and sculk sensors, shriekers and Wardens can't hear you.",
-        "Take the boots off and it wears off 2 seconds later."
-      ]
-    },
-    {
       "title": "Data Packs",
       "icon": "minecraft:command_block",
       "tab": "utility",
@@ -152,7 +138,7 @@
         "- A broken comb keeps its stage and its wax.",
         "## Shocks",
         "- If nothing takes its power, its buffer fills and the charge builds up in the dome. Past half full it shocks players and mobs in its pen, knocking them back.",
-        "- Woollen Boots take half off a shock. Its sheep are never shocked.",
+        "- Its sheep are never shocked.",
         "- A comparator reads how charged its dome is (0-15).",
         "## Making it",
         "- Static Generator: a Lightning Rod on top; Copper Block, Redstone, Copper Block in the middle; wool, a Functional Machine Block and wool at the bottom.",
@@ -215,7 +201,7 @@
         "It hears vibrations the way a sculk sensor does, within 8 blocks of the middle of its dish: note blocks, pistons, doors, footsteps, items landing. Its own Warden sheep moving about don't count.",
         "- The noise level is how many vibrations it heard in the last 10 seconds, per 5 seconds. A note block struck once a second is about 5.",
         "- The sweet spot is 5-10. Quieter, it makes less, down to nothing in silence. Louder, it loses a fifth for each level over 10.",
-        "- Wool between the noise and its dish blocks it, so wool walls keep stray noise out. A player wearing Woollen Boots makes none.",
+        "- Wool between the noise and its dish blocks it, so wool walls keep stray noise out.",
         "- A comparator against any block of it reads the noise level (0-15), so a circuit can turn your noise up or down.",
         "## Keep it steady",
         "- Too quiet for 30 seconds and its Warden sheep fall asleep and it stops. Noise back in the sweet spot wakes them, and they take 5 seconds to settle.",
@@ -573,7 +559,7 @@
         "- Wool Bale and Light Blue Wool: Capacity. It holds and takes in four times the power.",
         "- Ender Pearl and Purple Wool: Range. One more block of working area on every side (shears, altar, chiller, Grass Seeder, Implosion Chamber). Its outline wobbles, and a chiller's sheep wander a bit more.",
         "- Diamond and Yellow Wool: Yield. Each separation gives one more resource and string (separator only).",
-        "- Woollen Boots and Black Wool: Muffler. The machine goes quiet (in the Implosion Chamber, its sheep's pops too).",
+        "- Two of any wool and Black Wool: Muffler. The machine goes quiet (in the Implosion Chamber, its sheep's pops too).",
         "A second card of the same kind does half as much. Different kinds add up: Speed and Efficiency together make jobs 69% as long for 112.5% of the power.",
         "Cards stay with a machine when you break it or pick it up with the wrench. Hoppers and pipes never touch them.",
         "## Config",

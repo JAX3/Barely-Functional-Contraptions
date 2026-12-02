@@ -6,7 +6,6 @@ import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.StaticGeneratorMenu;
 import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -23,7 +22,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.player.Inventory;
@@ -189,11 +187,6 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
         return BlazeFurnaceBlockEntity.combine(charges, maxSheep(), ModConfigs.getDouble(ModConfigs.SERVER.staticFalloff));
     }
 
-    /** How much of a shock {@code entity}'s Woollen Boots take off, in quarters: 2 (half) with them on, else 0. */
-    public static int insulation(LivingEntity entity) {
-        return entity.getItemBySlot(EquipmentSlot.FEET).is(ModItems.WOOLLEN_BOOTS.get()) ? 2 : 0;
-    }
-
     // ------------------------------------------------------------------ ticking
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, StaticGeneratorBlockEntity be) {
@@ -329,7 +322,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
         double strength = ModConfigs.getDouble(ModConfigs.SERVER.staticShockStrength);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area, e -> !(e instanceof Sheep) && e.isAlive() && !e.isSpectator())) {
             if (entity instanceof Player player && player.getAbilities().instabuild) continue;
-            double push = strength * (1.0 - insulation(entity) / 4.0);
+            double push = strength;
             Vec3 away = entity.position().subtract(dome.x, entity.getY(), dome.z);
             if (away.lengthSqr() < 1.0E-4) away = new Vec3(1, 0, 0);
             away = away.normalize();

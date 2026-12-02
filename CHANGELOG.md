@@ -3,6 +3,19 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.17 (2 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Removed
+- **Woollen Boots**, and the **Muffled** effect they gave. They were the last of the Woollen Armour. Boots in existing
+  worlds disappear when the world loads.
+
+### Changed
+- **Muffler Upgrade** recipe: Upgrade Base, 2 wool of any colour and Black Wool (it took Woollen Boots).
+- **Static Generator:** its shock is no longer halved by Woollen Boots. Its own sheep are still never shocked.
+- Config: the `[woollen_armor]` section is gone.
+
 ## 1.5.16 (2 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

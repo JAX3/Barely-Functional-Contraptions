@@ -198,7 +198,6 @@ public final class ModConfigs {
         public final ModConfigSpec.DoubleValue baleYield;
         public final ModConfigSpec.DoubleValue baleEnergy;
         public final ModConfigSpec.DoubleValue baleTime;
-        public final ModConfigSpec.BooleanValue woollenBootsMuffle;
         public final ModConfigSpec.IntValue treadmillPower;
         public final ModConfigSpec.IntValue treadmillAttractRadius;
         public final ModConfigSpec.IntValue treadmillTicksPerWheat;
@@ -209,7 +208,6 @@ public final class ModConfigs {
         public final ModConfigSpec.DoubleValue treadmillShearedBonus;
         public final ModConfigSpec.IntValue treadmillCapacity;
         public final ModConfigSpec.IntValue treadmillOutput;
-        public final ModConfigSpec.BooleanValue muffleVibrations;
         public final ModConfigSpec.IntValue thermalPowerPerPair;
         public final ModConfigSpec.DoubleValue thermalFalloff;
         public final ModConfigSpec.IntValue thermalMaxPairs;
@@ -739,7 +737,7 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.static_generator.domeCapacity").defineInRange("domeCapacity", 100_000, 1, Integer.MAX_VALUE);
             staticShockAt = b.comment("How full its dome is (0-1) before it starts shocking anything in its pen: players and mobs get knocked back. Sheep don't.")
                     .translation("barelyfunctionalcontraptions.configuration.static_generator.shockAt").defineInRange("shockAt", 0.5, 0.0, 1.0);
-            staticShockStrength = b.comment("How hard a shock knocks things back. Each piece of Woollen Armour takes a quarter off; a full set stops it.")
+            staticShockStrength = b.comment("How hard a shock knocks things back.")
                     .translation("barelyfunctionalcontraptions.configuration.static_generator.shockStrength").defineInRange("shockStrength", 1.2, 0.0, 10.0);
             staticWearTicks = b.comment("Ticks a comb can be worked before it oxidises a stage (24000 = 20 minutes). Waxed combs don't age.")
                     .translation("barelyfunctionalcontraptions.configuration.static_generator.wearTicks").defineInRange("wearTicks", 24_000, 1, Integer.MAX_VALUE);
@@ -918,13 +916,6 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.grass_seeder.maxInput").defineInRange("maxInput", 200, 1, Integer.MAX_VALUE);
             seederTankCapacity = b.comment("mB of water it holds.")
                     .translation("barelyfunctionalcontraptions.configuration.grass_seeder.tankCapacity").defineInRange("tankCapacity", 4_000, 100, 1_000_000);
-            b.pop();
-
-            b.comment("Woollen Armour (crafted from wool, in the wool's colour)").translation("barelyfunctionalcontraptions.configuration.woollen_armor").push("woollen_armor");
-            woollenBootsMuffle = b.comment("Whether Woollen Boots give the Muffled effect while worn (no sounds from the wearer).")
-                    .translation("barelyfunctionalcontraptions.configuration.woollen_armor.bootsMuffle").define("bootsMuffle", true);
-            muffleVibrations = b.comment("Whether Muffled also hides the wearer's vibrations from sculk sensors, shriekers and Wardens.")
-                    .translation("barelyfunctionalcontraptions.configuration.woollen_armor.muffleVibrations").define("muffleVibrations", true);
             b.pop();
 
             b.comment("Snow Sheep Chiller (freezes water into Ice with the cold of Snow sheep in the area around and above it; needs no power)").translation("barelyfunctionalcontraptions.configuration.chiller").push("chiller");

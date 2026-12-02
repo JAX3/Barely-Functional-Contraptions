@@ -171,9 +171,7 @@ public final class ModGameTests {
         TESTS.put("list_command_lists_every_sheep", ModGameTests::listCommand);
         TESTS.put("snow_sheep_leaves_snow", ModGameTests::snowSheep);
         TESTS.put("chiller_freezes_water_with_snow_sheep", ModGameTests::chiller);
-        TESTS.put("woollen_armor_takes_the_wool_colour", ModGameTests::woollenArmorColour);
         TESTS.put("wrench_dismantles_machines_into_the_inventory", ModGameTests::wrenchDismantles);
-        TESTS.put("woollen_boots_muffle_the_wearer", ModGameTests::woollenBootsMuffle);
         TESTS.put("hume_field_generator_is_two_by_two", ModGameTests::humeField);
         TESTS.put("hume_field_generator_makes_random_power_with_no_buffer", ModGameTests::humeFieldPower);
         TESTS.put("hume_field_generator_window_recipe_and_drop", ModGameTests::humeFieldWindowRecipeDrop);
@@ -214,7 +212,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("static_generator_counts_sheep_at_its_combs", ModGameTests::staticCountsSheep);
         ECHO_TESTS.put("static_generator_combs_oxidise_and_wax", ModGameTests::staticCombs);
         ECHO_TESTS.put("static_generator_arcs_into_its_buffer", ModGameTests::staticArcs);
-        ECHO_TESTS.put("static_generator_shocks_knock_back_unless_insulated", ModGameTests::staticShocks);
+        ECHO_TESTS.put("static_generator_shocks_knock_back_but_spare_its_sheep", ModGameTests::staticShocks);
         ECHO_TESTS.put("grass_seeder_regrasses_eaten_dirt_with_bone_meal", ModGameTests::seederBoneMeal);
         ECHO_TESTS.put("grass_seeder_runs_on_power_and_water_first", ModGameTests::seederPower);
         ECHO_TESTS.put("grass_seeder_grows_short_grass_then_rests", ModGameTests::seederShortGrass);
@@ -2760,31 +2758,24 @@ public final class ModGameTests {
         });
     }
 
-    /** Overcharged, it knocks anything in its pen back; one in a full set of Woollen Armour stays put. Sheep are left alone. */
+    /** Overcharged, it knocks anything in its pen back. Sheep are left alone. */
     private static void staticShocks(GameTestHelper h) {
         var be = buildStaticGenerator(h);
         BlockPos at = be.getBlockPos();
         var level = h.getLevel();
         be.fillBuffer();
         be.setCharge(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.domeCapacity());
-        // Armor stands: they don't wander, wear armour, and get pushed like anything else.
+        // An armor stand: it doesn't wander, and gets pushed like anything else.
         var bare = Vanilla.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-        var wrapped = Vanilla.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         bare.snapTo(at.getX() + 1.5, at.getY(), at.getZ() + 0.5, 0, 0);
-        wrapped.snapTo(at.getX() - 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
-        wrapped.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(ModItems.WOOLLEN_BOOTS.get()));
         level.addFreshEntity(bare);
-        level.addFreshEntity(wrapped);
         Sheep sheep = echoSheep(h, at.south(2), "iron");
         double sheepStart = sheep.getZ();
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.insulation(wrapped) == 2, "Woollen Boots take half off");
-        double bareStart = bare.getX(), wrappedStart = wrapped.getX();
+        double bareStart = bare.getX();
         h.runAfterDelay(14, () -> {
             h.assertTrue(be.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.State.OVERCHARGED
                     || be.charge() < com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.domeCapacity(), "it's overcharged and shocking");
             h.assertTrue(bare.getX() - bareStart > 1.0, "the bare stand is knocked away from the dome, moved " + (bare.getX() - bareStart));
-            h.assertTrue(Math.abs(wrapped.getX() - wrappedStart) < 0.75 * (bare.getX() - bareStart), "the one in Woollen Boots is pushed less, moved "
-                    + (wrapped.getX() - wrappedStart) + " against " + (bare.getX() - bareStart));
             h.assertTrue(Math.abs(sheep.getZ() - sheepStart) < 0.1, "and the sheep is left alone");
             h.succeed();
         });
@@ -3798,66 +3789,6 @@ public final class ModGameTests {
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SHEEP_TREADMILL)) != null, "its advancement, Running Ewe Ragged, is loaded");
             h.assertTrue(empty.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity.State.NO_SHEEP
                     && empty.food().getCount() == 1, "with no sheep nothing happens and no wheat is eaten");
-            h.succeed();
-        });
-    }
-
-    /**
-     * Woollen Boots take the colour of their wool: all red gives red, red and blue blend. Dyeing them afterwards works
-     * like leather.
-     */
-    private static void woollenArmorColour(GameTestHelper h) {
-        ItemStack red = new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.RED)), blue = new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.BLUE)), e = ItemStack.EMPTY;
-        ItemStack boots = craft(h, 3, 2, List.of(red, e, red, red, e, red));
-        h.assertTrue(boots.is(ModItems.WOOLLEN_BOOTS.get()), "four wool make Woollen Boots, got " + boots);
-        int allRed = net.minecraft.world.item.component.DyedItemColor.applyDyes((net.minecraft.world.item.component.DyedItemColor) null,
-                java.util.Collections.nCopies(4, net.minecraft.world.item.DyeColor.RED)).rgb();
-        var colour = boots.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
-        h.assertTrue(colour != null && colour.rgb() == allRed, "red wool gives red boots, got " + colour);
-        ItemStack mixed = craft(h, 3, 2, List.of(red, e, blue, blue, e, red));
-        var mixedColour = mixed.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
-        h.assertTrue(mixedColour != null && mixedColour.rgb() != allRed, "red and blue wool blend, got " + mixedColour);
-        ItemStack dyed = craft(h, 2, 1, List.of(boots, new ItemStack(Vanilla.dye(net.minecraft.world.item.DyeColor.YELLOW))));
-        var dyedColour = dyed.get(net.minecraft.core.component.DataComponents.DYED_COLOR);
-        h.assertTrue(dyed.is(ModItems.WOOLLEN_BOOTS.get()) && dyedColour != null && dyedColour.rgb() != allRed, "they can be dyed like leather, got " + dyedColour);
-        h.assertTrue(boots.is(net.minecraft.tags.ItemTags.FOOT_ARMOR) && boots.is(net.minecraft.tags.ItemTags.FREEZE_IMMUNE_WEARABLES),
-                "they're boots, and wool keeps you warm in powder snow");
-        h.assertTrue(ModItems.WOOLLEN_BOOTS.get().getDefaultInstance().getMaxDamage() > Items.LEATHER_BOOTS.getDefaultInstance().getMaxDamage(), "and they outlast leather");
-        h.succeed();
-    }
-
-    /**
-     * Woollen Boots give Muffled: a husk wearing them makes no sounds (positioned or from the entity) and no
-     * vibrations, while one without them does; take them off and Muffled wears off.
-     */
-    private static void woollenBootsMuffle(GameTestHelper h) {
-        var quiet = h.spawn(Vanilla.HUSK, new BlockPos(1, 1, 1));
-        var loud = h.spawn(Vanilla.HUSK, new BlockPos(5, 1, 5));
-        quiet.setNoAi(true);
-        loud.setNoAi(true);
-        quiet.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new ItemStack(ModItems.WOOLLEN_BOOTS.get()));
-        var step = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.HUSK_STEP);
-        java.util.function.Function<net.minecraft.world.entity.LivingEntity, Boolean> silencedAtFeet = e -> net.neoforged.neoforge.event.EventHooks.onPlaySoundAtPosition(
-                h.getLevel(), e.getX(), e.getY(), e.getZ(), step, net.minecraft.sounds.SoundSource.HOSTILE, 1, 1).isCanceled();
-        java.util.function.Function<net.minecraft.world.entity.LivingEntity, Boolean> silencedFromIt = e -> net.neoforged.neoforge.event.EventHooks.onPlaySoundAtEntity(
-                e, step, net.minecraft.sounds.SoundSource.HOSTILE, 1, 1).isCanceled();
-        java.util.function.Function<net.minecraft.world.entity.LivingEntity, Boolean> vibrates = e -> net.neoforged.neoforge.common.CommonHooks.onVanillaGameEvent(
-                h.getLevel(), net.minecraft.world.level.gameevent.GameEvent.STEP, e.position(), net.minecraft.world.level.gameevent.GameEvent.Context.of(e));
-        h.runAfterDelay(15, () -> {
-            h.assertTrue(quiet.hasEffect(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModEffects.MUFFLED), "the boots make it Muffled");
-            h.assertFalse(loud.hasEffect(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModEffects.MUFFLED), "the other one isn't");
-            h.assertTrue(silencedAtFeet.apply(quiet) && silencedFromIt.apply(quiet), "its sounds are cancelled");
-            h.assertFalse(vibrates.apply(quiet), "and its steps don't reach sculk");
-            h.assertFalse(silencedAtFeet.apply(loud) || silencedFromIt.apply(loud), "the other one's sounds play");
-            h.assertTrue(vibrates.apply(loud), "and it sets off sculk");
-            var away = h.absolutePos(new BlockPos(3, 1, 3));
-            h.assertFalse(net.neoforged.neoforge.event.EventHooks.onPlaySoundAtPosition(h.getLevel(), away.getX() + 0.5, away.getY(), away.getZ() + 0.5,
-                    step, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1).isCanceled(), "sounds elsewhere still play");
-            quiet.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, ItemStack.EMPTY);
-        });
-        h.runAfterDelay(70, () -> {
-            h.assertFalse(quiet.hasEffect(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModEffects.MUFFLED), "without the boots Muffled wears off");
-            h.assertFalse(silencedAtFeet.apply(quiet), "and it makes sounds again");
             h.succeed();
         });
     }

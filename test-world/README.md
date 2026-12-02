@@ -46,7 +46,6 @@ off), so nothing gathers in the platform's shadow.
 | Infusion Altar that has made a Wither sheep (powered by a Creative Generator), and a bred sheep with high stats | `/tp @s 72.5 37 112.5 180 25` |
 | Snow Sheep Chiller with three Snow sheep, a hopper and chest under it, and its area shown | `/tp @s 101.5 37 114.5 180 30` |
 | Sheep Attractors: one on each machine that calls its sheep back (the Blaze Sheep Furnace, the Snow Sheep Chiller, the Thermal Reaction Chamber and the Echo Chamber on their tops, the Static Generator on its dome) | (on those machines) |
-| Woollen Boots on armour stands, in white, red, light blue and brown | `/tp @s 17.5 35.6 134 180 12` |
 | Sheep Treadmills in a fenced pen: a sheep walking one, a sheared sheep another, one empty and one turned east, all fed Hay Bales | `/tp @s 43.5 36.2 134.5 205 28` |
 | Ore processing line: six Iron sheep in the Automatic Shears' pen, pipes over the top to a Mechanical Separator, a pipe trench under the row to a chest (filtered to ingots, nuggets and String; with the furnaces that smelted its Raw Iron cut, the Raw Iron now backs up in the separator), powered by a Mycelial Generator on a Fluid Reservoir | `/tp @s 73.5 40 139 180 34` |
 | Thermal Reaction Chamber: three Blaze sheep in its hot pen and three Snow sheep in its cold pen (standing still, so it stays balanced), 16 Blaze Rods and Blue Ice to burn, pens outlined, six Fluid Reservoirs on a pool piping in its water, and an Energy Meter into a bank of eight Hume Energy Cubes | `/tp @s 101.5 41.5 140.5 180 32` |
@@ -75,7 +74,7 @@ cold on its own; to see a meltdown or a freeze, add or remove a sheep yourself (
 The Echo Chamber is saved the same way, empty, and only runs while you're near it. Its clock keeps the noise at about
 level 6, so after about 10 seconds it starts listening (about 18,000 FE/t, and players nearby get *Good Vibrations*);
 its buffer and cube bank fill in about half a minute, and then it waits as *Buffer full*. Walking around near it adds
-noise of your own, unless you're wearing Woollen Boots. To see it shriek, put another note block on the clock; to see
+noise of your own. To see it shriek, put another note block on the clock; to see
 its sheep fall asleep, break a repeater.
 
 The overfilled crate's chest holds 27 stacks of redstone, so it keeps pushing for a long time: each second it's pushed

@@ -199,10 +199,6 @@ public final class DevScreenshotHarness {
             }
             return;
         }
-        if ("woollen_armor".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
-            woollenArmorTick(mc, server);
-            return;
-        }
         if ("chiller".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             chillerTick(mc, server);
             return;
@@ -1783,6 +1779,8 @@ public final class DevScreenshotHarness {
             // Then the Magnet sheep: one beside the two Explosive sheep lit by hand in the Implosion Chamber's cell, to
             // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="magnet sheep").
             {"magnet sheep", 4, 6},
+            // Then the Woollen Boots were cut (and the Muffled effect with them): the armour stands' cell is cleared.
+            {"cut woollen boots", 0, 4},
     };
 
     /**
@@ -2395,6 +2393,21 @@ public final class DevScreenshotHarness {
         ResourcefulSheep.LOGGER.info("EXTEND glow ink for lamps: {} sheep", placed);
     }
 
+    /** Clears the armour stands' cell, (0, 4), to bare floor after the Woollen Boots were cut: stands, labels and all. */
+    private static void cutWoollenBoots(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        int x0 = SQUARE_X + GRID_X, z0 = SQUARE_Z + GRID_Z + 4 * CELL_D;
+        BlockPos a = new BlockPos(x0 + 1, 35, z0 + 1), b = new BlockPos(x0 + CELL_W - 1, 50, z0 + CELL_D - 1);
+        int gone = 0;
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, net.minecraft.world.phys.AABB.encapsulatingFullBlocks(a, b),
+                e -> !(e instanceof ServerPlayer))) {
+            e.discard();
+            gone++;
+        }
+        for (BlockPos p : BlockPos.betweenClosed(a, b)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+        ResourcefulSheep.LOGGER.info("EXTEND cut woollen boots: cleared cell (0, 4) from {} to {}, {} entities", a, b, gone);
+    }
+
     /**
      * Tidies the test world after the Wool Burner, Powered Furnace and Woollen Beanie, Jumper and Leggings were cut:
      * clears their two machine cells, (0, 3) and (4, 3), to bare floor; replaces the armour stands' labels in (0, 4);
@@ -2502,94 +2515,6 @@ public final class DevScreenshotHarness {
         }
     }
 
-
-    /** Woollen Boots in the last of the given wool colours, coloured as crafting would, in the feet slot of a stand's set. */
-    private static ItemStack[] woollenSet(net.minecraft.world.item.DyeColor... colours) {
-        ItemStack[] set = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
-        for (int i = 3; i < 4; i++) {
-            set[i] = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.WOOLLEN_BOOTS.get());
-            set[i].set(net.minecraft.core.component.DataComponents.DYED_COLOR, net.minecraft.world.item.component.DyedItemColor.applyDyes(
-                    (net.minecraft.world.item.component.DyedItemColor) null, java.util.List.of(colours[Math.min(i, colours.length - 1)])));
-        }
-        return set;
-    }
-
-    private static final net.minecraft.world.entity.EquipmentSlot[] ARMOUR_SLOTS = {net.minecraft.world.entity.EquipmentSlot.HEAD,
-            net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
-
-    /** Four armour stands in Woollen Armour of different wool, on a meadow. */
-    private static void woollenArmorScene(MinecraftServer server) {
-        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-        ServerLevel level = player.level();
-        origin = player.blockPosition();
-        for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false"}) {
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
-        }
-        BlockPos o = origin;
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, 0, -10), o.offset(8, 6, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, -1, -10), o.offset(8, -1, 4))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-        ItemStack[][] sets = {
-                woollenSet(net.minecraft.world.item.DyeColor.WHITE),
-                woollenSet(net.minecraft.world.item.DyeColor.RED),
-                woollenSet(net.minecraft.world.item.DyeColor.LIGHT_BLUE),
-                woollenSet(net.minecraft.world.item.DyeColor.YELLOW, net.minecraft.world.item.DyeColor.GREEN, net.minecraft.world.item.DyeColor.BLUE, net.minecraft.world.item.DyeColor.BROWN)};
-        for (int i = 0; i < sets.length; i++) {
-            var stand = Vanilla.ARMOR_STAND.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-            stand.snapTo(o.getX() - 3.75 + i * 2.5, o.getY(), o.getZ() - 4 + 0.5, 180, 0);
-            stand.setYHeadRot(180);
-            stand.setYBodyRot(180);
-            stand.setShowArms(true);
-            for (int s = 0; s < 4; s++) stand.setItemSlot(ARMOUR_SLOTS[s], sets[i][s]);
-            level.addFreshEntity(stand);
-        }
-        label(server, o.offset(0, 2, -5), "Woollen Armour", "white");
-    }
-
-    /** Woollen Armour on stands, a red jumper being crafted, and a player in a set with the Muffled icon: {@code -PharnessScene=woollen_armor}. */
-    private static void woollenArmorTick(Minecraft mc, MinecraftServer server) {
-        switch (tick) {
-            case 60 -> server.execute(() -> {
-                woollenArmorScene(server);
-                server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "gamemode spectator @a");
-            });
-            case 70 -> setHudHidden(mc, true);
-            case 80 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 12", origin.getX() + 0.5, origin.getY() + 0.6, origin.getZ() + 1.0));
-            case 200 -> shot(mc, "102_woollen_armor");
-            case 202 -> {
-                setHudHidden(mc, false);
-                command(server, "gamemode survival @a");
-                server.execute(() -> {
-                    ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                    player.getInventory().clearContent();
-                    ItemStack[] set = woollenSet(net.minecraft.world.item.DyeColor.PURPLE);
-                    for (int s = 0; s < 4; s++) player.setItemSlot(ARMOUR_SLOTS[s], set[s]);
-                    player.getInventory().add(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.RED), 16));
-                    player.getInventory().add(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.BLUE), 16));
-                });
-            }
-            case 230 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
-            case 260 -> shot(mc, "102_muffled");
-            case 262 -> mc.execute(() -> McClient.setScreen(mc, null));
-            case 266 -> server.execute(() -> {
-                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                BlockPos table = player.blockPosition().above(2);
-                player.level().setBlock(table, Blocks.CRAFTING_TABLE.defaultBlockState(), 3);
-                player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new net.minecraft.world.inventory.CraftingMenu(
-                        id, inventory, net.minecraft.world.inventory.ContainerLevelAccess.create(player.level(), table)),
-                        net.minecraft.network.chat.Component.translatable("container.crafting")));
-                if (!(player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu)) return;
-                ItemStack red = new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.RED));
-                ItemStack blue = new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.BLUE));
-                int[] slots = {1, 3, 4, 5, 6, 7, 8, 9};
-                for (int i = 0; i < slots.length; i++) menu.getSlot(slots[i]).set((i % 2 == 0 ? red : blue).copy());
-                menu.slotsChanged(menu.getSlot(1).container);
-                menu.broadcastChanges();
-            });
-            case 300 -> shot(mc, "102_woollen_armor_crafting");
-            case 305 -> mc.stop();
-            default -> {}
-        }
-    }
 
     /** A Snow Sheep Chiller with three Snow sheep round it, water in its tank, a hopper and chest under it, and its area shown. */
     private static void chillerScene(MinecraftServer server) {
@@ -5393,6 +5318,7 @@ public final class DevScreenshotHarness {
                         case "after the cuts" -> afterTheCuts(server);
                         case "fit sheep attractors" -> fitSheepAttractors(server);
                         case "magnet sheep" -> magnetSheepWorldScene(server);
+                        case "cut woollen boots" -> cutWoollenBoots(server);
                         default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
                     ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);

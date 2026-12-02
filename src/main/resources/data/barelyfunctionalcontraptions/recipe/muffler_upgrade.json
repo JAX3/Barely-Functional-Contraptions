@@ -3,7 +3,8 @@
   "category": "misc",
   "ingredients": [
     "barelyfunctionalcontraptions:upgrade_base",
-    "barelyfunctionalcontraptions:woollen_boots",
+    "#minecraft:wool",
+    "#minecraft:wool",
     "minecraft:black_wool"
   ],
   "result": {

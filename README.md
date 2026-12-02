@@ -91,7 +91,6 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Machine Status Panel:** a wall screen showing up to 36 linked machines' status, with a comparator for problems.
 - **Upgrade cards:** Speed, Efficiency, Capacity, Range, Yield and Muffler, two to a machine.
 - **Barely Functional Wrench:** links machines and crates, sets pipe sides, and picks up any contraption with its contents.
-- **Woollen Boots:** knit from any wool; they make you silent to sculk and Wardens.
 
 ---
 

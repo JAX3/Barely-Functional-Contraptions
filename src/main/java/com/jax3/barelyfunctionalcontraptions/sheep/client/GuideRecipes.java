@@ -65,7 +65,6 @@ public final class GuideRecipes {
     private static final int OUT = 64, OUT_GAP = 32;
     /** Items that aren't machines: they go in Parts and Tools. */
     private static final Set<String> PARTS = Set.of("functional_machine_block", "contraptions_manual", "mycelium_wrench",
-            "woollen_boots",
             "energy_cable", "fluid_pipe", "item_pipe");
 
     private GuideRecipes() {}

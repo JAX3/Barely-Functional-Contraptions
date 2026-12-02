@@ -494,13 +494,6 @@
 	# Range: 1 ~ 72000
 	thawSeconds = 30
 
-#Woollen Armour (crafted from wool, in the wool's colour)
-[woollen_armor]
-	#Whether Woollen Boots give the Muffled effect while worn (no sounds from the wearer).
-	bootsMuffle = true
-	#Whether Muffled also hides the wearer's vibrations from sculk sensors, shriekers and Wardens.
-	muffleVibrations = true
-
 #Sheep Treadmill (a sheep walks its belt for wheat and makes FE)
 [sheep_treadmill]
 	#FE/t while a sheep walks it, before the bonuses below.
@@ -734,7 +727,7 @@
 	# Default: 0.5
 	# Range: 0.0 ~ 1.0
 	shockAt = 0.5
-	#How hard a shock knocks things back. Each piece of Woollen Armour takes a quarter off; a full set stops it.
+	#How hard a shock knocks things back.
 	# Default: 1.2
 	# Range: 0.0 ~ 10.0
 	shockStrength = 1.2
