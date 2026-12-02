@@ -259,6 +259,7 @@ public final class ModGameTests {
         TESTS.put("chiller_calls_a_stray_snow_sheep_back", ModGameTests::chillerAttracts);
         TESTS.put("sheep_attractor_turns_attraction_on", ModGameTests::sheepAttractor);
         TESTS.put("sheep_attractor_clicks_onto_a_machine", ModGameTests::sheepAttractorClick);
+        TESTS.put("sheep_attractor_needs_magnet_wool", ModGameTests::sheepAttractorRecipe);
         TESTS.put("wrench_has_its_common_tags", ModGameTests::wrenchTags);
         TESTS.put("thermal_reaction_chamber_calls_a_stray_back_to_even_its_herds", ModGameTests::thermalAttracts);
         SOLO_TESTS.put("thermal_reaction_chamber_melts_down_when_hot", ModGameTests::thermalMeltdown);
@@ -3951,6 +3952,27 @@ public final class ModGameTests {
             h.assertTrue(chiller.coldSourceCount() == 0, "the stray was left where it was");
             h.succeed();
         });
+    }
+
+    /** The Sheep Attractor's recipe takes Magnet Wool either side of the Blue Steel, and no other wool. */
+    private static void sheepAttractorRecipe(GameTestHelper h) {
+        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, ResourcefulSheep.id("sheep_attractor"));
+        var holder = h.getLevel().getServer().getRecipeManager().byKey(key).orElse(null);
+        h.assertTrue(holder != null && holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe, "the attractor recipe is loaded and shaped");
+        var recipe = (net.minecraft.world.item.crafting.ShapedRecipe) holder.value();
+        var ingredients = recipe.getIngredients();
+        int w = recipe.getWidth();
+        for (int col : new int[]{0, 2}) {
+            var wool = ingredients.get(w + col).orElseThrow();
+            h.assertTrue(wool.test(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(MAGNET, 1)), "Magnet Wool fits beside the Blue Steel");
+            h.assertFalse(wool.test(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1)), "Iron Wool doesn't");
+            h.assertFalse(wool.test(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.WHITE))), "nor does plain wool");
+        }
+        h.assertTrue(recipe.assemble(net.minecraft.world.item.crafting.CraftingInput.of(3, 2, java.util.List.of(
+                ItemStack.EMPTY, new ItemStack(Items.HAY_BLOCK), ItemStack.EMPTY,
+                com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(MAGNET, 1), new ItemStack(ModItems.BLUE_STEEL.get()),
+                com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(MAGNET, 1)))).getCount() == 2, "and makes two");
+        h.succeed();
     }
 
     /**

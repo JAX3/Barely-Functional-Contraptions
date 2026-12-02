@@ -2,6 +2,13 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.19
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 238 required tests passed** on each. New: `sheep_attractor_needs_magnet_wool`: both wool slots take Magnet Wool and refuse Iron Wool and plain wool, and the recipe makes two |
+| Recipe in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=attractor_recipe` | ✅ Laid out in a crafting table (Hay Bale, Magnet Wool, Blue Steel, Magnet Wool) it makes 2 Sheep Attractors, and JEI's page shows the same recipe with Magnet Wool ([`attractor_recipe.png`](docs/screenshots/attractor_recipe.png)) |
+
 ## Results for 1.5.18
 
 | Check | Command | Result |

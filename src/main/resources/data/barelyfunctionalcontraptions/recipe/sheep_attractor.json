@@ -7,7 +7,10 @@
   ],
   "key": {
     "H": "minecraft:hay_block",
-    "W": "#minecraft:wool",
+    "W": {
+      "neoforge:ingredient_type": "barelyfunctionalcontraptions:resource_wool",
+      "resource": "barelyfunctionalcontraptions:magnet"
+    },
     "S": "barelyfunctionalcontraptions:blue_steel"
   },
   "result": {

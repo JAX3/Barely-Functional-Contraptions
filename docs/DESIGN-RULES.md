@@ -105,6 +105,8 @@ Stop adding features and polish what's there when you notice any of these:
 - **1.5.18, a fix (it doesn't count towards the three features):** a plain right-click with a Sheep Attractor on a
   machine opened the machine's window instead of fitting the attractor, so it only went on while sneaking. Now the
   click fits it to the face clicked, top or side.
+- **1.5.19, a recipe change:** the Sheep Attractor takes Magnet Wool instead of any wool, which ties the Magnet sheep
+  to one more feature (rule 2).
 
 ## Previous release: 1.5.16
 

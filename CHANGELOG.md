@@ -3,6 +3,13 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.19 (2 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Sheep Attractor recipe:** a Hay Bale above Blue Steel between two **Magnet Wool** (it took any wool). Still makes two.
+
 ## 1.5.18 (2 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

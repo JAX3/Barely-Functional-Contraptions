@@ -332,6 +332,28 @@ public final class DevScreenshotHarness {
             attractorSidesTick(mc, server);
             return;
         }
+        if ("attractor_recipe".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            // The Sheep Attractor's recipe laid out in a crafting table (Magnet Wool either side), then JEI's page for it.
+            switch (tick) {
+                case 60 -> server.execute(() -> showRecipe(server, "sheep_attractor"));
+                case 70 -> server.execute(() -> {
+                    if (server.getPlayerList().getPlayers().getFirst().containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu) {
+                        ResourcefulSheep.LOGGER.warn("ATTRACTOR RECIPE result: {}", menu.getSlot(0).getItem());
+                    }
+                });
+                case 90 -> { McClient.clearChat(mc); shot(mc, "attractor_recipe_crafting"); }
+                case 92 -> {
+                    mc.player.closeContainer();
+                    if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                        com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.SHEEP_ATTRACTOR.get()), true);
+                    }
+                }
+                case 120 -> shot(mc, "attractor_recipe_jei");
+                case 124 -> mc.stop();
+                default -> {}
+            }
+            return;
+        }
         if ("muffler_recipe".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             mufflerRecipeTick(mc, server);
             return;
