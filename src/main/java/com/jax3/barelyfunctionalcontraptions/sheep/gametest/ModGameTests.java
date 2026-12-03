@@ -141,7 +141,7 @@ public final class ModGameTests {
         TESTS.put("zero_point_modules_generate_across_a_gap", ModGameTests::zeroPointModules);
         TESTS.put("zero_point_beam_burns_what_touches_it", ModGameTests::zeroPointBeamBurns);
         TESTS.put("zero_point_modules_link_sideways", ModGameTests::zeroPointSideways);
-        TESTS.put("zero_point_beam_is_boosted_by_dragon_sheep", ModGameTests::zeroPointDragons);
+        TESTS.put("zero_point_beam_shuttles_a_dragon_sheep", ModGameTests::zeroPointDragons);
         TESTS.put("bred_lambs_keep_the_infusion", ModGameTests::breedingKeepsInfusion);
         TESTS.put("fluid_tank_single", ModGameTests::tankSingle);
         TESTS.put("fluid_tank_group_fills_bottom_up", ModGameTests::tankGroup);
@@ -177,7 +177,7 @@ public final class ModGameTests {
         TESTS.put("hume_field_generator_window_recipe_and_drop", ModGameTests::humeFieldWindowRecipeDrop);
         TESTS.put("hume_field_generator_pulses_on_its_own", ModGameTests::humeFieldPulse);
         TESTS.put("status_panel_shows_the_hume_field_generator", ModGameTests::humeFieldOnPanel);
-        TESTS.put("hume_field_generator_is_steadied_by_sculk_sheep", ModGameTests::humeFieldSculk);
+        TESTS.put("hume_field_generator_is_tuned_by_sculk_sheep", ModGameTests::humeFieldSculk);
         TESTS.put("echo_chamber_is_three_by_three", ModGameTests::echoChamber);
         ECHO_TESTS.put("echo_chamber_counts_its_warden_sheep", ModGameTests::echoCountsHerd);
         ECHO_TESTS.put("implosion_chamber_cracks_cobble_to_gravel_to_sand", ModGameTests::implosionCracks);
@@ -435,6 +435,7 @@ public final class ModGameTests {
     private static void cableZeroPoint(GameTestHelper h) {
         h.setBlock(new BlockPos(1, 1, 1), zpe(Direction.UP));
         h.setBlock(new BlockPos(1, 4, 1), zpe(Direction.DOWN));
+        sheepAt(h, new BlockPos(1, 2, 1), ResourcefulSheep.id("dragon")); // the beam needs one to make power
         var target = cube(h, new BlockPos(4, 1, 1));
         for (int x = 2; x <= 3; x++) cable(h, new BlockPos(x, 1, 1));
         h.succeedWhen(() -> h.assertTrue(target.group().amount() >= 20_000,
@@ -1407,28 +1408,30 @@ public final class ModGameTests {
 
     /** Builds the whole 2x2x3 Hume Field Generator with its bottom north-west corner at {@code origin}. */
     /**
-     * Sculk sheep near a Hume Field Generator steady its field: each narrows the range its rolls come from towards the
-     * middle, and its rolls stay inside the narrowed range. A plain sheep doesn't count. Its window shows how many.
+     * Sculk sheep near a Hume Field Generator tune its field: untuned it rolls 0-800 FE/t, and each Sculk sheep raises
+     * the low end by 150 and the high end by 100 (four: 600-1,200), and its rolls stay inside the tuned range. A plain
+     * sheep doesn't count. Its window shows how many.
      */
     private static void humeFieldSculk(GameTestHelper h) {
         var be = humeFieldAt(h, new BlockPos(1, 1, 1));
         for (int z = 1; z <= 3; z++) sheepAt(h, new BlockPos(4, 1, z), ResourcefulSheep.id("warden"));
         sheepAt(h, new BlockPos(4, 1, 4), null);
-        int min = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMin();
-        int max = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMax();
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(0) == 0 && com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(0) == 800, "untuned it rolls 0-800");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(4) == 600 && com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(4) == 1200, "four Sculk sheep tune it to 600-1,200");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(6) == 600 && com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(6) == 1200, "a fifth and sixth sheep add nothing (four count)");
         int lo = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(3);
         int hi = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(3);
-        h.assertTrue(lo > min && hi < max && Math.abs((lo + hi) - (min + max)) <= 1, "three Sculk sheep narrow " + min + "-" + max + " round its middle, to " + lo + "-" + hi);
+        h.assertTrue(lo == 450 && hi == 1100, "three tune it to 450-1,100, got " + lo + "-" + hi);
         int perRoll = ModConfigs.getInt(ModConfigs.SERVER.humeFieldTicksPerRoll);
         h.onEachTick(() -> {
             if (h.getTick() <= perRoll + 2) return; // its first roll after the sheep arrived
             h.assertTrue(be.sculk() == 3, "three Sculk sheep count, the plain one doesn't: " + be.sculk());
-            h.assertTrue(be.generated() >= lo && be.generated() <= hi, "it made " + be.generated() + ", outside the steadied " + lo + "-" + hi);
+            h.assertTrue(be.generated() >= lo && be.generated() <= hi, "it made " + be.generated() + ", outside the tuned " + lo + "-" + hi);
         });
         h.runAfterDelay(perRoll * 4, () -> {
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
             var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.HumeFieldGeneratorMenu) be.createMenu(0, player.getInventory(), player);
-            h.assertTrue(menu.getSculk() == 3 && menu.getRangeMin() == lo && menu.getRangeMax() == hi, "its window shows the steadied range");
+            h.assertTrue(menu.getSculk() == 3 && menu.getRangeMin() == lo && menu.getRangeMax() == hi, "its window shows the tuned range");
             h.succeed();
         });
     }
@@ -1451,7 +1454,7 @@ public final class ModGameTests {
      * what it delivered. It has no buffer: nothing can be taken from it, and on its own what it makes is lost.
      */
     private static void humeFieldPower(GameTestHelper h) {
-        int min = ModConfigs.getInt(ModConfigs.SERVER.humeFieldMinPerTick), max = ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxPerTick);
+        int min = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(0), max = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(0); // no Sculk sheep: untuned
         var fed = humeFieldAt(h, new BlockPos(1, 1, 1));
         var target = cube(h, new BlockPos(0, 2, 1)); // against its west side, in its middle layer
         var alone = humeFieldAt(h, new BlockPos(5, 1, 1));
@@ -1513,10 +1516,11 @@ public final class ModGameTests {
         var loneMenu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.HumeFieldGeneratorMenu) lone.createMenu(1, player.getInventory(), player);
         h.runAfterDelay(40, () -> {
             h.assertTrue(menu.getGenerated() == fed.generated() && menu.getDelivered() == fed.delivered(), "the window shows this tick's output and what was taken");
-            h.assertTrue(menu.getRangeMin() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMin() && menu.getRangeMax() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMax(), "and its range");
+            h.assertTrue(menu.getRangeMin() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(0) && menu.getRangeMax() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(0), "and its range (untuned, no Sculk sheep)");
             h.assertTrue(menu.getAverage() >= menu.getRangeMin() && menu.getAverage() <= menu.getRangeMax(), "an average within its range: " + menu.getAverage());
-            h.assertTrue(menu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.DELIVERING,
-                    "a cube takes everything: " + menu.getStatus());
+            h.assertTrue(menu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.DELIVERING
+                    || (fed.generated() == 0 && menu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.IDLE),
+                    "a cube takes everything: " + menu.getStatus()); // (an untuned field can roll 0 now and then)
             h.assertTrue(menu.getReceivers() == 1, "one block takes its power: " + menu.getReceivers());
             float low = menu.getRangeMin() / (float) menu.getRangeMax();
             // 40 ticks is two or three rolls: the trace's last bars, the rest still empty.
@@ -1526,7 +1530,7 @@ public final class ModGameTests {
                 bars++;
                 h.assertTrue(menu.sampleHeight(i) >= low - 0.01F && menu.sampleHeight(i) <= 1F, "trace roll " + i + " within its range: " + menu.sampleHeight(i));
                 h.assertTrue(menu.sampleTaken(i) > 0.99F, "all of it taken in roll " + i);
-                h.assertTrue(loneMenu.sampleTaken(i) == 0F && loneMenu.sampleHeight(i) > 0F, "the lone one's trace is all lost, roll " + i);
+                h.assertTrue(loneMenu.sampleTaken(i) == 0F, "the lone one's trace is all lost, roll " + i);
             }
             h.assertTrue(bars >= 2 && bars <= 3 && menu.sampleHeight(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.HISTORY - 1) > 0F,
                     "a bar for each roll so far, the one now last: " + bars);
@@ -5317,7 +5321,8 @@ public final class ModGameTests {
 
     /**
      * Zero Point Energy Modules: a floor module (up) and a ceiling module (down) in one column link across open space
-     * or glass and make energyPerBlock FE/t per block of gap, split between them, which they push into neighbours.
+     * or glass; while their beam holds a Dragon sheep they make energyPerBlock FE/t per block of gap, split between
+     * them, which they push into neighbours, and with none they make nothing.
      * A solid block in the way, two modules facing the same way, or modules with no gap don't link.
      */
     private static void zeroPointModules(GameTestHelper h) {
@@ -5329,7 +5334,9 @@ public final class ModGameTests {
         var low = zpeAt(h, floor);
         var high = zpeAt(h, ceiling);
         h.assertTrue(low.getLinkDistance() == 3 && high.getLinkDistance() == 3, "pair 3 apart links, got " + low.getLinkDistance() + "/" + high.getLinkDistance());
-        h.assertTrue(low.getPairOutput() == 2 * perBlock, "2-block gap makes " + 2 * perBlock + " FE/t, got " + low.getPairOutput());
+        h.assertTrue(low.getPairOutput() == 0 && !low.isHolding(), "with no Dragon sheep the pair makes nothing, got " + low.getPairOutput());
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.pairOutput(3) == 2 * perBlock, "a 2-block gap with a Dragon sheep makes " + 2 * perBlock + " FE/t");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.pairOutput(3, 0) == 0, "and nothing without one");
         h.assertTrue(low.getGenerating() + high.getGenerating() == low.getPairOutput(), "the two halves add up to the pair's output");
         h.assertTrue(low.getLink() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointLink.LINKED, "linked reason");
         // Output limit: maxOutput, raised to the pair's whole output when that is bigger.
@@ -5366,7 +5373,6 @@ public final class ModGameTests {
         h.setBlock(floor.above(2), Vanilla.stainedGlassPane(DyeColor.RED));
         int[] same = zpeAt(h, floor).getBeamSections();
         h.assertTrue(java.util.Arrays.equals(same, new int[] {0, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.BEAM_COLOR, 1, red}), "the same colour twice is one section: " + java.util.Arrays.toString(same));
-        h.assertTrue(zpeAt(h, floor).getPairOutput() == 2 * perBlock, "coloured beams make the same power");
         h.assertTrue(zpeAt(h, ceiling).getBeamSections().length == 0, "only the floor module keeps the colours");
         h.setBlock(floor.above(1), Blocks.AIR);
         h.assertTrue(java.util.Arrays.equals(zpeAt(h, floor).getBeamSections(), new int[] {0, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.BEAM_COLOR, 2, red}), "a lone pane higher up starts there");
@@ -5403,6 +5409,9 @@ public final class ModGameTests {
         h.setBlock(poolHigh, zpe(Direction.DOWN));
         var pLow = zpeAt(h, poolLow);
         var pHigh = zpeAt(h, poolHigh);
+        // Dragon sheep in both beams, so both pairs make power.
+        sheepAt(h, floor.above(), ResourcefulSheep.id("dragon"));
+        sheepAt(h, poolLow.above(), ResourcefulSheep.id("dragon"));
 
         // A Hume Energy Cube touching only the floor module gets the pair's whole output, drawing the ceiling
         // module's half through the pool, so the ceiling module's buffer never builds up.
@@ -5411,6 +5420,7 @@ public final class ModGameTests {
         h.succeedWhen(() -> {
             var cube = h.getBlockEntity(cubePos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity.class);
             int stored = cube.storage().getAmountAsInt();
+            h.assertTrue(low.getPairOutput() == 2 * perBlock && pLow.getPairOutput() == 2 * perBlock, "both beams hold their Dragon sheep");
             h.assertTrue(stored >= 20 * low.getPairOutput(), "cube should receive the pair's full output, has " + stored);
             h.assertTrue(high.getEnergyStored() <= 2 * high.getGenerating(),
                     "the ceiling module's half is drawn through the floor module, still holds " + high.getEnergyStored());
@@ -5467,8 +5477,9 @@ public final class ModGameTests {
         var other = zpeAt(h, east);
         h.assertTrue(lead.getLinkDistance() == 5 && other.getLinkDistance() == 5, "a sideways pair 5 apart links, got "
                 + lead.getLinkDistance() + "/" + other.getLinkDistance());
-        h.assertTrue(lead.getPairOutput() == 4 * perBlock && lead.getGenerating() + other.getGenerating() == lead.getPairOutput(),
-                "a 4-block gap makes " + 4 * perBlock + " FE/t, shared by the pair");
+        h.assertTrue(lead.getPairOutput() == 0, "a sideways pair with no Dragon sheep makes nothing");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.pairOutput(lead.getLinkDistance()) == 4 * perBlock,
+                "a 4-block gap with a Dragon sheep makes " + 4 * perBlock + " FE/t");
         h.assertTrue(lead.getGenerating() >= other.getGenerating(), "the east-pointing module leads");
         h.assertTrue(lead.getBeamColor() == net.minecraft.world.item.DyeColor.RED.getTextureDiffuseColor(), "red glass in the gap tints the beam");
         var player2 = h.makeMockPlayer(GameType.SURVIVAL);
@@ -5490,37 +5501,66 @@ public final class ModGameTests {
     }
 
     /**
-     * Dragon sheep standing in a Zero Point beam aren't burned, and each one adds dragonBonus to the pair's output; the
-     * two modules still split it between them. A plain sheep doesn't count.
+     * The beam catches a Dragon sheep that touches it and shuttles it from one module to the other and back, floating:
+     * while it holds one the pair makes energyPerBlock FE/t per block of gap, split between the modules, and the beam
+     * doesn't burn it. It holds one sheep: a second Dragon sheep is left alone. A plain sheep isn't caught. Breaking a
+     * module lets the sheep go, with gravity and its own AI back as they were.
      */
     private static void zeroPointDragons(GameTestHelper h) {
         int perBlock = ModConfigs.getInt(ModConfigs.SERVER.zpeEnergyPerBlock);
-        double bonus = ModConfigs.getDouble(ModConfigs.SERVER.zpeDragonBonus);
-        BlockPos floor = new BlockPos(1, 1, 1), ceiling = new BlockPos(1, 4, 1);
-        h.setBlock(floor, zpe(Direction.UP));
-        h.setBlock(ceiling, zpe(Direction.DOWN));
-        Sheep dragon = sheepAt(h, new BlockPos(1, 2, 1), ResourcefulSheep.id("dragon"));
-        // A second pair with only a plain sheep in its beam: no boost.
-        BlockPos plainFloor = new BlockPos(5, 1, 5), plainCeiling = new BlockPos(5, 4, 5);
+        BlockPos west = new BlockPos(0, 2, 2), east = new BlockPos(5, 2, 2);
+        h.setBlock(west, zpe(Direction.EAST));
+        h.setBlock(east, zpe(Direction.WEST));
+        for (int x = 1; x <= 4; x++) h.setBlock(new BlockPos(x, 1, 2), Blocks.STONE);
+        // The beam runs along y 2.5: a sheep standing on the stone at y 2 is in it.
+        Sheep dragon = sheepAt(h, new BlockPos(2, 2, 2), ResourcefulSheep.id("dragon"));
+        dragon.setNoAi(false);
+        Sheep second = sheepAt(h, new BlockPos(4, 2, 2), ResourcefulSheep.id("dragon"));
+        // A second pair with only a plain sheep in its beam: it isn't caught and the pair makes nothing.
+        BlockPos plainFloor = new BlockPos(1, 1, 5), plainCeiling = new BlockPos(1, 4, 5);
         h.setBlock(plainFloor, zpe(Direction.UP));
         h.setBlock(plainCeiling, zpe(Direction.DOWN));
-        sheepAt(h, new BlockPos(5, 2, 5), null);
-        h.runAfterDelay(2, () -> {
-            var low = zpeAt(h, floor);
-            var high = zpeAt(h, ceiling);
-            h.assertTrue(low.getDragons() == 1 && high.getDragons() == 1, "both modules see the Dragon sheep: " + low.getDragons() + "/" + high.getDragons());
-            int boosted = (int) Math.round(2 * perBlock * (1 + bonus));
-            h.assertTrue(low.getPairOutput() == boosted, "a 2-block gap with a Dragon sheep makes " + boosted + ", got " + low.getPairOutput());
-            h.assertTrue(low.getGenerating() + high.getGenerating() == boosted, "the two halves add up to the boosted output");
+        sheepAt(h, new BlockPos(1, 2, 5), null);
+        double[] seen = {Double.MAX_VALUE, -Double.MAX_VALUE};
+        boolean[] released = {false};
+        h.onEachTick(() -> {
+            if (released[0]) return;
+            seen[0] = Math.min(seen[0], dragon.getX());
+            seen[1] = Math.max(seen[1], dragon.getX());
+        });
+        h.runAfterDelay(10, () -> {
+            var lead = zpeAt(h, west);
+            var other = zpeAt(h, east);
+            h.assertTrue(lead.heldSheep() == dragon || lead.heldSheep() == second, "the beam caught a Dragon sheep");
+            h.assertTrue(lead.isHolding() && other.isHolding(), "both modules know the beam holds one");
+            h.assertTrue(lead.getPairOutput() == 4 * perBlock, "a 4-block gap with a Dragon sheep makes " + 4 * perBlock + ", got " + lead.getPairOutput());
+            h.assertTrue(lead.getGenerating() + other.getGenerating() == lead.getPairOutput(), "the two halves add up");
             var plain = zpeAt(h, plainFloor);
             zpeAt(h, plainCeiling);
-            h.assertTrue(plain.getDragons() == 0 && plain.getPairOutput() == 2 * perBlock, "a plain sheep doesn't boost it");
+            h.assertTrue(!plain.isHolding() && plain.getPairOutput() == 0, "a plain sheep isn't caught");
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-            var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.ZeroPointModuleMenu) low.createMenu(0, player.getInventory(), player);
+            var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.ZeroPointModuleMenu) lead.createMenu(0, player.getInventory(), player);
             h.assertTrue(menu.getDragons() == 1, "its window shows the Dragon sheep");
         });
-        h.runAfterDelay(40, () -> {
-            h.assertTrue(dragon.isAlive() && dragon.getHealth() == dragon.getMaxHealth() && !dragon.isOnFire(), "the beam doesn't burn a Dragon sheep");
+        h.runAfterDelay(120, () -> {
+            var lead = zpeAt(h, west);
+            Sheep held = lead.heldSheep();
+            h.assertTrue(held != null, "still holding a sheep");
+            Sheep free = held == dragon ? second : dragon;
+            h.assertTrue(held.isNoGravity() && held.isNoAi(), "the held sheep floats, its own AI stopped");
+            h.assertTrue(!free.getPersistentData().contains(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.HELD_TAG), "the beam holds only one");
+            for (Sheep s : List.of(dragon, second))
+                h.assertTrue(s.isAlive() && s.getHealth() == s.getMaxHealth() && !s.isOnFire(), "the beam doesn't burn a Dragon sheep");
+            if (held == dragon) {
+                double west0 = h.absoluteVec(net.minecraft.world.phys.Vec3.atCenterOf(west)).x, east0 = h.absoluteVec(net.minecraft.world.phys.Vec3.atCenterOf(east)).x;
+                h.assertTrue(seen[0] < west0 + 1.6 && seen[1] > east0 - 1.6, "it went from end to end: x " + seen[0] + " to " + seen[1]
+                        + " between modules at " + west0 + " and " + east0);
+            }
+            released[0] = true;
+            h.getLevel().destroyBlock(h.absolutePos(east), false);
+            h.assertTrue(!held.isNoGravity() && held.isNoAi() == (held == second), "breaking a module lets it go, AI as it was");
+            h.assertTrue(!held.getPersistentData().contains(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.HELD_TAG), "and clears its tag");
+            h.assertTrue(zpeAt(h, west).getPairOutput() == 0 && zpeAt(h, west).heldSheep() == null, "the lone module holds nothing");
             h.succeed();
         });
     }

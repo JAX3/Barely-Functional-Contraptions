@@ -109,14 +109,14 @@
       "tab": "power",
       "group": "Mid Game",
       "text": [
-        "Burns red or brown mushrooms and water to make FE: 200 FE/t from brown mushrooms, 250 FE/t from red ones.",
+        "Burns red or brown mushrooms and water to make FE: 200 FE/t from brown mushrooms, 250 FE/t from red ones. Mushroom Wool burns too, as long as three mushrooms, with no separator needed.",
         "## Running it",
         "- Give it water with a bucket, a bucket in its slot, a pipe, or a Fluid Reservoir placed next to it.",
-        "- Put mushrooms in the top slot. Hoppers and pipes can insert from any side.",
+        "- Put mushrooms or Mushroom Wool in the top slot. Hoppers and pipes can insert from any side.",
         "- It pushes energy into cables and machines next to it.",
         "Each generator works on its own: touching generators don't boost each other.",
         "## Mycelium",
-        "Running generators slowly turn nearby dirt into mycelium and sometimes sprout huge mushrooms, which gives you more fuel."
+        "Running generators slowly turn nearby dirt into mycelium and sometimes sprout huge mushrooms, which gives you more fuel. Sheared Mushroom sheep graze mycelium the way sheep graze grass, eating it back to dirt and regrowing their wool, so a pen of them beside the generator keeps it fed."
       ]
     },
     {
@@ -152,8 +152,9 @@
       "group": "Late Game",
       "text": [
         "Place two modules facing each other, on a floor and ceiling or on two walls, with open space between them.",
-        "- They link with a beam and make 1,000 FE/t for every block of gap, up to 64 blocks.",
-        "- Dragon sheep standing in the beam don't burn: each one adds a quarter more power, up to four (double).",
+        "- They link with a beam, up to 16 blocks apart. On its own the beam makes nothing.",
+        "- Walk a Dragon sheep into the beam: it catches the sheep and carries it back and forth between the modules. While it does, the pair makes 1,000 FE/t for every block of gap. One sheep a pair.",
+        "- Break a module, or block the beam, and the sheep drops and walks off.",
         "- Take the energy from either end.",
         "- Stained glass in the gap colours the beam.",
         "- The beam burns anything that walks into it."
@@ -220,10 +221,10 @@
         "A 2x2 generator three blocks tall whose field can't make up its mind: every second it makes a different, random amount of power.",
         "It fills the space east, south and above where you place it (it won't place if anything's in the way). Right-click any part of it for its window. Breaking any part takes it all down and drops the generator; a pickaxe breaks it quickly.",
         "## Power",
-        "- Every second its field rolls a random 200 to 1,200 FE/t, 700 on average, and makes that much each tick until the next roll.",
+        "- Every second its field rolls a random amount and makes that much each tick until the next roll. Untuned, with no Sculk sheep, that's 0 to 800 FE/t, 400 on average, and some seconds nothing.",
         "- It has no buffer. Each tick's power goes straight into whatever touches any of its twelve blocks: Energy Cables, Hume Energy Cubes, machines. Whatever they can't take that tick is lost, and nothing can pull power out of it.",
         "- On its own it wastes everything it makes. A Hume Energy Cube against it is the easy way to catch all of it and smooth out the swings.",
-        "- Sculk sheep within 4 blocks steady its field: each one narrows its swings towards 700 FE/t, up to four (600 to 800).",
+        "- Sculk sheep within 4 blocks tune its field: each one raises the low end by 150 and the high end by 100, up to four (600 to 1,200 FE/t, 900 on average).",
         "- Every 5 seconds its field pulses with a burst of purple sparks and a hum. Its window and Jade count down to it.",
         "## Its window",
         "- The gauge shows the power it makes now against its range, with its average marked. The trace shows its last rolls: purple where its power was taken, red where it was lost.",

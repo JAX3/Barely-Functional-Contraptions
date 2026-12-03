@@ -2,6 +2,42 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.20
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, all versions | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ **All 240 required tests passed** on each. New: `zero_point_beam_shuttles_a_dragon_sheep` (replaces `zero_point_beam_is_boosted_by_dragon_sheep`), `integration_mushroom_wool_burns_in_the_generator`, `integration_mushroom_sheep_graze_mycelium`; `hume_field_generator_is_steadied_by_sculk_sheep` is renamed `..._is_tuned_by_sculk_sheep` |
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.20-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| Zero Point shuttle in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=reworks` | ✅ A sideways pair 10 blocks apart catches a Dragon sheep walking in its beam and carries it wall to wall (the log reads it at x 7.6, then 13.9, then 10.5 between modules at 5 and 16) at 10,000 FE/t, standing on the floor with the beam through its legs ([`zpe_shuttle_sideways.png`](docs/screenshots/zpe_shuttle_sideways.png)); a vertical pair 4 blocks apart floats one up and down (feet at 5.0, 5.3, 5.9, 6.35) at 4,000 FE/t ([`zpe_shuttle_vertical.png`](docs/screenshots/zpe_shuttle_vertical.png)). The window reads *+10,000 FE/t* and *Dragon sheep held* ([`zpe_shuttle_gui.png`](docs/screenshots/zpe_shuttle_gui.png)). The first try put the sheep a block from the beam, where it stood idle and was never caught: a sheep has to actually touch the beam. The first window text, *Shuttling a Dragon sheep*, ran out of the panel and was shortened |
+| Hume Field Generator tuned (26.3) | same scene | ✅ With four Warden (Sculk) sheep beside it the window reads *Field: 885 FE/t*, *Avg 819*, inside the tuned 600–1,200 ([`hume_field_tuned_gui.png`](docs/screenshots/hume_field_tuned_gui.png)) |
+| Mushroom Wool in JEI (26.3) | same scene | ✅ JEI opens the uses of Brown Mushroom Wool with four tabs. The fuel tab itself wasn't opened |
+
+### Zero Point Energy Module: the shuttle (`zero_point_beam_shuttles_a_dragon_sheep`)
+
+A sideways pair 5 apart (4-block gap) on a stone floor, with two Dragon sheep standing in the beam (one with its AI on,
+one off), and a vertical pair with a plain sheep in its beam. After 10 ticks the beam holds one of the Dragon sheep;
+both modules report holding it; the pair makes 4 × `energyPerBlock`, split between the modules; the window's menu
+shows it. The plain sheep isn't caught and its pair makes nothing. At 120 ticks the held sheep floats with its AI
+stopped, the other Dragon sheep isn't tagged (one per pair), neither is hurt or burning, and (when it's the walking one)
+it has been from one end to the other. Breaking the **partner** module (not the one holding it) releases it at once:
+gravity back, AI as it was before (on for the walker, off for the other), tag cleared, and the lone module makes
+nothing. The first run failed here: only the lead module let go, and only on its next link check. Now either module
+does, as it's removed.
+
+Also changed: `zero_point_modules_generate_across_a_gap` and `zero_point_modules_link_sideways` check that a pair with
+no Dragon sheep makes 0, and the formula with one; the cube and pool parts put a Dragon sheep in each beam.
+`energy_cable_carries_zero_point_power` puts one in its beam.
+
+### Hume Field Generator: tuning (`hume_field_generator_is_tuned_by_sculk_sheep`)
+
+No Sculk sheep: 0–800. Four: 600–1,200. Six (more than `maxSculkSheep`): still 600–1,200. Three: 450–1,100.
+
+### Mycelial Generator (`integration_mushroom_wool_burns_in_the_generator`, `integration_mushroom_sheep_graze_mycelium`)
+
+Brown Mushroom Wool burns 3 × a Brown Mushroom's ticks at its energy, and Red likewise; Iron Wool isn't fuel; a
+generator fed Mushroom Wool runs and has about 1,200 ticks left. A sheared Mushroom sheep on mycelium grazes it to dirt
+and regrows its wool.
+
 ## Results for 1.5.19
 
 | Check | Command | Result |

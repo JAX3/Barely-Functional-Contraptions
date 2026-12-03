@@ -2,7 +2,14 @@
 
 Written 2026-12-03, after checking every machine against the design rules' identity test (rule 1: *every machine
 needs sheep doing something sheep-like*). Three generators run without sheep. This file proposes a rework for each.
-None of this is built yet.
+
+**Status: all three shipped in 1.5.20 (2026-12-03).** The Hume Field and Mycelial Generators were built as proposed
+below (untuned floor 0; burning wool worth exactly three mushrooms; grazing for Mushroom sheep only). The Zero Point
+module was built to the owner's own design instead of the proposal: **the beam holds one Dragon sheep and shuttles
+it back and forth between the modules**; while it does the pair makes 1,000 FE/t per block of gap, with `maxRange` 16
+(15,000 FE/t at most), and nothing without one. No per-sheep count, no 3x3 for vertical beams, and no Sheep Attractor
+(the beam catches a Dragon sheep that touches it). Neither Hume nor Zero Point takes a Sheep Attractor: neither has
+the working-area system the attractor plugs into. The proposals are kept below as written.
 
 | Machine | Problem | Size | Suggested release |
 |---|---|---|---|

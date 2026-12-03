@@ -71,7 +71,7 @@ Makes power from the heat of Blaze sheep standing round it: 80 FE/t for one, up 
 
 ### Mycelial Generator
 
-Burns red or brown mushrooms and water for 200–250 FE/t. Each one works on its own. Running generators slowly turn nearby dirt into mycelium and sometimes grow huge mushrooms, so they make more of their own fuel.
+Burns red or brown mushrooms, or Mushroom Wool, and water for 200–250 FE/t. Each one works on its own; sheared Mushroom sheep graze its mycelium and regrow their wool. Running generators slowly turn nearby dirt into mycelium and sometimes grow huge mushrooms, so they make more of their own fuel.
 
 ![Machine fronts, idle and running](https://raw.githubusercontent.com/JAX3/Barely-Functional-Contraptions/main/docs/screenshots/14_machine_fronts.png)
 
@@ -85,7 +85,7 @@ Two blocks tall, like a Van de Graaff generator. Sheep rubbing against Copper Co
 
 ### Zero Point Module
 
-Two modules facing each other across open space link with a beam and make 1,000 FE/t for every block of gap, up to 64. Stained glass in the gap colours the beam, and the beam burns anything that walks into it.
+Two modules facing each other across open space link with a beam. Walk a Dragon sheep into it and the beam carries it back and forth between them, making 1,000 FE/t for every block of gap, up to 16; with no Dragon sheep it makes nothing. Stained glass in the gap colours the beam, and the beam burns anything that walks into it.
 
 ![Two Zero Point Energy Modules joined by a beam coloured by stained glass](https://raw.githubusercontent.com/JAX3/Barely-Functional-Contraptions/main/docs/screenshots/34_zero_point_coloured_beam.png)
 

@@ -37,6 +37,16 @@ public final class MycelialFuelRecipeFactory {
             recipes.add(new MycelialFuelRecipe(definition, items, fluids, perTick, total,
                     (int) Math.min(Integer.MAX_VALUE, waterPerItem), perInterval, waterInterval));
         }
+        // Resource wool that burns (Mushroom Wool), one page each.
+        for (var entry : FuelRegistry.woolFuels(true)) {
+            FuelDefinition definition = entry.getValue();
+            double perTick = base * definition.energyMultiplier();
+            double total = perTick * definition.burnTicks();
+            double perInterval = waterAmount * definition.waterMultiplier();
+            long waterPerItem = (long) Math.floor(perInterval * (definition.burnTicks() / (double) waterInterval));
+            recipes.add(new MycelialFuelRecipe(definition, List.of(entry.getKey()), fluids, perTick, total,
+                    (int) Math.min(Integer.MAX_VALUE, waterPerItem), perInterval, waterInterval));
+        }
         return recipes;
     }
 

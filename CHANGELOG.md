@@ -3,6 +3,35 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.20 (3 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+**The three generators that ran without sheep now need them.** Old worlds: read the Zero Point and Hume notes.
+
+### Changed
+- **Zero Point Energy Module: Dragon sheep power the beam.** Walk a Dragon sheep into a linked pair's beam and the
+  beam catches it, floats it and carries it from one module to the other and back (3 blocks a second). While it holds
+  one, the pair makes 1,000 FE/t for every block of gap; **with no Dragon sheep it makes nothing**. One sheep per pair.
+  Breaking a module or blocking the beam lets the sheep go, with gravity and its AI back as they were. The beam still
+  burns everything else.
+  - **Old worlds:** pairs without a Dragon sheep in the beam stop making power. Pairs further apart than 16 blocks
+    no longer link (`maxRange` default 64 → 16), so the top is 15,000 FE/t a pair (it was 63,000, or more with the
+    Dragon sheep bonus).
+  - Config `[zero_point_energy_module]`: `maxDragonSheep` and `dragonBonus` are gone; new `shuttleSpeed` (3.0).
+- **Hume Field Generator: Sculk sheep tune the field.** Untuned it rolls 0–800 FE/t (400 on average, and some
+  seconds nothing). Each Sculk sheep within 4 blocks, up to four, raises the low end by 150 and the high end by 100:
+  four give 600–1,200 FE/t, 900 on average. Before, they only narrowed the range round 700.
+  - **Old worlds:** a generator with no Sculk sheep drops from 700 to about 400 FE/t on average.
+  - Config `[hume_field_generator]`: `minPerTick`, `maxPerTick` and `sculkSteadyPerSheep` replaced by `untunedMin`
+    (0), `untunedMax` (800), `minPerSheep` (150) and `maxPerSheep` (100). Changed old values aren't carried over.
+
+### Added
+- **Mycelial Generator: Mushroom Wool burns.** Red and Brown Mushroom Wool go straight in as fuel, worth three of
+  their mushrooms: Brown 200 FE/t for 60 seconds, Red 250 FE/t for 90 seconds. Mushrooms still work. JEI lists them.
+- **Mushroom sheep graze mycelium.** A sheared Mushroom sheep on mycelium eats it back to dirt now and then and
+  regrows its wool, like a sheep on grass. With `mobGriefing` off they regrow but leave the mycelium.
+
 ## 1.5.19 (2 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

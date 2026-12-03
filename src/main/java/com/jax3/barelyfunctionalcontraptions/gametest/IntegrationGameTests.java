@@ -65,6 +65,8 @@ public final class IntegrationGameTests {
         TESTS.put("integration_mycelial_generator_powers_separator_through_cables", IntegrationGameTests::generatorThroughCables);
         TESTS.put("integration_mushroom_infuses_sheep", IntegrationGameTests::mushroomInfusesSheep);
         TESTS.put("integration_mushroom_wool_fuels_generator", IntegrationGameTests::mushroomWoolFuelsGenerator);
+        TESTS.put("integration_mushroom_wool_burns_in_the_generator", IntegrationGameTests::mushroomWoolBurns);
+        TESTS.put("integration_mushroom_sheep_graze_mycelium", IntegrationGameTests::mushroomSheepGraze);
         TESTS.put("integration_mycelial_generator_powers_automatic_shears", IntegrationGameTests::generatorPowersAutomaticShears);
         TESTS.put("shift_placing_faces_machines_away", IntegrationGameTests::shiftPlacingFacesAway);
         TESTS.put("integration_fluid_reservoir_waters_generator", IntegrationGameTests::reservoirWatersGenerator);
@@ -331,6 +333,59 @@ public final class IntegrationGameTests {
                 .thenWaitUntil(() -> h.assertTrue(consumer.getState() == GeneratorState.RUNNING,
                         "generator fuelled with separated mushrooms should run, was " + consumer.getState()))
                 .thenSucceed();
+    }
+
+    /**
+     * Mushroom Wool goes straight into a Mycelial Generator as fuel, as its mushrooms for three times as long (a wool
+     * separates into 2-4): Brown for 1,200 ticks, Red for 1,800 at 1.25x. Wool of other resources doesn't burn.
+     */
+    private static void mushroomWoolBurns(GameTestHelper h) {
+        var brown = FuelRegistry.get(ResourceWoolItem.create(BROWN_MUSHROOM, 1));
+        var red = FuelRegistry.get(ResourceWoolItem.create(RED_MUSHROOM, 1));
+        var brownMushroom = FuelRegistry.get(new ItemStack(Items.BROWN_MUSHROOM));
+        var redMushroom = FuelRegistry.get(new ItemStack(Items.RED_MUSHROOM));
+        h.assertTrue(brown != null && brownMushroom != null && brown.burnTicks() == brownMushroom.burnTicks() * 3
+                && brown.energyMultiplier() == brownMushroom.energyMultiplier(), "Brown Mushroom Wool burns as three Brown Mushrooms: " + brown);
+        h.assertTrue(red != null && redMushroom != null && red.burnTicks() == redMushroom.burnTicks() * 3
+                && red.energyMultiplier() == redMushroom.energyMultiplier(), "Red Mushroom Wool burns as three Red Mushrooms: " + red);
+        h.assertFalse(FuelRegistry.isFuel(ResourceWoolItem.create(IRON, 1)), "Iron Wool doesn't burn");
+        MycelialGeneratorBlockEntity generator = generator(h, new BlockPos(3, 1, 3), ResourceWoolItem.create(BROWN_MUSHROOM, 2), 4000);
+        int ticks = brown.burnTicks();
+        h.succeedWhen(() -> {
+            h.assertTrue(generator.getState() == GeneratorState.RUNNING, "it runs on Mushroom Wool, was " + generator.getState());
+            h.assertTrue(generator.getBurnRemaining() > ticks - 40 && generator.getBurnRemaining() <= ticks,
+                    "one wool burns for " + ticks + " ticks, " + generator.getBurnRemaining() + " left");
+            h.assertTrue(generator.getInventory().getStackInSlot(GeneratorItemHandler.FUEL_SLOT).getCount() == 1, "one wool went in");
+        });
+    }
+
+    /**
+     * A sheared Mushroom sheep standing on mycelium grazes it like grass: the mycelium turns to dirt and its wool grows
+     * back. A sheared Iron sheep doesn't, nor does a Mushroom sheep on stone.
+     */
+    private static void mushroomSheepGraze(GameTestHelper h) {
+        var level = h.getLevel();
+        java.util.function.BiFunction<BlockPos, Identifier, Sheep> sheared = (at, resource) -> {
+            Sheep sheep = h.spawn(Vanilla.SHEEP, at);
+            sheep.setNoAi(true);
+            SheepInfusionEvents.setInfusion(sheep, com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(resource, 10));
+            sheep.setSheared(true);
+            return sheep;
+        };
+        h.setBlock(new BlockPos(1, 0, 1), net.minecraft.world.level.block.Blocks.MYCELIUM);
+        h.setBlock(new BlockPos(4, 0, 1), net.minecraft.world.level.block.Blocks.MYCELIUM);
+        h.setBlock(new BlockPos(1, 0, 4), net.minecraft.world.level.block.Blocks.STONE);
+        Sheep mushroom = sheared.apply(new BlockPos(1, 1, 1), BROWN_MUSHROOM);
+        Sheep iron = sheared.apply(new BlockPos(4, 1, 1), IRON);
+        Sheep onStone = sheared.apply(new BlockPos(1, 1, 4), RED_MUSHROOM);
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, mushroom), "the Mushroom sheep grazes");
+        h.assertBlockPresent(net.minecraft.world.level.block.Blocks.DIRT, new BlockPos(1, 0, 1));
+        h.assertFalse(mushroom.isSheared(), "and its wool grows back");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, iron), "an Iron sheep doesn't graze mycelium");
+        h.assertBlockPresent(net.minecraft.world.level.block.Blocks.MYCELIUM, new BlockPos(4, 0, 1));
+        h.assertTrue(iron.isSheared(), "and stays sheared");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, onStone), "nor does a Mushroom sheep on stone");
+        h.succeed();
     }
 
     /** A Fluid Reservoir on a 2x2 pool pushes its water straight into a Mycelial Generator placed beside it. */

@@ -17,16 +17,16 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * The Hume Field Generator's workings, held by its bottom north-west block.
  *
  * <ul>
- *     <li>Every {@code ticksPerRoll} ticks (a second) its field rolls a <b>random</b> amount of FE between
- *     {@code [hume_field_generator] minPerTick} and {@code maxPerTick}, and makes that much every tick until the next
- *     roll.</li>
+ *     <li>Every {@code ticksPerRoll} ticks (a second) its field rolls a <b>random</b> amount of FE from its range now
+ *     (see the Sculk sheep below), and makes that much every tick until the next roll.</li>
  *     <li>It has <b>no energy buffer</b>: that tick's FE goes straight into whatever touches any of its twelve blocks
  *     (cables, cubes, machines), and whatever they don't take is lost. Nothing can be pulled from it.</li>
  *     <li>It offers the FE to its neighbours in turn, starting with a different one each tick, so no one of them always
  *     gets first pick.</li>
  *     <li><b>Sculk sheep</b> (any sheep whose resource has the {@code sculk} feature) within {@code sculkRadius} blocks
- *     <b>steady</b> its field: each one narrows the range its rolls come from towards the middle by
- *     {@code sculkSteadyPerSheep}, up to {@code maxSculkSheep}. The average stays the same; the swings get smaller.</li>
+ *     <b>tune</b> its field: with none it rolls between {@code untunedMin} and {@code untunedMax} (0-800), and each one,
+ *     up to {@code maxSculkSheep}, raises the low end by {@code minPerSheep} and the high end by {@code maxPerSheep}
+ *     (four: 600-1,200). More sheep, more power and smaller swings.</li>
  *     <li>Every {@code pulseInterval} ticks its field <b>pulses</b>: a burst of purple particles and a deep hum (just
  *     for show).</li>
  * </ul>
@@ -208,13 +208,22 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
         pulses++;
     }
 
-    /** The configured range's ends, the smaller first. */
+    /** The field's untuned ends (no Sculk sheep), the smaller first. */
+    private static int untunedMin() {
+        return Math.min(ModConfigs.getInt(ModConfigs.SERVER.humeFieldUntunedMin), ModConfigs.getInt(ModConfigs.SERVER.humeFieldUntunedMax));
+    }
+
+    private static int untunedMax() {
+        return Math.max(ModConfigs.getInt(ModConfigs.SERVER.humeFieldUntunedMin), ModConfigs.getInt(ModConfigs.SERVER.humeFieldUntunedMax));
+    }
+
+    /** The whole span its rolls can come from: the untuned low end up to the high end with every Sculk sheep counted. */
     public static int rangeMin() {
-        return Math.min(ModConfigs.getInt(ModConfigs.SERVER.humeFieldMinPerTick), ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxPerTick));
+        return steadyMin(0);
     }
 
     public static int rangeMax() {
-        return Math.max(ModConfigs.getInt(ModConfigs.SERVER.humeFieldMinPerTick), ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxPerTick));
+        return steadyMax(ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxSculk));
     }
 
     /** Whether this is a Sculk sheep, which steadies the field. */
@@ -240,20 +249,19 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
         return Math.min(ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxSculk), sculkSheep(level, origin).size());
     }
 
-    /** How much of the range is left with this many Sculk sheep: 1 with none, never under 5%. */
-    public static double steadiness(int sculk) {
-        return Math.max(0.05, 1 - ModConfigs.getDouble(ModConfigs.SERVER.humeFieldSculkSteady) * Math.max(0, sculk));
-    }
-
-    /** The ends of the range its rolls come from now, narrowed towards the middle by its Sculk sheep. */
+    /** The low end of the range its rolls come from with this many Sculk sheep tuning it: each raises it by {@code minPerSheep}. */
     public static int steadyMin(int sculk) {
-        double mid = (rangeMin() + rangeMax()) / 2.0, half = (rangeMax() - rangeMin()) / 2.0 * steadiness(sculk);
-        return (int) Math.round(mid - half);
+        int n = Math.max(0, Math.min(sculk, ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxSculk)));
+        return Math.min(untunedMin() + n * ModConfigs.getInt(ModConfigs.SERVER.humeFieldMinPerSheep), steadyMaxRaw(n));
     }
 
+    /** The high end with this many Sculk sheep: each raises it by {@code maxPerSheep}. */
     public static int steadyMax(int sculk) {
-        double mid = (rangeMin() + rangeMax()) / 2.0, half = (rangeMax() - rangeMin()) / 2.0 * steadiness(sculk);
-        return (int) Math.round(mid + half);
+        return steadyMaxRaw(Math.max(0, Math.min(sculk, ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxSculk))));
+    }
+
+    private static int steadyMaxRaw(int n) {
+        return untunedMax() + n * ModConfigs.getInt(ModConfigs.SERVER.humeFieldMaxPerSheep);
     }
 
     public int steadyMin() {

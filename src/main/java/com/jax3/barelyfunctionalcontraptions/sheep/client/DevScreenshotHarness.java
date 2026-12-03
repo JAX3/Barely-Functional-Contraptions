@@ -328,6 +328,10 @@ public final class DevScreenshotHarness {
             energyGlowTick(mc, server);
             return;
         }
+        if ("reworks".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            reworksTick(mc, server);
+            return;
+        }
         if ("attractor_sides".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             attractorSidesTick(mc, server);
             return;
@@ -2307,7 +2311,7 @@ public final class DevScreenshotHarness {
 
     /**
      * Dragon sheep in the Zero Point beams of the cell round the player: for each linked lead module (pointing up, south
-     * or east), up to two Dragon sheep standing in the beam where there's room (air, with something to stand on; for an
+     * or east), one Dragon sheep in the beam where there's room (the beam catches it and shuttles it) (air, with something to stand on; for an
      * upright beam, just above the floor module). They're kept still (no AI) so they stay in the beam.
      */
     private static void zeroPointDragonScene(MinecraftServer server) {
@@ -2325,7 +2329,7 @@ public final class DevScreenshotHarness {
             if (distance <= 0 || !com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.isLead(facing)) continue;
             BlockPos lead = p.immutable();
             int here = 0;
-            for (int i = 1; i < distance && here < 2; i++) {
+            for (int i = 1; i < distance && here < 1; i++) {
                 BlockPos at = lead.relative(facing, i);
                 boolean upright = facing == Direction.UP;
                 if (upright && i > 1) break; // one on the floor module; the rest of an upright beam is in the air
@@ -2343,7 +2347,7 @@ public final class DevScreenshotHarness {
             }
             placed += here;
             ResourcefulSheep.LOGGER.info("EXTEND zero point pair at {} facing {} gap {}: {} Dragon sheep", lead, facing, distance - 1, here);
-            if (here > 0) label(server, lead.relative(facing, distance / 2).above(upLabel(facing)), "Dragon sheep in the beam: +25% each", "light_purple");
+            if (here > 0) label(server, lead.relative(facing, distance / 2).above(upLabel(facing)), "The beam shuttles its Dragon sheep", "light_purple");
         }
         ResourcefulSheep.LOGGER.info("EXTEND zero point dragons: {} placed round {}", placed, origin);
     }
@@ -2421,6 +2425,97 @@ public final class DevScreenshotHarness {
         }
         command(server, "forceload remove 0 24 146 192");
         ResourcefulSheep.LOGGER.info("EXTEND glow ink for lamps: {} sheep", placed);
+    }
+
+    /**
+     * The three generator reworks: a sideways Zero Point pair with a 10-block gap catching a Dragon sheep that walks in
+     * and shuttling it (shots as it goes, then the module's window); a vertical pair shuttling one up and down; the Hume
+     * Field Generator with four Sculk sheep, its window; JEI's Mycelial fuel page for Brown Mushroom Wool:
+     * {@code -PharnessScene=reworks}.
+     */
+    private static void reworksTick(Minecraft mc, MinecraftServer server) {
+        if (tick == 40) server.execute(() -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+            ServerLevel level = player.level();
+            origin = player.blockPosition();
+            for (String c : new String[]{"time set noon", "gamemode creative @a", "gamerule doDaylightCycle false"}) command(server, c);
+            for (BlockPos p : BlockPos.betweenClosed(origin.offset(-6, 0, -20), origin.offset(20, 12, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            for (BlockPos p : BlockPos.betweenClosed(origin.offset(-6, -1, -20), origin.offset(20, -1, 4))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+            // Sideways: west module at x 0, east at x 11, a block above the floor so the beam runs through a sheep's body.
+            var zpe = ModBlocks.ZERO_POINT_ENERGY_MODULE.get().defaultBlockState();
+            var facing = com.jax3.barelyfunctionalcontraptions.sheep.blocks.ZeroPointEnergyModuleBlock.FACING;
+            BlockPos w = origin.offset(0, 0, -8), e = origin.offset(11, 0, -8);
+            level.setBlock(w.below(), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 3);
+            level.setBlock(w, zpe.setValue(facing, Direction.EAST), 3);
+            level.setBlock(e, zpe.setValue(facing, Direction.WEST), 3);
+            infusedWorldSheep(level, origin.offset(3, 0, -8), "dragon", 90, false); // walks into the beam: it catches it
+            // Vertical: floor module and one 6 above.
+            BlockPos f = origin.offset(15, 0, -8);
+            level.setBlock(f, zpe.setValue(facing, Direction.UP), 3);
+            level.setBlock(f.above(6), Blocks.POLISHED_DEEPSLATE.defaultBlockState(), 3);
+            level.setBlock(f.above(5), zpe.setValue(facing, Direction.DOWN), 3);
+            infusedWorldSheep(level, f.above(), "dragon", 0, true);
+            // Hume Field Generator with four Sculk sheep, a cube to take its power.
+            BlockPos hume = origin.offset(-4, 0, -14);
+            for (int part = 0; part < 4; part++)
+                for (int layer = 0; layer < 3; layer++)
+                    level.setBlock(hume.offset(part & 1, layer, part >> 1), ModBlocks.HUME_FIELD_GENERATOR.get().defaultBlockState()
+                            .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.HumeFieldGeneratorBlock.PART, part)
+                            .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.HumeFieldGeneratorBlock.LAYER, layer), 3);
+            level.setBlock(hume.west(), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
+            for (int k = 0; k < 4; k++) infusedWorldSheep(level, hume.offset(-1 + k, 0, 3), "warden", 180, true);
+            label(server, w.above(2).east(5), "walks into the beam", "light_purple");
+        });
+        switch (tick) {
+            case 60 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 20", origin.getX() + 7.5, origin.getY() + 2, origin.getZ() + 2.5));
+            case 120, 160, 200 -> { McClient.clearChat(mc); shot(mc, "zpe_shuttle_" + tick); logZpe(server); }
+            case 205 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", origin.getX() + 0.5, origin.getY(), origin.getZ() - 5.5));
+            case 210 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                BlockPos w = origin.offset(0, 0, -8);
+                if (player.level().getBlockEntity(w) instanceof net.minecraft.world.MenuProvider be) player.openMenu(be, w);
+            });
+            case 230 -> { McClient.clearChat(mc); shot(mc, "zpe_window"); }
+            case 235 -> { McClient.setScreen(mc, null); server.execute(() -> server.getPlayerList().getPlayers().getFirst().closeContainer()); }
+            case 240 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 0", origin.getX() + 15.5, origin.getY() + 2, origin.getZ() - 1.5));
+            case 280, 300 -> { McClient.clearChat(mc); shot(mc, "zpe_vertical_" + tick); logZpe(server); }
+            case 305 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", origin.getX() - 3.0, origin.getY(), origin.getZ() - 8.5));
+            case 310 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                BlockPos hume = origin.offset(-4, 0, -14);
+                if (player.level().getBlockEntity(hume) instanceof net.minecraft.world.MenuProvider be) player.openMenu(be, hume);
+            });
+            case 340 -> { McClient.clearChat(mc); shot(mc, "hume_window"); }
+            case 345 -> {
+                McClient.setScreen(mc, null);
+                server.execute(() -> server.getPlayerList().getPlayers().getFirst().closeContainer());
+            }
+            case 355 -> {
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                    boolean shown = com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(
+                            com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("brown_mushroom"), 1), false);
+                    ResourcefulSheep.LOGGER.warn("REWORK jei shown {}", shown);
+                }
+            }
+            case 380 -> shot(mc, "mycelial_wool_fuel");
+            case 390 -> mc.stop();
+            default -> {}
+        }
+    }
+
+    private static void logZpe(MinecraftServer server) {
+        server.execute(() -> {
+            ServerLevel level = server.overworld();
+            for (BlockPos p : new BlockPos[]{origin.offset(0, 0, -8), origin.offset(15, 0, -8)}) {
+                if (!(level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity be)) continue;
+                var sheep = be.heldSheep();
+                ResourcefulSheep.LOGGER.warn("REWORK zpe {}: gap {}, holding {}, {} FE/t, sheep at {}", p, be.getLinkDistance() - 1, be.isHolding(),
+                        be.getPairOutput(), sheep == null ? "-" : sheep.position());
+            }
+            for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.animal.sheep.Sheep.class, new net.minecraft.world.phys.AABB(origin).inflate(30),
+                    com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity::isDragonSheep))
+                ResourcefulSheep.LOGGER.warn("REWORK dragon at {} (origin {}) noAi {} noGravity {}", e.position(), origin, e.isNoAi(), e.isNoGravity());
+        });
     }
 
     private static final String[] ATTRACTOR_MACHINES = {"blaze_furnace", "chiller", "static_generator", "thermal_reaction_chamber", "echo_chamber"};

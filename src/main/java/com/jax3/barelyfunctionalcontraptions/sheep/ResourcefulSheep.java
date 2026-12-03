@@ -67,6 +67,8 @@ public final class ResourcefulSheep {
                 event.register(com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceBoostDataMap.TYPE));
         NeoForge.EVENT_BUS.register(SheepInfusionEvents.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.class);
+        NeoForge.EVENT_BUS.addListener(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity::onSheepTick);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.blocks.CrateEvents.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStatsEvents.class);

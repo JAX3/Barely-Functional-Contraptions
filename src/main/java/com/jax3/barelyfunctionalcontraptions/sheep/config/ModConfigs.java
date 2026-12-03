@@ -167,13 +167,14 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue glowPanelOutput;
         public final ModConfigSpec.IntValue glowPanelDustMinutes;
         public final ModConfigSpec.DoubleValue glowPanelDustLoss;
-        public final ModConfigSpec.IntValue humeFieldMinPerTick;
-        public final ModConfigSpec.IntValue humeFieldMaxPerTick;
+        public final ModConfigSpec.IntValue humeFieldUntunedMin;
+        public final ModConfigSpec.IntValue humeFieldUntunedMax;
+        public final ModConfigSpec.IntValue humeFieldMinPerSheep;
+        public final ModConfigSpec.IntValue humeFieldMaxPerSheep;
         public final ModConfigSpec.IntValue humeFieldPulseInterval;
         public final ModConfigSpec.IntValue humeFieldTicksPerRoll;
         public final ModConfigSpec.IntValue humeFieldSculkRadius;
         public final ModConfigSpec.IntValue humeFieldMaxSculk;
-        public final ModConfigSpec.DoubleValue humeFieldSculkSteady;
         public final ModConfigSpec.BooleanValue statsEnabled;
         public final ModConfigSpec.IntValue statsMax;
         public final ModConfigSpec.DoubleValue statsIncreaseChance;
@@ -360,8 +361,7 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue zpeMaxOutput;
         public final ModConfigSpec.DoubleValue zpeBeamDamage;
         public final ModConfigSpec.IntValue zpeBeamBurnSeconds;
-        public final ModConfigSpec.IntValue zpeMaxDragons;
-        public final ModConfigSpec.DoubleValue zpeDragonBonus;
+        public final ModConfigSpec.DoubleValue zpeShuttleSpeed;
         public final ModConfigSpec.IntValue cableTransferRate;
         public final ModConfigSpec.IntValue tankCapacityPerTank;
         public final ModConfigSpec.IntValue tankTransferPerTank;
@@ -522,23 +522,25 @@ public final class ModConfigs {
             b.pop();
 
             b.comment("Hume Field Generator (late game, 2x2x3). Every ticksPerRoll ticks its field rolls a random amount of FE per tick",
-                    "between minPerTick and maxPerTick, and pushes that much each tick straight into whatever touches it. It has no buffer:",
-                    "whatever isn't taken that tick is lost. Every pulseInterval ticks its field pulses (sparks and a hum, just for show).").translation("barelyfunctionalcontraptions.configuration.hume_field_generator").push("hume_field_generator");
-            humeFieldMinPerTick = b.comment("Least FE it makes in a tick.")
-                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.minPerTick").defineInRange("minPerTick", 200, 0, 1_000_000);
-            humeFieldMaxPerTick = b.comment("Most FE it makes in a tick (if it's below minPerTick, the two are swapped).")
-                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.maxPerTick").defineInRange("maxPerTick", 1_200, 0, 1_000_000);
+                    "and pushes that much each tick straight into whatever touches it. It has no buffer: whatever isn't taken that tick is lost.",
+                    "Sculk sheep near it tune the field: with none it rolls between untunedMin and untunedMax, and each Sculk sheep raises the",
+                    "low end by minPerSheep and the high end by maxPerSheep. Every pulseInterval ticks its field pulses (just for show).").translation("barelyfunctionalcontraptions.configuration.hume_field_generator").push("hume_field_generator");
+            humeFieldUntunedMin = b.comment("Least FE it makes in a tick with no Sculk sheep.")
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.untunedMin").defineInRange("untunedMin", 0, 0, 1_000_000);
+            humeFieldUntunedMax = b.comment("Most FE it makes in a tick with no Sculk sheep (if it's below untunedMin, the two are swapped).")
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.untunedMax").defineInRange("untunedMax", 800, 0, 1_000_000);
+            humeFieldMinPerSheep = b.comment("How much each Sculk sheep raises the least it makes in a tick (FE/t).")
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.minPerSheep").defineInRange("minPerSheep", 150, 0, 1_000_000);
+            humeFieldMaxPerSheep = b.comment("How much each Sculk sheep raises the most it makes in a tick (FE/t). Raising the low end more than the high end steadies it.")
+                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.maxPerSheep").defineInRange("maxPerSheep", 100, 0, 1_000_000);
             humeFieldTicksPerRoll = b.comment("Ticks each random amount lasts before its field rolls a new one (20 = a second; 1 = a new one every tick).")
                     .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.ticksPerRoll").defineInRange("ticksPerRoll", 20, 1, 72_000);
             humeFieldPulseInterval = b.comment("Ticks between its field's pulses, a burst of sparks and a hum (20 = a second). 0: it never pulses.")
                     .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.pulseInterval").defineInRange("pulseInterval", 100, 0, 72_000);
-            humeFieldSculkRadius = b.comment("How far round the machine (in blocks) Sculk sheep steady its field.")
+            humeFieldSculkRadius = b.comment("How far round the machine (in blocks) Sculk sheep tune its field.")
                     .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.sculkRadius").defineInRange("sculkRadius", 4, 0, 16);
-            humeFieldMaxSculk = b.comment("Most Sculk sheep that count. 0: sheep don't steady it.")
+            humeFieldMaxSculk = b.comment("Most Sculk sheep that count. 0: sheep don't tune it.")
                     .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.maxSculkSheep").defineInRange("maxSculkSheep", 4, 0, 16);
-            humeFieldSculkSteady = b.comment("How much each Sculk sheep narrows the random range towards its middle (0.2 = a fifth).",
-                            "The range never narrows to nothing: at most 95%.")
-                    .translation("barelyfunctionalcontraptions.configuration.hume_field_generator.sculkSteadyPerSheep").defineInRange("sculkSteadyPerSheep", 0.2, 0.0, 1.0);
             b.pop();
 
             b.comment("Sheep stats from breeding: Yield, Growth and Endurance, each 1 (wild) to maxStat. A lamb gets its parents' average, with a chance of one more.").translation("barelyfunctionalcontraptions.configuration.sheep_stats").push("sheep_stats");
@@ -993,15 +995,15 @@ public final class ModConfigs {
                     .define("autoOutput", true);
             b.pop();
 
-            b.comment("Zero Point Energy Module (two modules in one column, facing each other, generate FE across the gap)").translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module").push("zero_point_energy_module");
-            zpeEnergyPerBlock = b.comment("FE/t a linked pair makes for every block of open space between the modules.",
-                            "The two modules share one pool, so all of it can be taken from either module.",
-                            "Default: a 10-block gap makes 10,000 FE/t.")
+            b.comment("Zero Point Energy Module (two modules facing each other link with a beam; a Dragon sheep sent back and forth along it makes FE)").translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module").push("zero_point_energy_module");
+            zpeEnergyPerBlock = b.comment("FE/t a linked pair makes for every block of open space between the modules, while its beam holds a",
+                            "Dragon sheep. With no Dragon sheep it makes nothing. The two modules share one pool, so all of it can be",
+                            "taken from either module. Default: a 10-block gap makes 10,000 FE/t.")
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.energyPerBlock").defineInRange("energyPerBlock", 1000, 0, 1_000_000);
             zpeMinGap = b.comment("Fewest blocks of open space needed between the two modules before they link.")
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.minGap").defineInRange("minGap", 1, 1, 256);
             zpeMaxRange = b.comment("Furthest apart (in blocks) two modules can be and still link.")
-                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxRange").defineInRange("maxRange", 64, 2, 384);
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxRange").defineInRange("maxRange", 16, 2, 384);
             zpeCapacity = b.comment("FE each module adds to the pair's shared buffer (a linked pair holds twice this).")
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.energyCapacity").defineInRange("energyCapacity", 50_000, 1, Integer.MAX_VALUE);
             zpeMaxOutput = b.comment("Most FE/t each module pushes into the machines and cables touching it (and that they can pull).",
@@ -1013,10 +1015,8 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.beamDamage").defineInRange("beamDamage", 4.0, 0.0, 1_000.0);
             zpeBeamBurnSeconds = b.comment("Seconds the beam sets things on fire for. 0 = no fire, only the beam's own damage.")
                     .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.beamBurnSeconds").defineInRange("beamBurnSeconds", 5, 0, 600);
-            zpeMaxDragons = b.comment("Most Dragon sheep standing in the beam that boost it. 0: sheep don't boost it.")
-                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.maxDragonSheep").defineInRange("maxDragonSheep", 4, 0, 16);
-            zpeDragonBonus = b.comment("Extra output for each Dragon sheep standing in the beam (0.25 = +25%). The beam doesn't burn them.")
-                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.dragonBonus").defineInRange("dragonBonus", 0.25, 0.0, 10.0);
+            zpeShuttleSpeed = b.comment("Blocks a second the beam carries its Dragon sheep from one module to the other and back.")
+                    .translation("barelyfunctionalcontraptions.configuration.zero_point_energy_module.shuttleSpeed").defineInRange("shuttleSpeed", 3.0, 0.1, 50.0);
             b.pop();
 
             b.comment("Energy Cable (touching cables form one network that carries FE between generators, cubes and machines)").translation("barelyfunctionalcontraptions.configuration.energy_cable").push("energy_cable");

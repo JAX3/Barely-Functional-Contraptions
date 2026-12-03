@@ -42,12 +42,12 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Glow Panel:** up to 60 FE/t from sunlight, or 40 FE/t from a Glow Ink sheep standing on it; *it gathers dust until rain or a Brush cleans it*.
 - **Sheep Treadmill:** a sheep walks the belt for wheat and makes 20 FE/t; *it tires after 2 minutes and rests*.
 - **Blaze Sheep Furnace:** 80–260 FE/t from the heat of Blaze sheep standing round it; *their sparks can set wood and wool alight*.
-- **Mycelial Generator:** burns mushrooms and water for 200–250 FE/t; *it spreads mycelium and grows huge mushrooms round it*.
+- **Mycelial Generator:** burns mushrooms or Mushroom Wool and water for 200–250 FE/t; *it spreads mycelium, which sheared Mushroom sheep graze*.
 - **Static Generator:** sheep rubbing Copper Combs make 100 FE/t each, up to 600; *the combs oxidise, and a full dome shocks things nearby*.
-- **Zero Point Module:** two facing modules make 1,000 FE/t per block of gap, more with Dragon sheep in the beam; *the beam burns anything else*.
+- **Zero Point Module:** two facing modules shuttle a Dragon sheep along their beam for 1,000 FE/t per block of gap; *the beam burns anything else*.
 - **Thermal Reaction Chamber:** Blaze and Snow sheep in balance make up to about 10,100 FE/t; *uneven herds melt it down or freeze it*.
 - **Echo Chamber:** Warden sheep turn steady noise into up to 20,000 FE/t; *too quiet and they sleep, too loud and it shrieks*.
-- **Hume Field Generator:** a random 200–1,200 FE/t each second; *it has no buffer, so what its neighbours can't take is lost*.
+- **Hume Field Generator:** a random 0–800 FE/t each second, up to 600–1,200 tuned by Sculk sheep; *it has no buffer, so what its neighbours can't take is lost*.
 - **Energy Sheep:** drains Hume Energy Cubes and charges machines and players' items wirelessly, glowing as brightly as its charge.
 
 | | |

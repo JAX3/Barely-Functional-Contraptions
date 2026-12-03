@@ -94,7 +94,25 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.17
+## Current release: 1.5.20
+
+**Theme:** every generator needs sheep (rule 1). Three features, the most rule 10 allows; all three are reworks of
+finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine-reworks.md).
+- **Zero Point Energy Module:** the beam catches one Dragon sheep and shuttles it between the modules; no Dragon
+  sheep, no power. `maxRange` 64 → 16, so the top is 15,000 FE/t a pair, below the Echo Chamber's 20,000. Built to
+  the owner's design rather than the proposal's per-sheep count. Rule 2: the Dragon sheep, and the beam's burn.
+  Quirk (rule 3) kept: the beam burns everything else.
+- **Hume Field Generator:** Sculk sheep tune the field (0–800 FE/t untuned, 600–1,200 with four). Rule 2: Sculk
+  sheep, and the Hume Energy Cubes that catch its swings. Quirk kept: no buffer.
+- **Mycelial Generator:** Mushroom Wool burns (worth three mushrooms) and sheared Mushroom sheep graze its mycelium.
+  Rule 2: Mushroom sheep, and the Mechanical Separator it now competes with. Rule 7: wool fuel lives in the
+  generator's own fuel code (any wool whose separator output is a fuel), not as an entry in the fuel list.
+- Rule 8 (cut something): the Zero Point's Dragon sheep bonus and its two config options, and the Hume's
+  `sculkSteadyPerSheep`, are gone.
+- Not done: the proposal's Sheep Attractor for Hume and Zero Point. Neither machine has the working-area system the
+  attractor plugs into, and adding one would be a new system for two machines (rule 6).
+
+## Release 1.5.17
 
 **Theme:** a real cut (rule 8).
 - **Woollen Boots cut, and the Muffled effect with them.** The question was cut them or turn them into an enchantment.
@@ -169,11 +187,8 @@ all of the Woollen Armour (the Beanie, Jumper and Leggings, then the Boots and t
 looting and player kills.
 
 ### Reworks for rule 1 gaps
-Three generators run without sheep. Proposals, not yet built, are in [plans/machine-reworks.md](plans/machine-reworks.md):
-- **Zero Point Energy Module (major):** Dragon sheep hold the beam open, and power comes from them. It also makes
-  up to 64,000 FE/t a pair today, more than any sheep generator. Suggested as the next release, on its own.
-- **Hume Field Generator (medium):** Sculk sheep tune the field, raising its output, not only steadying it.
-- **Mycelial Generator (light):** Mushroom Wool burns as fuel, and Mushroom sheep graze its mycelium.
+Done in 1.5.20 (see Current release): every generator now needs sheep. The proposals are in
+[plans/machine-reworks.md](plans/machine-reworks.md).
 
 ### Other extras
 - **Echo Chamber:** catalysts, an Echo Shard boost, fatigue.

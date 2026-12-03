@@ -74,12 +74,16 @@ public class HumeFieldCategory extends AbstractRecipeCategory<HumeFieldDisplay> 
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, HumeFieldDisplay recipe, IFocusGroup focuses) {
-        int min = HumeFieldGeneratorBlockEntity.rangeMin(), max = HumeFieldGeneratorBlockEntity.rangeMax();
+        // Untuned (no Sculk sheep), then tuned by as many Sculk sheep as count.
+        int sheep = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.humeFieldMaxSculk);
+        int min = HumeFieldGeneratorBlockEntity.steadyMin(0), max = HumeFieldGeneratorBlockEntity.steadyMax(0);
+        int tunedMin = HumeFieldGeneratorBlockEntity.steadyMin(sheep), tunedMax = HumeFieldGeneratorBlockEntity.steadyMax(sheep);
         builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.range", Numbers.grouped(min), Numbers.grouped(max))),
                         WIDTH - 8, 10).setPosition(4, 46).setColor(FIELD).setTextAlignment(HorizontalAlignment.CENTER)
                 .setTooltip(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.range_desc"));
-        builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.average", Numbers.grouped((min + max) / 2))),
-                        WIDTH - 8, 10).setPosition(4, 57).setColor(0xFFFFD27F).setTextAlignment(HorizontalAlignment.CENTER);
+        builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.average", sheep, Numbers.grouped(tunedMin), Numbers.grouped(tunedMax))),
+                        WIDTH - 8, 10).setPosition(4, 57).setColor(0xFF6FD3D3).setTextAlignment(HorizontalAlignment.CENTER)
+                .setTooltip(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.tuned_desc"));
         int perRoll = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.humeFieldTicksPerRoll);
         builder.addText(List.of(perRoll % 20 == 0
                                 ? Component.translatable("jei.barelyfunctionalcontraptions.hume_field.roll_seconds", perRoll / 20)

@@ -34,9 +34,12 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * <p>The beam is dangerous: the floor module hurts every living thing touching it ({@code beamDamage}, with its own
  * "vaporised by a Zero Point beam" death message) and sets it on fire for {@code beamBurnSeconds}.</p>
  *
- * <p>Dragon sheep (any sheep whose resource has {@link com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature#WINGS
- * wings}) standing in the beam aren't burned: they stretch the gap, and each one adds {@code dragonBonus} to the pair's
- * output, up to {@code maxDragonSheep}. The lead module counts them when it scans; its partner reads the lead's count.</p>
+ * <p><b>Power comes from a Dragon sheep</b> (any sheep whose resource has {@link com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature#WINGS
+ * wings}). The beam catches one that touches it and holds it, floating, sending it back and forth from one module to
+ * the other at {@code shuttleSpeed} blocks a second. While it holds one the pair makes {@code energyPerBlock} FE/t for
+ * every block of gap; with none it makes nothing. Dragon sheep aren't burned. The lead module holds the sheep and moves
+ * it; its partner reads the lead's. The sheep is let go (it drops, and walks as before) when the link breaks or a
+ * module is removed; a sheep left floating by a module that's gone lets itself go ({@link #onSheepTick}).</p>
  */
 public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineFrame implements net.minecraft.world.MenuProvider {
     private static final int SCAN_INTERVAL = 5;
@@ -47,8 +50,15 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
     private final PairEnergy pairEnergy = new PairEnergy();
     /** Distance in blocks to the partner (2 = one block of gap), or 0 when not linked. */
     private int linkDistance;
-    /** Dragon sheep standing in the beam (counted by the lead module; its partner copies it). */
+    /** 1 while the beam holds a Dragon sheep, else 0 (the lead module holds it; its partner copies this). */
     private int dragons;
+    /** The Dragon sheep the beam holds (lead module only), or null. */
+    private java.util.@org.jspecify.annotations.Nullable UUID held;
+    /** How far along the beam the held sheep is, 0 (by the lead module) to 1 (by its partner), and which way it's going. */
+    private double travel;
+    private boolean outward = true;
+    /** Ticks the held sheep has been missing (its chunk not loaded yet): after a while the beam gives up on it. */
+    private int missingTicks;
     /** FE this module adds to its own buffer every tick (its half of the pair's output). */
     private int generating;
     private long lastTickPushed;
@@ -105,7 +115,10 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         }
         if (generating > 0) energy.generate(generating);
         pushEnergy(level, pos);
-        if (linkDistance > 0 && isLead(state.getValue(ZeroPointEnergyModuleBlock.FACING))) burnEntitiesInBeam(level, pos);
+        if (linkDistance > 0 && isLead(state.getValue(ZeroPointEnergyModuleBlock.FACING))) {
+            burnEntitiesInBeam(level, pos);
+            tickShuttle(level, pos, state.getValue(ZeroPointEnergyModuleBlock.FACING));
+        }
         if (level.getGameTime() % 20 == 0) {
             outRate = outThisSecond / 20;
             outThisSecond = 0;
@@ -130,17 +143,14 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         link = scan.link();
         stoppedAt = scan.stoppedAt();
         int distance = scan.distance();
-        int dragonCount = distance <= 0 ? 0 : isLead(facing) ? countDragons(level, pos, facing, distance)
+        if (distance <= 0 && held != null) releaseHeld(level);
+        int dragonCount = distance <= 0 ? 0 : isLead(facing) ? (held != null ? 1 : 0)
                 : level.getBlockEntity(pos.relative(facing, distance)) instanceof ZeroPointEnergyModuleBlockEntity lead ? lead.dragons : 0;
         int pairRate = pairOutput(distance, dragonCount);
         // The lead module keeps the odd FE so the pair adds up to exactly pairRate.
         int share = isLead(facing) ? (pairRate + 1) / 2 : pairRate / 2;
         int[] sections = isLead(facing) ? beamSections(level, pos, facing, distance) : new int[0];
         if (distance == linkDistance && share == generating && dragonCount == dragons && java.util.Arrays.equals(sections, beamSections)) return;
-        if (isLead(facing) && dragonCount > dragons) {
-            var mid = beamArea(pos, facing, distance).getCenter();
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL, mid.x, mid.y, mid.z, 12, 0.3, distance * 0.2, 0.3, 0.01);
-        }
         dragons = dragonCount;
         linkDistance = distance;
         generating = share;
@@ -232,13 +242,151 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
                 com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature.WINGS);
     }
 
-    /** Dragon sheep touching the beam, up to {@code maxDragonSheep}. */
-    public static int countDragons(Level level, BlockPos leadPos, Direction facing, int distance) {
-        int max = ModConfigs.getInt(ModConfigs.SERVER.zpeMaxDragons);
-        if (max <= 0 || distance <= 0) return 0;
-        int found = level.getEntitiesOfClass(net.minecraft.world.entity.animal.sheep.Sheep.class, beamArea(leadPos, facing, distance),
-                ZeroPointEnergyModuleBlockEntity::isDragonSheep).size();
-        return Math.min(max, found);
+    /** Its tag on a held sheep: the lead module's position, and whether the sheep had no AI before it was caught. */
+    public static final String HELD_TAG = "barelyfunctionalcontraptions:zero_point_held";
+
+    /** The Dragon sheep the beam holds now, if it's loaded. */
+    public net.minecraft.world.entity.animal.sheep.@org.jspecify.annotations.Nullable Sheep heldSheep() {
+        return held != null && level != null && level.getEntity(held) instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep ? sheep : null;
+    }
+
+    /** Whether the beam holds a Dragon sheep (either module of the pair). */
+    public boolean isHolding() {
+        return dragons > 0;
+    }
+
+    /**
+     * The lead module's sheep: catches a Dragon sheep touching the beam if it holds none, and moves the one it holds a
+     * step along the beam, turning round at each end.
+     */
+    private void tickShuttle(ServerLevel level, BlockPos pos, Direction facing) {
+        var sheep = heldSheep();
+        if (held != null && sheep == null) {
+            if (++missingTicks > 200) {
+                held = null;
+                setChanged();
+            }
+            return;
+        }
+        if (sheep != null && (!sheep.isAlive() || !isDragonSheep(sheep))) {
+            releaseHeld(level);
+            return;
+        }
+        if (sheep == null) {
+            var caught = level.getEntitiesOfClass(net.minecraft.world.entity.animal.sheep.Sheep.class, beamArea(pos, facing, linkDistance),
+                    s -> s.isAlive() && isDragonSheep(s) && !s.getPersistentData().contains(HELD_TAG));
+            if (caught.isEmpty()) return;
+            sheep = caught.getFirst();
+            catchSheep(level, pos, facing, sheep);
+        }
+        missingTicks = 0;
+        double length = travelLength(facing, linkDistance, sheep);
+        double step = length <= 0.01 ? 0 : ModConfigs.getDouble(ModConfigs.SERVER.zpeShuttleSpeed) / 20.0 / length;
+        travel += outward ? step : -step;
+        if (travel >= 1 || travel <= 0) {
+            travel = Math.max(0, Math.min(1, travel));
+            outward = travel <= 0;
+            var end = sheep.position().add(0, sheep.getBbHeight() / 2, 0);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL, end.x, end.y, end.z, 6, 0.2, 0.2, 0.2, 0.02);
+        }
+        var at = shuttlePosition(pos, facing, linkDistance, travel, sheep);
+        sheep.setPos(at.x, at.y, at.z);
+        sheep.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        sheep.resetFallDistance();
+        if (facing.getAxis().isHorizontal()) {
+            float yaw = (outward ? facing : facing.getOpposite()).toYRot();
+            sheep.setYRot(yaw);
+            sheep.setYHeadRot(yaw);
+            sheep.setYBodyRot(yaw);
+        }
+    }
+
+    /** The beam takes hold of {@code sheep}: it floats, its own AI stops, and it starts where it is along the beam. */
+    private void catchSheep(ServerLevel level, BlockPos pos, Direction facing, net.minecraft.world.entity.animal.sheep.Sheep sheep) {
+        held = sheep.getUUID();
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putLong("Module", pos.asLong());
+        tag.putBoolean("WasNoAi", sheep.isNoAi());
+        sheep.getPersistentData().put(HELD_TAG, tag);
+        sheep.setNoGravity(true);
+        sheep.setNoAi(true);
+        sheep.getNavigation().stop();
+        double along = facing.getAxis().choose(sheep.getX(), sheep.getY(), sheep.getZ());
+        double lo = facing.getAxis().choose(shuttlePosition(pos, facing, linkDistance, 0, sheep).x, shuttlePosition(pos, facing, linkDistance, 0, sheep).y,
+                shuttlePosition(pos, facing, linkDistance, 0, sheep).z);
+        double length = travelLength(facing, linkDistance, sheep);
+        travel = length <= 0.01 ? 0.5 : Math.max(0, Math.min(1, (along - lo) / length));
+        outward = true;
+        var mid = sheep.position().add(0, sheep.getBbHeight() / 2, 0);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL, mid.x, mid.y, mid.z, 20, 0.3, 0.4, 0.3, 0.05);
+        level.playSound(null, sheep, net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, 1.4F);
+        setChanged();
+    }
+
+    /** Lets go of the sheep the beam holds, if any: it drops and walks as before. */
+    private void releaseHeld(net.minecraft.world.level.Level level) {
+        var sheep = heldSheep();
+        if (sheep != null) release(sheep);
+        held = null;
+        dragons = 0;
+        setChanged();
+    }
+
+    /** Undoes a catch on {@code sheep}: gravity and its own AI (as they were) come back, and the tag goes. */
+    public static void release(net.minecraft.world.entity.animal.sheep.Sheep sheep) {
+        net.minecraft.nbt.CompoundTag tag = sheep.getPersistentData().getCompoundOrEmpty(HELD_TAG);
+        sheep.setNoAi(tag.getBooleanOr("WasNoAi", false));
+        sheep.setNoGravity(false);
+        sheep.getPersistentData().remove(HELD_TAG);
+    }
+
+    /**
+     * A held sheep checks now and then that the module holding it is still there and still holds it; if not (the
+     * module went while the sheep's chunk wasn't loaded), it lets itself go.
+     */
+    public static void onSheepTick(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep) || !(sheep.level() instanceof ServerLevel level)) return;
+        if ((sheep.tickCount + sheep.getId()) % 40 != 0 || !sheep.getPersistentData().contains(HELD_TAG)) return;
+        BlockPos module = BlockPos.of(sheep.getPersistentData().getCompoundOrEmpty(HELD_TAG).getLongOr("Module", 0L));
+        if (!level.isLoaded(module)) return;
+        if (!(level.getBlockEntity(module) instanceof ZeroPointEnergyModuleBlockEntity be) || !sheep.getUUID().equals(be.held)) release(sheep);
+    }
+
+    /** How far the held sheep travels from one end to the other, in blocks. */
+    private static double travelLength(Direction facing, int distance, net.minecraft.world.entity.animal.sheep.Sheep sheep) {
+        double room = facing.getAxis() == Direction.Axis.Y ? distance - 1 - sheep.getBbHeight() : distance - 1 - sheep.getBbWidth();
+        return Math.max(0, room);
+    }
+
+    /**
+     * Where the held sheep stands (its feet) {@code travel} of the way along a beam from the lead module at
+     * {@code leadPos}: centred on the beam, which runs through its body; along a vertical beam it rises from the lower
+     * module to just under the upper one.
+     */
+    public static net.minecraft.world.phys.Vec3 shuttlePosition(BlockPos leadPos, Direction facing, int distance, double travel,
+                                                               net.minecraft.world.entity.animal.sheep.Sheep sheep) {
+        net.minecraft.world.phys.Vec3 centre = net.minecraft.world.phys.Vec3.atCenterOf(leadPos);
+        double length = travelLength(facing, distance, sheep);
+        if (facing.getAxis() == Direction.Axis.Y) {
+            double y = leadPos.getY() + 1 + (length <= 0 ? Math.max(0, (distance - 1 - sheep.getBbHeight()) / 2) : travel * length);
+            return new net.minecraft.world.phys.Vec3(centre.x, y, centre.z);
+        }
+        double start = 0.5 + sheep.getBbWidth() / 2;
+        double offset = length <= 0 ? (distance) / 2.0 : start + travel * length;
+        // Centred on the beam, but never sunk into the floor: a beam along the floor runs through the sheep's legs.
+        double feet = Math.max(centre.y - sheep.getBbHeight() / 2, leadPos.getY());
+        return new net.minecraft.world.phys.Vec3(centre.x + facing.getStepX() * offset, feet, centre.z + facing.getStepZ() * offset);
+    }
+
+    /** A module that goes lets go of the sheep its beam holds, whichever module of the pair it is. */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (level == null || level.isClientSide()) return;
+        if (held != null) releaseHeld(level);
+        if (linkDistance > 0 && state.hasProperty(ZeroPointEnergyModuleBlock.FACING)
+                && level.getBlockEntity(pos.relative(state.getValue(ZeroPointEnergyModuleBlock.FACING), linkDistance)) instanceof ZeroPointEnergyModuleBlockEntity partner
+                && partner.held != null) partner.releaseHeld(level);
     }
 
     /** The beam's default colour, used until it passes through stained glass. */
@@ -282,16 +430,18 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         return outputLimit(getPairOutput());
     }
 
-    /** FE/t a pair this far apart makes in total (0 when not linked), with no Dragon sheep in the beam. */
+    /** FE/t a pair this far apart makes while its beam holds a Dragon sheep (0 when not linked). */
     public static int pairOutput(int distance) {
-        return pairOutput(distance, 0);
+        return pairOutput(distance, 1);
     }
 
-    /** FE/t a pair this far apart makes with this many Dragon sheep in the beam: each adds {@code dragonBonus}. */
+    /**
+     * FE/t a pair this far apart makes: {@code energyPerBlock} for every block of gap while its beam holds a Dragon
+     * sheep ({@code dragons} 1), nothing without one.
+     */
     public static int pairOutput(int distance, int dragons) {
-        if (distance <= 0) return 0;
-        double boost = 1 + ModConfigs.getDouble(ModConfigs.SERVER.zpeDragonBonus) * Math.max(0, dragons);
-        double rate = (double) ModConfigs.getInt(ModConfigs.SERVER.zpeEnergyPerBlock) * (distance - 1) * boost;
+        if (distance <= 0 || dragons <= 0) return 0;
+        double rate = (double) ModConfigs.getInt(ModConfigs.SERVER.zpeEnergyPerBlock) * (distance - 1);
         return (int) Math.min(Integer.MAX_VALUE, Math.round(rate));
     }
 
@@ -346,7 +496,7 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         return pairOutput(linkDistance, dragons);
     }
 
-    /** Dragon sheep in the beam that boost it. */
+    /** 1 while its beam holds a Dragon sheep, else 0. */
     public int getDragons() {
         return dragons;
     }
@@ -411,7 +561,10 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         super.loadAdditional(input); // its module: its buffer
         linkDistance = Math.max(0, input.getIntOr("LinkDistance", 0));
         generating = Math.max(0, input.getIntOr("Generating", 0));
-        dragons = Math.max(0, input.getIntOr("Dragons", 0));
+        dragons = Math.max(0, Math.min(1, input.getIntOr("Dragons", 0)));
+        held = input.read("Held", net.minecraft.core.UUIDUtil.CODEC).orElse(null);
+        travel = Math.max(0, Math.min(1, input.read("Travel", com.mojang.serialization.Codec.DOUBLE).orElse(0.0)));
+        outward = input.getBooleanOr("Outward", true);
         beamSections = input.getIntArray("BeamSections").filter(a -> a.length % 2 == 0).orElse(new int[0]);
     }
 
@@ -421,6 +574,9 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         output.putInt("LinkDistance", linkDistance);
         output.putInt("Generating", generating);
         output.putInt("Dragons", dragons);
+        if (held != null) output.store("Held", net.minecraft.core.UUIDUtil.CODEC, held);
+        output.store("Travel", com.mojang.serialization.Codec.DOUBLE, travel);
+        output.putBoolean("Outward", outward);
         output.putIntArray("BeamSections", beamSections);
     }
 

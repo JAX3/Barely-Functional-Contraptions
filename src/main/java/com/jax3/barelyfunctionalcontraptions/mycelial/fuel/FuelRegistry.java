@@ -42,6 +42,9 @@ public final class FuelRegistry {
         if (stack.isEmpty()) {
             return null;
         }
+        if (stack.getItem() instanceof com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem) {
+            return woolFuel(stack);
+        }
         Snapshot s = snapshot();
         FuelDefinition exact = s.exact.get(stack.getItem());
         if (exact != null) {
@@ -54,6 +57,48 @@ public final class FuelRegistry {
         }
         // Not in the config: the barelyfunctionalcontraptions:mycelial_fuel data map (data packs, KubeJS...).
         return s.dataMap.get(stack.getItem());
+    }
+
+    /**
+     * Resource wool burns if what the Mechanical Separator makes of it is itself a fuel (Mushroom Wool: mushrooms): as
+     * that fuel, for as long as the items one wool separates into, on average (2-4: three times as long). It skips the
+     * separator, so it's worth burning the wool rather than separating it first.
+     */
+    @Nullable
+    public static FuelDefinition woolFuel(ItemStack stack) {
+        var id = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.getResourceId(stack);
+        var resource = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(id)
+                .or(() -> com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.client().byId(id));
+        if (resource.isEmpty()) {
+            return null;
+        }
+        var separation = resource.get().separation();
+        ItemStack output = separation.primary().create();
+        if (output.isEmpty() || output.getItem() instanceof com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem) {
+            return null;
+        }
+        FuelDefinition base = get(output);
+        if (base == null) {
+            return null;
+        }
+        var range = separation.primaryRange();
+        double perWool = (range.min() + range.max()) / 2.0;
+        int ticks = (int) Math.min(Integer.MAX_VALUE, Math.round(base.burnTicks() * perWool));
+        return new FuelDefinition(base.id(), base.tag(), ticks, base.energyMultiplier(), base.waterMultiplier(),
+                base.myceliumBonus(), base.scalingBonus());
+    }
+
+    /** Every loaded resource's wool that burns (see {@link #woolFuel}), with how it burns: for the JEI fuel pages. */
+    public static List<Map.Entry<ItemStack, FuelDefinition>> woolFuels(boolean clientSide) {
+        List<Map.Entry<ItemStack, FuelDefinition>> result = new ArrayList<>();
+        for (var resource : com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.get(clientSide).all()) {
+            ItemStack wool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(resource.id(), 1);
+            FuelDefinition definition = woolFuel(wool);
+            if (definition != null) {
+                result.add(Map.entry(wool, definition));
+            }
+        }
+        return result;
     }
 
     public static boolean isFuel(ItemStack stack) {
