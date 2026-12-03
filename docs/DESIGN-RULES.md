@@ -168,6 +168,13 @@ frosts over and the Blaze Sheep Furnace throws sparks. Cut instead (rule 8): the
 all of the Woollen Armour (the Beanie, Jumper and Leggings, then the Boots and their Muffled effect); the Mycelial Generator's networks and wrench links, and the Zero Point beam's
 looting and player kills.
 
+### Reworks for rule 1 gaps
+Three generators run without sheep. Proposals, not yet built, are in [plans/machine-reworks.md](plans/machine-reworks.md):
+- **Zero Point Energy Module (major):** Dragon sheep hold the beam open, and power comes from them. It also makes
+  up to 64,000 FE/t a pair today, more than any sheep generator. Suggested as the next release, on its own.
+- **Hume Field Generator (medium):** Sculk sheep tune the field, raising its output, not only steadying it.
+- **Mycelial Generator (light):** Mushroom Wool burns as fuel, and Mushroom sheep graze its mycelium.
+
 ### Other extras
 - **Echo Chamber:** catalysts, an Echo Shard boost, fatigue.
 - **Upgrade cards:** coloured plates on a machine for its cards; its cards on the Machine Status Panel; a better
