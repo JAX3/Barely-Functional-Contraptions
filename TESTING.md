@@ -2,6 +2,13 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.26
+
+| Check | Command | Result |
+|---|---|---|
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.26-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| Manual icon in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=wool_items` | ✅ The new icon in the hotbar next to the wrench, Blue Steel, an Upgrade Base, a Speed card and a Functional Machine Block, on the GuideME guide item (top-left of the inventory), and held in first person ([`123_contraptions_manual.png`](docs/screenshots/123_contraptions_manual.png)): it reads at item size, with the steel cover, purple spine and window and gold bookmark. Texture only, so no GameTest covers it; not run in the client on 26.2 or 26.1 (built only) |
+
 ## Results for 1.5.25
 
 | Check | Command | Result |

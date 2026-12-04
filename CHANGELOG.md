@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.26 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **New Contraptions Manual icon** that matches the mod's other items: a manual bound in blue steel with the
+  Functional Machine Block's rivets (one missing) and purple window on its cover, a purple spine, page edges and a
+  gold bookmark, instead of the plain purple book. The GuideME guide item uses it too.
+
 ## 1.5.25 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

@@ -6815,7 +6815,22 @@ public final class DevScreenshotHarness {
                 }
             });
             case 200 -> shot(mc, "121_spawn_eggs_inventory");
-            case 210 -> mc.stop();
+            // Then the Contraptions Manual beside the mod's other tools, in the inventory and in hand.
+            case 210 -> server.execute(() -> {
+                var inv = server.getPlayerList().getPlayers().getFirst().getInventory();
+                inv.clearContent();
+                String[] ids = {"contraptions_manual", "mycelium_wrench", "blue_steel", "upgrade_base", "speed_upgrade", "functional_machine_block"};
+                for (int i = 0; i < ids.length; i++) {
+                    inv.setItem(i, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourcefulSheep.id(ids[i]))));
+                }
+                com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.guideItem().ifPresent(guide -> inv.setItem(9, guide));
+                inv.setSelectedSlot(0);
+            });
+            case 220 -> shot(mc, "123_manual_inventory");
+            case 230 -> mc.execute(() -> McClient.setScreen(mc, null));
+            case 235 -> setHudHidden(mc, false);
+            case 260 -> shot(mc, "123_manual_held");
+            case 270 -> mc.stop();
             default -> {}
         }
     }

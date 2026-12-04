@@ -67,7 +67,7 @@ The main creative tab is split into the Contraptions Manual's sections (Power, L
 | ![Main creative tab, in sections](screenshots/28_creative_tab_main.png) | ![Resource Wool creative tab, in sections](screenshots/27_creative_tab_wool.png) |
 
 ### Contraptions Manual (in-game guide)
-Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its chapters are sorted into five tabs along the top of the left panel:
+Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its icon (since 1.5.26) is a steel-bound manual with the machine block's purple window on the cover. Its chapters are sorted into five tabs along the top of the left panel:
 
 - **Power:** the generators, listed in tiers: *Early Game* (Glow Panels, Sheep Treadmill), *Mid Game* (Blaze Sheep Furnace, Mycelial Generator, Static Generator) and *Late Game* (Zero Point Module, Thermal Reaction Chamber, Echo Chamber, Hume Field Generator). A guide chapter's optional `"group"` field sets the heading it is listed under.
 - **Logistics:** cables and the Energy Meter, tanks and pipes, energy storage (the Hume Energy Cube, moved here from Power to make room for the Hume Field Generator), pipe modes and filters, the Wool Packer, and the crates.
