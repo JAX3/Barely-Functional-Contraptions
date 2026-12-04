@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.27 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **New Barely Functional Wrench icon** to go with the new manual: a ring spanner whose blue-steel ring holds the
+  Functional Machine Block's purple window, with a gold collar and a purple grip, instead of the purple crowbar. Its
+  tooltip now reads *Barely functional, formerly a crowbar.*
+
 ## 1.5.26 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

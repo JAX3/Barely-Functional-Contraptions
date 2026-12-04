@@ -115,7 +115,7 @@ finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine
   resources' wool items and Wool Bales (item and placed block); **1.5.24:** and their spawn eggs. **1.5.25:** optional
   GuideME support: the manual's chapters as a GuideME guide with a 3D diagram of every machine (documentation, not a
   feature; no new system: the pages are made from the book's chapters). **1.5.26:** a new manual icon in the machines'
-  colours.
+  colours; **1.5.27:** and a new wrench icon to match.
 - Not done: the proposal's Sheep Attractor for Hume and Zero Point. Neither machine has the working-area system the
   attractor plugs into, and adding one would be a new system for two machines (rule 6).
 

@@ -59,7 +59,7 @@
   "itemGroup.barelyfunctionalcontraptions": "Barely Functional Contraptions",
   "item.barelyfunctionalcontraptions.mycelium_wrench": "Barely Functional Wrench",
   "item.barelyfunctionalcontraptions.mycelium_wrench.desc": "Links machines to panels and crates to controllers, sets pipe sides and turns meters.",
-  "item.barelyfunctionalcontraptions.mycelium_wrench.flavor": "Barely functional, mostly a crowbar.",
+  "item.barelyfunctionalcontraptions.mycelium_wrench.flavor": "Barely functional, formerly a crowbar.",
   "jei.barelyfunctionalcontraptions.info.wrench_usage": "The Barely Functional Wrench links machines to a Machine Status Panel and crates to a Crate Controller, sets pipe sides, turns Energy Meters, pauses an Energy sheep, and (hit a contraption with it) picks the mod's blocks up at once.",
   "gui.barelyfunctionalcontraptions.mycelium.converted_huge": "Converted: %s, huge mushrooms: %s",
   "gui.barelyfunctionalcontraptions.tooltip.mycelium.huge": "Converted blocks sometimes sprout a huge mushroom.",

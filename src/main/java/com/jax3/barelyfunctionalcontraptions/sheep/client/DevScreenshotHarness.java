@@ -6830,7 +6830,9 @@ public final class DevScreenshotHarness {
             case 230 -> mc.execute(() -> McClient.setScreen(mc, null));
             case 235 -> setHudHidden(mc, false);
             case 260 -> shot(mc, "123_manual_held");
-            case 270 -> mc.stop();
+            case 270 -> mc.execute(() -> mc.player.getInventory().setSelectedSlot(1));
+            case 300 -> shot(mc, "124_wrench_held");
+            case 310 -> mc.stop();
             default -> {}
         }
     }

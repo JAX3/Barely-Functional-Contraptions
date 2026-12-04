@@ -205,7 +205,9 @@ A generator stops when it runs out of fuel or water. When its buffer is full it 
 
 ### Barely Functional Wrench
 
-A stylized crowbar, in the same art style as the blocks: purple-painted shaft, steel claw and chisel tip.
+A ring spanner in the machines' colours (since 1.5.27; it was a crowbar before): a blue-steel ring holding the Functional Machine Block's purple window, a steel neck, a gold collar and a purple grip. `tools/wrench_texture.py` draws it.
+
+![The new wrench in the hotbar between the Contraptions Manual and Blue Steel, and held in first person](screenshots/124_wrench.png)
 
 ![Barely Functional Wrench recipe: an amethyst shard top right, iron ingots beside and below it, redstone in the centre, an iron ingot bottom left](screenshots/recipe_mycelium_wrench.png)
 
