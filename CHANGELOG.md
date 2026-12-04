@@ -3,6 +3,18 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.25 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Added
+- **GuideME support (optional).** With [GuideME](https://modrinth.com/mod/guideme) installed, the Contraptions Manual
+  is also a GuideME guide: the same chapters under the same four tabs (Power, Logistics, Production, Utility), each
+  with **a 3D diagram of its machine** built as you'd build it (the Echo Chamber's pen and dish, the Thermal Reaction
+  Chamber's two pens, the Fleece Trawler's pool, the Zero Point pair with a Dragon sheep in its beam), with outlined
+  working areas, plus each chapter's crafting recipes and a *Recipes* section. Open it by sneaking and right-clicking the Contraptions Manual, or with the *Contraptions Manual
+  (GuideME)* item next to it in the creative tab. Without GuideME nothing changes.
+
 ## 1.5.24 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

@@ -19,7 +19,7 @@ Everything runs on Forge Energy. You can make it from mushrooms in **Mycelial Ge
   - **For other mods:** the `resource_wool` ingredient lets KubeJS, Create and other mods' recipes use resource wool.
 - **Modpacks:** `/bfc generate` makes a sheep for every ore and material in the modpack.
 - **Resource packs:** they can retexture any wool and rewrite or translate the in-game manual.
-- **Optional mods:** JEI and Jade show every recipe and machine status, but the mod runs without them.
+- **Optional mods:** JEI and Jade show every recipe and machine status, and GuideME turns the manual into a guide with 3D diagrams of every machine, but the mod runs without them.
 
 ### Blue Steel
 
@@ -94,6 +94,6 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 
 ---
 
-Requires NeoForge 26.1, 26.2 or 26.3 (download the jar for your Minecraft version) and Java 25; JEI and Jade are optional. The full guide to every block, setting and data-pack format is in [docs/REFERENCE.md](docs/REFERENCE.md). Test results are in [TESTING.md](TESTING.md). Report bugs on the [bug report form](https://forms.gle/8xG9pMoQnTG6MVo1A). MIT licensed.
+Requires NeoForge 26.1, 26.2 or 26.3 (download the jar for your Minecraft version) and Java 25; JEI, Jade and GuideME are optional. The full guide to every block, setting and data-pack format is in [docs/REFERENCE.md](docs/REFERENCE.md). Test results are in [TESTING.md](TESTING.md). Report bugs on the [bug report form](https://forms.gle/8xG9pMoQnTG6MVo1A). MIT licensed.
 
 Automated test provided by Claude

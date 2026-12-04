@@ -2,6 +2,14 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.25
+
+| Check | Command | Result |
+|---|---|---|
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.25-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`; each holds the 44 GuideME pages and lists GuideME as an optional dependency for its Minecraft version |
+| Pages up to date | `python3 tools/guideme/build_guide.py --check` | ✅ 44 pages, 31 diagrams, matching `guide/en_us.json` |
+| GuideME guide in the real client (26.3, GuideME 26.3.7-alpha) | `./gradlew runClient -PscreenshotHarness -PharnessScene=guideme` | ✅ Every page opened and shot (44): the four tabs and the recipe pages list their chapters, each chapter's text and crafting recipes show, and every one of the 31 diagrams renders its blocks (multiblocks such as the Echo Chamber and Hume Field Generator in one piece, cables and pipes joined), its infused sheep in their fleeces, and its outlined areas and markers ([Thermal Reaction Chamber](docs/screenshots/122_guideme_thermal_reaction_chamber.png), [Sheep Attractor](docs/screenshots/122_guideme_sheep_attractor.png)). Two diagrams fixed after the first pass: the lamb on *Breeding Sheep* was hidden behind its parents, and the Zero Point's ceiling pillar hid its beam. Not checked: opening the guide by sneak-right-clicking the manual or from its creative-tab item (the harness opens pages directly), hovering over diagrams, GuideME on 26.2 or 26.1 (built only), or the game without GuideME installed (the dev runs always have it) |
+
 ## Results for 1.5.24
 
 | Check | Command | Result |

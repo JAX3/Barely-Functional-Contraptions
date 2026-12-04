@@ -68,6 +68,10 @@ neoForge {
                 if (project.hasProperty('harnessScene')) {
                     systemProperty 'barelyfunctionalcontraptions.screenshotHarness.scene', project.property('harnessScene')
                 }
+                // -PharnessGuidePage=<prefix>[,<prefix>...]: scene guideme shoots only the GuideME pages starting with one of them
+                if (project.hasProperty('harnessGuidePage')) {
+                    systemProperty 'barelyfunctionalcontraptions.screenshotHarness.guidePage', project.property('harnessGuidePage')
+                }
                 // -PharnessWorld=<folder in run/saves>: open that world instead of making a fresh one (scene extend_world)
                 if (project.hasProperty('harnessWorld')) {
                     systemProperty 'barelyfunctionalcontraptions.screenshotHarness.world', project.property('harnessWorld')
@@ -150,6 +154,11 @@ dependencies {
     compileOnly "maven.modrinth:jade:${jade_version}"
     localRuntime "maven.modrinth:jade:${jade_version}"
 
+    // GuideME: the Contraptions Manual as a GuideME guide (pages and 3D diagrams are resources); compile against the
+    // mod for its small API, dev runs only, never bundled.
+    compileOnly "maven.modrinth:guideme:${guideme_version}"
+    localRuntime "maven.modrinth:guideme:${guideme_version}"
+
     testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -169,6 +178,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             loader_version_range   : loader_version_range,
             jei_version_range      : jei_version_range,
             jade_version_range     : jade_version_range,
+            guideme_version_range  : guideme_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,

@@ -7,7 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
 /**
- * The Contraptions Manual: right-click to open the in-game guide. The screen is client-only, so the client sets
+ * The Contraptions Manual: right-click to open the in-game guide (sneak-right-click for its GuideME version, if installed). The screen is client-only, so the client sets
  * {@link #openGuide} when it starts and this class never touches client code itself (dedicated servers stay safe).
  */
 public class GuideBookItem extends Item {
@@ -20,7 +20,14 @@ public class GuideBookItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (level.isClientSide()) openGuide.run();
+        if (level.isClientSide()) {
+            // With GuideME installed, sneaking opens the same chapters as a GuideME guide, with 3D diagrams.
+            if (player.isShiftKeyDown() && com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.loaded()) {
+                com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.open(player, "");
+            } else {
+                openGuide.run();
+            }
+        }
         return InteractionResult.SUCCESS;
     }
 }

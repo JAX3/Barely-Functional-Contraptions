@@ -26,6 +26,7 @@ A NeoForge mod for **Minecraft 26.1, 26.2 and 26.3** (Java 25) that combines two
 | Java | 25 | 25 | 25 |
 | JEI (optional) | 31.x (built against 31.17.0.109) | 30.x (built against 30.48.0.244) | 29.x (built against 29.54.0.116) |
 | Jade (optional) | 26.3.x (built against 26.3.5) | 26.2.x (built against 26.2.10) | 26.1.x (built against 26.1.12) |
+| GuideME (optional) | 26.3.x (built against 26.3.7-alpha) | 26.2.x (built against 26.2.2-alpha) | 26.1.x (built against 26.1.17-beta) |
 
 Every jar has every feature. The 26.1 jar needs Minecraft 26.1.2; 26.1 and 26.1.1 aren't supported. One difference: on 26.1 and 26.2 the synced config (`barelyfunctionalcontraptions-sheep-synced.toml` and `-mycelial-synced.toml`) is a per-world server config, kept in `<world>/serverconfig/` rather than `config/`, because their NeoForge has no global synced config.
 
@@ -53,7 +54,7 @@ The integration is covered by GameTests, which run in [`IntegrationGameTests`](.
 
 1. Install NeoForge for your Minecraft version: 26.3.x for Minecraft 26.3, 26.2.x for Minecraft 26.2, or 26.1.2.x for Minecraft 26.1.2.
 2. Put the jar for that version (`barelyfunctionalcontraptions-1.5.5-mc26.3.jar`, `-mc26.2.jar` or `-mc26.1.jar`) in the `mods/` folder of the client **and** the server.
-3. Optional: install JEI and/or Jade for the same Minecraft version. The mod runs normally without them.
+3. Optional: install JEI, Jade and/or GuideME for the same Minecraft version. The mod runs normally without them.
 
 **Machine fronts:** all three machines share one look. Each has a purple-rimmed glass window on its front: a red mushroom in the generator, a wool block in the separator and a pair of shears in the Automatic Shears. The window is dark while the machine is idle and glows with a pulsing halo and sparkles while it runs. The separator and shears also give off a little light while running.
 
@@ -88,6 +89,16 @@ Hover over a tab to see its name. A resource pack's guide file can still use the
 
 - Pick a tab, then a chapter on the left; long chapters turn over with the arrow buttons.
 - The text lives in `assets/barelyfunctionalcontraptions/guide/en_us.json`. A resource pack can replace it or add a translation (`guide/<language>.json`, e.g. `de_de.json`), which is used when the game is in that language. Each chapter has a `title`, an `icon` item, a `tab` (`power`, `logistics`, `production` or `utility`) and a list of `text` paragraphs; a paragraph starting with `## ` is a heading and one starting with `- ` is a list item.
+
+#### With GuideME (optional)
+With [GuideME](https://modrinth.com/mod/guideme) installed, the same manual is also a GuideME guide, with **a 3D diagram of every machine** (GuideME's buttons beside it turn and zoom it, and show or hide the outlined areas). Its four tabs (Power, Logistics, Production, Utility) hold the same chapters as the book, and *Recipes* shows every recipe of the mod. Open it by **sneaking and right-clicking the Contraptions Manual**, or from the *Contraptions Manual (GuideME)* item next to it in the creative tab. Without GuideME nothing changes, and the book works as before.
+
+- The pages are Markdown in `assets/barelyfunctionalcontraptions/guides/barelyfunctionalcontraptions/guide/`, made from the book's chapters by `tools/guideme/build_guide.py`; run it after changing `guide/en_us.json`, and `--check` to see whether they're out of date. A resource pack can replace any page.
+- Versions: GuideME 26.3.x, 26.2.x or 26.1.x for the same Minecraft version (built against 26.3.7-alpha, 26.2.2-alpha and 26.1.17-beta).
+
+| Thermal Reaction Chamber in GuideME | Sheep Attractor in GuideME |
+|---|---|
+| ![The GuideME page of the Thermal Reaction Chamber: a 3D diagram of the chamber between a pen of three Blaze sheep outlined in orange and a pen of three Snow sheep outlined in blue, above its text](screenshots/122_guideme_thermal_reaction_chamber.png) | ![The GuideME page of the Sheep Attractor: an attractor on a Blaze Sheep Furnace, the furnace's 5x5 area outlined in orange, the wider area it calls sheep from outlined in white, and a stray Blaze sheep outside](screenshots/122_guideme_sheep_attractor.png) |
 
 ### Blue Steel
 An Iron Ingot worked with wool. **Every crafting recipe in the mod takes Blue Steel where it would take an Iron Ingot**, and a **Block of Blue Steel** where it would take a Block of Iron (the Functional Machine Block, every machine, the wrench, cables, tanks, crates and so on). Iron Nuggets stay Iron Nuggets, and the Infusion Altar still takes a real Iron Ingot to make an Iron sheep.

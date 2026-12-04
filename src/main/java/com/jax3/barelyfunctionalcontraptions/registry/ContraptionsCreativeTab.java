@@ -51,6 +51,15 @@ public final class ContraptionsCreativeTab {
         return () -> java.util.Arrays.stream(items).map(i -> new ItemStack((net.minecraft.world.level.ItemLike) i.get())).toList();
     }
 
+    /** {@code items}, then the Contraptions Manual's GuideME guide right after the manual, if GuideME is installed. */
+    private static Supplier<List<ItemStack>> withGuideMe(Supplier<List<ItemStack>> items) {
+        return () -> {
+            List<ItemStack> list = new java.util.ArrayList<>(items.get());
+            com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.guideItem().ifPresent(g -> list.add(Math.min(1, list.size()), g));
+            return list;
+        };
+    }
+
     /** The main tab's sections, as the Contraptions Manual sorts the machines. */
     public static final List<Section> SECTIONS = List.of(
             guide("power", 0xFFB8792A, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get()), items(
@@ -93,7 +102,7 @@ public final class ContraptionsCreativeTab {
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RANGE_UPGRADE,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.YIELD_UPGRADE,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MUFFLER_UPGRADE)),
-            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()), items(
+            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()), withGuideMe(items(
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CONTRAPTIONS_MANUAL,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL,
@@ -101,7 +110,7 @@ public final class ContraptionsCreativeTab {
                     com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HERD_COUNTER,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_ATTRACTOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.STATUS_PANEL)));
+                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.STATUS_PANEL))));
 
     /** The loaded sheep resources, or the built-in ones before a world (and its data packs) is loaded. */
     private static List<net.minecraft.resources.Identifier> resourceIds() {

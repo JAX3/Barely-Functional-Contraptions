@@ -320,6 +320,10 @@ public final class DevScreenshotHarness {
             blockWoolTick(mc, server);
             return;
         }
+        if ("guideme".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            guideMeTick(mc, server);
+            return;
+        }
         if ("wool_items".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             woolItemsTick(mc, server);
             return;
@@ -6711,6 +6715,39 @@ public final class DevScreenshotHarness {
                 if (tick == start + 5 * per + 10) mc.stop();
             }
         }
+    }
+
+    /** The GuideME pages, for {@link #guideMeTick}; filled when the scene starts. */
+    private static java.util.List<String> guidePages = java.util.List.of();
+
+    /**
+     * Every page of the GuideME guide in turn, each shot once it has drawn (its diagram included):
+     * {@code -PharnessScene=guideme} (needs GuideME, which the dev runs have). Shots are {@code guideme_<page>.png}.
+     * {@code -PharnessGuidePage=<prefix>} shoots only the pages whose path starts with it.
+     */
+    private static void guideMeTick(Minecraft mc, MinecraftServer server) {
+        int start = 80, per = 50;
+        if (tick == 60) {
+            setHudHidden(mc, true);
+            mc.options.guiScale().set(2);
+            mc.execute(mc::resizeGui);
+            String only = System.getProperty("barelyfunctionalcontraptions.screenshotHarness.guidePage", "");
+            String root = "guides/barelyfunctionalcontraptions/guide/";
+            guidePages = mc.getResourceManager().listResources("guides/barelyfunctionalcontraptions/guide", id -> id.getPath().endsWith(".md"))
+                    .keySet().stream().map(id -> id.getPath().substring(root.length())).filter(p -> java.util.Arrays.stream(only.split(",")).anyMatch(p::startsWith)).sorted().toList();
+            ResourcefulSheep.LOGGER.info("[harness] {} GuideME pages", guidePages.size());
+        }
+        if (tick < start) return;
+        int i = (tick - start) / per, step = (tick - start) % per;
+        if (i >= guidePages.size()) {
+            if (step == 5) mc.stop();
+            return;
+        }
+        String page = guidePages.get(i);
+        if (step == 0) mc.execute(() -> com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.open(mc.player, page));
+        // Park the cursor bottom left, off the navigation toggle (top left), which opens the page list on hover.
+        if (step == 10) McClient.mouseMove(mc, mc.getWindow().handle(), 2, mc.getWindow().getScreenHeight() - 2);
+        if (step == per - 5) shot(mc, "guideme_" + page.replace(".md", "").replace('/', '_'));
     }
 
     /** The plain resources, whose wool and bales are made of their block, then Hay (a tinted bale) to compare. */

@@ -1,0 +1,14 @@
+{
+  "item_settings": {
+    "display_name": {
+      "translate": "guide.barelyfunctionalcontraptions.guideme.name"
+    },
+    "tooltip_lines": [
+      {
+        "translate": "guide.barelyfunctionalcontraptions.guideme.tooltip",
+        "color": "gray"
+      }
+    ],
+    "model": "barelyfunctionalcontraptions:item/contraptions_manual"
+  }
+}
