@@ -44,17 +44,14 @@ def generate_textures(out, style="cartoon"):
         save_png(block_set.side_texture(), assets, "textures", "block", "generator_side.png"),
         save_png(block_set.top_texture(), assets, "textures", "block", "generator_top.png"),
         save_png(block_set.bottom_texture(), assets, "textures", "block", "generator_bottom.png"),
-        save_png(block_set.front_texture(), assets, "textures", "block", "generator_front.png"),
-        save_png(block_set.chamber_off(), assets, "textures", "block", "generator_chamber_off.png"),
-        save_png(block_set.chamber_on(), assets, "textures", "block", "generator_chamber_on.png"),
-        save_json({"animation": {"frametime": 3, "interpolate": True}},
-                  assets, "textures", "block", "generator_chamber_on.png.mcmeta"),
         save_png(gui.gui_texture(), assets, "textures", "gui", "mycelial_generator.png"),
         save_png(gui.jei_texture(), assets, "textures", "gui", "jei_mycelial_generator.png"),
         save_png(gui.logo(), out, "logo.png"),
-        # New textures go after the existing ones so the seeded random order (and their bytes) stay the same.
-        save_png(items.wrench(style), assets, "textures", "item", "wrench.png"),
     ]
+    # The front, the window and the wrench have their own scripts now (tools/generator_fronts_texture.py since
+    # 1.5.30, tools/wrench_texture.py since 1.5.27). They are still drawn here, and thrown away, because they take
+    # numbers from the seeded random sequence; that keeps the textures written above the same as before.
+    block_set.front_texture(), block_set.chamber_off(), block_set.chamber_on(), items.wrench(style)
     del block_images
     return written
 

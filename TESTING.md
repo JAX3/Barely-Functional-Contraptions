@@ -2,6 +2,13 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.30
+
+| Check | Command | Result |
+|---|---|---|
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.30-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| New fronts in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=generator_fronts` | ✅ A Mycelial Generator idle and one running, beside the Creative Generator ([`125_generator_fronts.png`](docs/screenshots/125_generator_fronts.png)): the grow-box shows in both, dark glass idle and a green bed running, and the Creative Generator's infinity sign shows on every side. Both items in the hotbar ([`125_generator_fronts_hotbar.png`](docs/screenshots/125_generator_fronts_hotbar.png)). The animations (drip, spores, glint) were checked frame by frame in the texture files, not watched moving in the game. Textures only, so no GameTest covers it and none were run; not run in the client on 26.2 or 26.1 (built only) |
+
 ## Results for 1.5.29
 
 | Check | Command | Result |

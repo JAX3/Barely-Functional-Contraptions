@@ -94,16 +94,19 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.29
+## Current release: 1.5.30
+
+**Theme:** the last tidy-up item, polish only (rule 10). The Mycelial Generator gets a grow-box front (option A) and
+the Creative Generator an infinity sign (option D), chosen from [plans/generator-fronts.png](plans/generator-fronts.png),
+so the two no longer look alike. Drawn by `tools/generator_fronts_texture.py`. The tidy-up list is done.
+
+## Release 1.5.29
 
 **Theme:** the rest of the tidy-up, no new features. From [plans/tidy-up.md](plans/tidy-up.md):
 - **Wrench ID:** `mycelium_wrench` became `wrench`, with a registry alias so wrenches in old worlds load as the new
   one.
 - **Assets:** the textures of removed blocks, armour and effects are gone, and the generator no longer draws them.
 - **Code:** the GameTests are one file per area; `ModGameTests` keeps the registration and the shared helpers.
-
-Next, from the same list: new fronts for the Mycelial and Creative Generators, which look alike at a glance. The
-options are drawn; it waits for a choice.
 
 ## Release 1.5.28
 

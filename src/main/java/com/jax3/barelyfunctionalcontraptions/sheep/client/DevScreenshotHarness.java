@@ -328,6 +328,10 @@ public final class DevScreenshotHarness {
             woolItemsTick(mc, server);
             return;
         }
+        if ("generator_fronts".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            generatorFrontsTick(mc, server);
+            return;
+        }
         if ("sheep_generators".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             sheepGeneratorsTick(mc, server);
             return;
@@ -6461,6 +6465,48 @@ public final class DevScreenshotHarness {
             case 270 -> mc.execute(() -> mc.player.getInventory().setSelectedSlot(1));
             case 300 -> shot(mc, "124_wrench_held");
             case 310 -> mc.stop();
+            default -> {}
+        }
+    }
+
+    /**
+     * The Mycelial Generator (idle and running) beside the Creative Generator, after their new fronts in 1.5.30.
+     * Ticks are frozen so the running one keeps its lit model without fuel; the textures still animate.
+     */
+    private static void generatorFrontsTick(Minecraft mc, MinecraftServer server) {
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamerule advance_time false", "gamemode spectator @a", "tick freeze"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                BlockPos o = origin;
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, 0, -8), o.offset(8, 5, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, -1, -8), o.offset(8, -1, 4))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                var gen = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.SOUTH);
+                level.setBlock(o.offset(-2, 0, -3), gen, 2);
+                level.setBlock(o.offset(0, 0, -3), gen.setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.ACTIVE, true), 2);
+                level.setBlock(o.offset(2, 0, -3), ModBlocks.CREATIVE_GENERATOR.get().defaultBlockState(), 2);
+            });
+            case 70 -> setHudHidden(mc, true);
+            case 80 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 25", origin.getX() + 0.5, origin.getY() + 0.9, origin.getZ() + 1.2));
+            case 130 -> shot(mc, "125_generator_fronts");
+            case 190 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                command(server, "gamemode survival @a");
+                var inv = player.getInventory();
+                inv.clearContent();
+                inv.setItem(0, new net.minecraft.world.item.ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIAL_GENERATOR.get()));
+                inv.setItem(1, new net.minecraft.world.item.ItemStack(ModBlocks.CREATIVE_GENERATOR.get()));
+                inv.setSelectedSlot(4);
+            });
+            case 200 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
+            case 210 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
+            case 225 -> shot(mc, "125_generator_fronts_inventory");
+            case 235 -> mc.stop();
             default -> {}
         }
     }

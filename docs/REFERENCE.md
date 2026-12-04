@@ -56,9 +56,13 @@ The integration is covered by GameTests, which run in [`IntegrationGameTests`](.
 2. Put the jar for that version (`barelyfunctionalcontraptions-<version>-mc26.3.jar`, `-mc26.2.jar` or `-mc26.1.jar`) in the `mods/` folder of the client **and** the server.
 3. Optional: install JEI, Jade and/or GuideME for the same Minecraft version. The mod runs normally without them.
 
-**Machine fronts:** all three machines share one look. Each has a purple-rimmed glass window on its front: a red mushroom in the generator, a wool block in the separator and a pair of shears in the Automatic Shears. The window is dark while the machine is idle and glows with a pulsing halo and sparkles while it runs. The separator and shears also give off a little light while running.
+**Machine fronts:** the separator and the shears share one look: a purple-rimmed glass window on the front, with a wool block in the separator and a pair of shears in the Automatic Shears, dark while idle and glowing with a pulsing halo and sparkles while running. The Mycelial Generator's front (since 1.5.30) is a glass grow-box in a steel casing: a red mushroom on a mycelium bed, fed by a water pipe through the lid. Idle, the glass is dark and the bed dull; running, the bed greens up, drops of water run down the glass and spores drift up past the mushroom. The separator and shears also give off a little light while running.
 
 ![Machine fronts, idle and running](screenshots/14_machine_fronts.png)
+
+![The Mycelial Generator idle and running, beside the Creative Generator](screenshots/125_generator_fronts.png)
+
+*Above (since 1.5.30): a Mycelial Generator idle (left) and running (middle), and the Creative Generator (right). The first picture shows the generator's older front.*
 
 The main creative tab is split into the Contraptions Manual's sections (Power, Logistics, Production and Utility), each starting on its own row under a coloured banner with the tab's icon and title. The Resource Wool tab is split the same way into *Resource Wool*, *Wool Bales* and *Spawn Eggs*. Clicking a banner folds that section away or opens it again; folded sections stay folded until the game closes. The banner rows and the blanks after each section are an invisible placeholder item (`barelyfunctionalcontraptions:tab_section`) that the tab won't let you take, and that JEI and the search tab leave out.
 
@@ -185,7 +189,7 @@ The generator is mined with any pickaxe and drops itself. Its inventory is dropp
 
 ### Running a generator
 
-1. Place it. The front window, with a red mushroom behind the glass, faces you. The mushroom lights up and pulses while the generator runs, and stays lit while it is only paused by a full energy buffer.
+1. Place it. The front window, a grow-box with a red mushroom behind the glass, faces you. It comes alive while the generator runs (water drips, spores drift up) and stays that way while it is only paused by a full energy buffer.
 2. **Water:** right-click with a water bucket, put a bucket in the bucket slot (the empty bucket comes out below), or pipe water in.
 3. **Fuel:** put red or brown mushrooms, **Red or Brown Mushroom Wool**, or any configured fuel in the top slot. Hoppers and pipes can insert from any side.
 4. Energy is pushed into adjacent cables and machines (any block exposing NeoForge `IEnergyStorage`). Pipes can also pull it out.
@@ -1231,7 +1235,7 @@ G C I      C = Comparator, I = Blue Steel
 - Mine it with a pickaxe. **Config:** `[status_panel]`: `rowsPerPanel` (4), `range` (200), `refreshTicks` (20), `maxWidth` and `maxHeight` (3).
 
 ### Creative Generator (testing)
-An endless power source for creative mode, for testing builds without setting up mushroom farms. It's a slate block with a pulsing magenta energy core on every side, and it glows in the dark.
+An endless power source for creative mode, for testing builds without setting up mushroom farms. It's a purple block with a gold infinity sign on every side, a glint running round the sign (since 1.5.30; before, a magenta core much like the Mycelial Generator's window), and it glows in the dark.
 
 ![Creative Generator powering a separator, Automatic Shears and two energy cubes](screenshots/26_creative_generator.png)
 

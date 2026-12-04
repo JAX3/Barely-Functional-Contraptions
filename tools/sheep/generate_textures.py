@@ -529,26 +529,6 @@ def generate_block():
     save_chambers("mechanical_separator", WOOL_BLOCK, WOOL_IDLE, WOOL_LIT, hexc("#f1dcff"), hexc("#b77cf5"))
 
 
-CREATIVE_GEN = [  # creative energy source: magenta-rimmed plate with a big glowing energy core
-    "OOOOOOOOOOOOOOOO",
-    "OHHHHHHHHHHHHHMO",
-    "OHggggggggggggSO",
-    "OgBbMMOOOOMMBbgO",
-    "OgbSMOPPPPOMbSgO",
-    "OgMMOPpGGpPOMMgO",
-    "OgMOPpGEEGpPOMgO",
-    "OgMOPGEEeGGPOMgO",
-    "OgMOPGGEEEGPOMgO",
-    "OgMOPpGGEepPOMgO",
-    "OgMMOPpGEpPOMMgO",
-    "OgbSMOPPPPOMbSgO",
-    "OgBbMMOOOOMMBbgO",
-    "OHggggggggggggSO",
-    "OHbSSSSSSSSSSbSO",
-    "OOOOOOOOOOOOOOOO",
-]
-
-
 MACHINE_BLOCK = [  # bare blue-steel casing: the machines' frame and corner bolts around an empty, unlit port socket
     "OOOOOOOOOOOOOOOO",
     "OHHHHHHHHHHHHHMO",
@@ -735,19 +715,13 @@ def generate_energy_cable():
     generate_pipe_plug_modes("item_pipe", dict(CARTOON, **PIPE_YELLOW))
 
 def generate_creative_generator():
-    """4-frame pulsing glow animation, same on every face."""
-    strip = Image.new("RGBA", (16, 64), CLEAR)
-    pulses = [0.0, 0.35, 0.7, 0.35]
-    for f, t in enumerate(pulses):
-        pal = dict(CARTOON)
-        pal["g"] = mix(hexc("#c23bb8"), hexc("#ff9af0"), t)        # rim glow
-        pal["G"] = mix(hexc("#ff6ae6"), hexc("#ffe6fd"), t)        # core glow
-        pal["P"] = mix(hexc("#9a52f0"), hexc("#c99bff"), t)
-        frame = grid(CREATIVE_GEN, pal)
-        strip.paste(frame, (0, f * 16))
-    strip.save(out("block/creative_generator.png"))
+    """The Infinity cell (since 1.5.30): drawn by tools/generator_fronts_texture.py, which this calls."""
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import generator_fronts_texture as fronts
+    fronts.creative_strip().save(out("block/creative_generator.png"))
     with open(out("block/creative_generator.png.mcmeta"), "w") as fh:
-        fh.write('{\n  "animation": {\n    "frametime": 4,\n    "interpolate": true\n  }\n}\n')
+        fh.write('{\n  "animation": {\n    "frametime": 2,\n    "interpolate": false\n  }\n}\n')
 
 
 # ---------------------------------------------------------------------------

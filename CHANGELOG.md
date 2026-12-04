@@ -3,6 +3,18 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.30 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. The last item on the tidy-up list.
+
+### Changed
+- **New Mycelial Generator front:** a glass grow-box in a steel casing, with a red mushroom on a mycelium bed and a
+  water pipe through the lid. Idle, the glass is dark; running, drops of water run down the glass and spores drift
+  up past the mushroom. It used to be a pink picture of a mushroom in a purple frame, which looked a lot like the
+  Creative Generator.
+- **New Creative Generator look:** a gold infinity sign on a purple core with gold corners, on every side, with a
+  glint running round the sign.
+
 ## 1.5.29 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. The rest of the tidy-up (see `docs/plans/tidy-up.md`).
