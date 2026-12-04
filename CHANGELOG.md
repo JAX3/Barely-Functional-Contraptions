@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.22 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Plain sheep's fleeces are closer to their block again.** They keep almost all of the block's own pattern and
+  contrast (the diamond's shine, the copper's grain, the emerald's rings), with lighter wool shading over it. The
+  frame stripes and seams that 1.5.21 removed stay gone.
+
 ## 1.5.21 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

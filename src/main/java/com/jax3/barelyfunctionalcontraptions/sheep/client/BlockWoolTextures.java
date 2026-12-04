@@ -188,9 +188,9 @@ public final class BlockWoolTextures {
     }
 
     /** How much of the block's own contrast a plain fleece keeps (the rest is its average colour). */
-    static final double CONTRAST = 0.7;
+    static final double CONTRAST = 0.95;
     /** How strongly the fluff's light and shade shows on a plain fleece (1: as much as on plain wool). */
-    static final double FLUFF = 1.0;
+    static final double FLUFF = 0.55;
 
     /** The vanilla fleece's boxes, as {u, v, width, height, depth}: head, legs, body. */
     private static final int[][] BOXES = {{0, 0, 6, 6, 6}, {0, 16, 4, 6, 4}, {28, 8, 8, 16, 6}};

@@ -110,7 +110,8 @@ finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine
 - Rule 8 (cut something): the Zero Point's Dragon sheep bonus and its two config options, and the Hume's
   `sculkSteadyPerSheep`, are gone.
 - **1.5.21, polish (doesn't count towards the three):** plain sheep's block fleeces reworked so the block reads as
-  wool: no frame stripes, no seams, softer contrast, the fluff's shading over it.
+  wool: no frame stripes, no seams, softer contrast, the fluff's shading over it. **1.5.22:** brought closer to the
+  block again at the owner's request (more contrast, lighter shading).
 - Not done: the proposal's Sheep Attractor for Hume and Zero Point. Neither machine has the working-area system the
   attractor plugs into, and adding one would be a new system for two machines (rule 6).
 
