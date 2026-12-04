@@ -3,6 +3,17 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.21 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Plain sheep's fleeces look like wool made of their block, not the block pasted on.** The block's frame (the
+  outer ring of a Block of Iron, Gold, Copper, Diamond or Emerald) no longer shows as stripes and panels across the
+  sheep; each part of the fleece shows the middle of the block, with no seams where it repeated; the block's contrast
+  is softened a little, and the wool's own light and shade shows through. Themed sheep (and the Explosive sheep's TNT)
+  are unchanged. It's made from whatever block textures are loaded, so modded and data-pack sheep get it too.
+
 ## 1.5.20 (3 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

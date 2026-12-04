@@ -25,6 +25,12 @@ import org.jspecify.annotations.Nullable;
  * Built on the client the first time a sheep of that resource is drawn, from whatever textures are loaded, so data-pack
  * resources, modded blocks and resource packs all work. Where the block's texture is see-through (a cobweb), the wool
  * shows through in the resource's colour.
+ *
+ * <p>Plain sheep (since 1.5.21) get the block worked into the wool rather than pasted on: the block's frame (the
+ * outer ring of a Block of Iron, Gold or Emerald) is left off, each face of the fleece shows the middle of the block,
+ * mirrored where the face is bigger (no seams across the fleece where the texture repeated), the block's contrast is
+ * softened towards its average colour ({@link #CONTRAST}), and the fluff's light and shade is laid over it
+ * ({@link #FLUFF}), so it reads as a woolly version of the block.</p>
  */
 public final class BlockWoolTextures {
     private static final Identifier WOOL_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/infused_wool.png");
@@ -65,6 +71,12 @@ public final class BlockWoolTextures {
             // A themed sheep that asked for its block ("block_wool", the Explosive sheep's TNT) gets the block laid
             // out face by face, so each side shows the whole block face the right way up; the others tile it.
             int[][] fitted = resource.appearance().blockWool() ? fittedMap(wool.getWidth(), wool.getHeight(), bw, bh) : null;
+            // Plain sheep: each face shows the middle of the block, without its frame (see the class notes).
+            int border = Math.max(1, Math.min(bw, bh) / 16);
+            int iw = Math.max(1, bw - 2 * border), ih = Math.max(1, bh - 2 * border);
+            int[][] faces = fitted == null ? faceMap(wool.getWidth(), wool.getHeight()) : null;
+            int average = fitted == null ? averageColour(source, border, iw, ih) : 0;
+            double meanFluff = fitted == null ? meanGrey(wool) : 0;
             NativeImage out = new NativeImage(wool.getWidth(), wool.getHeight(), true);
             for (int y = 0; y < wool.getHeight(); y++) {
                 for (int x = 0; x < wool.getWidth(); x++) {
@@ -76,14 +88,20 @@ public final class BlockWoolTextures {
                     }
                     int grey = ARGB.red(fluff);
                     int sx = x % bw, sy = y % bh;
+                    int[] face = faces != null ? faces[y * wool.getWidth() + x] : null;
                     if (fitted != null && fitted[y * wool.getWidth() + x] != null) {
                         sx = fitted[y * wool.getWidth() + x][0];
                         sy = fitted[y * wool.getWidth() + x][1];
+                    } else if (faces != null) {
+                        int lx = face != null ? face[0] : x, ly = face != null ? face[1] : y;
+                        int fw = face != null ? face[2] : iw, fh = face != null ? face[3] : ih;
+                        sx = border + mirror((iw - fw) / 2 + lx, iw);
+                        sy = border + mirror((ih - fh) / 2 + ly, ih);
                     }
                     int pixel = source.getPixel(sx, sy);
                     // A see-through bit of the block (a cobweb's gaps): plain wool in the resource's colour.
                     int colour = ARGB.alpha(pixel) < 128 ? ARGB.multiply(base, ARGB.opaque(ARGB.color(grey, grey, grey)))
-                            : shade(pixel, grey);
+                            : faces != null ? woolly(pixel, average, grey, meanFluff) : shade(pixel, grey);
                     out.setPixel(x, y, ARGB.color(alpha, ARGB.red(colour), ARGB.green(colour), ARGB.blue(colour)));
                 }
             }
@@ -167,6 +185,75 @@ public final class BlockWoolTextures {
                 }
             }
         }
+    }
+
+    /** How much of the block's own contrast a plain fleece keeps (the rest is its average colour). */
+    static final double CONTRAST = 0.7;
+    /** How strongly the fluff's light and shade shows on a plain fleece (1: as much as on plain wool). */
+    static final double FLUFF = 1.0;
+
+    /** The vanilla fleece's boxes, as {u, v, width, height, depth}: head, legs, body. */
+    private static final int[][] BOXES = {{0, 0, 6, 6, 6}, {0, 16, 4, 6, 4}, {28, 8, 8, 16, 6}};
+
+    /** For each pixel of the fleece texture, {x, y, width, height} within the box face it's on, or null if on none. */
+    private static int[][] faceMap(int width, int height) {
+        int[][] map = new int[width * height][];
+        for (int[] b : BOXES) {
+            int u = b[0], v = b[1], w = b[2], h = b[3], d = b[4];
+            int[][] faces = {{u + d, v, w, d}, {u + d + w, v, w, d}, {u, v + d, d, h}, {u + d, v + d, w, h},
+                    {u + d + w, v + d, d, h}, {u + 2 * d + w, v + d, w, h}};
+            for (int[] f : faces) {
+                for (int y = f[1]; y < f[1] + f[3] && y < height; y++)
+                    for (int x = f[0]; x < f[0] + f[2] && x < width; x++)
+                        map[y * width + x] = new int[]{x - f[0], y - f[1], f[2], f[3]};
+            }
+        }
+        return map;
+    }
+
+    /** {@code i} folded into {@code 0..n-1}, mirroring back at each end, so a repeat has no seam. */
+    static int mirror(int i, int n) {
+        int period = 2 * n;
+        i = Math.floorMod(i, period);
+        return i < n ? i : period - 1 - i;
+    }
+
+    /** The average colour of the block's opaque pixels inside its frame. */
+    private static int averageColour(NativeImage source, int border, int iw, int ih) {
+        long r = 0, g = 0, b = 0, n = 0;
+        for (int y = 0; y < ih; y++) {
+            for (int x = 0; x < iw; x++) {
+                int p = source.getPixel(border + x, border + y);
+                if (ARGB.alpha(p) < 128) continue;
+                r += ARGB.red(p); g += ARGB.green(p); b += ARGB.blue(p); n++;
+            }
+        }
+        return n == 0 ? 0xFFFFFFFF : ARGB.color(255, (int) (r / n), (int) (g / n), (int) (b / n));
+    }
+
+    /** The average brightness of the fluff texture's drawn pixels. */
+    private static double meanGrey(NativeImage wool) {
+        long sum = 0, n = 0;
+        for (int y = 0; y < wool.getHeight(); y++)
+            for (int x = 0; x < wool.getWidth(); x++)
+                if (ARGB.alpha(wool.getPixel(x, y)) > 0) { sum += ARGB.red(wool.getPixel(x, y)); n++; }
+        return n == 0 ? 255 : (double) sum / n;
+    }
+
+    /**
+     * A plain fleece's pixel: the block's colour pulled towards its average (softer, so its pattern reads as dyed wool
+     * rather than a stuck-on block), then lit and shaded by the fluff round its own average brightness.
+     */
+    static int woolly(int pixel, int average, int grey, double meanFluff) {
+        double light = Math.max(0.7, Math.min(1.25, 1 + FLUFF * (grey / meanFluff - 1)));
+        int r = channel(ARGB.red(pixel), ARGB.red(average), light);
+        int g = channel(ARGB.green(pixel), ARGB.green(average), light);
+        int b = channel(ARGB.blue(pixel), ARGB.blue(average), light);
+        return ARGB.color(255, r, g, b);
+    }
+
+    private static int channel(int value, int average, double light) {
+        return (int) Math.max(0, Math.min(255, (average + (value - average) * CONTRAST) * light));
     }
 
     /** The block's colour, darkened a little where the wool's fluff is in shadow, so it still looks woolly. */

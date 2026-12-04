@@ -2,6 +2,14 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.21
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests | `./gradlew runGameTestServer -Pmc=26.3` | ✅ **All 240 required tests passed** (the change is client-only: the fleece is made on the client, which GameTests don't draw) |
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.21-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| Plain sheep fleeces in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=block_wool` | ✅ Before and after, same scene ([`block_wool_before_after.png`](docs/screenshots/block_wool_before_after.png)): the Iron, Gold, Copper, Diamond and Emerald sheep no longer have their block's frame drawn as lines and boxes across the body, legs and head; Coal, Lapis, Redstone and the rest keep their block's look, a little softer, with the fluff's grain over it. The themed sheep in the back rows (Glow Ink, Wither Skeleton, Blaze, Ghast, Spider and so on) and the Explosive sheep look as before. Worked out first offline with the real block textures, old and new side by side, which showed contrast 0.6 washed the Iron and Emerald sheep out; 0.7 shipped |
+
 ## Results for 1.5.20
 
 | Check | Command | Result |
