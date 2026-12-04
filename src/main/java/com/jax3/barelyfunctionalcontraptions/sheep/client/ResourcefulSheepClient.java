@@ -41,7 +41,10 @@ public final class ResourcefulSheepClient {
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterBlockStateModels event) -> {
             event.registerModel(EnergyCubeModel.CUBE.type(), EnergyCubeModel.Unbaked.MAP_CODEC);
             event.registerModel(EnergyCubeModel.TANK.type(), EnergyCubeModel.Unbaked.TANK_CODEC);
+            event.registerModel(WoolBaleModel.TYPE, WoolBaleModel.Unbaked.MAP_CODEC);
         });
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent event) ->
+                event.register(BlockWoolSprites.TYPE, BlockWoolSprites.MAP_CODEC));
         modBus.addListener(ResourcefulSheepClient::registerTintSources);
         modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(
                 java.util.List.of(WoolBaleTint.INSTANCE, WoolBaleTint.SECOND), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.WOOL_BALE.get()));

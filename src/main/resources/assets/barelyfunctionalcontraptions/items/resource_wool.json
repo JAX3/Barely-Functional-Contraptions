@@ -94,6 +94,20 @@
           "type": "minecraft:model",
           "model": "barelyfunctionalcontraptions:item/magnet_wool"
         }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:red_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/red_mushroom_wool"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:brown_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/brown_mushroom_wool"
+        }
       }
     ],
     "fallback": {

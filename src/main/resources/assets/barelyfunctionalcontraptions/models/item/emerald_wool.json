@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "barelyfunctionalcontraptions:item/emerald_wool"
+    "layer0": "barelyfunctionalcontraptions:item/block_wool/emerald"
   }
 }

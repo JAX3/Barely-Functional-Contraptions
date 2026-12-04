@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "barelyfunctionalcontraptions:item/iron_wool"
+    "layer0": "barelyfunctionalcontraptions:item/block_wool/iron"
   }
 }

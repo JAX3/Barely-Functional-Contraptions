@@ -1,14 +1,65 @@
 {
   "variants": {
     "axis=y": {
-      "model": "barelyfunctionalcontraptions:block/wool_bale"
+      "type": "barelyfunctionalcontraptions:wool_bale",
+      "model": "barelyfunctionalcontraptions:block/wool_bale",
+      "resources": {
+        "barelyfunctionalcontraptions:stone": "barelyfunctionalcontraptions:block/wool_bale/stone",
+        "barelyfunctionalcontraptions:coal": "barelyfunctionalcontraptions:block/wool_bale/coal",
+        "barelyfunctionalcontraptions:iron": "barelyfunctionalcontraptions:block/wool_bale/iron",
+        "barelyfunctionalcontraptions:copper": "barelyfunctionalcontraptions:block/wool_bale/copper",
+        "barelyfunctionalcontraptions:gold": "barelyfunctionalcontraptions:block/wool_bale/gold",
+        "barelyfunctionalcontraptions:redstone": "barelyfunctionalcontraptions:block/wool_bale/redstone",
+        "barelyfunctionalcontraptions:lapis": "barelyfunctionalcontraptions:block/wool_bale/lapis",
+        "barelyfunctionalcontraptions:diamond": "barelyfunctionalcontraptions:block/wool_bale/diamond",
+        "barelyfunctionalcontraptions:emerald": "barelyfunctionalcontraptions:block/wool_bale/emerald",
+        "barelyfunctionalcontraptions:quartz": "barelyfunctionalcontraptions:block/wool_bale/quartz",
+        "barelyfunctionalcontraptions:netherite": "barelyfunctionalcontraptions:block/wool_bale/netherite",
+        "barelyfunctionalcontraptions:wood": "barelyfunctionalcontraptions:block/wool_bale/wood",
+        "barelyfunctionalcontraptions:red_mushroom": "barelyfunctionalcontraptions:block/wool_bale/red_mushroom",
+        "barelyfunctionalcontraptions:brown_mushroom": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom"
+      }
     },
     "axis=z": {
+      "type": "barelyfunctionalcontraptions:wool_bale",
       "model": "barelyfunctionalcontraptions:block/wool_bale",
+      "resources": {
+        "barelyfunctionalcontraptions:stone": "barelyfunctionalcontraptions:block/wool_bale/stone",
+        "barelyfunctionalcontraptions:coal": "barelyfunctionalcontraptions:block/wool_bale/coal",
+        "barelyfunctionalcontraptions:iron": "barelyfunctionalcontraptions:block/wool_bale/iron",
+        "barelyfunctionalcontraptions:copper": "barelyfunctionalcontraptions:block/wool_bale/copper",
+        "barelyfunctionalcontraptions:gold": "barelyfunctionalcontraptions:block/wool_bale/gold",
+        "barelyfunctionalcontraptions:redstone": "barelyfunctionalcontraptions:block/wool_bale/redstone",
+        "barelyfunctionalcontraptions:lapis": "barelyfunctionalcontraptions:block/wool_bale/lapis",
+        "barelyfunctionalcontraptions:diamond": "barelyfunctionalcontraptions:block/wool_bale/diamond",
+        "barelyfunctionalcontraptions:emerald": "barelyfunctionalcontraptions:block/wool_bale/emerald",
+        "barelyfunctionalcontraptions:quartz": "barelyfunctionalcontraptions:block/wool_bale/quartz",
+        "barelyfunctionalcontraptions:netherite": "barelyfunctionalcontraptions:block/wool_bale/netherite",
+        "barelyfunctionalcontraptions:wood": "barelyfunctionalcontraptions:block/wool_bale/wood",
+        "barelyfunctionalcontraptions:red_mushroom": "barelyfunctionalcontraptions:block/wool_bale/red_mushroom",
+        "barelyfunctionalcontraptions:brown_mushroom": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom"
+      },
       "x": 90
     },
     "axis=x": {
+      "type": "barelyfunctionalcontraptions:wool_bale",
       "model": "barelyfunctionalcontraptions:block/wool_bale",
+      "resources": {
+        "barelyfunctionalcontraptions:stone": "barelyfunctionalcontraptions:block/wool_bale/stone",
+        "barelyfunctionalcontraptions:coal": "barelyfunctionalcontraptions:block/wool_bale/coal",
+        "barelyfunctionalcontraptions:iron": "barelyfunctionalcontraptions:block/wool_bale/iron",
+        "barelyfunctionalcontraptions:copper": "barelyfunctionalcontraptions:block/wool_bale/copper",
+        "barelyfunctionalcontraptions:gold": "barelyfunctionalcontraptions:block/wool_bale/gold",
+        "barelyfunctionalcontraptions:redstone": "barelyfunctionalcontraptions:block/wool_bale/redstone",
+        "barelyfunctionalcontraptions:lapis": "barelyfunctionalcontraptions:block/wool_bale/lapis",
+        "barelyfunctionalcontraptions:diamond": "barelyfunctionalcontraptions:block/wool_bale/diamond",
+        "barelyfunctionalcontraptions:emerald": "barelyfunctionalcontraptions:block/wool_bale/emerald",
+        "barelyfunctionalcontraptions:quartz": "barelyfunctionalcontraptions:block/wool_bale/quartz",
+        "barelyfunctionalcontraptions:netherite": "barelyfunctionalcontraptions:block/wool_bale/netherite",
+        "barelyfunctionalcontraptions:wood": "barelyfunctionalcontraptions:block/wool_bale/wood",
+        "barelyfunctionalcontraptions:red_mushroom": "barelyfunctionalcontraptions:block/wool_bale/red_mushroom",
+        "barelyfunctionalcontraptions:brown_mushroom": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom"
+      },
       "x": 90,
       "y": 90
     }

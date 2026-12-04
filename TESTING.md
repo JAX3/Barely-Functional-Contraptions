@@ -2,6 +2,13 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.23
+
+| Check | Command | Result |
+|---|---|---|
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.23-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| Wool and bales in the real client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=wool_items` | ✅ Bales of the 14 plain resources placed on all three axes, each with its wool floating over it ([`wool_items_world.png`](docs/screenshots/wool_items_world.png)), and the same wool and bales in the inventory ([`wool_items_inventory.png`](docs/screenshots/wool_items_inventory.png)): each shows its block (cobblestone, coal, iron, copper, gold, redstone, lapis, diamond, emerald, quartz, ancient debris, oak bark, both mushroom caps) worked into the wool ball and the bale's bands and end spiral, with the straps on top. Hay, not a plain resource, keeps its old wool and tinted bale. Client-only, so no GameTest covers it; not run in the client on 26.2 or 26.1 (built only) |
+
 ## Results for 1.5.22
 
 | Check | Command | Result |

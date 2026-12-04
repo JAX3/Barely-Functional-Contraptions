@@ -320,6 +320,10 @@ public final class DevScreenshotHarness {
             blockWoolTick(mc, server);
             return;
         }
+        if ("wool_items".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            woolItemsTick(mc, server);
+            return;
+        }
         if ("sheep_generators".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             sheepGeneratorsTick(mc, server);
             return;
@@ -6706,6 +6710,66 @@ public final class DevScreenshotHarness {
                 }
                 if (tick == start + 5 * per + 10) mc.stop();
             }
+        }
+    }
+
+    /** The plain resources, whose wool and bales are made of their block, then Hay (a tinted bale) to compare. */
+    private static final String[] PLAIN_RESOURCES = {"stone", "coal", "iron", "copper", "gold", "redstone", "lapis", "diamond", "emerald", "quartz",
+            "netherite", "wood", "red_mushroom", "brown_mushroom", "hay"};
+
+    /**
+     * A Wool Bale of each plain resource placed in three rows (on all three axes), each with its wool floating over it;
+     * then the same wool and bales in the inventory: {@code -PharnessScene=wool_items}.
+     */
+    private static void woolItemsTick(Minecraft mc, MinecraftServer server) {
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamerule advance_time false", "gamemode spectator @a"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                BlockPos o = origin;
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-12, 0, -16), o.offset(12, 6, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-12, -1, -16), o.offset(12, -1, 4))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                net.minecraft.core.Direction.Axis[] axes = {net.minecraft.core.Direction.Axis.Y, net.minecraft.core.Direction.Axis.X, net.minecraft.core.Direction.Axis.Z};
+                for (int i = 0; i < PLAIN_RESOURCES.length; i++) {
+                    int col = i % 5, row = i / 5;
+                    BlockPos at = o.offset(-6 + col * 3, 0, -4 - row * 3);
+                    level.setBlock(at, ModBlocks.WOOL_BALE.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolBaleBlock.AXIS, axes[row]), 3);
+                    if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
+                        bale.setResource(ResourcefulSheep.id(PLAIN_RESOURCES[i]));
+                        level.sendBlockUpdated(at, bale.getBlockState(), bale.getBlockState(), 3);
+                    }
+                    command(server, String.format(java.util.Locale.ROOT,
+                            "summon item_display %.1f %.1f %.1f {billboard:\"center\",item:{id:\"barelyfunctionalcontraptions:resource_wool\",count:1,"
+                                    + "components:{\"barelyfunctionalcontraptions:sheep_resource\":\"barelyfunctionalcontraptions:%s\"}},"
+                                    + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}",
+                            at.getX() + 0.5, at.getY() + 1.7, at.getZ() + 0.5, PLAIN_RESOURCES[i]));
+                }
+            });
+            case 70 -> setHudHidden(mc, true);
+            case 80 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", origin.getX() + 0.5, origin.getY() + 5, origin.getZ() + 3.5));
+            case 130 -> shot(mc, "120_wool_items_world");
+            case 140 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                command(server, "gamemode survival @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", origin.getX() + 0.5, origin.getY(), origin.getZ() + 3.5));
+                var inv = player.getInventory();
+                inv.clearContent();
+                for (int i = 0; i < PLAIN_RESOURCES.length; i++) {
+                    // Wool along the top rows, bales below it.
+                    inv.setItem(9 + i, ResourceWoolItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 16));
+                    if (i < 9) inv.setItem(i, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 4));
+                    else inv.setItem(24 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 4));
+                }
+            });
+            case 150 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
+            case 160 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); // park the cursor in a corner
+            case 170 -> shot(mc, "120_wool_items_inventory");
+            case 180 -> mc.stop();
+            default -> {}
         }
     }
 

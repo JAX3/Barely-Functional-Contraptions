@@ -1,16 +1,121 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "barelyfunctionalcontraptions:block/wool_bale",
-    "tints": [
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "barelyfunctionalcontraptions:sheep_resource",
+    "cases": [
       {
-        "type": "barelyfunctionalcontraptions:resource_wool",
-        "channel": "wool"
+        "when": "barelyfunctionalcontraptions:stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/stone"
+        }
       },
       {
-        "type": "barelyfunctionalcontraptions:resource_wool",
-        "channel": "second_wool"
+        "when": "barelyfunctionalcontraptions:coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/coal"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/iron"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/copper"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:gold",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/gold"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:redstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/redstone"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:lapis",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/lapis"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:diamond",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/diamond"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:emerald",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/emerald"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:quartz",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/quartz"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:netherite",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/netherite"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:wood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/wood"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:red_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/red_mushroom"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:brown_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom"
+        }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "barelyfunctionalcontraptions:block/wool_bale",
+      "tints": [
+        {
+          "type": "barelyfunctionalcontraptions:resource_wool",
+          "channel": "wool"
+        },
+        {
+          "type": "barelyfunctionalcontraptions:resource_wool",
+          "channel": "second_wool"
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "barelyfunctionalcontraptions:block/wool_bale_block_wool",
+  "textures": {
+    "side": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom_side",
+    "end": "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom_end"
+  }
+}

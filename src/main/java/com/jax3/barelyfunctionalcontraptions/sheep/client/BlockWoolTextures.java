@@ -219,7 +219,7 @@ public final class BlockWoolTextures {
     }
 
     /** The average colour of the block's opaque pixels inside its frame. */
-    private static int averageColour(NativeImage source, int border, int iw, int ih) {
+    static int averageColour(NativeImage source, int border, int iw, int ih) {
         long r = 0, g = 0, b = 0, n = 0;
         for (int y = 0; y < ih; y++) {
             for (int x = 0; x < iw; x++) {
@@ -245,7 +245,12 @@ public final class BlockWoolTextures {
      * rather than a stuck-on block), then lit and shaded by the fluff round its own average brightness.
      */
     static int woolly(int pixel, int average, int grey, double meanFluff) {
-        double light = Math.max(0.7, Math.min(1.25, 1 + FLUFF * (grey / meanFluff - 1)));
+        return woolly(pixel, average, grey, meanFluff, FLUFF);
+    }
+
+    /** {@link #woolly(int, int, int, double)} with the fluff's strength given ({@link BlockWoolSprites}' items use more). */
+    static int woolly(int pixel, int average, int grey, double meanFluff, double fluff) {
+        double light = Math.max(0.7, Math.min(1.25, 1 + fluff * (grey / meanFluff - 1)));
         int r = channel(ARGB.red(pixel), ARGB.red(average), light);
         int g = channel(ARGB.green(pixel), ARGB.green(average), light);
         int b = channel(ARGB.blue(pixel), ARGB.blue(average), light);

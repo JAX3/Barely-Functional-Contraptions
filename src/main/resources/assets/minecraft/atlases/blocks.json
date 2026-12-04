@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "type": "barelyfunctionalcontraptions:block_wool",
+      "mask": "barelyfunctionalcontraptions:block/wool_bale_side",
+      "fluff": 0.8,
+      "sprites": {
+        "barelyfunctionalcontraptions:block/wool_bale/stone_side": "minecraft:block/cobblestone",
+        "barelyfunctionalcontraptions:block/wool_bale/coal_side": "minecraft:block/coal_block",
+        "barelyfunctionalcontraptions:block/wool_bale/iron_side": "minecraft:block/iron_block",
+        "barelyfunctionalcontraptions:block/wool_bale/copper_side": "minecraft:block/copper_block",
+        "barelyfunctionalcontraptions:block/wool_bale/gold_side": "minecraft:block/gold_block",
+        "barelyfunctionalcontraptions:block/wool_bale/redstone_side": "minecraft:block/redstone_block",
+        "barelyfunctionalcontraptions:block/wool_bale/lapis_side": "minecraft:block/lapis_block",
+        "barelyfunctionalcontraptions:block/wool_bale/diamond_side": "minecraft:block/diamond_block",
+        "barelyfunctionalcontraptions:block/wool_bale/emerald_side": "minecraft:block/emerald_block",
+        "barelyfunctionalcontraptions:block/wool_bale/quartz_side": "minecraft:block/quartz_block_side",
+        "barelyfunctionalcontraptions:block/wool_bale/netherite_side": "minecraft:block/ancient_debris_side",
+        "barelyfunctionalcontraptions:block/wool_bale/wood_side": "minecraft:block/oak_log",
+        "barelyfunctionalcontraptions:block/wool_bale/red_mushroom_side": "minecraft:block/red_mushroom_block",
+        "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom_side": "minecraft:block/brown_mushroom_block"
+      }
+    },
+    {
+      "type": "barelyfunctionalcontraptions:block_wool",
+      "mask": "barelyfunctionalcontraptions:block/wool_bale_end",
+      "fluff": 0.8,
+      "sprites": {
+        "barelyfunctionalcontraptions:block/wool_bale/stone_end": "minecraft:block/cobblestone",
+        "barelyfunctionalcontraptions:block/wool_bale/coal_end": "minecraft:block/coal_block",
+        "barelyfunctionalcontraptions:block/wool_bale/iron_end": "minecraft:block/iron_block",
+        "barelyfunctionalcontraptions:block/wool_bale/copper_end": "minecraft:block/copper_block",
+        "barelyfunctionalcontraptions:block/wool_bale/gold_end": "minecraft:block/gold_block",
+        "barelyfunctionalcontraptions:block/wool_bale/redstone_end": "minecraft:block/redstone_block",
+        "barelyfunctionalcontraptions:block/wool_bale/lapis_end": "minecraft:block/lapis_block",
+        "barelyfunctionalcontraptions:block/wool_bale/diamond_end": "minecraft:block/diamond_block",
+        "barelyfunctionalcontraptions:block/wool_bale/emerald_end": "minecraft:block/emerald_block",
+        "barelyfunctionalcontraptions:block/wool_bale/quartz_end": "minecraft:block/quartz_block_side",
+        "barelyfunctionalcontraptions:block/wool_bale/netherite_end": "minecraft:block/ancient_debris_side",
+        "barelyfunctionalcontraptions:block/wool_bale/wood_end": "minecraft:block/oak_log",
+        "barelyfunctionalcontraptions:block/wool_bale/red_mushroom_end": "minecraft:block/red_mushroom_block",
+        "barelyfunctionalcontraptions:block/wool_bale/brown_mushroom_end": "minecraft:block/brown_mushroom_block"
+      }
+    }
+  ]
+}

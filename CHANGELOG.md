@@ -3,6 +3,19 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.23 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Resource wool and Wool Bales of plain sheep are made of their block, like the fleeces.** A ball of Iron Wool is
+  Block of Iron worked into wool; a Bale of Redstone Wool has Block of Redstone in its bands and end spiral, in the
+  inventory and placed in the world (on every axis). That's Stone, Coal, Iron, Copper, Gold, Redstone, Lapis, Diamond,
+  Emerald, Quartz, Netherite, Wood and both Mushroom sheep; Red and Brown Mushroom Wool only had the tinted ball
+  before. They're made when textures load, from the block textures in use, so resource packs carry through. Themed
+  wool (Magnet, Hay, Snow, the mob sheep) and wool from data-pack sheep keep their own look. The old hand-drawn wool
+  textures stay in the jar, unused.
+
 ## 1.5.22 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
