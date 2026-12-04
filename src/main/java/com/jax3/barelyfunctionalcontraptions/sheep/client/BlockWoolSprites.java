@@ -20,8 +20,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Atlas sprites made of a block's texture worked into a wool texture, the same way as a plain sheep's fleece
- * ({@link BlockWoolTextures}): the resource wool items (a ball of Iron Wool is Block of Iron) and the Wool Bale's sides
- * and ends. Made when the atlas is built, from whatever block textures are loaded, so resource packs carry through.
+ * ({@link BlockWoolTextures}): the resource wool items (a ball of Iron Wool is Block of Iron), the Wool Bale's sides
+ * and ends, and the woolly part of the spawn eggs. Made when the atlas is built, from whatever block textures are loaded, so resource packs carry through.
  *
  * <pre>{@code {
  *   "type": "barelyfunctionalcontraptions:block_wool",
@@ -31,20 +31,21 @@ import org.jspecify.annotations.Nullable;
  * }}</pre>
  *
  * <p>The mask is a greyscale wool texture: its shape (alpha) and its light and shade (grey) are kept, and pixels no
- * brighter than {@code outline} are its outline, drawn as a dark shade of the block's average colour. Each sprite is
+ * brighter than {@code outline} are its outline, drawn as a shade ({@code outline_shade}) of the block's average colour. Each sprite is
  * the mask's size; the block is scaled to it, without its frame, mirrored where needed.</p>
  */
-public record BlockWoolSprites(Identifier mask, double fluff, int outline, Map<Identifier, Identifier> sprites) implements SpriteSource {
+public record BlockWoolSprites(Identifier mask, double fluff, int outline, double outlineShade, Map<Identifier, Identifier> sprites) implements SpriteSource {
     public static final Identifier TYPE = ResourcefulSheep.id("block_wool");
+    /** Default for {@code outline_shade}: how dark a mask's outline is drawn, as a share of the block's average colour. */
+    static final double OUTLINE_SHADE = 0.4;
+
     public static final MapCodec<BlockWoolSprites> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Identifier.CODEC.fieldOf("mask").forGetter(BlockWoolSprites::mask),
             Codec.DOUBLE.optionalFieldOf("fluff", BlockWoolTextures.FLUFF).forGetter(BlockWoolSprites::fluff),
             Codec.INT.optionalFieldOf("outline", -1).forGetter(BlockWoolSprites::outline),
+            Codec.DOUBLE.optionalFieldOf("outline_shade", OUTLINE_SHADE).forGetter(BlockWoolSprites::outlineShade),
             Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC).fieldOf("sprites").forGetter(BlockWoolSprites::sprites)
     ).apply(i, BlockWoolSprites::new));
-
-    /** How dark a mask's outline is drawn, as a share of the block's average colour. */
-    static final double OUTLINE_SHADE = 0.4;
 
     @Override
     public void run(ResourceManager resourceManager, Output output) {
@@ -66,7 +67,7 @@ public record BlockWoolSprites(Identifier mask, double fluff, int outline, Map<I
     private @Nullable SpriteContents make(Identifier sprite, Resource maskResource, Resource blockResource) {
         try (InputStream maskIn = maskResource.open(); NativeImage maskImage = NativeImage.read(maskIn);
              InputStream blockIn = blockResource.open(); NativeImage block = NativeImage.read(blockIn)) {
-            NativeImage out = compose(maskImage, block, fluff, outline);
+            NativeImage out = compose(maskImage, block, fluff, outline, outlineShade);
             return new SpriteContents(sprite, new FrameSize(out.getWidth(), out.getHeight()), out);
         } catch (Exception e) {
             ResourcefulSheep.LOGGER.warn("Couldn't make block wool sprite {}: {}", sprite, e.toString());
@@ -75,7 +76,7 @@ public record BlockWoolSprites(Identifier mask, double fluff, int outline, Map<I
     }
 
     /** The block (its first frame, if animated) worked into the mask. */
-    static NativeImage compose(NativeImage mask, NativeImage block, double fluff, int outline) {
+    static NativeImage compose(NativeImage mask, NativeImage block, double fluff, int outline, double outlineShade) {
         int bw = block.getWidth(), bh = Math.min(block.getHeight(), bw); // animated textures stack frames downwards
         int border = Math.max(1, Math.min(bw, bh) / 16);
         int iw = Math.max(1, bw - 2 * border), ih = Math.max(1, bh - 2 * border);
@@ -98,8 +99,8 @@ public record BlockWoolSprites(Identifier mask, double fluff, int outline, Map<I
                 if (alpha == 0) {
                     colour = 0;
                 } else if (grey <= outline) {
-                    colour = ARGB.color(alpha, (int) (ARGB.red(average) * OUTLINE_SHADE),
-                            (int) (ARGB.green(average) * OUTLINE_SHADE), (int) (ARGB.blue(average) * OUTLINE_SHADE));
+                    colour = ARGB.color(alpha, (int) (ARGB.red(average) * outlineShade),
+                            (int) (ARGB.green(average) * outlineShade), (int) (ARGB.blue(average) * outlineShade));
                 } else {
                     int sx = border + BlockWoolTextures.mirror(x * bw / mw - border, iw);
                     int sy = border + BlockWoolTextures.mirror(y * bh / mh - border, ih);

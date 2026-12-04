@@ -10,6 +10,104 @@
           "type": "minecraft:model",
           "model": "barelyfunctionalcontraptions:item/magnet_sheep_spawn_egg"
         }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:stone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/stone_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/coal_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:iron",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/iron_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:copper",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/copper_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:gold",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/gold_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:redstone",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/redstone_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:lapis",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/lapis_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:diamond",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/diamond_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:emerald",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/emerald_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:quartz",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/quartz_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:netherite",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/netherite_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:wood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/wood_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:red_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/red_mushroom_sheep_spawn_egg"
+        }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:brown_mushroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/brown_mushroom_sheep_spawn_egg"
+        }
       }
     ],
     "fallback": {

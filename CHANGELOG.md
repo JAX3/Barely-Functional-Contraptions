@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.24 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+### Changed
+- **Spawn eggs of plain sheep are made of their block too.** The woolly part of the egg (round the sheep's face) is
+  the block worked into wool, the same way as the fleece, the wool and the Wool Bales since 1.5.23: cobblestone on the
+  Stone sheep's egg, oak bark on the Wood sheep's, the cap and its spots on the Mushroom sheep's. Themed sheep's
+  eggs (Magnet, Hay, Snow, the mob sheep) and data-pack sheep's keep the tinted egg.
+
 ## 1.5.23 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

@@ -21,6 +21,29 @@
         "barelyfunctionalcontraptions:item/block_wool/red_mushroom": "minecraft:block/red_mushroom_block",
         "barelyfunctionalcontraptions:item/block_wool/brown_mushroom": "minecraft:block/brown_mushroom_block"
       }
+    },
+    {
+      "type": "barelyfunctionalcontraptions:block_wool",
+      "mask": "barelyfunctionalcontraptions:item/resource_sheep_spawn_egg_base",
+      "fluff": 0.8,
+      "outline": 130,
+      "outline_shade": 0.6,
+      "sprites": {
+        "barelyfunctionalcontraptions:item/block_wool_egg/stone": "minecraft:block/cobblestone",
+        "barelyfunctionalcontraptions:item/block_wool_egg/coal": "minecraft:block/coal_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/iron": "minecraft:block/iron_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/copper": "minecraft:block/copper_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/gold": "minecraft:block/gold_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/redstone": "minecraft:block/redstone_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/lapis": "minecraft:block/lapis_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/diamond": "minecraft:block/diamond_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/emerald": "minecraft:block/emerald_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/quartz": "minecraft:block/quartz_block_side",
+        "barelyfunctionalcontraptions:item/block_wool_egg/netherite": "minecraft:block/ancient_debris_side",
+        "barelyfunctionalcontraptions:item/block_wool_egg/wood": "minecraft:block/oak_log",
+        "barelyfunctionalcontraptions:item/block_wool_egg/red_mushroom": "minecraft:block/red_mushroom_block",
+        "barelyfunctionalcontraptions:item/block_wool_egg/brown_mushroom": "minecraft:block/brown_mushroom_block"
+      }
     }
   ]
 }

@@ -6768,7 +6768,17 @@ public final class DevScreenshotHarness {
             case 150 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
             case 160 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); // park the cursor in a corner
             case 170 -> shot(mc, "120_wool_items_inventory");
-            case 180 -> mc.stop();
+            // Then the spawn eggs: the plain resources' on the hotbar and the row above, Hay's last to compare.
+            case 180 -> server.execute(() -> {
+                var inv = server.getPlayerList().getPlayers().getFirst().getInventory();
+                inv.clearContent();
+                for (int i = 0; i < PLAIN_RESOURCES.length; i++) {
+                    inv.setItem(i < 9 ? i : 27 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 1));
+                    inv.setItem(9 + i, ResourceWoolItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 1));
+                }
+            });
+            case 200 -> shot(mc, "121_spawn_eggs_inventory");
+            case 210 -> mc.stop();
             default -> {}
         }
     }
