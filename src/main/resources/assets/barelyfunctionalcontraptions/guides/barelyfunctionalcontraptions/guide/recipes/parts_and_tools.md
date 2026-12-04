@@ -12,7 +12,7 @@ navigation:
   <RecipesFor id="barelyfunctionalcontraptions:functional_machine_block" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:blue_steel" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:blue_steel_block" fallbackText="" />
-  <RecipesFor id="barelyfunctionalcontraptions:mycelium_wrench" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:wrench" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:contraptions_manual" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:energy_cable" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:fluid_tank" fallbackText="" />

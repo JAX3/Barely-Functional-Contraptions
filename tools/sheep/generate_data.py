@@ -910,8 +910,8 @@ def recipes_loot_tags():
 ADVANCEMENTS = [
     ("root", None, "functional_machine_block", "task", "functional_machine_block"),
     ("mycelial_generator", "root", "mycelial_generator", "task", "mycelial_generator"),
-    ("mycelium_wrench", "mycelial_generator", "mycelium_wrench", "task", "mycelium_wrench"),
-    ("link_generators", "mycelium_wrench", "mycelium_wrench", "goal", None),
+    ("wrench", "mycelial_generator", "wrench", "task", "wrench"),
+    ("link_generators", "wrench", "wrench", "goal", None),
     ("mechanical_separator", "root", "mechanical_separator", "task", "mechanical_separator"),
     ("automatic_shears", "root", "automatic_shears", "task", "automatic_shears"),
     ("auto_shear", "automatic_shears", "automatic_shears", "goal", None),
@@ -927,7 +927,7 @@ ADVANCEMENTS = [
 ADVANCEMENT_TEXT = {
     "root": ("Barely Functional Contraptions", "Make a Functional Machine Block, the casing every machine is built around"),
     "mycelial_generator": ("It's Alive... Ish", "Craft a Mycelial Generator"),
-    "mycelium_wrench": ("Some Assembly Required", "Craft a Barely Functional Wrench"),
+    "wrench": ("Some Assembly Required", "Craft a Barely Functional Wrench"),
     "link_generators": ("Fungal Network", "Link two Mycelial Generators together with the Barely Functional Wrench"),
     "mechanical_separator": ("Separation Anxiety", "Craft a Mechanical Separator"),
     "automatic_shears": ("Hands-Free Haircut", "Craft Automatic Shears"),

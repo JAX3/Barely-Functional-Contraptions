@@ -130,7 +130,7 @@ public final class EnergySheep {
     /** The wrench: right-click pauses it or starts it again; sneak-right-click shows its reach for a while. */
     @SubscribeEvent
     public static void onInteract(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof Sheep sheep) || !event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get())) return;
+        if (!(event.getTarget() instanceof Sheep sheep) || !event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())) return;
         if (!sheep.hasData(ModAttachments.SHEEP_INFUSION) || SheepInfusionEvents.getInfusedResource(sheep)
                 .map(r -> !r.appearance().has(Feature.CHARGED)).orElse(true)) return;
         Player player = event.getEntity();

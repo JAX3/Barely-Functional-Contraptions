@@ -20,7 +20,7 @@
     },
     {
       "title": "Barely Functional Wrench",
-      "icon": "barelyfunctionalcontraptions:mycelium_wrench",
+      "icon": "barelyfunctionalcontraptions:wrench",
       "text": [
         "The Barely Functional Wrench is the tool for the mod's blocks.",
         "- Link machines to a Machine Status Panel, and crates to a Crate Controller: see those chapters.",

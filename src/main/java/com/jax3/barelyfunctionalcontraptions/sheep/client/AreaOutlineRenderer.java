@@ -44,7 +44,7 @@ public class AreaOutlineRenderer<T extends BlockEntity & AreaDisplay> implements
     static boolean wrenchShows(BlockPos pos) {
         var player = net.minecraft.client.Minecraft.getInstance().player;
         if (player == null) return false;
-        var wrench = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get();
+        var wrench = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get();
         if (!player.getMainHandItem().is(wrench) && !player.getOffhandItem().is(wrench)) return false;
         return player.blockPosition().closerThan(pos, WRENCH_RANGE);
     }

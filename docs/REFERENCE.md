@@ -205,11 +205,11 @@ A generator stops when it runs out of fuel or water. When its buffer is full it 
 
 ### Barely Functional Wrench
 
-A ring spanner in the machines' colours (since 1.5.27; it was a crowbar before): a blue-steel ring holding the Functional Machine Block's purple window, a steel neck, a gold collar and a purple grip. `tools/wrench_texture.py` draws it.
+A ring spanner in the machines' colours (since 1.5.27; it was a crowbar before): a blue-steel ring holding the Functional Machine Block's purple window, a steel neck, a gold collar and a purple grip. `tools/wrench_texture.py` draws it. Its ID is `barelyfunctionalcontraptions:wrench` (since 1.5.29; it was `mycelium_wrench`, and wrenches saved under that ID still load).
 
 ![The new wrench in the hotbar between the Contraptions Manual and Blue Steel, and held in first person](screenshots/124_wrench.png)
 
-![Barely Functional Wrench recipe: an amethyst shard top right, iron ingots beside and below it, redstone in the centre, an iron ingot bottom left](screenshots/recipe_mycelium_wrench.png)
+![Barely Functional Wrench recipe: an amethyst shard top right, iron ingots beside and below it, redstone in the centre, an iron ingot bottom left](screenshots/recipe_wrench.png)
 
 * **What it does:** links machines to a [Machine Status Panel](#machine-status-panel) and crates to a [Crate Controller](#crate-controller), sets [pipe sides](#pipe-sides-modes-and-filters), turns Energy Meters, pauses an Energy sheep (sneak: shows its reach), and while held shows every nearby machine's working area. It no longer links generators: each Mycelial Generator works on its own (earlier versions joined them into networks whose output grew exponentially; see the changelog).
 * **Dismantling:** hit (left-click) any of the mod's blocks with the wrench and it breaks at once. The block, with anything that spills out of it (a machine's fuel, wool, input or output), goes straight into your inventory; what doesn't fit drops as usual. It works on every block of the mod, needs no pickaxe, doesn't wear the wrench out, and leaves other mods' blocks alone. Blocks that can't be broken in survival (the Creative Generator) still can't be. Turn it off with `dismantle_blocks = false` in `[wrench]`.

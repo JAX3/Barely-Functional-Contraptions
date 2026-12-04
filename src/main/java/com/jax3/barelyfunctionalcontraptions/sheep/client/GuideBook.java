@@ -67,7 +67,7 @@ public final class GuideBook {
                 case POWER -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get();
                 case LOGISTICS -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ITEM_PIPE.get();
                 case PRODUCTION -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR.get();
-                case UTILITY -> com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get();
+                case UTILITY -> com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get();
                 case RECIPES -> Items.CRAFTING_TABLE;
             });
         }

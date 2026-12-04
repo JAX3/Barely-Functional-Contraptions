@@ -146,7 +146,7 @@ public abstract class ConduitBlock extends BaseEntityBlock {
     }
 
     /**
-     * The Barely Functional Wrench on a pipe side (see {@code MyceliumWrenchItem}):
+     * The Barely Functional Wrench on a pipe side (see {@code WrenchItem}):
      * <ul>
      *     <li>right-click: cycles the clicked side's mode (Normal, Pull, Push, Off);</li>
      *     <li>right-click with an item, or a filled bucket on a Fluid Pipe, in the other hand: adds it to that side's

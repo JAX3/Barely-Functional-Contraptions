@@ -64,7 +64,7 @@ public final class GuideRecipes {
     /** Where a separator's first output goes, and the step between outputs. */
     private static final int OUT = 64, OUT_GAP = 32;
     /** Items that aren't machines: they go in Parts and Tools. */
-    private static final Set<String> PARTS = Set.of("functional_machine_block", "contraptions_manual", "mycelium_wrench",
+    private static final Set<String> PARTS = Set.of("functional_machine_block", "contraptions_manual", "wrench",
             "energy_cable", "fluid_pipe", "item_pipe");
 
     private GuideRecipes() {}
@@ -100,7 +100,7 @@ public final class GuideRecipes {
             }
         }
         add(result, "machines", new ItemStack(ModItems.FUNCTIONAL_MACHINE_BLOCK.get()), machines);
-        add(result, "items", new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()), parts);
+        add(result, "items", new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()), parts);
 
         // Infusion by hand and at the altar.
         List<Recipe> infusion = new ArrayList<>(), altar = new ArrayList<>();

@@ -30,8 +30,8 @@ import java.util.function.Consumer;
  * Energy Meters, sets pipe sides, and (see {@link WrenchDismantling}) dismantles the mod's blocks. Everything is
  * decided on the server; what it's linking is stored on the item stack.
  */
-public class MyceliumWrenchItem extends Item {
-    public MyceliumWrenchItem(Properties properties) {
+public class WrenchItem extends Item {
+    public WrenchItem(Properties properties) {
         super(properties);
     }
 
@@ -188,11 +188,11 @@ public class MyceliumWrenchItem extends Item {
     @Override
     @SuppressWarnings("deprecation") // the TooltipDisplay overload is the current (deprecated-for-components) item hook
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.mycelium_wrench.desc").withStyle(ChatFormatting.GRAY));
+        tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.desc").withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.empty());
         if (ServerConfig.get(ServerConfig.WRENCH_DISMANTLE)) {
-            tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.mycelium_wrench.help.dismantle").withStyle(ChatFormatting.WHITE));
+            tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.help.dismantle").withStyle(ChatFormatting.WHITE));
         }
-        tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.mycelium_wrench.flavor").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+        tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.flavor").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 }

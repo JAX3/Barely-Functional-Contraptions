@@ -698,7 +698,6 @@ def generate_conduit(name, pal):
     plug.save(out(f"block/{name}/{name.split('_')[1]}_plug.png"))
 
 
-
 # Fluid Pipe: the same tube in blue steel, with blue collars and a blue port ring with a white-blue glow instead of the
 # machines' purple and pink.
 PIPE_BLUE = {"P": hexc("#3fc8ff"), "p": hexc("#1b5fa8"), "G": hexc("#ffffff"), "g": hexc("#a8ecff")}
@@ -1277,7 +1276,7 @@ def _logo_emblem():
     for i, t in enumerate(tiles):
         emblem.alpha_composite(t.resize((32, 32), Image.NEAREST), ((i % 2) * 32, (i // 2) * 32))
     # The crowbar across the middle, where the four machines meet, so each machine's window stays visible.
-    crowbar = Image.open(os.path.join(tex, "item", "mycelium_wrench.png")).convert("RGBA").resize((32, 32), Image.NEAREST)
+    crowbar = Image.open(os.path.join(tex, "item", "wrench.png")).convert("RGBA").resize((32, 32), Image.NEAREST)
     halo = Image.new("RGBA", (36, 36), CLEAR)   # a dark halo so it reads against the machines
     for y in range(32):
         for x in range(32):
@@ -2045,137 +2044,6 @@ def generate_blaze_furnace_gui():
                     c = FIRE[5]
                 img.putpixel((ox + x, 80 + y), c)
     img.save(out("gui/blaze_furnace.png"))
-
-
-BURNER_FLAME = [  # 14x14 flame for the Wool Burner window: lit sprite, and a dim outline in the background
-    "......F.......",
-    ".....FF.......",
-    ".....FFF......",
-    "....FFFF..F...",
-    "...FFFYFF.FF..",
-    "...FFYYFFFFF..",
-    "..FFYYYYFFFF..",
-    "..FFYYWYYFFF..",
-    ".FFYYWWWYYFFF.",
-    ".FFYWWWWWYYFF.",
-    ".FFYWWWWWWYFF.",
-    ".FFYYWWWWYYFF.",
-    "..FFYYYYYYFF..",
-    "...FFFFFFFF...",
-]
-
-
-def generate_wool_burner_gui():
-    """Wool Burner window: energy gauge, fuel box (flame over the fuel slot), info window."""
-    sep = Image.open(out("gui/mechanical_separator.png")).convert("RGBA")
-    img = Image.new("RGBA", (256, 256), CLEAR)
-    panel(img, 0, 0, 176, 193)
-    inset(img, 10, 18, 42, 84, GUI["gauge"])          # energy gauge, fill 11..40 x 19..82
-    for k in range(1, 8):
-        ty = 19 + round(64 * k / 8)
-        for x in range(36, 41):
-            img.putpixel((x, ty), GUI["tick"])
-    inset(img, 46, 16, 88, 84, GUI["gauge"])          # fuel box
-    grid(BURNER_FLAME, {"F": GUI["tick"], "Y": GUI["tick"], "W": GUI["tick"]}, img, 60, 24)
-    slot(img, 59, 56)                                 # fuel slot
-    inset(img, 92, 16, 168, 78, GUI["panel"])         # info window
-    for x in range(96, 164):
-        img.putpixel((x, 44), hexc("#2c2e36"))
-    inset(img, 8, 86, 18, 96, GUI["gauge"])           # status lamp housing
-    for row in range(3):
-        for col in range(9):
-            slot(img, 8 + col * 18, 111 + row * 18)
-    for col in range(9):
-        slot(img, 8 + col * 18, 169)
-    rnd = random.Random(37)
-    for x in range(4, 172):
-        if rnd.random() < 0.2:
-            img.putpixel((x, 190), rnd.choice([hexc("#e3e1ea"), hexc("#b7b3c6"), FIRE[3]]))
-    # ---- sprites ----
-    img.paste(sep.crop((186, 194, 256, 202)), (186, 194))           # status lamps
-    for y in range(64):                                             # energy fill
-        for x in range(30):
-            c = mix(FIRE[4], FIRE[1], y / 63.0)
-            if (x + y) % 4 == 0:
-                c = mix(c, FIRE[5], 0.2)
-            img.putpixel((176 + x, y), c)
-    for k in range(1, 8):
-        ty = round(64 * k / 8)
-        for x in range(25, 30):
-            img.putpixel((176 + x, ty), mix(img.getpixel((176 + x, ty)), FIRE[5], 0.5))
-    for f in range(4):                                              # energy surface shimmer
-        for x in range(30):
-            img.putpixel((176 + x, 66 + f * 2), FIRE[5] if (x + f * 2) % 8 == 0 else FIRE[4])
-            img.putpixel((176 + x, 67 + f * 2), FIRE[3])
-    grid(BURNER_FLAME, {"F": FIRE[2], "Y": FIRE[4], "W": FIRE[5]}, img, 176, 80)   # lit flame
-    img.save(out("gui/wool_burner.png"))
-
-
-WOOL_BURNER_TOP = [  # top: casing around a round chimney
-    "OOOOOOOOOOOOOOOO",
-    "OHHHHHHHHHHHHHMO",
-    "OHBbMMMMMMMMBbSO",
-    "OHbSMMMMMMMMbSSO",
-    "OHMMMMOOOOMMMMSO",
-    "OHMMMOkkkkOMMMSO",
-    "OHMMOkKKKKkOMMSO",
-    "OHMMOkKVVKkOMMSO",
-    "OHMMOkKVVKkOMMSO",
-    "OHMMOkKKKKkOMMSO",
-    "OHMMMOkkkkOMMMSO",
-    "OHMMMMOOOOMMMMSO",
-    "OHMMMMMMMMMMMMSO",
-    "OHBbMMMMMMMMBbSO",
-    "OHbSSSSSSSSSbSSO",
-    "OOOOOOOOOOOOOOOO",
-]
-
-WOOL_BURNER_SIDE = [  # side: casing with a wool bale emblem
-    "OOOOOOOOOOOOOOOO",
-    "OHHHHHHHHHHHHHMO",
-    "OHBbMMMMMMMMBbSO",
-    "OHbSMMMMMMMMbSSO",
-    "OHMMMOOOOOOMMMSO",
-    "OHMMOWWwWWwOMMSO",
-    "OHMMOwWWwWWOMMSO",
-    "OHMMOWwWWwWOMMSO",
-    "OHMMOvwvvwvOMMSO",
-    "OHMMMOOOOOOMMMSO",
-    "OHMOVVVVVVVVOMSO",
-    "OHMOOOOOOOOOOMSO",
-    "OHMMMMMMMMMMMMSO",
-    "OHBbMMMMMMMMBbSO",
-    "OHbSSSSSSSSSbSSO",
-    "OOOOOOOOOOOOOOOO",
-]
-
-
-def generate_wool_burner():
-    """Wool Burner: front (cold, and animated fire with a tuft of wool in it), sides and chimney top (cold and lit)."""
-    pal = dict(CARTOON)
-    front = grid(BLAZE_FURNACE_FRONT, pal)
-    _fire_mouth(front, 0, 0, False)
-    for (x, y) in [(6, 9), (7, 9), (8, 9), (7, 8), (9, 10), (6, 10)]:   # a tuft of wool on the grate
-        front.putpixel((x, y), hexc("#b7b3c6"))
-    front.save(out("block/wool_burner_front.png"))
-    frames = 8
-    anim = Image.new("RGBA", (16, 16 * frames), CLEAR)
-    for t in range(frames):
-        grid(BLAZE_FURNACE_FRONT, pal, anim, 0, 16 * t)
-        _fire_mouth(anim, 16 * t, t, True)
-        for (x, y) in [(6, 10), (7, 10), (8, 10), (7, 9)]:                 # the wool glowing as it burns
-            anim.putpixel((x, 16 * t + y), FIRE[4] if (t + x) % 3 else FIRE[5])
-    anim.save(out("block/wool_burner_front_on.png"))
-    with open(out("block/wool_burner_front_on.png") + ".mcmeta", "w") as f:
-        f.write('{\n  "animation": {\n    "frametime": 3\n  }\n}\n')
-    cold = dict(CARTOON)
-    cold["V"] = hexc("#2a2238")
-    lit = dict(CARTOON)
-    lit["V"] = hexc("#ff8a2a")
-    grid(WOOL_BURNER_SIDE, cold).save(out("block/wool_burner_side.png"))
-    grid(WOOL_BURNER_SIDE, lit).save(out("block/wool_burner_side_lit.png"))
-    grid(WOOL_BURNER_TOP, cold).save(out("block/wool_burner_top.png"))
-    grid(WOOL_BURNER_TOP, lit).save(out("block/wool_burner_top_lit.png"))
 
 
 ADVANCEMENT_BACKGROUND = [  # dim blue-steel floor plate, tiled behind the advancement tab
@@ -3318,79 +3186,6 @@ def generate_chiller_block():
     front(True).save(out("block/chiller_front_active.png"))
 
 
-def generate_powered_furnace():
-    """Powered Furnace: block (the machine casing with a furnace mouth at the front, glowing while it smelts) and its
-    window (energy gauge, input slot with a flame that lights while Blaze sheep heat it, arrow, output slot, info)."""
-    casing = Image.open(out("block/functional_machine_block.png")).convert("RGBA")
-    casing.save(out("block/powered_furnace_side.png"))
-    top = casing.copy()
-    for y in range(5, 11):  # a chimney grate
-        for x in range(5, 11):
-            top.putpixel((x, y), hexc("#17181c") if y % 2 else hexc("#3a3d45"))
-    top.save(out("block/powered_furnace_top.png"))
-
-    def front(lit):
-        img = casing.copy()
-        for y in range(6, 13):
-            for x in range(3, 13):
-                if y == 6 or x in (3, 12):
-                    img.putpixel((x, y), hexc("#2a2c33"))  # the mouth's frame
-                elif lit:
-                    d = abs(x - 7.5) + (12 - y) * 0.8
-                    img.putpixel((x, y), FIRE[5] if d < 2 else FIRE[4] if d < 3.5 else FIRE[3] if d < 5 else FIRE[2])
-                else:
-                    img.putpixel((x, y), hexc("#17181c"))
-        for x in range(4, 12):  # the grate bars
-            img.putpixel((x, 9), hexc("#2a2c33"))
-        for x, y in ((5, 3), (7, 3), (9, 3)):  # a vent row above the mouth
-            img.putpixel((x, y), hexc("#17181c"))
-        return img
-
-    front(False).save(out("block/powered_furnace_front.png"))
-    front(True).save(out("block/powered_furnace_front_lit.png"))
-
-    shears = Image.open(out("gui/automatic_shears.png")).convert("RGBA")
-    sep = Image.open(out("gui/mechanical_separator.png")).convert("RGBA")
-    img = Image.new("RGBA", (256, 256), CLEAR)
-    panel(img, 0, 0, 176, 193)
-    inset(img, 10, 18, 42, 84, GUI["gauge"])          # energy gauge, fill 11..40 x 19..82
-    for k in range(1, 8):
-        ty = 19 + round(64 * k / 8)
-        for x in range(36, 41):
-            img.putpixel((x, ty), GUI["tick"])
-    slot(img, 56, 22)                                 # input
-    grid(BURNER_FLAME, {"F": GUI["tick"], "Y": GUI["tick"], "W": GUI["tick"]}, img, 57, 42)   # flame, unlit
-    img.alpha_composite(arrow_shape(hexc("#2c2e36"), hexc("#17181c")), (82, 31))
-    slot(img, 124, 31)                                # output
-    inset(img, 46, 60, 168, 84, GUI["panel"])         # info window
-    inset(img, 8, 86, 18, 96, GUI["gauge"])           # status lamp housing
-    for row in range(3):
-        for col in range(9):
-            slot(img, 8 + col * 18, 111 + row * 18)
-    for col in range(9):
-        slot(img, 8 + col * 18, 169)
-    rnd = random.Random(53)
-    for x in range(4, 172):
-        if rnd.random() < 0.2:
-            img.putpixel((x, 190), rnd.choice(FIRE[2:5]))
-    # ---- sprites ----
-    img.paste(sep.crop((186, 194, 256, 202)), (186, 194))           # status lamps
-    img.paste(shears.crop((176, 64, 208, 80)), (176, 146))          # area button background
-    for y in range(64):                                             # energy fill: amber
-        for x in range(30):
-            c = mix(FIRE[4], FIRE[1], y / 63.0)
-            if (x + y) % 4 == 0:
-                c = mix(c, FIRE[5], 0.2)
-            img.putpixel((176 + x, y), c)
-    for f in range(4):                                              # energy surface shimmer
-        for x in range(30):
-            img.putpixel((176 + x, 66 + f * 2), FIRE[5] if (x + f * 2) % 8 == 0 else FIRE[4])
-            img.putpixel((176 + x, 67 + f * 2), FIRE[3])
-    img.alpha_composite(arrow_shape(FIRE[3], FIRE[1]), (176, 80))   # arrow fill
-    grid(BURNER_FLAME, {"F": FIRE[2], "Y": FIRE[4], "W": FIRE[5]}, img, 176, 100)  # lit flame
-    img.save(out("gui/powered_furnace.png"))
-
-
 def generate_hume_field_generator():
     """Hume Field Generator (WIP): its glowing field coils, the core that flickers between "on" (purple) and "off"
     (magenta), and the observing lens on its emitter. The rest of it is tools/hume_field_generator_model.py's."""
@@ -3452,233 +3247,8 @@ def generate_hume_field_generator():
     lens.save(out("block/hume_field_generator/lens.png"))
 
 
-# ---- Woollen Armour. Everything is greyscale, so the dye tint (the wool's colour) colours it, as leather is coloured.
-# Knit: a V stitch, two pixels wide, that zigzags row to row; ribbing (cuffs, hems, the beanie's brim): vertical ribs.
-def knit(lx, ly):
-    return 238 if (lx % 2 == 0) == (ly % 2 == 0) else 206
-
-
-def rib(lx, ly):
-    return 240 if lx % 2 == 0 else 188
-
-
 def grey(v, a=255):
     return (v, v, v, a)
-
-
-WOOLLEN_ICONS = {  # # knit, r ribbing, o pom-pom (only the boots are used now, for the Muffled icon)
-    "helmet": [
-        "................",
-        "................",
-        ".......oo.......",
-        "......oooo......",
-        ".......oo.......",
-        ".....######.....",
-        "....########....",
-        "...##########...",
-        "...##########...",
-        "..############..",
-        "..############..",
-        "..rrrrrrrrrrrr..",
-        "..rrrrrrrrrrrr..",
-        "................",
-        "................",
-        "................",
-    ],
-    "chestplate": [
-        "................",
-        "................",
-        "...####..####...",
-        ".######rr######.",
-        "################",
-        "################",
-        "###.########.###",
-        "###.########.###",
-        "###.########.###",
-        "rrr.########.rrr",
-        "rrr.########.rrr",
-        "....########....",
-        "....rrrrrrrr....",
-        "....rrrrrrrr....",
-        "................",
-        "................",
-    ],
-    "leggings": [
-        "................",
-        "................",
-        "..rrrrrrrrrrrr..",
-        "..rrrrrrrrrrrr..",
-        "..############..",
-        "..#####..#####..",
-        "..#####..#####..",
-        "..####....####..",
-        "..####....####..",
-        "..####....####..",
-        "..####....####..",
-        "..####....####..",
-        "..rrrr....rrrr..",
-        "..rrrr....rrrr..",
-        "................",
-        "................",
-    ],
-    "boots": [
-        "................",
-        "................",
-        "................",
-        "................",
-        "....rrrr..rrrr..",
-        "....rrrr..rrrr..",
-        "....####..####..",
-        "....####..####..",
-        "....####..####..",
-        "..######.#####..",
-        ".#############..",
-        ".#######.#####..",
-        "................",
-        "................",
-        "................",
-        "................",
-    ],
-}
-
-
-
-def _fill_faces(img, faces, rows_of_face, pattern):
-    """Paints each named face of a box; rows_of_face(face, h) gives the local rows to cover and which are ribbed."""
-    for name, (x0, y0, x1, y1) in faces.items():
-        h = y1 - y0
-        for ly in range(h):
-            kind = rows_of_face(name, ly, h)
-            if kind is None:
-                continue
-            for lx in range(x1 - x0):
-                v = rib(lx, ly) if kind == "rib" else pattern(lx, ly)
-                img.putpixel((x0 + lx, y0 + ly), grey(v))
-
-
-def generate_woollen_armor():
-    # The item icons are in generate_woollen_icons.
-
-    # The humanoid layer (helmet, jumper, boots) and the leggings layer, at the player model's texture offsets.
-    head, body = box_faces(0, 0, 8, 8, 8), box_faces(16, 16, 8, 12, 4)
-    arm, leg = box_faces(40, 16, 4, 12, 4), box_faces(0, 16, 4, 12, 4)
-    sides = ("north", "south", "east", "west")
-
-    layer = Image.new("RGBA", (64, 32), CLEAR)
-
-    def beanie(face, ly, h):  # the top, and the upper 5 rows of the sides with a 2-row brim; the face stays open
-        if face == "top":
-            return "knit"
-        if face in sides and ly < 5:
-            return "rib" if ly >= 3 else "knit"
-        return None
-
-    def jumper(face, ly, h):  # all round, with a ribbed hem and cuffs
-        if face == "bottom":
-            return None
-        if face in sides and ly >= h - 2:
-            return "rib"
-        return "knit"
-
-    def booties(face, ly, h):  # the lowest 5 rows and the sole, with a ribbed top
-        if face == "bottom":
-            return "knit"
-        if face in sides and ly >= h - 5:
-            return "rib" if ly == h - 5 else "knit"
-        return None
-
-    _fill_faces(layer, head, beanie, knit)
-    _fill_faces(layer, body, jumper, knit)
-    _fill_faces(layer, arm, jumper, knit)
-    _fill_faces(layer, leg, booties, knit)
-    layer.save(out("entity/equipment/humanoid/wool.png"))
-
-    legs = Image.new("RGBA", (64, 32), CLEAR)
-
-    def waistband(face, ly, h):
-        return "rib" if face in sides and ly >= h - 3 else None
-
-    def trouser_legs(face, ly, h):  # down to where the booties start, with a ribbed ankle
-        if face in sides and ly < h - 4:
-            return "rib" if ly >= h - 6 else "knit"
-        return None
-
-    _fill_faces(legs, body, waistband, knit)
-    _fill_faces(legs, leg, trouser_legs, knit)
-    legs.save(out("entity/equipment/humanoid_leggings/wool.png"))
-
-    # The Muffled effect icon: a cream bootie with its sound fading out behind it.
-    icon = Image.new("RGBA", (18, 18), CLEAR)
-    boot = WOOLLEN_ICONS["boots"]
-    cream, outline = hexc("#efe6d2"), hexc("#4b4036")
-    filled = {(x, y) for y in range(16) for x in range(8) if boot[y][x + 1] != "." and x + 1 < 9}
-    for (x, y) in filled:
-        edge = any((x + dx, y + dy) not in filled for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        rows_kind = boot[y][x + 1]
-        c = outline if edge else shade(cream, (knit(x, y) if rows_kind == "#" else rib(x, y)) / 240)
-        icon.putpixel((x + 2, y + 1), c)
-    for i, (x, y) in enumerate([(12, 8), (13, 9), (13, 10), (12, 11), (14, 7), (15, 8), (15, 9), (15, 10), (15, 11), (14, 12)]):
-        icon.putpixel((x, y), hexc("#cfc6b4", 150 if i < 4 else 70))
-    icon.save(out("mob_effect/muffled.png"))
-
-
-# Woollen Armour icons: vanilla's leather sprites (tinted the wool's colour) with a subtle knit laid over them. The
-# knit is drawn here, only inside the leather sprite's silhouette (read from the dev jar, not copied), as faint light
-# and dark stitches that shade any colour. Also writes the item models, including one per armour trim.
-VANILLA_JAR = os.path.join(os.path.dirname(__file__), "..", "..", "build", "moddev", "artifacts", "minecraft-patched-26.3.0.101-merged.jar")
-MODELS = os.path.join(ROOT, "..", "models", "item")
-ITEMS = os.path.join(ROOT, "..", "items")
-
-
-def generate_woollen_icons():
-    import io, json, zipfile
-    if not os.path.exists(VANILLA_JAR):
-        print("Skipping Woollen Armour icons: run ./gradlew build first so", VANILLA_JAR, "exists")
-        return
-    jar = zipfile.ZipFile(VANILLA_JAR)
-    def sprite(name):
-        return Image.open(io.BytesIO(jar.read(f"assets/minecraft/textures/item/{name}.png"))).convert("RGBA")
-    for piece in ("helmet", "chestplate", "leggings", "boots"):
-        base, over = sprite(f"leather_{piece}"), sprite(f"leather_{piece}_overlay")
-        cloth = {(x, y) for x in range(16) for y in range(16) if base.getpixel((x, y))[3] and not over.getpixel((x, y))[3]}
-        knit_img = Image.new("RGBA", (16, 16), CLEAR)
-        for (x, y) in cloth:
-            if not all((x + dx, y + dy) in cloth for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                continue  # leave the outline crisp
-            # A V stitch: the two pixels of each stitch column swap light and dark row by row.
-            knit_img.putpixel((x, y), (255, 255, 255, 46) if (x % 2 == 0) == (y % 2 == 0) else (0, 0, 0, 30))
-        knit_img.save(out(f"item/woollen_{piece}_knit.png"))
-
-        layers = {"layer0": f"minecraft:item/leather_{piece}", "layer1": f"minecraft:item/leather_{piece}_overlay",
-                  "layer2": f"barelyfunctionalcontraptions:item/woollen_{piece}_knit"}
-        os.makedirs(MODELS, exist_ok=True)
-        def model(name, extra=None):
-            textures = dict(layers)
-            if extra:
-                textures["layer3"] = extra
-            with open(os.path.join(MODELS, name + ".json"), "w") as fh:
-                fh.write(json.dumps({"parent": "minecraft:item/generated", "textures": textures}, indent=2) + "\n")
-        model(f"woollen_{piece}")
-        # The item definition: vanilla leather's, with each model swapped for the knitted one.
-        item = json.loads(jar.read(f"assets/minecraft/items/leather_{piece}.json"))
-        def swap(o):
-            if isinstance(o, dict):
-                if o.get("type") == "minecraft:dye":
-                    o["default"] = (0xFF000000 | 0xF9FFFE) - (1 << 32)  # white wool
-                ref = o.get("model")
-                if isinstance(ref, str) and ref.startswith(f"minecraft:item/leather_{piece}"):
-                    vanilla = json.loads(jar.read("assets/minecraft/models/item/" + ref.split("/", 1)[1] + ".json"))
-                    name = "woollen_" + ref.split("leather_", 1)[1]
-                    model(name, vanilla["textures"].get("layer2"))
-                    o["model"] = "barelyfunctionalcontraptions:item/" + name
-                for v in o.values():
-                    swap(v)
-            elif isinstance(o, list):
-                for v in o:
-                    swap(v)
-        swap(item)
-        with open(os.path.join(ITEMS, f"woollen_{piece}.json"), "w") as fh:
-            fh.write(json.dumps(item, indent=2) + "\n")
 
 
 def generate_sheep_treadmill():
@@ -4197,8 +3767,6 @@ SCULK = [hexc("#051a1f"), hexc("#0b2e36"), hexc("#10474f"), hexc("#0f7e8a"), hex
 # blue steel of its casing, a shade darker.
 ECHO_GLOW = [hexc("#140f22"), hexc("#2a1d48"), hexc("#45287a"), hexc("#5c2aa6"), hexc("#9a52f0"), hexc("#f4e8ff")]
 ECHO_FOAM = [hexc("#231c35"), hexc("#2f3550"), hexc("#3f4766"), hexc("#4f587a"), hexc("#6b759b")]
-
-
 
 
 def generate_implosion_chamber():
@@ -4764,7 +4332,6 @@ def generate_grass_seeder_gui():
     img.save(out("gui/grass_seeder.png"))
 
 
-
 def generate_implosion_chamber_gui():
     """Implosion Chamber window: the energy gauge, a panel with the input, the Gravel it holds to crack again and the
     output in a row (arrows drawn between them), a fuse to its next spark under them, its sheep and blasts; the status
@@ -4861,21 +4428,6 @@ def generate_status_panel():
     """Machine Status Panel: a thin blue-steel frame round dark glass (its rows are drawn over it), bolts in the corners."""
     base = "block/status_panel/"
     os.makedirs(out(base), exist_ok=True)
-    front = Image.new("RGBA", (16, 16))
-    for y in range(16):
-        for x in range(16):
-            if x in (0, 15) or y in (0, 15):
-                c = CARTOON["O"]
-            elif x == 1 or y == 1:
-                c = CARTOON["H"]
-            elif x == 14 or y == 14:
-                c = CARTOON["S"]
-            else:
-                c = hexc("#0d1118") if (x + y) % 6 else hexc("#121823")
-            front.putpixel((x, y), c)
-    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
-        front.putpixel((x, y), CARTOON["b"])
-    front.save(out(base + "front.png"))
     glass = Image.new("RGBA", (16, 16))                     # the glass alone, for joined screens (the bezel is separate)
     for y in range(16):
         for x in range(16):
@@ -4910,7 +4462,6 @@ def generate_status_panel():
         for x in range(16):
             back.putpixel((x, y), CARTOON["O"] if x in (0, 15) or y in (0, 15) else CARTOON["M"] if (x // 4 + y // 4) % 2 else CARTOON["S"])
     back.save(out(base + "back.png"))
-
 
 
 def generate_crate():
@@ -5251,7 +4802,6 @@ def main():
     generate_glow_panel()
     generate_sheep_attractor()
     generate_blaze_furnace()
-    generate_wool_burner()
     generate_manual()
     generate_reservoir_gui()
     generate_energy_cube()
@@ -5260,7 +4810,6 @@ def main():
     generate_tank_gui()
     generate_zero_point_gui()
     generate_blaze_furnace_gui()
-    generate_wool_burner_gui()
     generate_wool_bale()
     generate_wool_packer()
     generate_wool_packer_gui()
@@ -5270,7 +4819,6 @@ def main():
     generate_sheep_treadmill_gui()
     generate_chiller_gui()
     generate_chiller_block()
-    generate_powered_furnace()
     generate_thermal_reaction_chamber()
     generate_thermal_reaction_chamber_gui()
     generate_echo_chamber()
@@ -5288,14 +4836,11 @@ def main():
     generate_crate()
     generate_blue_steel()
     generate_fleece_trawler()
-    generate_woollen_armor()
-    generate_woollen_icons()
     generate_infusion_altar_gui()
     generate_advancement_background()
     generate_jei()
     generate_logo()
     print("Textures written to", os.path.abspath(ROOT))
-
 
 
 SHEEP_ATTRACTOR_TOP = [  # Sheep Attractor face: a red horseshoe magnet with steel tips on a riveted steel plate

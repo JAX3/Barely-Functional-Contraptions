@@ -62,7 +62,7 @@ public class MycelialPowerJeiPlugin implements IModPlugin {
 
     /** Wrench info page: what the wrench does. */
     private static void registerWrenchInfo(IRecipeRegistration registration) {
-        registration.addIngredientInfo(new ItemStack(ModItems.MYCELIUM_WRENCH.get()), VanillaTypes.ITEM_STACK,
+        registration.addIngredientInfo(new ItemStack(ModItems.WRENCH.get()), VanillaTypes.ITEM_STACK,
                 Component.translatable("jei.barelyfunctionalcontraptions.info.wrench_usage"));
     }
 

@@ -155,7 +155,7 @@ public final class DevScreenshotHarness {
                     origin = player.blockPosition();
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "gamemode survival @a");
                     player.getInventory().clearContent();
-                    player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()));
+                    player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
                     player.getInventory().setSelectedSlot(0);
                     BlockPos at = origin.offset(0, 0, -2);
                     player.level().setBlock(at, ModBlocks.WOOL_PACKER.get().defaultBlockState(), 3);
@@ -941,7 +941,7 @@ public final class DevScreenshotHarness {
     }
 
     /** The crafted contraptions, in the order docs/REFERENCE.md shows them. */
-    private static final String[] RECIPES = {"functional_machine_block", "mycelial_generator", "mycelium_wrench", "mechanical_separator",
+    private static final String[] RECIPES = {"functional_machine_block", "mycelial_generator", "wrench", "mechanical_separator",
             "automatic_shears", "fluid_reservoir", "hume_energy_cube", "zero_point_energy_module"};
 
     /**
@@ -1393,7 +1393,7 @@ public final class DevScreenshotHarness {
         player.getInventory().add(new ItemStack(ModItems.CREATIVE_GENERATOR.get(), 1));
         player.getInventory().add(new ItemStack(ModItems.AUTOMATIC_SHEARS.get(), 2));
         player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIAL_GENERATOR.get(), 4));
-        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()));
+        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
         player.getInventory().add(new ItemStack(Items.RED_MUSHROOM_BLOCK, 8));
         SheepResourceRegistry.server().all().forEach(r -> player.getInventory().add(ResourceWoolItem.create(r.id(), 16)));
         player.getInventory().add(new ItemStack(Items.IRON_BLOCK, 8));
@@ -1595,7 +1595,7 @@ public final class DevScreenshotHarness {
                 level.setBlock(b.offset(3, 0, -3), pipeBlock.withConnections(pipeBlock.defaultBlockState(), level, b.offset(3, 0, -3)), 3);
                 player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 player.getInventory().setItem(0, new ItemStack(ModItems.ENERGY_METER.get(), 4));
-                player.getInventory().setItem(1, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()));
+                player.getInventory().setItem(1, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
                 // Stand south of the gap, looking north at it: how a player would usually place the meter.
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                         String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", gen.getX() + 1.5, gen.getY(), gen.getZ() + 2.5));
@@ -1660,7 +1660,7 @@ public final class DevScreenshotHarness {
                 var side = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeSide.DEFAULT.withMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeSide.Mode.PULL);
                 for (String id : new String[]{"iron_ingot", "gold_ingot", "copper_ingot", "diamond", "redstone"}) side = side.toggle(net.minecraft.resources.Identifier.withDefaultNamespace(id));
                 pipe.setSide(Direction.WEST, side);
-                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()));
+                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
                 player.getInventory().setItem(1, new ItemStack(Items.EMERALD, 16));
                 player.getInventory().setItem(2, new ItemStack(Items.LAPIS_LAZULI, 32));
                 player.getInventory().setItem(3, new ItemStack(Items.COAL, 64));
@@ -3041,7 +3041,7 @@ public final class DevScreenshotHarness {
             case 248 -> {
                 McClient.setScreen(mc, null);
                 server.execute(() -> server.getPlayerList().getPlayers().getFirst().setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
-                        new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get())));
+                        new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())));
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 40", origin.getX() + 0.5, origin.getY() + 4.0, origin.getZ() + 2.5));
             }
             case 266 -> shot(mc, "117_wrench_shows_areas");
@@ -4385,7 +4385,7 @@ public final class DevScreenshotHarness {
                 placeCrate(level, w.offset(-5, 0, 2), null, false, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.EMPTY);
                 placeCrate(level, w.offset(-5, 1, 2), null, false,
                         new com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents(new ItemStack(Items.EMERALD), 37, true, 0));
-                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()));
+                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
                 player.getInventory().setSelectedSlot(0);
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                         String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 200 15", o.getX() + 0.5, o.getY(), o.getZ() + 0.5));
@@ -4616,7 +4616,7 @@ public final class DevScreenshotHarness {
                     for (BlockPos m : more) be.toggleLink(level, m);
                 }
                 // The last one through the wrench, as a player does it: the panel, the machine, the panel.
-                ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get());
+                ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get());
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wrench);
                 for (BlockPos click : new BlockPos[]{panel, counter, panel}) {
                     var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(click), Direction.UP, click, false);
@@ -6447,7 +6447,7 @@ public final class DevScreenshotHarness {
             case 210 -> server.execute(() -> {
                 var inv = server.getPlayerList().getPlayers().getFirst().getInventory();
                 inv.clearContent();
-                String[] ids = {"contraptions_manual", "mycelium_wrench", "blue_steel", "upgrade_base", "speed_upgrade", "functional_machine_block"};
+                String[] ids = {"contraptions_manual", "wrench", "blue_steel", "upgrade_base", "speed_upgrade", "functional_machine_block"};
                 for (int i = 0; i < ids.length; i++) {
                     inv.setItem(i, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourcefulSheep.id(ids[i]))));
                 }

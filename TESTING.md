@@ -2,6 +2,15 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.29
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests | `./gradlew runGameTestServer -Pmc=26.3` | ✅ **All 241 required tests passed** after the wrench rename, the texture removal and the test split. The new `wrench_old_id_still_loads` looks up `mycelium_wrench` in the item registry and loads a stack saved under it, and both give the renamed wrench. The other 240 tests, now in 15 files, run under the same names as before |
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.29-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ up to date after the wrench's ID changed in the pages' icons and recipes |
+| Not tested | | A world saved with the old wrench, opened in the client (the GameTest covers the remap on the server); the renamed wrench's icon and recipe in the client and in JEI; GameTests on 26.2 or 26.1 (built only) |
+
 ## Results for 1.5.28
 
 | Check | Command | Result |

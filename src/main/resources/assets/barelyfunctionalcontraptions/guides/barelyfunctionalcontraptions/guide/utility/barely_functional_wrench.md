@@ -2,10 +2,10 @@
 navigation:
   title: Barely Functional Wrench
   parent: utility/index.md
-  icon: barelyfunctionalcontraptions:mycelium_wrench
+  icon: barelyfunctionalcontraptions:wrench
   position: 2
 item_ids:
-  - barelyfunctionalcontraptions:mycelium_wrench
+  - barelyfunctionalcontraptions:wrench
 ---
 
 # Barely Functional Wrench
@@ -51,5 +51,5 @@ Hit any contraption with the wrench to pick it up at once. It goes straight into
 ## Recipes
 
 <Row>
-  <RecipesFor id="barelyfunctionalcontraptions:mycelium_wrench" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:wrench" fallbackText="" />
 </Row>

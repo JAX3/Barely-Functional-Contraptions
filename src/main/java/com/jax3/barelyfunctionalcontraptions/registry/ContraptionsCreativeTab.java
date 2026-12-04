@@ -102,12 +102,12 @@ public final class ContraptionsCreativeTab {
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RANGE_UPGRADE,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.YIELD_UPGRADE,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MUFFLER_UPGRADE)),
-            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get()), withGuideMe(items(
+            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()), withGuideMe(items(
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CONTRAPTIONS_MANUAL,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL_BLOCK,
-                    com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH,
+                    com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HERD_COUNTER,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_ATTRACTOR,
                     com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.STATUS_PANEL))));

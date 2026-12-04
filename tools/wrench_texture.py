@@ -1,5 +1,5 @@
 # Draws the Barely Functional Wrench item texture:
-#   python3 tools/wrench_texture.py src/main/resources/assets/barelyfunctionalcontraptions/textures/item/mycelium_wrench.png
+#   python3 tools/wrench_texture.py src/main/resources/assets/barelyfunctionalcontraptions/textures/item/wrench.png
 # A ring spanner in the machines' colours: a blue-steel ring holding the Functional Machine Block's purple window, a
 # steel neck, a gold collar and a purple grip. Shapes are filled by material; the outline and the light (from the top
 # left) are added automatically.

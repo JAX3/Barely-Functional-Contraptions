@@ -53,7 +53,7 @@ def generate_textures(out, style="cartoon"):
         save_png(gui.jei_texture(), assets, "textures", "gui", "jei_mycelial_generator.png"),
         save_png(gui.logo(), out, "logo.png"),
         # New textures go after the existing ones so the seeded random order (and their bytes) stay the same.
-        save_png(items.mycelium_wrench(style), assets, "textures", "item", "mycelium_wrench.png"),
+        save_png(items.wrench(style), assets, "textures", "item", "wrench.png"),
     ]
     del block_images
     return written
@@ -64,13 +64,13 @@ def generate_models(out):
     return [
         save_json(models.generator_model(False), assets, "models", "block", "mycelial_generator.json"),
         save_json(models.generator_model(True), assets, "models", "block", "mycelial_generator_on.json"),
-        save_json({"parent": "minecraft:item/handheld", "textures": {"layer0": f"{MOD_ID}:item/mycelium_wrench"}},
-                  assets, "models", "item", "mycelium_wrench.json"),
+        save_json({"parent": "minecraft:item/handheld", "textures": {"layer0": f"{MOD_ID}:item/wrench"}},
+                  assets, "models", "item", "wrench.json"),
         # Item model definitions (assets/<ns>/items/, required since Minecraft 1.21.4)
         save_json({"model": {"type": "minecraft:model", "model": f"{MOD_ID}:block/mycelial_generator"}},
                   assets, "items", "mycelial_generator.json"),
-        save_json({"model": {"type": "minecraft:model", "model": f"{MOD_ID}:item/mycelium_wrench"}},
-                  assets, "items", "mycelium_wrench.json"),
+        save_json({"model": {"type": "minecraft:model", "model": f"{MOD_ID}:item/wrench"}},
+                  assets, "items", "wrench.json"),
         save_json(models.blockstate(), assets, "blockstates", "mycelial_generator.json"),
     ]
 
@@ -99,10 +99,10 @@ def write_preview(out):
         if os.path.exists(path):
             sheet.paste(Image.open(path).crop((0, 0, 16, 16)), (i * 16, 0))
     written = [save_png(sheet.resize((sheet.width * 8, sheet.height * 8), Image.NEAREST), out, "preview", "blocks.png")]
-    wrench_path = os.path.join(tex, "item", "mycelium_wrench.png")
+    wrench_path = os.path.join(tex, "item", "wrench.png")
     if os.path.exists(wrench_path):
         wrench = Image.open(wrench_path)
-        written.append(save_png(wrench.resize((wrench.width * 16, wrench.height * 16), Image.NEAREST), out, "preview", "mycelium_wrench.png"))
+        written.append(save_png(wrench.resize((wrench.width * 16, wrench.height * 16), Image.NEAREST), out, "preview", "wrench.png"))
     gui_path = os.path.join(tex, "gui", "mycelial_generator.png")
     if os.path.exists(gui_path):
         img = Image.open(gui_path)

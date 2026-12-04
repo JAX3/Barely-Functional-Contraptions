@@ -29,7 +29,7 @@ RESOURCES = os.path.join(ROOT, "src/main/resources/data", NS, NS, "sheep_resourc
 OUT = os.path.join(ASSETS, "guides", NS, "guide")
 
 TABS = [("power", "Power", "hume_energy_cube"), ("logistics", "Logistics", "fluid_pipe"),
-        ("production", "Production", "mechanical_separator"), ("utility", "Utility", "mycelium_wrench")]
+        ("production", "Production", "mechanical_separator"), ("utility", "Utility", "wrench")]
 
 
 def slug(title):
@@ -498,7 +498,7 @@ DIAGRAMS = {
 # The items each chapter covers: GuideME links these items to the page, and the page shows their crafting recipes.
 CHAPTER_ITEMS = {
     "getting_started": ["functional_machine_block", "blue_steel", "blue_steel_block", "contraptions_manual"],
-    "barely_functional_wrench": ["mycelium_wrench"],
+    "barely_functional_wrench": ["wrench"],
     "glow_panels": ["glow_panel"],
     "sheep_treadmill": ["sheep_treadmill"],
     "blaze_furnace": ["blaze_furnace"],
@@ -616,7 +616,7 @@ def recipe_pages():
                 "hume_energy_cube", "wool_packer", "wool_lined_crate", "crate_controller", "infusion_altar", "chiller",
                 "fleece_trawler", "implosion_chamber", "mechanical_separator", "automatic_shears", "fluid_reservoir",
                 "grass_seeder", "status_panel", "herd_counter", "energy_meter"]
-    parts = ["functional_machine_block", "blue_steel", "blue_steel_block", "mycelium_wrench", "contraptions_manual",
+    parts = ["functional_machine_block", "blue_steel", "blue_steel_block", "wrench", "contraptions_manual",
              "energy_cable", "fluid_tank", "fluid_pipe", "item_pipe", "copper_comb", "sheep_attractor", "crate_strap",
              "upgrade_base", "speed_upgrade", "efficiency_upgrade", "capacity_upgrade", "range_upgrade", "yield_upgrade",
              "muffler_upgrade"]

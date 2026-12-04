@@ -2,13 +2,13 @@
   "parent": "barelyfunctionalcontraptions:contraptions/mycelial_generator",
   "display": {
     "icon": {
-      "id": "barelyfunctionalcontraptions:mycelium_wrench"
+      "id": "barelyfunctionalcontraptions:wrench"
     },
     "title": {
-      "translate": "advancements.barelyfunctionalcontraptions.mycelium_wrench.title"
+      "translate": "advancements.barelyfunctionalcontraptions.wrench.title"
     },
     "description": {
-      "translate": "advancements.barelyfunctionalcontraptions.mycelium_wrench.description"
+      "translate": "advancements.barelyfunctionalcontraptions.wrench.description"
     },
     "frame": "task"
   },
@@ -18,7 +18,7 @@
       "conditions": {
         "items": [
           {
-            "items": "barelyfunctionalcontraptions:mycelium_wrench"
+            "items": "barelyfunctionalcontraptions:wrench"
           }
         ]
       }

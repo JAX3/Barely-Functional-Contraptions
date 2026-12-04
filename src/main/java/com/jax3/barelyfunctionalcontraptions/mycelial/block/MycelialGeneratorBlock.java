@@ -3,7 +3,7 @@ package com.jax3.barelyfunctionalcontraptions.mycelial.block;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.mycelial.config.ClientConfig;
 import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.item.MyceliumWrenchItem;
+import com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchItem;
 import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -119,7 +119,7 @@ public class MycelialGeneratorBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hitResult) {
-        if (stack.getItem() instanceof MyceliumWrenchItem) {
+        if (stack.getItem() instanceof WrenchItem) {
             // PASS skips this block's GUI and lets the wrench's own useOn handle the click.
             return InteractionResult.PASS;
         }

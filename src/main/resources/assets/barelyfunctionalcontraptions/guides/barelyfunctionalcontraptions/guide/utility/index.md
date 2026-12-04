@@ -2,7 +2,7 @@
 navigation:
   title: Utility
   parent: index.md
-  icon: barelyfunctionalcontraptions:mycelium_wrench
+  icon: barelyfunctionalcontraptions:wrench
   position: 4
 ---
 

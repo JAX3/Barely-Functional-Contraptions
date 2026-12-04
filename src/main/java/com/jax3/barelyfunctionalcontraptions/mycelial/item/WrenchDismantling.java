@@ -40,7 +40,7 @@ public final class WrenchDismantling {
 
     /** Whether {@code player} holds the wrench and may dismantle {@code state} with it. */
     public static boolean canDismantle(Player player, BlockState state) {
-        if (!ServerConfig.get(ServerConfig.WRENCH_DISMANTLE) || !player.getMainHandItem().is(ModItems.MYCELIUM_WRENCH.get())) return false;
+        if (!ServerConfig.get(ServerConfig.WRENCH_DISMANTLE) || !player.getMainHandItem().is(ModItems.WRENCH.get())) return false;
         return BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals(BarelyFunctionalContraptions.MOD_ID);
     }
 

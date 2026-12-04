@@ -36,12 +36,12 @@ output/
 │   ├── blockstates/mycelial_generator.json
 │   ├── models/block/mycelial_generator.json, mycelial_generator_on.json
 │   ├── models/item/mycelial_generator.json
-│   ├── items/mycelial_generator.json, mycelium_wrench.json   (item model definitions)
-│   ├── models/item/mycelium_wrench.json
-│   └── textures/block/*.png (+ .mcmeta), textures/gui/*.png, textures/item/mycelium_wrench.png
+│   ├── items/mycelial_generator.json, wrench.json   (item model definitions)
+│   ├── models/item/wrench.json
+│   └── textures/block/*.png (+ .mcmeta), textures/gui/*.png, textures/item/wrench.png
 ├── data/barelyfunctionalcontraptions/structure/empty.nbt, tall_empty.nbt   (GameTest structures)
 ├── logo.png
-└── preview/blocks.png, gui.png, mycelium_wrench.png   (only with --preview)
+└── preview/blocks.png, gui.png, wrench.png   (only with --preview)
 ```
 
 ## Putting results into the mod

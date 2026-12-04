@@ -63,7 +63,7 @@ public class StatusPanelCategory extends AbstractRecipeCategory<StatusPanelDispl
     public void setRecipe(IRecipeLayoutBuilder builder, StatusPanelDisplay recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 14)
                 .setBackground(slot, -1, -1)
-                .add(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIUM_WRENCH.get())
+                .add(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                         Component.translatable("jei.barelyfunctionalcontraptions.status_panel.wrench", StatusPanelBlockEntity.range()).withStyle(ChatFormatting.GRAY)));
         List<ItemStack> machines = new ArrayList<>();

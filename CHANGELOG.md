@@ -3,6 +3,22 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.29 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. The rest of the tidy-up (see `docs/plans/tidy-up.md`).
+
+### Changed
+- **The wrench's ID is now `barelyfunctionalcontraptions:wrench`** (it was `mycelium_wrench`, from when it belonged to
+  the Mycelial Generator). Wrenches already in a world, in inventories, chests or machines, load as the renamed one.
+  Its recipe and its *Some Assembly Required* advancement were renamed with it, so a world that already had them
+  unlocks them again the next time a wrench is picked up. Data packs and commands that name the old ID should use
+  the new one.
+- **Unused textures removed:** 20 left over from the Powered Furnace, the Wool Burner, the knitted armour and its
+  Muffled effect, and the Machine Status Panel's first front. The jar is smaller and nothing in game changes. The
+  Snow and Magnet sheep fleeces stay: the survey had them down as unused, but both sheep still wear them.
+- Under the hood: the GameTests are split from one 6,800-line file into one file per area, and the texture generator
+  no longer draws the removed blocks and armour. No change in game.
+
 ## 1.5.28 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A tidy-up release (see `docs/plans/tidy-up.md`).

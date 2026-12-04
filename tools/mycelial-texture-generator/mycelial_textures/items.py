@@ -75,7 +75,7 @@ WRENCH_CARTOON = [
 ]
 
 
-def mycelium_wrench(style="cartoon"):
+def wrench(style="cartoon"):
     if style == "realistic":
         return from_grid(WRENCH, WRENCH_PALETTE)
     return from_grid(WRENCH_CARTOON, WRENCH_CARTOON_PALETTE)

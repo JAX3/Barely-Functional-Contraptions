@@ -71,6 +71,7 @@ public final class IntegrationGameTests {
         TESTS.put("shift_placing_faces_machines_away", IntegrationGameTests::shiftPlacingFacesAway);
         TESTS.put("integration_fluid_reservoir_waters_generator", IntegrationGameTests::reservoirWatersGenerator);
         TESTS.put("integration_generator_charges_energy_cube", IntegrationGameTests::generatorChargesCube);
+        TESTS.put("wrench_old_id_still_loads", IntegrationGameTests::wrenchOldIdLoads);
         TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
     }
 
@@ -208,10 +209,23 @@ public final class IntegrationGameTests {
      * Automatic Shears shearing a sheep near you, and by dying to a Zero
      * Point beam (and not by dying any other way).
      */
+    /** Wrenches saved before 1.5.29 under "mycelium_wrench" load as the renamed wrench. */
+    private static void wrenchOldIdLoads(GameTestHelper h) {
+        var wrench = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get();
+        Identifier oldId = BarelyFunctionalContraptions.id("mycelium_wrench");
+        h.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(oldId) == wrench,
+                "the old id looks up the wrench, got " + net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(oldId));
+        var json = com.google.gson.JsonParser.parseString("{\"id\":\"" + oldId + "\",\"count\":1}");
+        var ops = h.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
+        ItemStack loaded = ItemStack.CODEC.parse(ops, json).getOrThrow();
+        h.assertTrue(loaded.is(wrench), "a stack saved under the old id loads as the wrench, got " + loaded);
+        h.succeed();
+    }
+
     private static void advancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
         String[][] tree = {
-                {"root", null}, {"mycelial_generator", "root"}, {"mycelium_wrench", "mycelial_generator"},
+                {"root", null}, {"mycelial_generator", "root"}, {"wrench", "mycelial_generator"},
                 {"mechanical_separator", "root"}, {"automatic_shears", "root"},
                 {"auto_shear", "automatic_shears"}, {"fluid_reservoir", "root"}, {"hume_energy_cube", "root"},
                 {"zero_point_energy_module", "root"}, {"zero_point_death", "zero_point_energy_module"}, {"energy_cable", "root"}, {"fluid_pipe", "root"}, {"item_pipe", "root"}, {"fluid_tank", "root"}, {"energy_meter", "energy_cable"}, {"glow_panel", "root"},
