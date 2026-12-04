@@ -357,7 +357,7 @@ public final class DevScreenshotHarness {
                 case 92 -> {
                     mc.player.closeContainer();
                     if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                        com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.SHEEP_ATTRACTOR.get()), true);
+                        com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.SHEEP_ATTRACTOR.get()), true);
                     }
                 }
                 case 120 -> shot(mc, "attractor_recipe_jei");
@@ -443,21 +443,21 @@ public final class DevScreenshotHarness {
             case 370 -> {
                 mc.player.closeContainer();
                 if (ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showCategory(true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showCategory(true);
                 }
             }
             case 410 -> shot(mc, "05_jei_infusion");
             case 420 -> {
                 McClient.setScreen(mc, null);
                 if (ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showCategory(false);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showCategory(false);
                 }
             }
             case 460 -> {
                 shot(mc, "06_jei_separation");
                 if (ModList.get().isLoaded("jei")) {
-                    ResourcefulSheep.LOGGER.warn("Harness JEI report: {}", com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.separatorReport());
-                    ResourcefulSheep.LOGGER.warn("Harness JEI tag report: {}", com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.tagReport());
+                    ResourcefulSheep.LOGGER.warn("Harness JEI report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.separatorReport());
+                    ResourcefulSheep.LOGGER.warn("Harness JEI tag report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.tagReport());
                 }
             }
             case 470 -> {
@@ -1798,21 +1798,17 @@ public final class DevScreenshotHarness {
             // wiping what its scenes had set into the floor; it checks now. Then the whole seventh row was rebuilt
             // ("crates", "fleece trawler", "upgrades", "hume field", "implosion chamber", "energy sheep"). Now: the
             // Explosive Wool left lying round the Implosion Chamber from before it caught its own, swept up.
-            {"sweep implosion wool", 4, 6},
             // Then sheep for the two generators that had none: Dragon sheep in the Zero Point beams of (4, 0) and (3, 1),
             // and Sculk sheep steadying the first Hume Field Generator in (3, 6).
             {"zero point dragons", 4, 0},
             {"zero point dragons", 3, 1},
             {"hume field sculk", 3, 6},
-            // Then the Glow Lamp was removed (Glow Ink sheep light the panels instead): its blocks load as air, so a
-            // Glow Ink sheep goes where each lamp lit a panel. It scans the whole platform, from any cell.
-            {"forceload the platform", 2, 3},
-            {"glow ink for lamps", 2, 3},
-            // Then the Wool Burner, Powered Furnace and three of the four Woollen Armour pieces were cut: their blocks
-            // and items load as nothing. Clear the two cells that showed the machines, relabel the armour stands, take
-            // the missing machines off the status panel, and rebuild the Hume Field cell (its Wool Packer stands in for
-            // the furnace) with its Energy sheep (its packer too) and Sculk sheep.
-            {"after the cuts", 2, 3},
+            // Then the Glow Lamp was removed (Glow Ink sheep light the panels instead): a Glow Ink sheep went where each
+            // lamp lit a panel. Then the Wool Burner, Powered Furnace and three of the four Woollen Armour pieces were
+            // cut: the two cells that showed the machines were cleared, the armour stands relabelled, the missing
+            // machines taken off the status panel, and the Hume Field cell rebuilt (its Wool Packer stands in for the
+            // furnace) with its Energy sheep (its packer too) and Sculk sheep. (The one-off steps that patched the saved
+            // world after each removal are gone from here; the saved world has them, and git history has the code.)
             {"hume field", 3, 6},
             {"energy sheep", 3, 6},
             {"hume field sculk", 3, 6},
@@ -1821,8 +1817,7 @@ public final class DevScreenshotHarness {
             // Then the Magnet sheep: one beside the two Explosive sheep lit by hand in the Implosion Chamber's cell, to
             // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="magnet sheep").
             {"magnet sheep", 4, 6},
-            // Then the Woollen Boots were cut (and the Muffled effect with them): the armour stands' cell is cleared.
-            {"cut woollen boots", 0, 4},
+            // Then the Woollen Boots were cut (and the Muffled effect with them): the armour stands' cell was cleared.
     };
 
     /**
@@ -2001,66 +1996,6 @@ public final class DevScreenshotHarness {
             ResourcefulSheep.LOGGER.info("EXTEND trawler: linked to the status panel: {}", result);
         }
         ResourcefulSheep.LOGGER.info("EXTEND trawler built at {}", g);
-    }
-
-    /**
-     * The scene that showed a Mycelial Generator powering a Mechanical Separator (4 blocks east of it) and Automatic
-     * Shears (8 east) wirelessly, from before wireless power was removed: lays Energy Cable from the generator to both
-     * along the row, and renames its label. Found by that layout anywhere on the platform; run again it changes nothing.
-     */
-    private static void cableWirelessScene(MinecraftServer server) {
-        ServerLevel level = server.overworld();
-        var cable = ModBlocks.ENERGY_CABLE.get();
-        int found = 0;
-        for (BlockPos p : BlockPos.betweenClosed(0, 35, 24, 145, 40, 192)) {
-            if (!level.getBlockState(p).is(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get())) continue;
-            BlockPos gen = p.immutable();
-            if (!(level.getBlockEntity(gen.east(4)) instanceof MechanicalSeparatorBlockEntity)
-                    || !(level.getBlockEntity(gen.east(8)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity)) continue;
-            // Only that scene: nothing but air (or cable, from an earlier run) between them, so rows of machines
-            // standing side by side elsewhere are left alone.
-            boolean open = true;
-            for (int dx : new int[]{1, 2, 3, 5, 6, 7}) {
-                var between = level.getBlockState(gen.east(dx));
-                if (!between.isAir() && !between.is(cable)) open = false;
-            }
-            if (!open) continue;
-            found++;
-            for (int dx : new int[]{1, 2, 3, 5, 6, 7}) {
-                BlockPos at = gen.east(dx);
-                if (!level.getBlockState(at).isAir() && !level.getBlockState(at).is(cable)) {
-                    ResourcefulSheep.LOGGER.warn("EXTEND cable: {} is {}, left alone", at, level.getBlockState(at));
-                    continue;
-                }
-                // (Bridging the gaps between the pads.)
-                if (level.getBlockState(at.below()).isAir()) level.setBlock(at.below(), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
-                level.setBlock(at, cable.withConnections(cable.defaultBlockState(), level, at), 3);
-            }
-            for (int dx = 1; dx <= 7; dx++) {
-                BlockPos at = gen.east(dx);
-                if (level.getBlockState(at).is(cable)) level.setBlock(at, cable.withConnections(level.getBlockState(at), level, at), 3);
-            }
-            var box = new net.minecraft.world.phys.AABB(gen).inflate(16, 10, 12);
-            for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class, box, e -> true)) {
-                String text;
-                try { // (private; this is a dev tool)
-                    var getText = net.minecraft.world.entity.Display.TextDisplay.class.getDeclaredMethod("getText");
-                    getText.setAccessible(true);
-                    text = ((net.minecraft.network.chat.Component) getText.invoke(e)).getString();
-                } catch (ReflectiveOperationException ex) {
-                    throw new IllegalStateException(ex);
-                }
-                ResourcefulSheep.LOGGER.warn("EXTEND cable: label '{}' at {}", text, e.blockPosition());
-                if (text.toLowerCase(java.util.Locale.ROOT).contains("wireless")) {
-                    BlockPos at = BlockPos.containing(e.getX() - 0.5, e.getY() - 0.2, e.getZ() - 0.5);
-                    e.discard();
-                    label(server, at, text.replace("Wireless power", "A Mycelial Generator cabled to machines")
-                            .replace("wireless power", "a Mycelial Generator cabled to machines"), "white");
-                }
-            }
-            ResourcefulSheep.LOGGER.info("EXTEND cable: cabled the generator at {} to its separator and shears", gen);
-        }
-        ResourcefulSheep.LOGGER.info("EXTEND cable: {} wireless scene(s) found", found);
     }
 
     /**
@@ -2393,49 +2328,6 @@ public final class DevScreenshotHarness {
     }
 
     /**
-     * Puts a Glow Ink sheep wherever a Glow Lamp lit a Glow Panel, now the lamp is gone (its blocks load as air): on the
-     * panel under each "Glow Lamp" label (relabelled), and on the middle panel of each roofed row of panels (the
-     * shelter of the power-blocks scene, whose slab roof goes up a block so the sheep fits).
-     */
-    private static void glowInkForLamps(MinecraftServer server) {
-        ServerLevel level = server.overworld();
-        int placed = 0;
-        // The labelled lamp: its label sat two above the panel, on the lamp.
-        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(0, 30, 24, 146, 50, 192),
-                e -> e instanceof net.minecraft.world.entity.Display.TextDisplay
-                        && level.getBlockEntity(e.blockPosition().below(2)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity)) {
-            // (Its text can't be read here: a label two above a panel, with nothing between, was the lamp's.)
-            BlockPos panel = e.blockPosition().below(2);
-            if (level.getBlockEntity(panel) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity && level.getBlockState(panel.above()).isAir()) {
-                infusedWorldSheep(level, panel.above(), "glow_ink", 0, true);
-                label(server, panel.above(3), "Glow Ink sheep", "aqua");
-                placed++;
-                ResourcefulSheep.LOGGER.info("EXTEND glow ink sheep on the labelled panel at {}", panel);
-            }
-            e.discard();
-        }
-        // Roofed panels (a slab two above, nothing between): raise the roof a block, and one sheep on the middle of each row.
-        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 33, 24), new BlockPos(146, 40, 192))) {
-            if (!(level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity)) continue;
-            BlockPos roof = p.above(2);
-            if (!level.getBlockState(p.above()).isAir() || !(level.getBlockState(roof).getBlock() instanceof net.minecraft.world.level.block.SlabBlock)) continue;
-            net.minecraft.world.level.block.state.BlockState slab = level.getBlockState(roof);
-            level.setBlock(roof, Blocks.AIR.defaultBlockState(), 3);
-            level.setBlock(roof.above(), slab, 3);
-            boolean west = level.getBlockEntity(p.west()) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity, east = level.getBlockEntity(p.east()) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity;
-            boolean north = level.getBlockEntity(p.north()) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity, south = level.getBlockEntity(p.south()) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity;
-            boolean middle = (west && east) || (north && south) || (!west && !east && !north && !south);
-            if (middle) {
-                infusedWorldSheep(level, p.above().immutable(), "glow_ink", 0, true);
-                placed++;
-                ResourcefulSheep.LOGGER.info("EXTEND glow ink sheep on the roofed panel at {}", p);
-            }
-        }
-        command(server, "forceload remove 0 24 146 192");
-        ResourcefulSheep.LOGGER.info("EXTEND glow ink for lamps: {} sheep", placed);
-    }
-
-    /**
      * The three generator reworks: a sideways Zero Point pair with a 10-block gap catching a Dragon sheep that walks in
      * and shuttling it (shots as it goes, then the module's window); a vertical pair shuttling one up and down; the Hume
      * Field Generator with four Sculk sheep, its window; JEI's Mycelial fuel page for Brown Mushroom Wool:
@@ -2500,7 +2392,7 @@ public final class DevScreenshotHarness {
             }
             case 355 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    boolean shown = com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(
+                    boolean shown = com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(
                             com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("brown_mushroom"), 1), false);
                     ResourcefulSheep.LOGGER.warn("REWORK jei shown {}", shown);
                 }
@@ -2628,67 +2520,12 @@ public final class DevScreenshotHarness {
             case 92 -> {
                 mc.player.closeContainer();
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.MUFFLER_UPGRADE.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.MUFFLER_UPGRADE.get()), true);
                 }
             }
             case 120 -> shot(mc, "muffler_recipe_jei");
             case 124 -> mc.stop();
             default -> {}
-        }
-    }
-
-    /** Clears the armour stands' cell, (0, 4), to bare floor after the Woollen Boots were cut: stands, labels and all. */
-    private static void cutWoollenBoots(MinecraftServer server) {
-        ServerLevel level = server.overworld();
-        int x0 = SQUARE_X + GRID_X, z0 = SQUARE_Z + GRID_Z + 4 * CELL_D;
-        BlockPos a = new BlockPos(x0 + 1, 35, z0 + 1), b = new BlockPos(x0 + CELL_W - 1, 50, z0 + CELL_D - 1);
-        int gone = 0;
-        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, net.minecraft.world.phys.AABB.encapsulatingFullBlocks(a, b),
-                e -> !(e instanceof ServerPlayer))) {
-            e.discard();
-            gone++;
-        }
-        for (BlockPos p : BlockPos.betweenClosed(a, b)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-        ResourcefulSheep.LOGGER.info("EXTEND cut woollen boots: cleared cell (0, 4) from {} to {}, {} entities", a, b, gone);
-    }
-
-    /**
-     * Tidies the test world after the Wool Burner, Powered Furnace and Woollen Beanie, Jumper and Leggings were cut:
-     * clears their two machine cells, (0, 3) and (4, 3), to bare floor; replaces the armour stands' labels in (0, 4);
-     * and unlinks every machine the status panel can no longer find.
-     */
-    private static void afterTheCuts(MinecraftServer server) {
-        ServerLevel level = server.overworld();
-        for (int[] cell : new int[][]{{0, 3}, {4, 3}}) {
-            int x0 = SQUARE_X + GRID_X + cell[0] * CELL_W, z0 = SQUARE_Z + GRID_Z + cell[1] * CELL_D;
-            BlockPos a = new BlockPos(x0 + 1, 35, z0 + 1), b = new BlockPos(x0 + CELL_W - 1, 50, z0 + CELL_D - 1);
-            for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, net.minecraft.world.phys.AABB.encapsulatingFullBlocks(a, b),
-                    e -> !(e instanceof ServerPlayer))) e.discard();
-            for (BlockPos p : BlockPos.betweenClosed(a, b)) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-            // Anything set into the floor (hoppers, chests under it) goes too.
-            for (BlockPos p : BlockPos.betweenClosed(a.below(3), new BlockPos(b.getX(), 34, b.getZ()))) {
-                if (level.getBlockEntity(p) != null) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
-            }
-            ResourcefulSheep.LOGGER.info("EXTEND cleared cell ({}, {}) from {} to {}", cell[0], cell[1], a, b);
-        }
-        // The armour stands' cell: they wear only their boots now.
-        int[] armour = cellCentre(0, 4, 1);
-        var box = new net.minecraft.world.phys.AABB(armour[0] - 13, 34, armour[1] - 11, armour[0] + 13, 50, armour[1] + 11);
-        int stands = level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, box).size();
-        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, box, e -> e instanceof net.minecraft.world.entity.Display.TextDisplay)) e.discard();
-        label(server, new BlockPos(armour[0], 38, armour[1] - 2), "Woollen Boots: you make no sound", "aqua");
-        ResourcefulSheep.LOGGER.info("EXTEND relabelled {} armour stands", stands);
-        // The status panel: unlink what's gone.
-        BlockPos master = new BlockPos(128, 37, 152);
-        if (level.getBlockEntity(master) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity panel) {
-            int removed = 0;
-            for (BlockPos link : java.util.List.copyOf(panel.links())) {
-                if (level.getBlockEntity(link) == null) {
-                    panel.toggleLink(level, link);
-                    removed++;
-                }
-            }
-            ResourcefulSheep.LOGGER.info("EXTEND status panel: unlinked {} missing machines, {} left", removed, panel.links().size());
         }
     }
 
@@ -2730,21 +2567,6 @@ public final class DevScreenshotHarness {
             }
         }
         ResourcefulSheep.LOGGER.info("EXTEND fitted {} sheep attractors", fitted);
-    }
-
-    /** Clears the loose items (the Explosive Wool its sheep's blasts left before it caught it) from the Implosion Chamber's cell. */
-    private static void sweepImplosionWool(MinecraftServer server) {
-        ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
-        BlockPos chamber = new BlockPos(126, 35, 176);
-        var items = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(chamber).inflate(14, 6, 12));
-        int count = 0;
-        java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
-        for (var item : items) {
-            count += item.getItem().getCount();
-            kinds.merge(item.getItem().getHoverName().getString(), item.getItem().getCount(), Integer::sum);
-            item.discard();
-        }
-        ResourcefulSheep.LOGGER.info("EXTEND swept {} loose items ({} stacks) from round the Implosion Chamber at {}: {}", count, items.size(), chamber, kinds);
     }
 
     /** Links the test world's three Hume Field Generators (cell (3, 6)) to its Machine Status Panel, if they aren't yet. */
@@ -3191,12 +3013,12 @@ public final class DevScreenshotHarness {
             }
             case 146 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 166 -> shot(mc, "117_implosion_chamber_jade");
-            case 168 -> { if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showImplosion(); }
+            case 168 -> { if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showImplosion(); }
             case 176 -> { McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); McClient.clearChat(mc); }
             case 186 -> shot(mc, "117_implosion_chamber_jei");
             case 188 -> {
                 McClient.setScreen(mc, null);
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showImplosionCrafting();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showImplosionCrafting();
             }
             case 196 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 206 -> shot(mc, "117_implosion_chamber_jei_recipe");
@@ -3393,185 +3215,8 @@ public final class DevScreenshotHarness {
         label(server, o.offset(3, 2, -2), "Ore processing line", "white");
     }
 
-    /**
-     * The Thermal Reaction Chamber for the test world, built to run safely for as long as the world is open: one
-     * balanced chamber facing south with three Blaze sheep in a nether-brick pen on its hot (west) side and three Snow
-     * sheep in a spruce pen on its cold (east) side, standing still so the balance never tips, 16 Blaze Rods and Blue
-     * Ice to burn together, its pens outlined, and six Fluid Reservoirs on a 3x3 pool behind it piping in 300 mB a tick
-     * (it drinks 250).
-     */
-    private static void thermalWorldScene(MinecraftServer server) {
-        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-        ServerLevel level = player.level();
-        origin = player.blockPosition();
-        for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false"}) {
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
-        }
-        BlockPos o = origin;
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, 0, -12), o.offset(7, 5, 3))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, -1, -12), o.offset(7, -1, 3))) {
-            level.setBlock(p, Math.floorMod(p.getX() + p.getZ(), 2) == 0 ? Blocks.SMOOTH_STONE.defaultBlockState() : Blocks.POLISHED_ANDESITE.defaultBlockState(), 2);
-        }
-        BlockPos at = o.offset(0, 0, -4);
-        level.setBlock(at, ModBlocks.THERMAL_REACTION_CHAMBER.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.ThermalReactionChamberBlock.FACING, Direction.SOUTH), 3);
-        if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity be) {
-            be.setItem(0, new ItemStack(Items.BLAZE_ROD, 16));
-            be.setItem(1, new ItemStack(Items.BLUE_ICE, 16));
-            be.setShowsArea(true);
-            for (int i = 0; i < 16; i++) be.fillFromBucket(); // a full tank to start
-        }
-        // Water: a 3x3 pool sunk into the platform behind it (x -1..1, z -10..-8) with six reservoirs on it, either side of a
-        // fluid pipe that runs from the chamber's back to the end of the pool.
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-1, -2, -10), o.offset(1, -2, -8))) level.setBlock(p, Blocks.STONE.defaultBlockState(), 2);
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-1, -1, -10), o.offset(1, -1, -8))) level.setBlock(p, Blocks.WATER.defaultBlockState(), 3);
-        for (int z = -10; z <= -8; z++) {
-            level.setBlock(o.offset(-1, 0, z), ModBlocks.FLUID_RESERVOIR.get().defaultBlockState(), 3);
-            level.setBlock(o.offset(1, 0, z), ModBlocks.FLUID_RESERVOIR.get().defaultBlockState(), 3);
-        }
-        var pipe = ModBlocks.FLUID_PIPE.get();
-        java.util.List<BlockPos> pipes = new java.util.ArrayList<>();
-        for (int z = -10; z <= -5; z++) pipes.add(o.offset(0, 0, z));
-        for (BlockPos pos : pipes) level.setBlock(pos, pipe.defaultBlockState(), 3);
-        for (BlockPos pos : pipes) level.setBlock(pos, pipe.withConnections(pipe.defaultBlockState(), level, pos), 3);
-        // The pens: 5x5 on each side (x -5..-1 and 1..5, z -6..-2), fenced round their outer edges.
-        for (int side = -1; side <= 1; side += 2) {
-            var fence = (side < 0 ? Blocks.NETHER_BRICK_FENCE : Blocks.SPRUCE_FENCE).defaultBlockState();
-            for (int x = 1; x <= 6; x++) for (int z = -7; z <= -1; z++) {
-                boolean edge = x == 6 || z == -7 || z == -1;
-                if (edge) level.setBlock(o.offset(side * x, 0, z), fence, 3);
-            }
-            for (int i = 0; i < 3; i++) {
-                Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
-                sheep.snapTo(at.getX() + 0.5 + side * (1.6 + (i % 2) * 2.2), at.getY(), at.getZ() + 0.5 + (i - 1) * 1.6, side > 0 ? 90 : 270, 0);
-                sheep.setNoAi(true); // they stand still, so the herds stay even
-                sheep.setPersistenceRequired();
-                SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id(side < 0 ? "blaze" : "snow")), 100, 0));
-                level.addFreshEntity(sheep);
-            }
-        }
-        // Something to take its power, so it keeps reacting for a while: an Energy Meter on its front reading the flow into
-        // a bank of eight Hume Energy Cubes (8,000,000 FE, about ten minutes at full boost) between the pens' fences.
-        level.setBlock(at.south(), ModBlocks.ENERGY_METER.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.FACING, Direction.SOUTH)
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.SCREEN, Direction.EAST), 3);
-        for (int z = -2; z <= 1; z++) for (int y = 0; y <= 1; y++) level.setBlock(o.offset(0, y, z), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
-        label(server, at.above(2), "Thermal Reaction Chamber", "gold");
-    }
-
     /** Where {@link #echoWorldScene} put the redstone block that starts its clock, to be swapped back for stone a tick later. */
     private static @org.jspecify.annotations.Nullable BlockPos echoKick;
-
-    /**
-     * The Echo Chamber for the test world, built to run for as long as the world is open: one chamber facing south on a
-     * sculk floor, four Warden sheep standing still in its fenced listening pen, its pen outlined, and a repeater clock
-     * beside it striking two note blocks about 1.25 times a second (noise level 6, in the sweet spot). Its power goes
-     * through an Energy Meter behind its power port into a bank of eight Hume Energy Cubes. No sculk sensors: they'd
-     * click back at the note blocks and make the noise less steady. Call {@link #echoWorldKick} a tick later.
-     */
-    private static void echoWorldScene(MinecraftServer server) {
-        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-        ServerLevel level = player.level();
-        origin = player.blockPosition();
-        for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false"}) {
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
-        }
-        BlockPos o = origin;
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, 0, -12), o.offset(7, 6, 5))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, -1, -12), o.offset(7, -1, 5))) {
-            level.setBlock(p, Math.floorMod(p.getX() + p.getZ(), 3) == 0 ? Blocks.DEEPSLATE_TILES.defaultBlockState() : Blocks.SCULK.defaultBlockState(), 2);
-        }
-        // The chamber: its front middle block here, facing south; it fills the 3x3x3 space north of and above it.
-        BlockPos front = o.offset(0, 0, -2);
-        com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock.fill(level, front, ModBlocks.ECHO_CHAMBER.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock.FACING, Direction.SOUTH));
-        if (level.getBlockEntity(front.north()) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EchoChamberBlockEntity be) be.setShowsArea(true);
-        // The pen (x -2..2, z -1..3 from here) fenced round its sides and front, and four Warden sheep in it facing the dish.
-        var fence = Blocks.DARK_OAK_FENCE.defaultBlockState();
-        for (int z = -1; z <= 4; z++) {
-            level.setBlock(o.offset(-3, 0, z), fence, 3);
-            level.setBlock(o.offset(3, 0, z), fence, 3);
-        }
-        for (int x = -2; x <= 2; x++) level.setBlock(o.offset(x, 0, 4), fence, 3);
-        for (double[] p : new double[][]{{-1.2, 0.5}, {1.2, 0.5}, {-0.8, 2.4}, {1.0, 2.6}}) {
-            Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
-            sheep.snapTo(o.getX() + 0.5 + p[0], o.getY(), o.getZ() + 0.5 + p[1], 180, 0);
-            sheep.setNoAi(true);
-            sheep.setPersistenceRequired();
-            SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id("warden")), 100, 0));
-            level.addFreshEntity(sheep);
-        }
-        // The noise: a 3x3 ring east of the chamber (x 4..6, z -4..-2). Repeaters on its edges, at their longest delay, carry
-        // one pulse round it every 1.6 seconds; its corners are two note blocks (struck as the pulse passes) and two stone.
-        BlockPos c = o.offset(4, 0, -4);
-        var stone = Blocks.STONE.defaultBlockState();
-        level.setBlock(c, stone, 3);
-        level.setBlock(c.offset(2, 0, 2), stone, 3);
-        level.setBlock(c.offset(2, 0, 0), Blocks.NOTE_BLOCK.defaultBlockState(), 3);
-        level.setBlock(c.offset(0, 0, 2), Blocks.NOTE_BLOCK.defaultBlockState(), 3);
-        var repeater = Blocks.REPEATER.defaultBlockState().setValue(net.minecraft.world.level.block.RepeaterBlock.DELAY, 4);
-        var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING; // a repeater takes its input from the way it faces
-        level.setBlock(c.offset(1, 0, 0), repeater.setValue(facing, Direction.WEST), 3);
-        level.setBlock(c.offset(2, 0, 1), repeater.setValue(facing, Direction.NORTH), 3);
-        level.setBlock(c.offset(1, 0, 2), repeater.setValue(facing, Direction.EAST), 3);
-        level.setBlock(c.offset(0, 0, 1), repeater.setValue(facing, Direction.SOUTH), 3);
-        level.setBlock(c, Blocks.REDSTONE_BLOCK.defaultBlockState(), 3); // the kick that starts the pulse
-        echoKick = c;
-        // Its power: an Energy Meter behind its power port (the middle of its back) into a bank of eight Hume Energy Cubes.
-        level.setBlock(o.offset(0, 0, -5), ModBlocks.ENERGY_METER.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.FACING, Direction.NORTH)
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.SCREEN, Direction.EAST), 3);
-        for (int z = -9; z <= -6; z++) for (int y = 0; y <= 1; y++) level.setBlock(o.offset(0, y, z), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
-        label(server, o.offset(0, 5, -3), "Echo Chamber", "aqua");
-    }
-
-    /**
-     * The Static Generator for the test world: one facing south on grass, its 5x5 pen fenced (with a gate at the front)
-     * and outlined, four fresh Copper Combs in it, and six plain sheep standing still at them, which make 600 FE/t. Its
-     * power goes through an Energy Meter behind it into a bank of eight Hume Energy Cubes, so it runs for about 12
-     * minutes before its cubes fill and its dome overcharges.
-     */
-    private static void staticWorldScene(MinecraftServer server) {
-        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-        ServerLevel level = player.level();
-        origin = player.blockPosition();
-        for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false"}) {
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
-        }
-        BlockPos o = origin;
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, 0, -12), o.offset(7, 6, 5))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
-        for (BlockPos p : BlockPos.betweenClosed(o.offset(-7, -1, -12), o.offset(7, -1, 5))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-        BlockPos g = o.offset(0, 0, -3);
-        var gen = ModBlocks.STATIC_GENERATOR.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.StaticGeneratorBlock.FACING, Direction.SOUTH);
-        level.setBlock(g, gen, 3);
-        level.setBlock(g.above(), gen.setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.StaticGeneratorBlock.HALF,
-                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
-        if (level.getBlockEntity(g) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity be) be.setShowsArea(true);
-        var comb = ModBlocks.COPPER_COMB.get().defaultBlockState();
-        for (int[] c : new int[][]{{-2, 1}, {2, 1}, {-2, -1}, {2, -1}}) level.setBlock(g.offset(c[0], 0, c[1]), comb, 3);
-        // The fence round the pen (x -2..2, z -2..2 from the generator), a gate in the front, a gap at the back for the cubes.
-        var fence = Blocks.SPRUCE_FENCE.defaultBlockState();
-        for (int d = -3; d <= 3; d++) {
-            level.setBlock(g.offset(-3, 0, d), fence, 3);
-            level.setBlock(g.offset(3, 0, d), fence, 3);
-            if (d != 0) level.setBlock(g.offset(d, 0, -3), fence, 3);
-            level.setBlock(g.offset(d, 0, 3), d == 0 ? Blocks.SPRUCE_FENCE_GATE.defaultBlockState() : fence, 3);
-        }
-        // Six plain sheep, each within reach of a comb, standing still.
-        for (double[] p : new double[][]{{-0.6, 2.3, 270}, {1.6, 2.3, 90}, {-0.6, -0.3, 270}, {1.6, -0.3, 90}, {-1.3, 2.7, 180}, {2.3, 2.7, 180}}) {
-            Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
-            sheep.snapTo(g.getX() + p[0], g.getY(), g.getZ() + p[1], (float) p[2], 0);
-            sheep.setNoAi(true);
-            sheep.setPersistenceRequired();
-            level.addFreshEntity(sheep);
-        }
-        // Its power: an Energy Meter behind its base into a bank of eight Hume Energy Cubes.
-        level.setBlock(g.north(), ModBlocks.ENERGY_METER.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.FACING, Direction.NORTH)
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.SCREEN, Direction.EAST), 3);
-        for (int z = -5; z <= -2; z++) for (int y = 0; y <= 1; y++) level.setBlock(g.offset(0, y, z), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
-        label(server, g.above(3), "Static Generator", "gold");
-    }
 
     /**
      * The Grass Seeder for the test world: one in the middle of a fenced 5x5 pen of grass eaten into patches of dirt,
@@ -3733,13 +3378,6 @@ public final class DevScreenshotHarness {
         label(server, g.above(4).relative(Direction.NORTH, 2), "Machine Status Panel", "aqua");
         ResourcefulSheep.LOGGER.info("EXTEND status panel linked {} machines: {}", panel.links().size(), panel.rows().stream()
                 .map(r -> r.name().replace("block.barelyfunctionalcontraptions.", "")).toList());
-    }
-
-    /** Swaps the redstone block that started the Echo Chamber's clock back for stone, leaving the pulse going round. */
-    private static void echoWorldKick(MinecraftServer server) {
-        if (echoKick == null) return;
-        server.getPlayerList().getPlayers().getFirst().level().setBlock(echoKick, Blocks.STONE.defaultBlockState(), 3);
-        echoKick = null;
     }
 
     /**
@@ -4037,13 +3675,13 @@ public final class DevScreenshotHarness {
             case 840 -> shot(mc, "105_thermal_jade_chamber");
             case 842 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showThermal();
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showThermal();
                 }
             }
             case 865 -> shot(mc, "105_thermal_jei");
             case 867 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showThermalInfo();
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showThermalInfo();
                 }
             }
             case 890 -> shot(mc, "105_thermal_jei_info");
@@ -4105,13 +3743,13 @@ public final class DevScreenshotHarness {
             case 226 -> shot(mc, "hume_field_gui");
             case 228 -> {
                 McClient.setScreen(mc, null);
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showHumeField();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showHumeField();
             }
             case 236 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 246 -> shot(mc, "hume_field_jei");
             case 248 -> {
                 McClient.setScreen(mc, null);
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showHumeFieldCrafting();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showHumeFieldCrafting();
             }
             case 256 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 266 -> shot(mc, "hume_field_jei_recipe");
@@ -4265,13 +3903,13 @@ public final class DevScreenshotHarness {
             case 575 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 -4", origin.getX() + 0.5, origin.getY() + 0.0, origin.getZ() - 1.0));
             case 720 -> shot(mc, "wip_echo_chamber_jade");
             case 722 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showEcho();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showEcho();
             }
             case 730 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 745 -> shot(mc, "wip_echo_chamber_jei");
             case 747 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.ECHO_CHAMBER.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.ECHO_CHAMBER.get()), true);
                 }
             }
             case 755 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
@@ -4370,13 +4008,13 @@ public final class DevScreenshotHarness {
             case 270 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 8", origin.getX() + 0.5, origin.getY() + 0.0, origin.getZ() - 0.4));
             case 290 -> shot(mc, "107_static_generator_jade");
             case 292 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showStatic();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showStatic();
             }
             case 300 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 312 -> shot(mc, "107_static_generator_jei");
             case 314 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.STATIC_GENERATOR.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.STATIC_GENERATOR.get()), true);
                 }
             }
             case 322 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
@@ -4487,13 +4125,13 @@ public final class DevScreenshotHarness {
             case 194 -> { McClient.setScreen(mc, null); setHudHidden(mc, false); McClient.clearChat(mc); }
             case 210 -> shot(mc, "108_grass_seeder_jade");
             case 212 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showGrassSeeder();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showGrassSeeder();
             }
             case 220 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 230 -> shot(mc, "108_grass_seeder_jei");
             case 232 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.GRASS_SEEDER.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.GRASS_SEEDER.get()), true);
                 }
             }
             case 240 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
@@ -4683,7 +4321,7 @@ public final class DevScreenshotHarness {
             case 248 -> { McClient.setScreen(mc, null); setHudHidden(mc, false); McClient.clearChat(mc); }
             case 264 -> shot(mc, "109_herd_counter_jade");
             case 266 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showHerdCounter();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showHerdCounter();
             }
             case 274 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 284 -> shot(mc, "109_herd_counter_jei");
@@ -4788,7 +4426,7 @@ public final class DevScreenshotHarness {
             case 276 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 296 -> shot(mc, "112_crate_controller_jade");
             case 298 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showCrateController();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showCrateController();
             }
             case 306 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 316 -> shot(mc, "112_crate_controller_jei");
@@ -4904,7 +4542,7 @@ public final class DevScreenshotHarness {
             case 276 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 296 -> shot(mc, "111_crate_jade");
             case 298 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showCrate();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showCrate();
             }
             case 306 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 316 -> shot(mc, "111_crate_jei");
@@ -5027,7 +4665,7 @@ public final class DevScreenshotHarness {
             case 220 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 236 -> shot(mc, "110_status_panel_jade");
             case 238 -> {
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showStatusPanel();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showStatusPanel();
             }
             case 246 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 256 -> shot(mc, "110_status_panel_jei");
@@ -5537,32 +5175,22 @@ public final class DevScreenshotHarness {
                 server.execute(() -> {
                     ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                     player.teleportTo(x + 0.5, 35, z + 0.5); // exactly on the spot, in case it drifted
-                    // Earlier runs built woolBurnerScene, woolPackerScene, altarScene (with bone blocks and a
-                    // wither rose in its catalyst slots 2 and 3) and chillerScene here.
-                    // poweredFurnaceScene, woollenArmorScene, sheepTreadmillScene, oreLineScene, thermalWorldScene,
-                    // echoWorldScene (then echoWorldKick, two ticks later) and staticWorldScene, all since moved onto
-                    // the square platform by squareWorld, and seederWorldScene.
+                    // Earlier scenes built here have since moved onto the square platform (squareWorld).
                     switch ((String) scenes[i][0]) {
                         case "grass seeder" -> seederWorldScene(server);
                         case "herd counter" -> herdWorldScene(server);
                         case "status panel" -> panelWorldScene(server);
                         case "crates" -> crateWorldScene(server);
                         case "fleece trawler" -> trawlerWorldScene(server);
-                        case "cable the wireless scene" -> cableWirelessScene(server);
                         case "upgrades" -> upgradeWorldScene(server);
                         case "hume field" -> humeFieldWorldScene(server);
                         case "hume field on the panel" -> linkHumeFieldToPanel(server);
                         case "implosion chamber" -> implosionWorldScene(server);
                         case "energy sheep" -> energySheepWorldScene(server);
-                        case "sweep implosion wool" -> sweepImplosionWool(server);
                         case "zero point dragons" -> zeroPointDragonScene(server);
                         case "hume field sculk" -> humeFieldSculkScene(server);
-                        case "forceload the platform" -> command(server, "forceload add 0 24 146 192"); // its entities load before the next step
-                        case "glow ink for lamps" -> glowInkForLamps(server);
-                        case "after the cuts" -> afterTheCuts(server);
                         case "fit sheep attractors" -> fitSheepAttractors(server);
                         case "magnet sheep" -> magnetSheepWorldScene(server);
-                        case "cut woollen boots" -> cutWoollenBoots(server);
                         default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
                     ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);
@@ -5846,13 +5474,13 @@ public final class DevScreenshotHarness {
             case 327 -> {
                 McClient.setScreen(mc, null);
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    ResourcefulSheep.LOGGER.info("JEI {}", com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showAltar());
+                    ResourcefulSheep.LOGGER.info("JEI {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showAltar());
                 }
             }
             case 345 -> shot(mc, "98_jei_altar");
             case 347 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(Items.SOUL_SAND), false);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(Items.SOUL_SAND), false);
                 }
             }
             case 365 -> shot(mc, "98_jei_soul_sand_uses");
@@ -6348,7 +5976,7 @@ public final class DevScreenshotHarness {
             case 100 -> { McClient.clearChat(mc); shot(mc, "114_blue_steel"); }
             case 104 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.BLUE_STEEL.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.BLUE_STEEL.get()), true);
                 }
             }
             case 112 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
@@ -6356,7 +5984,7 @@ public final class DevScreenshotHarness {
             case 126 -> {
                 McClient.setScreen(mc, null);
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.FUNCTIONAL_MACHINE_BLOCK.get()), true);
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.FUNCTIONAL_MACHINE_BLOCK.get()), true);
                 }
             }
             case 134 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
@@ -6454,7 +6082,7 @@ public final class DevScreenshotHarness {
             case 190 -> shot(mc, "116_upgrades_furnace");
             case 191 -> {
                 McClient.setScreen(mc, null);
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.show(new ItemStack(ModItems.SPEED_UPGRADE.get()), false);
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.SPEED_UPGRADE.get()), false);
             }
             case 194 -> { McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); McClient.clearChat(mc); }
             case 199 -> shot(mc, "116_upgrades_jei");
@@ -6652,7 +6280,7 @@ public final class DevScreenshotHarness {
             case 274 -> shot(mc, "115_fleece_trawler_gui");
             case 276 -> {
                 McClient.setScreen(mc, null);
-                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiDevHook.showFleeceTrawler();
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showFleeceTrawler();
             }
             case 284 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 294 -> shot(mc, "115_fleece_trawler_jei");

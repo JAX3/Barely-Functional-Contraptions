@@ -56,7 +56,7 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
             addRenderableWidget(new IconButton(leftPos + RECIPES_X, topPos + RECIPES_Y, TEXTURE, BUTTON_U, BUTTON_V,
                     new ItemStack(net.minecraft.world.item.Items.KNOWLEDGE_BOOK),
                     Component.translatable("gui.barelyfunctionalcontraptions.infusion_altar.show_infusions"),
-                    com.jax3.barelyfunctionalcontraptions.sheep.integration.jei.JeiShortcuts::showInfusions));
+                    com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiShortcuts::showInfusions));
         }
     }
 

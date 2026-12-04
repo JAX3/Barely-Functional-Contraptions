@@ -152,6 +152,7 @@ It fills the space east, south and above where you place it (it won't place if a
 - On its own it wastes everything it makes. A Hume Energy Cube against it is the easy way to catch all of it and smooth out the swings.
 - Sculk sheep within 4 blocks tune its field: each one raises the low end by 150 and the high end by 100, up to four (600 to 1,200 FE/t, 900 on average).
 - Every 5 seconds its field pulses with a burst of purple sparks and a hum. Its window and Jade count down to it.
+- A comparator against any of its blocks reads each roll, up to 15 for the most a tuned field makes.
 
 ## Its window
 

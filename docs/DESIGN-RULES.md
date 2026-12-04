@@ -94,7 +94,32 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.20
+## Current release: 1.5.28
+
+**Theme:** tidy-up, no new features (rule 5: deepen before you widen). From the survey in
+[plans/tidy-up.md](plans/tidy-up.md):
+- **Comparators on the last three generators:** the Glow Panel and Hume Field Generator read what they make, the Zero
+  Point pair reads its gap while it holds a Dragon sheep. Every generator and store now has one; no new system, the
+  same comparator every other machine uses.
+- **Code:** the sheep half's JEI and Jade integrations moved from `sheep/integration/` to `sheep/compat/`, the layout
+  the mycelial half and GuideME already used; the screenshot harness lost the scenes and helpers nothing runs.
+- **Docs:** the reference no longer names an old jar version; this file's release sections were sorted out.
+
+## Releases 1.5.21 to 1.5.27: polish
+
+None of these count towards a release's three features (rule 10): they change how things look or read, not what
+they do.
+- **1.5.21:** plain sheep's block fleeces reworked so the block reads as wool: no frame stripes, no seams, softer
+  contrast, the fluff's shading over it. **1.5.22:** brought closer to the block again at the owner's request (more
+  contrast, lighter shading).
+- **1.5.23:** the same look carried to the plain resources' wool items and Wool Bales (item and placed block);
+  **1.5.24:** and their spawn eggs.
+- **1.5.25:** optional GuideME support: the manual's chapters as a GuideME guide with a 3D diagram of every machine
+  (documentation; no new system, the pages are made from the book's chapters).
+- **1.5.26:** a new manual icon in the machines' colours; **1.5.27:** a new wrench icon to match (a ring spanner; it
+  was a crowbar).
+
+## Release 1.5.20
 
 **Theme:** every generator needs sheep (rule 1). Three features, the most rule 10 allows; all three are reworks of
 finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine-reworks.md).
@@ -109,13 +134,6 @@ finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine
   generator's own fuel code (any wool whose separator output is a fuel), not as an entry in the fuel list.
 - Rule 8 (cut something): the Zero Point's Dragon sheep bonus and its two config options, and the Hume's
   `sculkSteadyPerSheep`, are gone.
-- **1.5.21, polish (doesn't count towards the three):** plain sheep's block fleeces reworked so the block reads as
-  wool: no frame stripes, no seams, softer contrast, the fluff's shading over it. **1.5.22:** brought closer to the
-  block again at the owner's request (more contrast, lighter shading). **1.5.23:** the same look carried to the plain
-  resources' wool items and Wool Bales (item and placed block); **1.5.24:** and their spawn eggs. **1.5.25:** optional
-  GuideME support: the manual's chapters as a GuideME guide with a 3D diagram of every machine (documentation, not a
-  feature; no new system: the pages are made from the book's chapters). **1.5.26:** a new manual icon in the machines'
-  colours; **1.5.27:** and a new wrench icon to match.
 - Not done: the proposal's Sheep Attractor for Hume and Zero Point. Neither machine has the working-area system the
   attractor plugs into, and adding one would be a new system for two machines (rule 6).
 
@@ -133,7 +151,7 @@ finished machines (rule 5), proposed in [plans/machine-reworks.md](plans/machine
 - **1.5.19, a recipe change:** the Sheep Attractor takes Magnet Wool instead of any wool, which ties the Magnet sheep
   to one more feature (rule 2).
 
-## Previous release: 1.5.16
+## Release 1.5.16
 
 **Theme:** catching up with the rules.
 - Design rules brought up to date with what shipped in 1.5.10 to 1.5.15 (below).

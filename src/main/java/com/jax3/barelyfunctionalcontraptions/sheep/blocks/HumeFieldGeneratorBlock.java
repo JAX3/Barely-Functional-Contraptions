@@ -188,4 +188,14 @@ public class HumeFieldGeneratorBlock extends Block implements net.minecraft.worl
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        return entity(level, pos, state) instanceof HumeFieldGeneratorBlockEntity be ? be.comparatorSignal() : 0;
+    }
 }

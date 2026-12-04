@@ -119,4 +119,14 @@ public class ZeroPointEnergyModuleBlock extends BaseEntityBlock {
         double z = pos.getZ() + 0.5 + facing.getStepZ() * 0.05 + (facing.getStepZ() == 0 ? (random.nextDouble() - 0.5) * 0.5 : 0);
         level.addParticle(new DustParticleOptions(random.nextBoolean() ? 0x3FC8FF : 0xA8ECFF, 0.7F), x, y, z, 0, 0, 0);
     }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, net.minecraft.core.Direction direction) {
+        return level.getBlockEntity(pos) instanceof ZeroPointEnergyModuleBlockEntity be ? be.comparatorSignal() : 0;
+    }
 }

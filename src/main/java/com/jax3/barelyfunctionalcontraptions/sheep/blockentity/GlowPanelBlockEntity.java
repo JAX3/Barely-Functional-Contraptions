@@ -34,6 +34,8 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
     /** Its one module, a power buffer: nothing can be put into the panel from outside; it only fills itself. */
     private final GeneratorEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new GeneratorEnergy(10_000, this::setChanged))).handler();
     private int generating;
+    /** The comparator signal last sent to neighbours. */
+    private int lastSignal;
     private Source source = Source.NONE;
     /** How far above its top a Glow Ink sheep still lights it fully, in blocks. */
     public static final int SHEEP_REACH = 2;
@@ -66,6 +68,15 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
     }
 
     /** How dusty it is, 0 to 100. */
+    /**
+     * The comparator signal: what it makes against its best (full sun or block light, whichever rate is higher), up to
+     * 15, and at least 1 while it makes anything.
+     */
+    public int comparatorSignal() {
+        int best = Math.max(1, Math.max(ModConfigs.getInt(ModConfigs.SERVER.glowPanelSunRate), ModConfigs.getInt(ModConfigs.SERVER.glowPanelLightRate)));
+        return generating <= 0 ? 0 : Math.min(15, (generating * 15 + best - 1) / best);
+    }
+
     public int dust() {
         return dust;
     }
@@ -164,6 +175,11 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
         be.source = be.generating <= 0 ? Source.NONE : sun >= glow ? Source.SUN : Source.GLOW;
         be.energy.generate(be.generating);
         be.push(level, pos);
+        int signal = be.comparatorSignal();
+        if (signal != be.lastSignal) {
+            be.lastSignal = signal;
+            level.updateNeighbourForOutputSignal(pos, state.getBlock());
+        }
         int brightness = GlowPanelBlock.glowFor(be.generating);
         if (state.getValue(GlowPanelBlock.GLOW) != brightness) level.setBlock(pos, state.setValue(GlowPanelBlock.GLOW, brightness), Block.UPDATE_CLIENTS);
     }

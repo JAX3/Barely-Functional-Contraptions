@@ -21,14 +21,14 @@ A NeoForge mod for **Minecraft 26.1, 26.2 and 26.3** (Java 25) that combines two
 |---|---|
 | | Minecraft 26.3 | Minecraft 26.2 | Minecraft 26.1 (26.1.2) |
 |---|---|---|---|
-| Jar | `barelyfunctionalcontraptions-1.5.5-mc26.3.jar` | `barelyfunctionalcontraptions-1.5.5-mc26.2.jar` | `barelyfunctionalcontraptions-1.5.5-mc26.1.jar` |
+| Jar | `barelyfunctionalcontraptions-<version>-mc26.3.jar` | `barelyfunctionalcontraptions-<version>-mc26.2.jar` | `barelyfunctionalcontraptions-<version>-mc26.1.jar` |
 | NeoForge | 26.3.x (built against 26.3.0.101) | 26.2.x (built against 26.2.0.95) | 26.1.2.x (built against 26.1.2.127) |
 | Java | 25 | 25 | 25 |
 | JEI (optional) | 31.x (built against 31.17.0.109) | 30.x (built against 30.48.0.244) | 29.x (built against 29.54.0.116) |
 | Jade (optional) | 26.3.x (built against 26.3.5) | 26.2.x (built against 26.2.10) | 26.1.x (built against 26.1.12) |
 | GuideME (optional) | 26.3.x (built against 26.3.7-alpha) | 26.2.x (built against 26.2.2-alpha) | 26.1.x (built against 26.1.17-beta) |
 
-Every jar has every feature. The 26.1 jar needs Minecraft 26.1.2; 26.1 and 26.1.1 aren't supported. One difference: on 26.1 and 26.2 the synced config (`barelyfunctionalcontraptions-sheep-synced.toml` and `-mycelial-synced.toml`) is a per-world server config, kept in `<world>/serverconfig/` rather than `config/`, because their NeoForge has no global synced config.
+`<version>` is the mod's version, the same in every jar of a release (see the [changelog](../CHANGELOG.md)). Every jar has every feature. The 26.1 jar needs Minecraft 26.1.2; 26.1 and 26.1.1 aren't supported. One difference: on 26.1 and 26.2 the synced config (`barelyfunctionalcontraptions-sheep-synced.toml` and `-mycelial-synced.toml`) is a per-world server config, kept in `<world>/serverconfig/` rather than `config/`, because their NeoForge has no global synced config.
 
 ---
 
@@ -53,7 +53,7 @@ The integration is covered by GameTests, which run in [`IntegrationGameTests`](.
 ## Installation (players and servers)
 
 1. Install NeoForge for your Minecraft version: 26.3.x for Minecraft 26.3, 26.2.x for Minecraft 26.2, or 26.1.2.x for Minecraft 26.1.2.
-2. Put the jar for that version (`barelyfunctionalcontraptions-1.5.5-mc26.3.jar`, `-mc26.2.jar` or `-mc26.1.jar`) in the `mods/` folder of the client **and** the server.
+2. Put the jar for that version (`barelyfunctionalcontraptions-<version>-mc26.3.jar`, `-mc26.2.jar` or `-mc26.1.jar`) in the `mods/` folder of the client **and** the server.
 3. Optional: install JEI, Jade and/or GuideME for the same Minecraft version. The mod runs normally without them.
 
 **Machine fronts:** all three machines share one look. Each has a purple-rimmed glass window on its front: a red mushroom in the generator, a wool block in the separator and a pair of shears in the Automatic Shears. The window is dark while the machine is idle and glows with a pulsing halo and sparkles while it runs. The separator and shears also give off a little light while running.
@@ -498,6 +498,7 @@ A generator that comes in pairs. Put one module on the floor and another on the 
   | Linked | Beam blocked |
   |---|---|
   | ![Zero Point Energy Module GUI, linked: beam between two lit modules, +5,000 FE/t, shared pool, out 5,000 FE/t](screenshots/31_zero_point_gui.png) | ![Zero Point Energy Module GUI with the beam blocked 3 blocks above by a solid block](screenshots/32_zero_point_gui_blocked.png) |
+- **Comparator** (since 1.5.28): reads the pair's gap in blocks (1 to 15) while its beam holds a Dragon sheep, and 0 while it makes nothing, from either module.
 - **Jade** shows whether a module is linked, the gap to its partner and how much it and the pair make. If it isn't linked, it tells you it needs a module facing it in the same column.
 - The recipe makes **two** modules, one pair. Mine them with a stone pickaxe or better.
 
@@ -525,7 +526,7 @@ At midnight the panels under the lamps still run:
 - **Glow Ink sheep:** a Glow Ink sheep with its fleece on standing **on a panel, or on the panels round it** (the 3x3 columns centred on it, up to two blocks above its top) gives it the full **40 FE/t**: its glow soaks into the cells. One sheep fenced in over a row of panels lights all of them it stands near. The panel uses whichever of sun or glow gives more.
 - **Shade:** a solid block on top that doesn't glow (stone, a machine) shades it completely.
 - **Output:** it stores 10,000 FE and pushes up to 1,000 FE/t into blocks **beside and below** it (cables, machines, Hume Energy Cubes, other mods' FE blocks). Cables and machines can also pull from it. Panels don't charge each other, and nothing can be pushed into a panel.
-- **Its cells show how much it is making.** They are dark when it makes nothing, dim when it makes up to a third of its best (60 FE/t by default): at dawn, dusk, in rain or in a little spilt light. They are half lit up to two-thirds (a Glow Ink sheep's 40 FE/t, so at night under a sheep) and fully lit above that (the midday sun). The panel gives off a little light to match (0 to 3). **Right-click** or **Jade** shows how much it makes and from which light. Every number is in `[glow_panel]` in the synced config.
+- **Its cells show how much it is making.** They are dark when it makes nothing, dim when it makes up to a third of its best (60 FE/t by default): at dawn, dusk, in rain or in a little spilt light. They are half lit up to two-thirds (a Glow Ink sheep's 40 FE/t, so at night under a sheep) and fully lit above that (the midday sun). The panel gives off a little light to match (0 to 3). **Right-click** or **Jade** shows how much it makes and from which light. A **comparator** (since 1.5.28) reads what it makes against its best rate, rounded up: 15 in the midday sun, 10 under a Glow Ink sheep, 0 when it makes nothing. Every number is in `[glow_panel]` in the synced config.
 - **Dust:** it's barely functional. A panel gathers dust, losing up to **half** its power (`dustLoss`) over **30 minutes** (`dustMinutes`). **Rain** on it washes it clean, and a **Brush** cleans it at once (one use of the brush). Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then. Right-click and Jade show how dusty it is.
 - **Recipes:**
   - Glow Panel: a row of glass, a daylight detector between two quartz, and iron ingots around redstone.
@@ -661,6 +662,7 @@ A late-game generator, 2x2 and three blocks tall (two and three-quarters with it
 - **The pulse:** every `pulseInterval` ticks (100, 5 seconds) its field pulses, with a burst of purple sparks and a deep hum. It's just for show; `pulseInterval = 0` stops it.
 - **Window:** a field gauge with what it makes now against its range (shaded) and its average over its last 10 rolls (yellow marks); what it makes, what was taken and what was lost this tick; a trace of its last 27 rolls and the one now (one bar a second at the default), each bar purple where taken and red where lost, with the range's ends dashed across; its average and range; a countdown to the next pulse (flashing in its last second); and a status lamp: *Delivering all it makes* (green), *Wasting power* (amber: some or all of it lost), *Nothing to take it: all lost* (red), *Field quiet* (grey: this second it rolled nothing). Every part has a tooltip. Its core flickers slowly.
 - **Jade:** its status, its output now and range, what was taken and lost, its average, the next pulse and that it has no buffer, whichever of its blocks you look at. **JEI:** a page with its range, average, how often it rolls and the no-buffer rule (read from the config), and an information page.
+- **Comparator** (since 1.5.28): against any of its blocks, it reads what this roll makes against the most a fully tuned field can make (1,200 FE/t by default), rounded up, so it changes every roll: up to 10 untuned, 8 to 15 with four Sculk sheep, 0 when it rolls nothing.
 - **Machine Status Panel:** link it with the wrench from any of its blocks. Its line reads *Delivering* (green), *Wasting power* (amber) or *Not connected* (red, a problem the panel's comparator counts), with its average FE/t over its last 10 rolls.
 - **Recipe:** Block of Blue Steel, Tinted Glass, Block of Blue Steel; Hume Energy Cube, Nether Star, Hume Energy Cube; Block of Blue Steel, Functional Machine Block, Block of Blue Steel. Unlocked by picking up a Nether Star.
 - **Config** `[hume_field_generator]`: `untunedMin` (0), `untunedMax` (800; swapped if below the minimum), `minPerSheep` (150), `maxPerSheep` (100), `ticksPerRoll` (20), `pulseInterval` (100 ticks), `sculkRadius` (4), `maxSculkSheep` (4). `minPerTick`, `maxPerTick` and `sculkSteadyPerSheep` went in 1.5.20; values changed in them aren't carried over.
@@ -1813,9 +1815,9 @@ All four can be edited in-game from *Mods → Barely Functional Contraptions →
 Requires **JDK 25**. Gradle 9 is downloaded by the wrapper.
 
 ```bash
-./gradlew build                          # compiles, runs unit tests, outputs build/libs/barelyfunctionalcontraptions-1.5.5-mc26.3.jar
-./gradlew build -Pmc=26.2                # the same for Minecraft 26.2: build/mc26.2/libs/barelyfunctionalcontraptions-1.5.5-mc26.2.jar
-./gradlew build -Pmc=26.1                # the same for Minecraft 26.1.2: build/mc26.1/libs/barelyfunctionalcontraptions-1.5.5-mc26.1.jar
+./gradlew build                          # compiles, runs unit tests, outputs build/libs/barelyfunctionalcontraptions-<version>-mc26.3.jar
+./gradlew build -Pmc=26.2                # the same for Minecraft 26.2: build/mc26.2/libs/barelyfunctionalcontraptions-<version>-mc26.2.jar
+./gradlew build -Pmc=26.1                # the same for Minecraft 26.1.2: build/mc26.1/libs/barelyfunctionalcontraptions-<version>-mc26.1.jar
 ./gradlew runClient                      # dev client (with JEI and Jade)
 ./gradlew runServer                      # dev dedicated server
 ./gradlew runGameTestServer              # runs every GameTest (both modules + integration) headlessly, then exits

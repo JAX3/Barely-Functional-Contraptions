@@ -2,6 +2,15 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.28
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests | `./gradlew runGameTestServer -Pmc=26.3` | ✅ **All 240 required tests passed**, after every change below. New checks in three tests: a Glow Panel under a Glow Ink sheep reads 10 on a comparator and a covered one 0 (`glow_panel_runs_on_glow_ink_sheep`); a Hume Field Generator gives the same signal as its roll from three of its blocks (`hume_field_generator_makes_random_power_with_no_buffer`); a Zero Point pair 4 blocks apart holding a Dragon sheep reads 4, and a pair with only a plain sheep 0 (`zero_point_beam_shuttles_a_dragon_sheep`) |
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.28-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| JEI and Jade after the package move (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=wool_items` | ✅ The client log shows Jade loading `sheep.compat.jade.ResourcefulSheepJadePlugin` and JEI adding the mod's recipe types (infusion, altar, separation, thermal and the rest); no errors from either. The JEI pages and Jade lines weren't looked at on screen, and the comparators weren't tried in the client (GameTests only); GameTests not run on 26.2 or 26.1 (built only) |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ up to date after the three chapters' new comparator lines |
+
 ## Results for 1.5.27
 
 | Check | Command | Result |

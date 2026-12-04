@@ -1490,6 +1490,13 @@ public final class ModGameTests {
             h.assertTrue(fed.totalDelivered() > 0 && target.group().amount() == fed.totalDelivered(),
                     "the cube got exactly what it delivered: " + target.group().amount() + " vs " + fed.totalDelivered());
             h.assertTrue(alone.totalDelivered() == 0, "the lone one delivered nothing");
+            // A comparator against any of its blocks reads this roll against the most a tuned field makes.
+            int most = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMax();
+            int expected = fed.generated() <= 0 ? 0 : Math.min(15, (fed.generated() * 15 + most - 1) / most);
+            for (BlockPos part : List.of(new BlockPos(1, 1, 1), new BlockPos(2, 3, 2), new BlockPos(1, 2, 2))) {
+                int signal = level.getBlockState(h.absolutePos(part)).getAnalogOutputSignal(level, h.absolutePos(part), Direction.NORTH);
+                h.assertTrue(signal == expected, "a comparator at " + part + " reads " + expected + " for " + fed.generated() + " FE/t, got " + signal);
+            }
             h.succeed();
         });
     }
@@ -5538,6 +5545,9 @@ public final class ModGameTests {
             var plain = zpeAt(h, plainFloor);
             zpeAt(h, plainCeiling);
             h.assertTrue(!plain.isHolding() && plain.getPairOutput() == 0, "a plain sheep isn't caught");
+            int signal = h.getBlockState(west).getAnalogOutputSignal(h.getLevel(), h.absolutePos(west), Direction.NORTH);
+            h.assertTrue(signal == 4 && other.comparatorSignal() == 4, "a comparator reads the 4-block gap while it holds a Dragon sheep, got " + signal);
+            h.assertTrue(h.getBlockState(plainFloor).getAnalogOutputSignal(h.getLevel(), h.absolutePos(plainFloor), Direction.NORTH) == 0, "and 0 for the pair making nothing");
             var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
             var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.ZeroPointModuleMenu) lead.createMenu(0, player.getInventory(), player);
             h.assertTrue(menu.getDragons() == 1, "its window shows the Dragon sheep");
@@ -6038,6 +6048,9 @@ public final class ModGameTests {
             h.assertTrue(glowFor.applyAsInt(60) == 3 && glowFor.applyAsInt(40) == 2 && glowFor.applyAsInt(20) == 1
                     && glowFor.applyAsInt(1) == 1 && glowFor.applyAsInt(0) == 0, "full sun is brightest, dusk dim, nothing dark");
             h.assertTrue(h.getBlockState(lit).getLightEmission() == 2, "and it gives off light to match");
+            int litSignal = h.getBlockState(lit).getAnalogOutputSignal(h.getLevel(), h.absolutePos(lit), Direction.NORTH);
+            h.assertTrue(litSignal == 10 && panel.comparatorSignal() == 10, "a comparator reads its 40 of the best 60 FE/t as 10, got " + litSignal);
+            h.assertTrue(h.getBlockState(dark).getAnalogOutputSignal(h.getLevel(), h.absolutePos(dark), Direction.NORTH) == 0, "and a covered panel as 0");
             h.assertTrue(cube.getEnergyHandler().getAmountAsLong() > 0, "it charges the cube beside it");
             var covered = h.getBlockEntity(dark, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.class);
             h.assertTrue(covered.generating() == 0 && covered.getEnergyHandler().getAmountAsInt() == 0, "a covered panel makes nothing");

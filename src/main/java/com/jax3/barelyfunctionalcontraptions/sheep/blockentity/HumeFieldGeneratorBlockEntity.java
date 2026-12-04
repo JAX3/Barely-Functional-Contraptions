@@ -71,6 +71,8 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
     private record Neighbour(BlockPos offset, Direction side) {}
 
     private int generated;
+    /** The comparator signal last sent to neighbours. */
+    private int lastSignal;
     private int delivered;
     private long totalDelivered;
     private int start;
@@ -153,6 +155,16 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
         be.status = be.generated <= 0 ? Status.IDLE : be.receivers == 0 ? Status.NOTHING_CONNECTED
                 : be.delivered < be.generated ? Status.WASTING : Status.DELIVERING;
         be.tickPulse(level, pos);
+        int signal = be.comparatorSignal();
+        if (signal != be.lastSignal) {
+            be.lastSignal = signal;
+            // Any of its twelve blocks gives the signal, so tell the neighbours of every one.
+            for (int layer = 0; layer < HumeFieldGeneratorBlock.LAYERS; layer++) {
+                for (int dx = 0; dx < 2; dx++) {
+                    for (int dz = 0; dz < 2; dz++) level.updateNeighbourForOutputSignal(pos.offset(dx, layer, dz), state.getBlock());
+                }
+            }
+        }
         // This roll's slot in the trace: what it makes, and what was taken on average over its ticks so far.
         be.rollTaken += be.delivered;
         be.rollTicks++;
@@ -343,6 +355,15 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
     // ------------------------------------------------------------------ readouts
 
     /** FE its field made on the last tick. */
+    /**
+     * The comparator signal: what this roll makes against the most the field can make (four Sculk sheep's best), up
+     * to 15, and at least 1 while it makes anything. It changes with every roll, so a circuit can follow the field.
+     */
+    public int comparatorSignal() {
+        int most = Math.max(1, rangeMax());
+        return generated <= 0 ? 0 : Math.min(15, (int) (((long) generated * 15 + most - 1) / most));
+    }
+
     public int generated() {
         return generated;
     }

@@ -3,6 +3,27 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.28 (4 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A tidy-up release (see `docs/plans/tidy-up.md`).
+
+### Added
+- **Comparators on the last three generators.** Every generator and energy store now gives a comparator signal:
+  - **Glow Panel:** what it makes against its best rate, rounded up: 15 in the midday sun, 10 under a Glow Ink sheep,
+    0 in the dark.
+  - **Hume Field Generator:** each roll against the most a fully tuned field makes (1,200 FE/t), from any of its
+    twelve blocks, so a circuit can follow its swings: up to 10 untuned, 8 to 15 with four Sculk sheep.
+  - **Zero Point Energy Module:** the pair's gap in blocks (1 to 15) while its beam holds a Dragon sheep, 0 while it
+    makes nothing, from either module.
+
+### Changed
+- The manual's Glow Panels, Zero Point Module and Hume Field Generator chapters (and their GuideME pages) mention
+  their comparators.
+- Under the hood: the JEI and Jade integrations of the sheep half moved to the same package layout as the rest
+  (`sheep/compat/`), and the dev-only screenshot harness lost about 370 lines of scenes nothing runs. No change in
+  game.
+- `docs/REFERENCE.md` no longer names an old jar version; `docs/DESIGN-RULES.md`'s release sections are sorted out.
+
 ## 1.5.27 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

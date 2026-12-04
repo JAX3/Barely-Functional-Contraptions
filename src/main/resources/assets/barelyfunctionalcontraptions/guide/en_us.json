@@ -61,6 +61,7 @@
         "- A Glow Ink sheep standing on it, or on the panels around it (up to two blocks above), gives the full 40 FE/t, day or night, even underground. Fence one in over a row of panels.",
         "Its cells glow brighter the more it makes: dim at dawn, dusk or in rain, half lit under a Glow Ink sheep at night, fully lit in the midday sun, and dark when it makes nothing.",
         "It pushes its energy into blocks beside and below it.",
+        "A comparator reads how much it makes: 15 in the midday sun, 10 under a Glow Ink sheep, 0 in the dark.",
         "## Dust",
         "Panels gather dust: over half an hour a panel loses up to half its power. Rain on it washes it clean, and a Brush cleans it at once. Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then."
       ]
@@ -156,6 +157,7 @@
         "- Walk a Dragon sheep into the beam: it catches the sheep and carries it back and forth between the modules. While it does, the pair makes 1,000 FE/t for every block of gap. One sheep a pair.",
         "- Break a module, or block the beam, and the sheep drops and walks off.",
         "- Take the energy from either end.",
+        "- A comparator against either module reads the gap (1 to 15) while the beam holds a Dragon sheep, 0 when it makes nothing.",
         "- Stained glass in the gap colours the beam.",
         "- The beam burns anything that walks into it."
       ]
@@ -226,6 +228,7 @@
         "- On its own it wastes everything it makes. A Hume Energy Cube against it is the easy way to catch all of it and smooth out the swings.",
         "- Sculk sheep within 4 blocks tune its field: each one raises the low end by 150 and the high end by 100, up to four (600 to 1,200 FE/t, 900 on average).",
         "- Every 5 seconds its field pulses with a burst of purple sparks and a hum. Its window and Jade count down to it.",
+        "- A comparator against any of its blocks reads each roll, up to 15 for the most a tuned field makes.",
         "## Its window",
         "- The gauge shows the power it makes now against its range, with its average marked. The trace shows its last rolls: purple where its power was taken, red where it was lost.",
         "- The lamp: green when everything is taken, amber when some or all of it is wasted (its neighbours are full, or can't take that much a tick), red when nothing touching it takes power.",

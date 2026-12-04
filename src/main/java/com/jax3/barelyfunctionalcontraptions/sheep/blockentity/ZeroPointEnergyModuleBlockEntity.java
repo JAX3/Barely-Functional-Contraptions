@@ -50,6 +50,8 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
     private final PairEnergy pairEnergy = new PairEnergy();
     /** Distance in blocks to the partner (2 = one block of gap), or 0 when not linked. */
     private int linkDistance;
+    /** The comparator signal last sent to neighbours. */
+    private int lastSignal;
     /** 1 while the beam holds a Dragon sheep, else 0 (the lead module holds it; its partner copies this). */
     private int dragons;
     /** The Dragon sheep the beam holds (lead module only), or null. */
@@ -115,6 +117,11 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         }
         if (generating > 0) energy.generate(generating);
         pushEnergy(level, pos);
+        int signal = comparatorSignal();
+        if (signal != lastSignal) {
+            lastSignal = signal;
+            level.updateNeighbourForOutputSignal(pos, state.getBlock());
+        }
         if (linkDistance > 0 && isLead(state.getValue(ZeroPointEnergyModuleBlock.FACING))) {
             burnEntitiesInBeam(level, pos);
             tickShuttle(level, pos, state.getValue(ZeroPointEnergyModuleBlock.FACING));
@@ -480,6 +487,14 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
     /** The energy capability on every face: the pair's pooled energy, output only. */
     public EnergyHandler getEnergyHandler() {
         return pairEnergy;
+    }
+
+    /**
+     * The comparator signal: the pair's gap in blocks (1-15) while its beam holds a Dragon sheep and it makes power, 0
+     * when it makes nothing.
+     */
+    public int comparatorSignal() {
+        return dragons > 0 && generating > 0 && linkDistance > 1 ? Math.min(15, linkDistance - 1) : 0;
     }
 
     public int getLinkDistance() {

@@ -66,6 +66,7 @@ Place two modules facing each other, on a floor and ceiling or on two walls, wit
 - Walk a Dragon sheep into the beam: it catches the sheep and carries it back and forth between the modules. While it does, the pair makes 1,000 FE/t for every block of gap. One sheep a pair.
 - Break a module, or block the beam, and the sheep drops and walks off.
 - Take the energy from either end.
+- A comparator against either module reads the gap (1 to 15) while the beam holds a Dragon sheep, 0 when it makes nothing.
 - Stained glass in the gap colours the beam.
 - The beam burns anything that walks into it.
 

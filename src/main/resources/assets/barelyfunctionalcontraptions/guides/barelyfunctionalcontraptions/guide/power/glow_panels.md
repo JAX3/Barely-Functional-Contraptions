@@ -70,6 +70,8 @@ Its cells glow brighter the more it makes: dim at dawn, dusk or in rain, half li
 
 It pushes its energy into blocks beside and below it.
 
+A comparator reads how much it makes: 15 in the midday sun, 10 under a Glow Ink sheep, 0 in the dark.
+
 ## Dust
 
 Panels gather dust: over half an hour a panel loses up to half its power. Rain on it washes it clean, and a Brush cleans it at once. Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then.
