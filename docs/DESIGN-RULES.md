@@ -94,7 +94,11 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.35
+## Current release: 1.5.36
+
+**Theme:** tightening up, no new features (rule 10): no deprecation warnings on any of the three Minecraft versions.
+
+## Release 1.5.35
 
 **Theme:** tightening up, no new features (rule 10): a GameTest guarding the packet registration, one JEI and one
 Jade plugin, one GameTest registry, one number formatter, and no stale classes in the jar.

@@ -97,7 +97,7 @@ public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
         builder.addSlot(RecipeIngredientRole.INPUT, 80, 38)
                 .setBackground(slot, -1, -1)
                 .setFluidRenderer(Math.max(1, water), false, 16, 16)
-                .addFluidStack(Fluids.WATER, water)
+                .add(Fluids.WATER, water)
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                         Component.translatable("jei.barelyfunctionalcontraptions.thermal.water", water).withStyle(ChatFormatting.GRAY)));
     }

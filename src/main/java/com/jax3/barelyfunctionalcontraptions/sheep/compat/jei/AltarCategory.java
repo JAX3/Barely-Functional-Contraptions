@@ -56,7 +56,6 @@ public class AltarCategory extends AbstractRecipeCategory<AltarDisplay> {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void setRecipe(IRecipeLayoutBuilder builder, AltarDisplay recipe, IFocusGroup focuses) {
         SheepResource r = recipe.resource();
         int amount = r.effectiveFeedingAmount();
@@ -68,7 +67,7 @@ public class AltarCategory extends AbstractRecipeCategory<AltarDisplay> {
             var slot = builder.addSlot(RecipeIngredientRole.INPUT, SLOTS[1 + i][0], SLOTS[1 + i][1]);
             if (i < catalysts.size()) {
                 SizedIngredient c = catalysts.get(i);
-                slot.addItemStacks(c.ingredient().items().map(h -> new ItemStack(h, c.count())).toList())
+                slot.addItemStacks(com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(c.ingredient()).map(h -> new ItemStack(h, c.count())).toList())
                         .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                                 Component.translatable("jei.barelyfunctionalcontraptions.altar_catalyst").withStyle(ChatFormatting.GRAY)));
             }

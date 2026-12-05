@@ -165,7 +165,7 @@ public class CrateBlockEntity extends BlockEntity {
     /** A crate with something in it can't go in another (like a shulker box in a shulker box). */
     public static boolean canStore(ItemStack stack) {
         CrateContents contents = stack.get(ModDataComponents.CRATE_CONTENTS.get());
-        return (contents == null || contents.count() <= 0) && stack.getItem().canFitInsideContainerItems();
+        return (contents == null || contents.count() <= 0) && stack.canFitInsideContainerItems();
     }
 
     /** How many of {@code stack} it would take right now. */
@@ -477,6 +477,7 @@ public class CrateBlockEntity extends BlockEntity {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // vanilla still calls it to strip saved data from a picked block; nothing replaces it yet
     public void removeComponentsFromTag(ValueOutput output) {
         super.removeComponentsFromTag(output);
         output.discard("item");

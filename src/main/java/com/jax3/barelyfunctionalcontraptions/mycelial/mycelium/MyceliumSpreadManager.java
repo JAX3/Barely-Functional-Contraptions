@@ -128,8 +128,7 @@ public final class MyceliumSpreadManager {
         if (!level.isEmptyBlock(stem) || stem.getY() + HUGE_MUSHROOM_MAX_HEIGHT >= level.getMaxY()) {
             return false;
         }
-        if (!level.hasChunksAt(stem.getX() - HUGE_MUSHROOM_RADIUS, stem.getZ() - HUGE_MUSHROOM_RADIUS,
-                stem.getX() + HUGE_MUSHROOM_RADIUS, stem.getZ() + HUGE_MUSHROOM_RADIUS)) {
+        if (!level.isAreaLoaded(stem, HUGE_MUSHROOM_RADIUS)) {
             return false;
         }
         if (!permitted(level, origin, stem)) {

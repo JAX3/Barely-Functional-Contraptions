@@ -134,7 +134,7 @@ public class FluidReservoirBlockEntity extends com.jax3.barelyfunctionalcontrapt
         }
         if (neighbours < 2) return false;
         BlockPos under = source.below();
-        boolean supported = level.getBlockState(under).isSolid() || isWaterSource(level.getFluidState(under));
+        boolean supported = level.getBlockState(under).isFaceSturdy(level, under, net.minecraft.core.Direction.UP) || isWaterSource(level.getFluidState(under));
         if (!supported) return false;
         return !(level instanceof ServerLevel server) || state.canConvertToSource(server, source);
     }

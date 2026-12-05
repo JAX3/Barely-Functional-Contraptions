@@ -169,7 +169,7 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
         boolean solid = top.getLightDampening() >= 15;
         if (Math.floorMod(level.getGameTime() + pos.asLong(), SHEEP_SCAN) == 0) be.sheepLit = !solid && glowSheepOver(level, pos);
         int sun = solid ? 0 : sunPower(level, above);
-        int glow = solid ? glowPower(top.getLightEmission()) : Math.max(glowPower(level, above), glowPower(top.getLightEmission()));
+        int glow = solid ? glowPower(top.getLightEmission(level, above)) : Math.max(glowPower(level, above), glowPower(top.getLightEmission(level, above)));
         if (be.sheepLit) glow = glowPower(15); // a Glow Ink sheep over it: its full glow rate
         be.gatherDust(level, above);
         be.generating = afterDust(Math.max(sun, glow), be.dust);

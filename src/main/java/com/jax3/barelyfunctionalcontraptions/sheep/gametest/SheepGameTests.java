@@ -695,7 +695,7 @@ final class SheepGameTests {
             var parsed = SheepResource.DEFINITION_CODEC.parse(ops, g.json());
             h.assertTrue(parsed.error().isEmpty(), g.name() + " does not parse: " + parsed.error().map(Object::toString).orElse(""));
             SheepResource r = SheepResource.withId(BarelyFunctionalContraptions.id(g.name()), parsed.getOrThrow());
-            h.assertTrue(r.feedingItem().items().findAny().isPresent(), g.name() + " feeds nothing");
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(r.feedingItem()).findAny().isPresent(), g.name() + " feeds nothing");
         }
         // Writing produces one file per definition plus pack.mcmeta.
         try {

@@ -122,7 +122,7 @@ public class StaticGeneratorBlock extends FacingMachineBlock {
             BlockPos below = pos.below();
             BlockState lower = level.getBlockState(below);
             if (lower.is(this) && lower.getValue(HALF) == DoubleBlockHalf.LOWER) {
-                if (!player.getAbilities().instabuild && player.hasCorrectToolForDrops(lower)) {
+                if (!player.getAbilities().instabuild && player.hasCorrectToolForDrops(lower, level, below)) {
                     dropResources(lower, level, below, level.getBlockEntity(below), player, player.getMainHandItem());
                 }
                 level.setBlock(below, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);

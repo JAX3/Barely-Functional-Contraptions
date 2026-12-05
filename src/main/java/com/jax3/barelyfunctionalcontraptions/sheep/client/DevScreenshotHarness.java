@@ -987,8 +987,7 @@ public final class DevScreenshotHarness {
                     menu.getSlot(slot).set(com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(bale.resource().get(), 1));
                     continue;
                 }
-                @SuppressWarnings("deprecation")
-                var item = ingredient.get().items().findFirst();
+                var item = com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(ingredient.get()).findFirst();
                 item.ifPresent(holderItem -> menu.getSlot(slot).set(new ItemStack(holderItem)));
             }
         }
@@ -1677,7 +1676,7 @@ public final class DevScreenshotHarness {
                         (id, inventory, p) -> new com.jax3.barelyfunctionalcontraptions.sheep.menu.PipeFilterMenu(id, inventory, pipe, Direction.WEST), title),
                         buf -> {
                             buf.writeBlockPos(pipePos);
-                            buf.writeEnum(Direction.WEST);
+                            Direction.STREAM_CODEC.encode(buf, Direction.WEST);
                         });
             });
             case 246 -> setHudHidden(mc, false);

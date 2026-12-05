@@ -41,7 +41,7 @@ public class PipeFilterMenu extends AbstractContainerMenu {
 
     /** Client side: the pipe's position and the side, written when the menu was opened. */
     public PipeFilterMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, inventory, null, buf.readBlockPos(), buf.readEnum(Direction.class));
+        this(containerId, inventory, null, buf.readBlockPos(), Direction.STREAM_CODEC.decode(buf));
     }
 
     /** Server side. */

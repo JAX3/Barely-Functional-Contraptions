@@ -70,7 +70,7 @@ public record FurnaceHeat(Optional<Identifier> sheep, Optional<HolderSet<EntityT
                     && SheepInfusionEvents.getInfusedResource(entity).map(SheepResource::id).filter(sheep.get()::equals).isPresent();
         }
         if (this.entity.isPresent()) {
-            return entity instanceof LivingEntity && this.entity.get().contains(entity.getType().builtInRegistryHolder());
+            return entity instanceof LivingEntity && this.entity.get().contains(entity.typeHolder());
         }
         return feature.isPresent() && SheepFeatureEvents.has(entity, feature.get());
     }

@@ -178,7 +178,7 @@ public class ContraptionsJeiPlugin implements IModPlugin {
             }
         }
         for (RecipeHolder<SeparatingRecipe> holder : recipes) {
-            List<ItemStack> inputs = Arrays.stream(holder.value().ingredient().items().map(ItemStack::new).toArray(ItemStack[]::new)).toList();
+            List<ItemStack> inputs = Arrays.stream(com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(holder.value().ingredient()).map(ItemStack::new).toArray(ItemStack[]::new)).toList();
             displays.add(new SeparationDisplay(holder.id().identifier(), inputs, holder.value().toSeparation()));
         }
         return displays;

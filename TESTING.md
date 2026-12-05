@@ -2,6 +2,18 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.36
+
+| Check | Command | Result |
+|---|---|---|
+| Deprecation warnings | `./gradlew compileJava compileTestJava -Pmc=26.3` / `26.2` / `26.1 --rerun-tasks` | ✅ 0 on each (before: 40 on 26.3, 37 on 26.2 and 26.1) |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ✅ All 242 required tests passed (including the reservoir, Glow Panel light, wrench mining speed, iron sounds and Echo Chamber / Hume Field / Static Generator drop tests that cover the changed calls) |
+| Pipe filter window, new packet encoding (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=new_blocks` | ✅ opens on the right pipe and side ("Item Pipe: West side") with its five filter items. The log's "Block-attached entity at invalid position: null" also appears with 1.5.35's code (checked), so it isn't from this change |
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.36-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`, 574 classes each, no warnings |
+
+Not tested: GameTests on 26.2 and 26.1, the client on 26.2 or 26.1 (built only), and JEI's Thermal page in game (its
+water slot now uses `add`).
+
 ## Results for 1.5.35
 
 | Check | Command | Result |

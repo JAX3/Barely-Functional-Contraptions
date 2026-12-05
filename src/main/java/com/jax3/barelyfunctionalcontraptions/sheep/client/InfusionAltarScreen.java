@@ -104,8 +104,7 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
                 while (ghost < AltarRitual.MAX_CATALYSTS && menu.getSlot(1 + ghost).hasItem()) ghost++;
                 if (ghost >= AltarRitual.MAX_CATALYSTS) break;
                 int[] p = InfusionAltarMenu.SLOT_POS[1 + ghost];
-                @SuppressWarnings("deprecation")
-                ItemStack shown = need.ingredient().items().findFirst().map(h -> new ItemStack(h, need.count())).orElse(ItemStack.EMPTY);
+                ItemStack shown = com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(need.ingredient()).findFirst().map(h -> new ItemStack(h, need.count())).orElse(ItemStack.EMPTY);
                 graphics.fakeItem(shown, x + p[0], y + p[1]);
                 graphics.itemDecorations(font, shown, x + p[0], y + p[1]);
                 graphics.fill(x + p[0], y + p[1], x + p[0] + 16, y + p[1] + 16, 0x90202028);
@@ -159,14 +158,13 @@ public class InfusionAltarScreen extends MachineScreen<InfusionAltarMenu> {
     }
 
     /** "Tier 2: 1 Nether Star, 4 Soul Sand, ... and 200,000 FE." */
-    @SuppressWarnings("deprecation")
     private void addRitual(List<Component> lines, SheepResource r) {
         AltarRitual ritual = r.altar();
         lines.add(Component.translatable("gui.barelyfunctionalcontraptions.infusion_altar.needs", r.effectiveFeedingAmount(),
                 menu.getSlot(InfusionAltarBlockEntity.FEED).getItem().getHoverName()).withStyle(ChatFormatting.DARK_AQUA));
         List<SizedIngredient> missing = missing(ritual);
         for (SizedIngredient c : ritual.catalysts()) {
-            Component name = c.ingredient().items().findFirst().map(h -> new ItemStack(h).getHoverName()).orElse(Component.literal("?"));
+            Component name = com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(c.ingredient()).findFirst().map(h -> new ItemStack(h).getHoverName()).orElse(Component.literal("?"));
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.infusion_altar.catalyst_line", c.count(), name)
                     .withStyle(missing.contains(c) ? ChatFormatting.RED : ChatFormatting.DARK_AQUA));
         }

@@ -120,6 +120,7 @@ public abstract class MachineFrame extends BlockEntity {
     }
 
     @Override
+    @SuppressWarnings("deprecation") // vanilla still calls it to strip saved data from a picked block; nothing replaces it yet
     public void removeComponentsFromTag(ValueOutput output) {
         super.removeComponentsFromTag(output);
         for (MachineModule module : modules) module.removeComponents(output);

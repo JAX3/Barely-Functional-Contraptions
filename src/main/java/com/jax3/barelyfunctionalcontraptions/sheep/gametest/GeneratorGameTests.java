@@ -985,7 +985,7 @@ final class GeneratorGameTests {
             java.util.function.IntUnaryOperator glowFor = com.jax3.barelyfunctionalcontraptions.sheep.blocks.GlowPanelBlock::glowFor;
             h.assertTrue(glowFor.applyAsInt(60) == 3 && glowFor.applyAsInt(40) == 2 && glowFor.applyAsInt(20) == 1
                     && glowFor.applyAsInt(1) == 1 && glowFor.applyAsInt(0) == 0, "full sun is brightest, dusk dim, nothing dark");
-            h.assertTrue(h.getBlockState(lit).getLightEmission() == 2, "and it gives off light to match");
+            h.assertTrue(h.getBlockState(lit).getLightEmission(h.getLevel(), h.absolutePos(lit)) == 2, "and it gives off light to match");
             int litSignal = h.getBlockState(lit).getAnalogOutputSignal(h.getLevel(), h.absolutePos(lit), Direction.NORTH);
             h.assertTrue(litSignal == 10 && panel.comparatorSignal() == 10, "a comparator reads its 40 of the best 60 FE/t as 10, got " + litSignal);
             h.assertTrue(h.getBlockState(dark).getAnalogOutputSignal(h.getLevel(), h.absolutePos(dark), Direction.NORTH) == 0, "and a covered panel as 0");

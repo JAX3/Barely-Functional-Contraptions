@@ -149,7 +149,7 @@ public record SheepResource(
      */
     public ItemStack growthStack() {
         if (growthItem.isPresent()) return growthItem.get().create().copyWithCount(1);
-        Optional<Item> feeding = feedingItem.items().findFirst().map(Holder::value);
+        Optional<Item> feeding = com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(feedingItem).findFirst().map(Holder::value);
         Optional<Item> output = separator.primaryOutput().map(t -> t.create().getItem());
         for (Optional<Item> candidate : List.of(feeding, output)) {
             Optional<Item> block = candidate.flatMap(SheepResource::blockForm);
@@ -182,16 +182,16 @@ public record SheepResource(
     }
 
     public ItemStack exampleFeedingStack() {
-        return feedingItem.items().findFirst().map(h -> new ItemStack(h, effectiveFeedingAmount())).orElse(ItemStack.EMPTY);
+        return com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(feedingItem).findFirst().map(h -> new ItemStack(h, effectiveFeedingAmount())).orElse(ItemStack.EMPTY);
     }
 
     public List<Holder<Item>> feedingItems() {
-        return feedingItem.items().toList();
+        return com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(feedingItem).toList();
     }
 
     /** Resolves this resource's separator block into a concrete {@link Separation}. */
     public Separation separation() {
-        ItemStackTemplate primary = separator.primaryOutput().orElseGet(() -> feedingItem.items().findFirst()
+        ItemStackTemplate primary = separator.primaryOutput().orElseGet(() -> com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(feedingItem).findFirst()
                 .map(ItemStackTemplate::new).orElse(new ItemStackTemplate(Items.STRING)));
         CountRange primaryCount = separator.primaryCount().orElse(CountRange.exactly(primary.count()));
         int secondaryCount = separator.secondaryCount().orElseGet(() -> Tuning.SEPARATOR_DEFAULT_STRING_OUTPUT);

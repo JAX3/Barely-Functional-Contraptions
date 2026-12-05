@@ -84,6 +84,7 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.ZeroPointEnergyModuleBlock.LINKED) ? 9 : 0));
 
     /** Carries FE between generators, cubes and machines. Breaks quickly with a pickaxe, like a rail. */
+    @SuppressWarnings("deprecation") // forceSolidOff has no replacement; without it a cable joined on many sides counts as solid
     public static final DeferredBlock<com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyCableBlock> ENERGY_CABLE = REGISTER.registerBlock("energy_cable",
             com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyCableBlock::new,
             p -> p.mapColor(MapColor.METAL)
@@ -93,6 +94,7 @@ public final class ModBlocks {
                     .forceSolidOff());
 
     /** Carries fluids between tanks: the Energy Cable's twin. */
+    @SuppressWarnings("deprecation") // forceSolidOff has no replacement; without it a cable joined on many sides counts as solid
     public static final DeferredBlock<com.jax3.barelyfunctionalcontraptions.sheep.blocks.FluidPipeBlock> FLUID_PIPE = REGISTER.registerBlock("fluid_pipe",
             com.jax3.barelyfunctionalcontraptions.sheep.blocks.FluidPipeBlock::new,
             p -> p.mapColor(MapColor.METAL)
@@ -102,6 +104,7 @@ public final class ModBlocks {
                     .forceSolidOff());
 
     /** Carries items between inventories: the Energy Cable's twin. */
+    @SuppressWarnings("deprecation") // forceSolidOff has no replacement; without it a cable joined on many sides counts as solid
     public static final DeferredBlock<com.jax3.barelyfunctionalcontraptions.sheep.blocks.ItemPipeBlock> ITEM_PIPE = REGISTER.registerBlock("item_pipe",
             com.jax3.barelyfunctionalcontraptions.sheep.blocks.ItemPipeBlock::new,
             p -> p.mapColor(MapColor.METAL)

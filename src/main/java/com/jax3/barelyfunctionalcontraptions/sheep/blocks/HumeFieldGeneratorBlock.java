@@ -175,7 +175,7 @@ public class HumeFieldGeneratorBlock extends Block implements net.minecraft.worl
             // The core first, quietly (no drops, no knock-on updates), so it drops the one item whichever block broke.
             BlockState coreState = level.getBlockState(origin);
             if (!origin.equals(pos) && coreState.is(this)) {
-                boolean drops = !player.getAbilities().instabuild && player.hasCorrectToolForDrops(coreState);
+                boolean drops = !player.getAbilities().instabuild && player.hasCorrectToolForDrops(coreState, level, origin);
                 if (drops) dropResources(coreState, level, origin, level.getBlockEntity(origin), player, player.getMainHandItem());
                 level.setBlock(origin, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
             }

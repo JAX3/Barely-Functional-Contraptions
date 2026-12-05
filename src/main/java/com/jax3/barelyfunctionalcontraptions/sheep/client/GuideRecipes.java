@@ -120,7 +120,7 @@ public final class GuideRecipes {
                 for (int c = 0; c < around.length; c++) {
                     if (c < r.altar().catalysts().size()) {
                         var need = r.altar().catalysts().get(c);
-                        slots.add(new Slot(around[c][0], around[c][1], need.ingredient().items().map(h -> new ItemStack(h, need.count())).toList()));
+                        slots.add(new Slot(around[c][0], around[c][1], com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(need.ingredient()).map(h -> new ItemStack(h, need.count())).toList()));
                     } else {
                         slots.add(new Slot(around[c][0], around[c][1], List.of()));
                     }

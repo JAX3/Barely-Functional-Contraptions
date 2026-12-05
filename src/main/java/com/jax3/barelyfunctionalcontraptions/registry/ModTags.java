@@ -19,6 +19,6 @@ public final class ModTags {
     private ModTags() {}
 
     public static boolean isInfusable(net.minecraft.world.entity.Entity entity) {
-        return entity.getType().builtInRegistryHolder().is(INFUSABLE);
+        return entity.typeHolder().is(INFUSABLE);
     }
 }

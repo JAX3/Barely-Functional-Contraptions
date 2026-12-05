@@ -239,8 +239,8 @@ final class MachineGameTests {
         BlockPos burnerPos = new BlockPos(2, 1, 2);
         var burner = packer(h, burnerPos, ResourceWoolItem.create(IRON, 5), false);
         var state = h.getBlockState(burnerPos);
-        h.assertTrue(player.getDestroySpeed(state) >= state.getDestroySpeed(h.getLevel(), h.absolutePos(burnerPos)) * 30, "the wrench breaks it in one hit");
-        h.assertTrue(player.getDestroySpeed(Blocks.STONE.defaultBlockState()) <= 1.0F, "but doesn't speed up breaking stone");
+        h.assertTrue(player.getDestroySpeed(state, h.absolutePos(burnerPos)) >= state.getDestroySpeed(h.getLevel(), h.absolutePos(burnerPos)) * 30, "the wrench breaks it in one hit");
+        h.assertTrue(player.getDestroySpeed(Blocks.STONE.defaultBlockState(), null) <= 1.0F, "but doesn't speed up breaking stone");
         h.assertTrue(player.gameMode.destroyBlock(h.absolutePos(burnerPos)), "it breaks");
         h.assertTrue(h.getBlockState(burnerPos).isAir(), "the Wool Packer is gone");
         h.assertTrue(player.getInventory().contains(new ItemStack(ModItems.WOOL_PACKER.get())), "and in the player's inventory");
@@ -520,7 +520,7 @@ final class MachineGameTests {
 
     /** Every block in the mod places, breaks and steps with the vanilla Iron Block's sounds, except the wool bale and the crate. */
     static void ironSounds(GameTestHelper h) {
-        var ironPlace = net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState().getSoundType().getPlaceSound();
+        var ironPlace = net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState().getSoundType(h.getLevel(), h.absolutePos(BlockPos.ZERO), null).getPlaceSound();
         int checked = 0;
         for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
             var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
@@ -528,7 +528,7 @@ final class MachineGameTests {
             if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.SHEEP_GLOW.get()) continue; // invisible light, never placed by hand
             if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.WOOL_BALE.get()) continue; // wool, so it sounds like wool
             if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.CRATE.get() || block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.CRATE_CONTROLLER.get()) continue; // wooden crates, so they sound like wood
-            var sound = block.defaultBlockState().getSoundType();
+            var sound = block.defaultBlockState().getSoundType(h.getLevel(), h.absolutePos(BlockPos.ZERO), null);
             h.assertTrue(sound == net.minecraft.world.level.block.SoundType.IRON && sound.getPlaceSound() == ironPlace,
                     id + " should use the iron block sound type");
             checked++;
@@ -551,9 +551,8 @@ final class MachineGameTests {
                     BarelyFunctionalContraptions.id(machine))).orElse(null);
             h.assertTrue(holder != null && holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe, "missing recipe " + machine);
             var shaped = (net.minecraft.world.item.crafting.ShapedRecipe) holder.value();
-            @SuppressWarnings("deprecation")
             long uses = shaped.getIngredients().stream()
-                    .filter(i -> i.isPresent() && i.get().items().anyMatch(it -> it.value() == casing)).count();
+                    .filter(i -> i.isPresent() && com.jax3.barelyfunctionalcontraptions.util.IngredientItems.of(i.get()).anyMatch(it -> it.value() == casing)).count();
             h.assertTrue(uses == 1, machine + " should take exactly one Functional Machine Block, takes " + uses);
         }
         h.succeed();

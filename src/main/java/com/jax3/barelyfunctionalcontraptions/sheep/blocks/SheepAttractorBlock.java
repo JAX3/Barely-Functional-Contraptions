@@ -71,7 +71,7 @@ public class SheepAttractorBlock extends Block {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
     /** The block an attractor at {@code pos} is fitted to. */

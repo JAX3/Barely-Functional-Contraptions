@@ -190,7 +190,7 @@ public abstract class ConduitBlock extends BaseEntityBlock {
                         (id, inventory, p) -> new com.jax3.barelyfunctionalcontraptions.sheep.menu.PipeFilterMenu(id, inventory, pipe, filterSide), title),
                         buf -> {
                             buf.writeBlockPos(pos);
-                            buf.writeEnum(filterSide);
+                            Direction.STREAM_CODEC.encode(buf, filterSide);
                         });
             }
             return InteractionResult.SUCCESS;

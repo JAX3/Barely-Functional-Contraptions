@@ -3,6 +3,21 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.36 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.
+
+### Changed
+- **Fluid Reservoir:** the block under a water source now has to have a full top face to hold it up (it used Minecraft's
+  old "solid" test, which counted some blocks without one). Stone, dirt, glass and the like still work.
+
+### For developers
+- No deprecation warnings left on any of the three versions (there were 37 to 40). Most calls moved to the
+  position-aware NeoForge versions (tool and drop checks, light, sounds, mining speed), entity tag checks use
+  `typeHolder()`, the pipe filter's side is written with `Direction.STREAM_CODEC`, and JEI's fluid slot uses `add`.
+  Ingredient items go through one helper, `util/IngredientItems`. Two deprecated calls have no replacement and are
+  kept, marked: `forceSolidOff` on the cables and pipes, and the `removeComponentsFromTag` overrides.
+
 ## 1.5.35 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.

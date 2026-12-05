@@ -215,7 +215,7 @@ public class EchoChamberBlock extends Block implements EntityBlock {
             // The middle block first, quietly (no drops, no knock-on updates), so the others going can't drop it too.
             BlockState coreState = level.getBlockState(core);
             if (!core.equals(pos) && coreState.is(this)) {
-                boolean drops = !player.getAbilities().instabuild && player.hasCorrectToolForDrops(coreState);
+                boolean drops = !player.getAbilities().instabuild && player.hasCorrectToolForDrops(coreState, level, core);
                 if (drops) dropResources(coreState, level, core, level.getBlockEntity(core), player, player.getMainHandItem());
                 level.setBlock(core, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
             }
@@ -236,7 +236,7 @@ public class EchoChamberBlock extends Block implements EntityBlock {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
     /** Pops of sculk charge off the tips of the ears, from the top middle block, which draws them. */

@@ -176,7 +176,7 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
         if (!hasSpace()) return 0;
         AABB area = shearingArea(pos, facing, rangeBonus());
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, area, mob -> mob.isAlive()
-                && mob.getType().builtInRegistryHolder().is(ModTags.AUTO_SHEARABLE) && area.contains(mob.position()));
+                && mob.typeHolder().is(ModTags.AUTO_SHEARABLE) && area.contains(mob.position()));
         int cost = energyPerShear();
         int sheared = 0;
         for (Mob mob : mobs) {
