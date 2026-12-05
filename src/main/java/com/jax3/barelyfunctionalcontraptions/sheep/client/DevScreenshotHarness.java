@@ -6083,7 +6083,7 @@ public final class DevScreenshotHarness {
                 });
             }
             case 175 -> { McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); McClient.clearChat(mc); }
-            case 190 -> shot(mc, "116_upgrades_furnace");
+            case 190 -> shot(mc, "116_upgrades_packer");
             case 191 -> {
                 McClient.setScreen(mc, null);
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(new ItemStack(ModItems.SPEED_UPGRADE.get()), false);
@@ -6471,7 +6471,8 @@ public final class DevScreenshotHarness {
 
     /**
      * The Mycelial Generator (idle and running) beside the Creative Generator, after their new fronts in 1.5.30.
-     * Ticks are frozen so the running one keeps its lit model without fuel; the textures still animate.
+     * Ticks are frozen so the running one keeps its lit model without fuel; the textures still animate. Then the
+     * machine row of the main scene (14_machine_fronts), with ticks running again so its fuelled machines start.
      */
     private static void generatorFrontsTick(Minecraft mc, MinecraftServer server) {
         switch (tick) {
@@ -6506,7 +6507,16 @@ public final class DevScreenshotHarness {
             case 200 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
             case 210 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 225 -> shot(mc, "125_generator_fronts_inventory");
-            case 235 -> mc.stop();
+            // Then the generator, separator and shears, idle and running, for the reference's "Machine fronts".
+            case 235 -> {
+                McClient.setScreen(mc, null);
+                setHudHidden(mc, true);
+                command(server, "gamemode spectator @a");
+                command(server, "tick unfreeze");
+                server.execute(() -> machineRow(server));
+            }
+            case 300 -> shot(mc, "14_machine_fronts");
+            case 310 -> mc.stop();
             default -> {}
         }
     }

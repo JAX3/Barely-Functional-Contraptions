@@ -62,7 +62,7 @@ The integration is covered by GameTests, which run in [`IntegrationGameTests`](.
 
 ![The Mycelial Generator idle and running, beside the Creative Generator](screenshots/125_generator_fronts.png)
 
-*Above (since 1.5.30): a Mycelial Generator idle (left) and running (middle), and the Creative Generator (right). The first picture shows the generator's older front.*
+*Above (since 1.5.30): a Mycelial Generator idle (left) and running (middle), and the Creative Generator (right).*
 
 The main creative tab is split into the Contraptions Manual's sections (Power, Logistics, Production and Utility), each starting on its own row under a coloured banner with the tab's icon and title. The Resource Wool tab is split the same way into *Resource Wool*, *Wool Bales* and *Spawn Eggs*. Clicking a banner folds that section away or opens it again; folded sections stay folded until the game closes. The banner rows and the blanks after each section are an invisible placeholder item (`barelyfunctionalcontraptions:tab_section`) that the tab won't let you take, and that JEI and the search tab leave out.
 
@@ -137,7 +137,7 @@ The mod has its own advancement tab, **Barely Functional Contraptions**, with on
 |---|---|
 | **Barely Functional Contraptions** | Make a Functional Machine Block (opens the tab) |
 | It's Alive... Ish | Craft a Mycelial Generator |
-| Some Assembly Required | Craft a Barely Functional Wrench |
+| Formerly a Crowbar | Craft a Barely Functional Wrench |
 | Separation Anxiety | Craft a Mechanical Separator |
 | Hands-Free Haircut | Craft Automatic Shears |
 | ⭐ **Shear Genius** (goal) | Be within 16 blocks of Automatic Shears when they shear a sheep |
@@ -1004,7 +1004,7 @@ Cards that go in a processing machine: to trade time for power or power for time
 | ![The separator's window: two upgrade slots in a panel on its right, a Speed Upgrade and a Muffler Upgrade in them, all six cards in the hotbar; JEI's item list moved over beside it](screenshots/116_upgrades_gui.png) | ![The Speed Upgrade's tooltip: Time a job 60% in green, Power a job 150% in red, and the machines it goes in](screenshots/116_upgrade_tooltip.png) |
 | ![Two Automatic Shears with their areas shown: a plain one's 3x3, and one with a Range card's 5x5, its outline a shifting blue](screenshots/116_range_upgrade_areas.png) | ![The Snow Sheep Chiller's window with a Range Upgrade in its panel](screenshots/116_upgrades_chiller.png) |
 | ![Jade on a separator with a Speed card: Upgrades: Speed Upgrade, Time 60%, Power 150%, using 1,000 FE/t](screenshots/116_upgrades_jade.png) | ![JEI's information page for the Speed Upgrade](screenshots/116_upgrades_jei.png) |
-| ![The Powered Furnace's window with two Speed Upgrades in its panel](screenshots/116_upgrades_furnace.png) | ![The test world's upgrade cell: three separators in a row, labelled No cards, Speed Upgrade and Efficiency Upgrade, each under a hopper and chest of Iron Wool](screenshots/116_upgrades_world.png) |
+| ![The Wool Packer's window with two Speed Upgrades in its panel: 188 FE/t, 0.5s a bale](screenshots/116_upgrades_packer.png) | ![The test world's upgrade cell: three separators in a row, labelled No cards, Speed Upgrade and Efficiency Upgrade, each under a hopper and chest of Iron Wool](screenshots/116_upgrades_world.png) |
 
 ### Energy Cable
 Cables carry Forge Energy from the **power generators** (Mycelial Generator, Zero Point Energy Module, Creative Generator) and the **Hume Energy Cube** to the machines that use it, so a machine no longer has to touch its power source.
@@ -1877,7 +1877,7 @@ src/main/resources/
     └── structure/, test_environment/, test_instance/   GameTest data
 ```
 
-The modules keep their own registries, configs and networking. They share the mod id and namespace through `BarelyFunctionalContraptions.MOD_ID`, and each module's `init(...)` is called from the single entry point. History: [docs/PORTING-MYCELIAL.md](PORTING-MYCELIAL.md) describes Mycelial Power's port from 1.21.1 to 26.3.
+The modules keep their own registries, configs and networking. They share the mod id and namespace through `BarelyFunctionalContraptions.MOD_ID`, and each module's `init(...)` is called from the single entry point.
 
 ## License
 

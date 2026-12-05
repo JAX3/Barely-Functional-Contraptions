@@ -927,7 +927,7 @@ ADVANCEMENTS = [
 ADVANCEMENT_TEXT = {
     "root": ("Barely Functional Contraptions", "Make a Functional Machine Block, the casing every machine is built around"),
     "mycelial_generator": ("It's Alive... Ish", "Craft a Mycelial Generator"),
-    "wrench": ("Some Assembly Required", "Craft a Barely Functional Wrench"),
+    "wrench": ("Formerly a Crowbar", "Craft a Barely Functional Wrench"),
     "link_generators": ("Fungal Network", "Link two Mycelial Generators together with the Barely Functional Wrench"),
     "mechanical_separator": ("Separation Anxiety", "Craft a Mechanical Separator"),
     "automatic_shears": ("Hands-Free Haircut", "Craft Automatic Shears"),

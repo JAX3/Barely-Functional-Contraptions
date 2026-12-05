@@ -1,8 +1,8 @@
 {
   "pack": {
-    "description": "Example Resourceful Sheep resources (modded metals + amethyst)",
+    "description": "Barely Functional Contraptions: example sheep resources (modded metals + amethyst)",
     "min_format": [
-      121,
+      101,
       0
     ],
     "max_format": [

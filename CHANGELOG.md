@@ -3,6 +3,26 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.31 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.
+
+### Changed
+- **Mod description rewritten:** the mod list now says what the mod is about: sheep, sheep-fed power, machines and
+  logistics, upgrade cards, the wrench and the manual.
+- **Wrench advancement renamed** to *Formerly a Crowbar*. It shared the name *Some Assembly Required* with the
+  upgrade-card advancement. Progress carries over; only the title changed.
+- **Jade settings:** the Energy Meter, Glow Panel and Implosion Chamber now have proper names in Jade's plugin
+  settings, and a leftover Fluid Pipe entry with nothing behind it is gone.
+- **Example packs** (`examples/`) declare the right pack formats for 26.1 to 26.3.
+
+### Docs
+- New pictures of the machine fronts (with the new Mycelial Generator) and of upgrade cards in the Wool Packer, which
+  replace pictures that still showed the old generator front and the removed Powered Furnace.
+- 28 screenshots no longer used anywhere removed (about 12 MB).
+- `TESTING.md` keeps 1.5.20 onwards; older results moved to `docs/TESTING-ARCHIVE.md`. The old porting notes for
+  Mycelial Power were removed (they are in git history).
+
 ## 1.5.30 (4 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. The last item on the tidy-up list.
