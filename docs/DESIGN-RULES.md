@@ -94,7 +94,12 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.33
+## Current release: 1.5.34
+
+**Theme:** a fix, no new features: the Mycelial Generator's window gets its numbers again (its packets weren't
+registered after the 1.5.32 merge).
+
+## Release 1.5.33
 
 **Theme:** a fix, no new features: the Wool Bale's strap bands no longer z-fight with its sides.
 

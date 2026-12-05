@@ -3,6 +3,16 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.34 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A fix for a bug 1.5.32 brought in.
+
+### Fixed
+- **The Mycelial Generator's window showed nothing but zeros** in 1.5.32 and 1.5.33 (no energy, water, fuel or
+  status), and JEI's button for moving mushrooms into it didn't work. Merging the two halves of the mod left out the
+  registration of the generator's two network packets, so the server failed each time it tried to send the window
+  its numbers. The generator itself kept running; only its window and the JEI button were affected.
+
 ## 1.5.33 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A fix.

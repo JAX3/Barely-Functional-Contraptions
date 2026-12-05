@@ -292,6 +292,10 @@ public final class DevScreenshotHarness {
             blazeFurnaceTick(mc, server);
             return;
         }
+        if ("mycelial_window".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
+            mycelialWindowTick(mc, server);
+            return;
+        }
         if ("power_blocks".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             powerBlocksTick(mc, server);
             return;
@@ -1740,6 +1744,45 @@ public final class DevScreenshotHarness {
         label(server, o.offset(8, 2, z), "Fluid Pipe: Pull / Push", "aqua");
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                 String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 15", o.getX() + 1.0, o.getY() + 3, o.getZ() + 8.5));
+    }
+
+    /**
+     * Opens a running Mycelial Generator's window the way a player does and checks it fills in from the server (its
+     * numbers come in a packet of their own): {@code -PharnessScene=mycelial_window}.
+     */
+    private static void mycelialWindowTick(Minecraft mc, MinecraftServer server) {
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                BlockPos at = player.blockPosition().north(2);
+                level.setBlock(at, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState(), 3);
+                if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
+                    generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT,
+                            new ItemStack(Items.RED_MUSHROOM, 32));
+                    generator.getTank().fillInternal(net.neoforged.neoforge.transfer.fluid.FluidResource.of(net.minecraft.world.level.material.Fluids.WATER), 100_000);
+                }
+                origin = at;
+            });
+            case 100 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                if (player.level().getBlockEntity(origin) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
+                    BlockPos at = origin;
+                    player.openMenu(generator, buf -> buf.writeBlockPos(at));
+                }
+            });
+            case 160 -> {
+                var screen = McClient.screen(mc);
+                String numbers = screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> c
+                        && c.getMenu() instanceof com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu m
+                        ? m.getStatus().toString() : "none";
+                BarelyFunctionalContraptions.LOGGER.info("MYCELIAL WINDOW screen={} connected={} state={}",
+                        screen == null ? "none" : screen.getClass().getSimpleName(), mc.getConnection() != null, numbers);
+                shot(mc, "mycelial_window");
+            }
+            case 170 -> mc.stop();
+            default -> {}
+        }
     }
 
     /** Glow Panels, Glow Ink sheep on them, and Energy Meters: {@code -PharnessScene=power_blocks}. */

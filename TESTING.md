@@ -2,6 +2,18 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.34
+
+| Check | Command | Result |
+|---|---|---|
+| Bug reproduced on the old code (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=mycelial_window` (new scene: a running generator, its window opened the way a click does) with 1.5.33's `ModNetwork` | ❌ as expected: "Payload barelyfunctionalcontraptions:generator_sync may not be sent to the client!" in the server log; the window's numbers all 0 (energy capacity 1, not running, no fluid) |
+| Fixed (26.3) | the same scene with the fix | ✅ no error; the window shows the server's numbers ([`127_mycelial_window_fixed.png`](docs/screenshots/127_mycelial_window_fixed.png)): Running, +250 FE/t, 7,960 / 8,000 mB of water, a Red Mushroom with 25.7s left |
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.34-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ✅ All 241 required tests passed (they never send these packets, which is why they missed the bug) |
+
+Not tested: JEI's move-fuel button (it uses the other packet, registered by the same line of the fix, but wasn't
+clicked), and the client on 26.2 or 26.1 (built only).
+
 ## Test fix after 1.5.33 (no release: GameTests aren't in the jar)
 
 `hume_field_generator_window_recipe_and_drop` failed now and then (seen once in the 1.5.32 runs). Cause: it counted the
