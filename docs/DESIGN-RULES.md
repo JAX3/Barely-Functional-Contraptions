@@ -94,7 +94,11 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.32
+## Current release: 1.5.33
+
+**Theme:** a fix, no new features: the Wool Bale's strap bands no longer z-fight with its sides.
+
+## Release 1.5.32
 
 **Theme:** tightening up, no new features (rule 10): the config pruned to the options people would change, its four
 files merged into two with the old settings carried over, one entry point and one set of registries, and the old

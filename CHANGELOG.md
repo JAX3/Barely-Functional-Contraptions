@@ -3,6 +3,15 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.33 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A fix.
+
+### Fixed
+- **Wool Bale straps flickered:** the strap bands on a placed bale z-fought with its sides, so parts of them came and
+  went as you moved. The straps were one full-height face over sides made of two half-height faces; they are now two
+  halves lying exactly on the sides' faces (the way vanilla draws the grass block's overlay), so they always show.
+
 ## 1.5.32 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.
