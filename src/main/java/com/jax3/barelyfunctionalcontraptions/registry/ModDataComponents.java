@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineContents;
+import com.jax3.barelyfunctionalcontraptions.blockentity.MachineContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -16,7 +16,7 @@ public final class ModDataComponents {
 
     /** Which sheep resource a piece of {@code barelyfunctionalcontraptions:resource_wool} contains. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> SHEEP_RESOURCE = REGISTER.registerComponentType(
-            "sheep_resource", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.ID_CODEC).networkSynchronized(Identifier.STREAM_CODEC).cacheEncoding());
+            "sheep_resource", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.resource.SheepResourceRegistry.ID_CODEC).networkSynchronized(Identifier.STREAM_CODEC).cacheEncoding());
 
     /** A creative tab's section banner or padding placeholder (see {@link com.jax3.barelyfunctionalcontraptions.registry.TabSection}). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.registry.TabSection>> TAB_SECTION = REGISTER.registerComponentType(
@@ -38,9 +38,9 @@ public final class ModDataComponents {
                     .networkSynchronized(net.neoforged.neoforge.fluids.SimpleFluidContent.STREAM_CODEC));
 
     /** What a broken Wool-Lined Crate held: its item, how many, its lock and its bales. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents>> CRATE_CONTENTS = REGISTER.registerComponentType(
-            "crate_contents", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.CODEC)
-                    .networkSynchronized(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.blockentity.CrateContents>> CRATE_CONTENTS = REGISTER.registerComponentType(
+            "crate_contents", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.blockentity.CrateContents.CODEC)
+                    .networkSynchronized(com.jax3.barelyfunctionalcontraptions.blockentity.CrateContents.STREAM_CODEC));
 
     // ---- Mycelial Generator and wrench
     /** The Machine Status Panel a Barely Functional Wrench is linking machines to. */

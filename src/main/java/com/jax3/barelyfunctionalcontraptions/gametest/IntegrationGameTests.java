@@ -2,16 +2,16 @@ package com.jax3.barelyfunctionalcontraptions.gametest;
 
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
-import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler;
-import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
-import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
+import com.jax3.barelyfunctionalcontraptions.blockentity.GeneratorState;
+import com.jax3.barelyfunctionalcontraptions.blockentity.MycelialGeneratorBlockEntity;
+import com.jax3.barelyfunctionalcontraptions.capability.GeneratorItemHandler;
+import com.jax3.barelyfunctionalcontraptions.fuel.FuelRegistry;
+import com.jax3.barelyfunctionalcontraptions.blockentity.MechanicalSeparatorBlockEntity;
+import com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory;
+import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusionEvents;
+import com.jax3.barelyfunctionalcontraptions.item.ResourceWoolItem;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResource;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResourceRegistry;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +39,7 @@ public final class IntegrationGameTests {
     private static final Identifier RED_MUSHROOM = BarelyFunctionalContraptions.id("red_mushroom");
     private static final Identifier BROWN_MUSHROOM = BarelyFunctionalContraptions.id("brown_mushroom");
 
-    /** Registered, with every other test, by {@code sheep.gametest.ModGameTests}. */
+    /** Registered, with every other test, by {@code gametest.ModGameTests}. */
     public static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
     static {
@@ -102,7 +102,7 @@ public final class IntegrationGameTests {
             try {
                 Class<?> type = Class.forName(data.clazz().getClassName());
                 found.add(type.getSimpleName());
-                if (!com.jax3.barelyfunctionalcontraptions.sheep.network.ModNetwork.registered().contains(type.getField("TYPE").get(null))) {
+                if (!com.jax3.barelyfunctionalcontraptions.network.ModNetwork.registered().contains(type.getField("TYPE").get(null))) {
                     missing.add(type.getSimpleName());
                 }
             } catch (ReflectiveOperationException e) {
@@ -148,8 +148,8 @@ public final class IntegrationGameTests {
     private static void generatorPowersAutomaticShears(GameTestHelper h) {
         BlockPos shearsPos = new BlockPos(3, 1, 1);
         h.setBlock(shearsPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, net.minecraft.core.Direction.SOUTH));
-        var shears = h.getBlockEntity(shearsPos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity.class);
+                .setValue(com.jax3.barelyfunctionalcontraptions.block.AutomaticShearsBlock.FACING, net.minecraft.core.Direction.SOUTH));
+        var shears = h.getBlockEntity(shearsPos, com.jax3.barelyfunctionalcontraptions.blockentity.AutomaticShearsBlockEntity.class);
         MycelialGeneratorBlockEntity generator = generator(h, new BlockPos(3, 1, 0), new ItemStack(Items.BROWN_MUSHROOM, 8), 4000);
         Sheep sheep = h.spawn(Vanilla.SHEEP, new BlockPos(3, 1, 3));
         sheep.setNoAi(true);
@@ -174,13 +174,13 @@ public final class IntegrationGameTests {
         List<Machine> machines = List.of(
                 new Machine(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MYCELIAL_GENERATOR.get(),
                         com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get(),
-                        com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING),
+                        com.jax3.barelyfunctionalcontraptions.block.MycelialGeneratorBlock.FACING),
                 new Machine(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR.get(),
                         com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MECHANICAL_SEPARATOR.get(),
-                        com.jax3.barelyfunctionalcontraptions.sheep.blocks.MechanicalSeparatorBlock.FACING),
+                        com.jax3.barelyfunctionalcontraptions.block.MechanicalSeparatorBlock.FACING),
                 new Machine(com.jax3.barelyfunctionalcontraptions.registry.ModItems.AUTOMATIC_SHEARS.get(),
                         com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.AUTOMATIC_SHEARS.get(),
-                        com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING));
+                        com.jax3.barelyfunctionalcontraptions.block.AutomaticShearsBlock.FACING));
         int x = 1;
         for (Machine machine : machines) {
             for (boolean sneaking : new boolean[]{false, true}) {
@@ -257,7 +257,7 @@ public final class IntegrationGameTests {
         String death = com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.ZERO_POINT_DEATH;
 
         // Don't Cross the Streams: only a Zero Point beam death counts.
-        var beam = h.getLevel().damageSources().source(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.BEAM_DAMAGE);
+        var beam = h.getLevel().damageSources().source(com.jax3.barelyfunctionalcontraptions.blockentity.ZeroPointEnergyModuleBlockEntity.BEAM_DAMAGE);
         com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.onDeath(player, h.getLevel().damageSources().inFire());
         h.assertFalse(com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, death), "an ordinary fire death doesn't count");
         com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.onDeath(player, beam);
@@ -265,8 +265,8 @@ public final class IntegrationGameTests {
 
         // Shear Genius: powered Automatic Shears shear a sheep while the player stands next to them.
         h.setBlock(shearsPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
-                .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, net.minecraft.core.Direction.SOUTH));
-        var shears = h.getBlockEntity(shearsPos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity.class);
+                .setValue(com.jax3.barelyfunctionalcontraptions.block.AutomaticShearsBlock.FACING, net.minecraft.core.Direction.SOUTH));
+        var shears = h.getBlockEntity(shearsPos, com.jax3.barelyfunctionalcontraptions.blockentity.AutomaticShearsBlockEntity.class);
         shears.getEnergy().set(shears.getEnergy().getCapacityAsInt());
         Sheep sheep = h.spawn(Vanilla.SHEEP, new BlockPos(3, 1, 2));
         sheep.setNoAi(true);
@@ -384,7 +384,7 @@ public final class IntegrationGameTests {
         java.util.function.BiFunction<BlockPos, Identifier, Sheep> sheared = (at, resource) -> {
             Sheep sheep = h.spawn(Vanilla.SHEEP, at);
             sheep.setNoAi(true);
-            SheepInfusionEvents.setInfusion(sheep, com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(resource, 10));
+            SheepInfusionEvents.setInfusion(sheep, com.jax3.barelyfunctionalcontraptions.entity.SheepInfusion.NONE.withResource(resource, 10));
             sheep.setSheared(true);
             return sheep;
         };
@@ -394,13 +394,13 @@ public final class IntegrationGameTests {
         Sheep mushroom = sheared.apply(new BlockPos(1, 1, 1), BROWN_MUSHROOM);
         Sheep iron = sheared.apply(new BlockPos(4, 1, 1), IRON);
         Sheep onStone = sheared.apply(new BlockPos(1, 1, 4), RED_MUSHROOM);
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, mushroom), "the Mushroom sheep grazes");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.entity.MyceliumGrazing.tryGraze(level, mushroom), "the Mushroom sheep grazes");
         h.assertBlockPresent(net.minecraft.world.level.block.Blocks.DIRT, new BlockPos(1, 0, 1));
         h.assertFalse(mushroom.isSheared(), "and its wool grows back");
-        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, iron), "an Iron sheep doesn't graze mycelium");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.entity.MyceliumGrazing.tryGraze(level, iron), "an Iron sheep doesn't graze mycelium");
         h.assertBlockPresent(net.minecraft.world.level.block.Blocks.MYCELIUM, new BlockPos(4, 0, 1));
         h.assertTrue(iron.isSheared(), "and stays sheared");
-        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.tryGraze(level, onStone), "nor does a Mushroom sheep on stone");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.entity.MyceliumGrazing.tryGraze(level, onStone), "nor does a Mushroom sheep on stone");
         h.succeed();
     }
 
@@ -417,7 +417,7 @@ public final class IntegrationGameTests {
         h.setBlock(reservoirPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.FLUID_RESERVOIR.get());
         BlockPos generatorPos = new BlockPos(1, 2, 0);
         h.setBlock(generatorPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get());
-        var generator = h.getBlockEntity(generatorPos, com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity.class);
+        var generator = h.getBlockEntity(generatorPos, com.jax3.barelyfunctionalcontraptions.blockentity.MycelialGeneratorBlockEntity.class);
         h.assertTrue(generator.getTank().getFluidAmount() == 0, "generator starts dry");
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(generator.getTank().getFluidAmount() >= 2_000,
@@ -428,21 +428,21 @@ public final class IntegrationGameTests {
     // ------------------------------------------------------------------ fluid pipes
 
     /** Places a conduit the way a player would: every side worked out from what is around it. */
-    private static void conduit(GameTestHelper h, BlockPos pos, com.jax3.barelyfunctionalcontraptions.sheep.blocks.ConduitBlock block) {
+    private static void conduit(GameTestHelper h, BlockPos pos, com.jax3.barelyfunctionalcontraptions.block.ConduitBlock block) {
         h.setBlock(pos, block.withConnections(block.defaultBlockState(), h.getLevel(), h.absolutePos(pos)));
     }
 
-    private static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidPipeBlockEntity pipe(GameTestHelper h, BlockPos pos) {
+    private static com.jax3.barelyfunctionalcontraptions.blockentity.FluidPipeBlockEntity pipe(GameTestHelper h, BlockPos pos) {
         conduit(h, pos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.FLUID_PIPE.get());
-        return h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidPipeBlockEntity.class);
+        return h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.blockentity.FluidPipeBlockEntity.class);
     }
 
-    private static com.jax3.barelyfunctionalcontraptions.sheep.blocks.CableConnection side(GameTestHelper h, BlockPos pos, net.minecraft.core.Direction dir) {
-        return h.getBlockState(pos).getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.ConduitBlock.SIDES.get(dir));
+    private static com.jax3.barelyfunctionalcontraptions.block.CableConnection side(GameTestHelper h, BlockPos pos, net.minecraft.core.Direction dir) {
+        return h.getBlockState(pos).getValue(com.jax3.barelyfunctionalcontraptions.block.ConduitBlock.SIDES.get(dir));
     }
 
     /** A 2x2 water pool with a Fluid Reservoir on one corner of it, at (1, 2, 1). */
-    private static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidReservoirBlockEntity reservoirOnPool(GameTestHelper h) {
+    private static com.jax3.barelyfunctionalcontraptions.blockentity.FluidReservoirBlockEntity reservoirOnPool(GameTestHelper h) {
         for (int x = 0; x <= 3; x++) {
             for (int z = 0; z <= 3; z++) {
                 boolean inside = x >= 1 && x <= 2 && z >= 1 && z <= 2;
@@ -452,14 +452,14 @@ public final class IntegrationGameTests {
         }
         BlockPos reservoirPos = new BlockPos(1, 2, 1);
         h.setBlock(reservoirPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.FLUID_RESERVOIR.get());
-        return h.getBlockEntity(reservoirPos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidReservoirBlockEntity.class);
+        return h.getBlockEntity(reservoirPos, com.jax3.barelyfunctionalcontraptions.blockentity.FluidReservoirBlockEntity.class);
     }
 
     /** Pipes join pipes, plug into tanks, and ignore Energy Cables, Hume Energy Cubes and stone. */
     private static void pipeConnects(GameTestHelper h) {
-        var CABLE = com.jax3.barelyfunctionalcontraptions.sheep.blocks.CableConnection.CABLE;
-        var MACHINE = com.jax3.barelyfunctionalcontraptions.sheep.blocks.CableConnection.MACHINE;
-        var NONE = com.jax3.barelyfunctionalcontraptions.sheep.blocks.CableConnection.NONE;
+        var CABLE = com.jax3.barelyfunctionalcontraptions.block.CableConnection.CABLE;
+        var MACHINE = com.jax3.barelyfunctionalcontraptions.block.CableConnection.MACHINE;
+        var NONE = com.jax3.barelyfunctionalcontraptions.block.CableConnection.NONE;
         var E = net.minecraft.core.Direction.EAST;
         var W = net.minecraft.core.Direction.WEST;
         var U = net.minecraft.core.Direction.UP;
@@ -518,9 +518,9 @@ public final class IntegrationGameTests {
         });
     }
 
-    private static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidTankBlockEntity tankAt(GameTestHelper h, BlockPos pos, int water) {
+    private static com.jax3.barelyfunctionalcontraptions.blockentity.FluidTankBlockEntity tankAt(GameTestHelper h, BlockPos pos, int water) {
         h.setBlock(pos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.FLUID_TANK.get());
-        var tank = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidTankBlockEntity.class);
+        var tank = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.blockentity.FluidTankBlockEntity.class);
         if (water > 0) {
             tank.storage().set(0, FluidResource.of(Fluids.WATER), water);
         }
@@ -583,7 +583,7 @@ public final class IntegrationGameTests {
         MycelialGeneratorBlockEntity generator = generator(h, new BlockPos(1, 1, 3), new ItemStack(Items.BROWN_MUSHROOM, 8), 4000);
         h.setBlock(new BlockPos(2, 1, 3), com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.HUME_ENERGY_CUBE.get());
         h.setBlock(new BlockPos(3, 1, 3), com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.HUME_ENERGY_CUBE.get());
-        var cubeEnd = h.getBlockEntity(new BlockPos(3, 1, 3), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity.class);
+        var cubeEnd = h.getBlockEntity(new BlockPos(3, 1, 3), com.jax3.barelyfunctionalcontraptions.blockentity.EnergyCubeBlockEntity.class);
         MechanicalSeparatorBlockEntity separator = separator(h, new BlockPos(4, 1, 3));
         separator.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(IRON, 1));
         h.succeedWhen(() -> {

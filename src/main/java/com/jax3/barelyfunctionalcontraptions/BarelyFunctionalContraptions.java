@@ -2,7 +2,7 @@ package com.jax3.barelyfunctionalcontraptions;
 
 import com.jax3.barelyfunctionalcontraptions.config.ConfigMigration;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.mycelial.event.CommonEvents;
+import com.jax3.barelyfunctionalcontraptions.event.CommonEvents;
 import com.jax3.barelyfunctionalcontraptions.registry.ContraptionsCreativeTab;
 import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
 import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
@@ -15,9 +15,9 @@ import com.jax3.barelyfunctionalcontraptions.registry.ModLootModifiers;
 import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import com.jax3.barelyfunctionalcontraptions.registry.ModRecipes;
 import com.jax3.barelyfunctionalcontraptions.registry.ModSounds;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
-import com.jax3.barelyfunctionalcontraptions.sheep.network.ModNetwork;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceManager;
+import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusionEvents;
+import com.jax3.barelyfunctionalcontraptions.network.ModNetwork;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResourceManager;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -66,30 +66,30 @@ public final class BarelyFunctionalContraptions {
         modBus.addListener(ModCapabilities::register);
         modBus.addListener(ModNetwork::register);
         modBus.addListener((RegisterDataMapTypesEvent event) -> {
-            event.register(com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceBoostDataMap.TYPE);
-            event.register(com.jax3.barelyfunctionalcontraptions.mycelial.fuel.MycelialFuelDataMap.TYPE);
+            event.register(com.jax3.barelyfunctionalcontraptions.furnace.FurnaceBoostDataMap.TYPE);
+            event.register(com.jax3.barelyfunctionalcontraptions.fuel.MycelialFuelDataMap.TYPE);
         });
 
         NeoForge.EVENT_BUS.addListener(ModAdvancements::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(CommonEvents::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener((DataMapsUpdatedEvent event) ->
-                com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry.invalidate());
+                com.jax3.barelyfunctionalcontraptions.fuel.FuelRegistry.invalidate());
         NeoForge.EVENT_BUS.register(SheepResourceManager.Events.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeatManager.Events.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.furnace.FurnaceHeatManager.Events.class);
         NeoForge.EVENT_BUS.register(SheepInfusionEvents.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.MyceliumGrazing.class);
-        NeoForge.EVENT_BUS.addListener(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity::onSheepTick);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.blocks.CrateEvents.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStatsEvents.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepTrailEvents.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepFeatureEvents.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.command.BfcCommand.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchDismantling.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.SheepNaturalSpawns.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.MyceliumGrazing.class);
+        NeoForge.EVENT_BUS.addListener(com.jax3.barelyfunctionalcontraptions.blockentity.ZeroPointEnergyModuleBlockEntity::onSheepTick);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.block.CrateEvents.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.block.SheepAttractorBlock.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.SheepStatsEvents.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.SheepTrailEvents.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.SheepFeatureEvents.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.EnergySheep.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.MagnetSheep.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.command.BfcCommand.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.item.WrenchDismantling.class);
 
         // GameTests and the screenshot harness are dev tools: released jars leave them out (see build.gradle).
         if (!net.neoforged.fml.loading.FMLEnvironment.isProduction()) {

@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
+import com.jax3.barelyfunctionalcontraptions.item.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResource;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResourceRegistry;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -55,7 +55,7 @@ public final class ContraptionsCreativeTab {
     private static Supplier<List<ItemStack>> withGuideMe(Supplier<List<ItemStack>> items) {
         return () -> {
             List<ItemStack> list = new java.util.ArrayList<>(items.get());
-            com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.guideItem().ifPresent(g -> list.add(Math.min(1, list.size()), g));
+            com.jax3.barelyfunctionalcontraptions.compat.guideme.GuideMeCompat.guideItem().ifPresent(g -> list.add(Math.min(1, list.size()), g));
             return list;
         };
     }
@@ -125,11 +125,11 @@ public final class ContraptionsCreativeTab {
                     () -> ResourceWoolItem.create(BarelyFunctionalContraptions.id("gold"), 1),
                     () -> resourceIds().stream().map(id -> ResourceWoolItem.create(id, 1)).toList()),
             new Section("bales", "itemGroup.barelyfunctionalcontraptions.section.bales", 0xFF8F6436,
-                    () -> com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("gold"), 1),
-                    () -> resourceIds().stream().map(id -> com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(id, 1)).toList()),
+                    () -> com.jax3.barelyfunctionalcontraptions.item.WoolBaleItem.create(BarelyFunctionalContraptions.id("gold"), 1),
+                    () -> resourceIds().stream().map(id -> com.jax3.barelyfunctionalcontraptions.item.WoolBaleItem.create(id, 1)).toList()),
             new Section("eggs", "itemGroup.barelyfunctionalcontraptions.section.eggs", 0xFF3F8A72,
-                    () -> com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id("gold"), 1),
-                    () -> resourceIds().stream().map(id -> com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(id, 1)).toList()));
+                    () -> com.jax3.barelyfunctionalcontraptions.item.ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id("gold"), 1),
+                    () -> resourceIds().stream().map(id -> com.jax3.barelyfunctionalcontraptions.item.ResourceSheepSpawnEggItem.create(id, 1)).toList()));
 
     /** Each sectioned tab with its sections. */
     public static List<java.util.Map.Entry<Supplier<CreativeModeTab>, List<Section>>> sectionedTabs() {

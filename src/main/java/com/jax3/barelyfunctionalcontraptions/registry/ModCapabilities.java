@@ -8,7 +8,7 @@ public final class ModCapabilities {
 
     public static void register(RegisterCapabilitiesEvent event) {
         // Machines built on the machine frame: each offers the energy, fluid and items of the modules it has switched on.
-        com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineFrame.registerCapabilities(event,
+        com.jax3.barelyfunctionalcontraptions.machine.MachineFrame.registerCapabilities(event,
                 ModBlockEntities.WOOL_PACKER.get(), ModBlockEntities.CHILLER.get(),
                 ModBlockEntities.INFUSION_ALTAR.get(), ModBlockEntities.GRASS_SEEDER.get(), ModBlockEntities.IMPLOSION_CHAMBER.get(),
                 ModBlockEntities.FLEECE_TRAWLER.get(), ModBlockEntities.AUTOMATIC_SHEARS.get(), ModBlockEntities.FLUID_RESERVOIR.get(),
@@ -23,18 +23,18 @@ public final class ModCapabilities {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.CREATIVE_GENERATOR.get(), (be, side) -> be.getEnergyHandler());
         // Sheep Treadmill: its buffer and food slot (in only), from either of its blocks.
         event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> {
-            var treadmill = com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepTreadmillBlock.entity(level, pos, state);
+            var treadmill = com.jax3.barelyfunctionalcontraptions.block.SheepTreadmillBlock.entity(level, pos, state);
             return treadmill == null ? null : treadmill.energyFor(side);
         }, ModBlocks.SHEEP_TREADMILL.get());
         event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, be, side) -> {
-            var treadmill = com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepTreadmillBlock.entity(level, pos, state);
+            var treadmill = com.jax3.barelyfunctionalcontraptions.block.SheepTreadmillBlock.entity(level, pos, state);
             return treadmill == null ? null : treadmill.itemsFor(side);
         }, ModBlocks.SHEEP_TREADMILL.get());
         // Echo Chamber: power out of its port, the middle of its back, on the back face only.
         event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> {
-            if (!com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock.isPort(state)
-                    || side != state.getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock.FACING).getOpposite()) return null;
-            var chamber = com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock.entity(level, pos, state);
+            if (!com.jax3.barelyfunctionalcontraptions.block.EchoChamberBlock.isPort(state)
+                    || side != state.getValue(com.jax3.barelyfunctionalcontraptions.block.EchoChamberBlock.FACING).getOpposite()) return null;
+            var chamber = com.jax3.barelyfunctionalcontraptions.block.EchoChamberBlock.entity(level, pos, state);
             return chamber == null ? null : chamber.energyFor(side);
         }, ModBlocks.ECHO_CHAMBER.get());
         // Energy Meter: in at the back, out at the front, nothing on the other faces.

@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.InfusedSheepKillLootModifier;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.InfusedWoolLootModifier;
+import com.jax3.barelyfunctionalcontraptions.entity.InfusedSheepKillLootModifier;
+import com.jax3.barelyfunctionalcontraptions.entity.InfusedWoolLootModifier;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;

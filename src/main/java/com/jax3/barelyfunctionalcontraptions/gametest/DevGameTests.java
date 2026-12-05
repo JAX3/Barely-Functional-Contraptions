@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.gametest;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.gametest.ModGameTests;
+import com.jax3.barelyfunctionalcontraptions.gametest.ModGameTests;
 import net.neoforged.bus.api.IEventBus;
 
 /**

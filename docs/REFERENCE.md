@@ -1590,14 +1590,20 @@ The build downloads from `maven.neoforged.net` (NeoForge), Mojang's servers (Min
 
 ```
 src/main/java/com/jax3/barelyfunctionalcontraptions/
-├── BarelyFunctionalContraptions.java        the one @Mod entry point: every registry, both config files, the packets, the event listeners
-├── client/BarelyFunctionalContraptionsClient the one client entry point (screens, renderers, tints, the config screen)
-├── config/                         ModConfigs (the two config files), Tuning (fixed values), ConfigMigration (old files)
-├── registry/                       blocks, items, block entities, menus, recipes, sounds, capabilities, creative tabs
-├── util/Numbers                    every number format the mod shows
-├── gametest/                       DevGameTests (registers them all) and IntegrationGameTests
-├── mycelial/                       the Mycelial Generator, wrench and mycelium spread (once a mod of its own)
-└── sheep/                          sheep, wool, every other machine, commands, JEI and Jade plugins, the other tests
+├── BarelyFunctionalContraptions.java   the one @Mod entry point: every registry, both config files, the packets, the event listeners
+├── block/, blockentity/, menu/         every block, its block entity and its window's menu
+├── client/                             screens, renderers and BarelyFunctionalContraptionsClient (the client entry point)
+│   └── harness/                        the dev-only screenshot harness: one class of scenes per theme (left out of the jar)
+├── item/, entity/, resource/           items, sheep (infusion, themes, appearance) and the data-driven wool types
+├── machine/, upgrade/, furnace/        the shared machine frame, upgrade cards, Blaze Sheep Furnace heat
+├── energy/, fuel/, mycelium/           the Mycelial Generator's energy, fuel data and mycelium spread
+├── recipe/, command/, event/           recipe types, /bfc, game event listeners
+├── network/ModNetwork                  every packet, registered in one place
+├── compat/                             JEI, Jade and GuideME plugins, and the per-version Minecraft shims (src/mc/<version>)
+├── config/                             ModConfigs (the two config files), Tuning (fixed values), ConfigMigration (old files)
+├── registry/                           blocks, items, block entities, menus, recipes, sounds, capabilities, creative tabs
+├── util/                               Numbers (every number format the mod shows), IngredientItems
+└── gametest/                           ModGameTests (every GameTest, registered in one place) and the test classes (left out of the jar)
 
 src/main/resources/
 ├── assets/barelyfunctionalcontraptions/     models, textures, sounds, en_us.json
@@ -1608,7 +1614,8 @@ src/main/resources/
 ```
 
 Everything is registered from the one entry point: one set of registries, one pair of config files and one packet
-registration (`sheep/network/ModNetwork`). Every GameTest is listed in `sheep/gametest/ModGameTests`.
+registration (`network/ModNetwork`). Every GameTest is listed in `gametest/ModGameTests`. Until 1.5.36 the code was split
+into `sheep/` and `mycelial/` packages, from when it was two mods.
 
 ## License
 

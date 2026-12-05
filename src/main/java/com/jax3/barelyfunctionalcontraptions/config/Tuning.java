@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.config;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.EnergyRounding;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RelativeSide;
+import com.jax3.barelyfunctionalcontraptions.config.EnergyRounding;
+import com.jax3.barelyfunctionalcontraptions.blockentity.RedstoneMode;
+import com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;

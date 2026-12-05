@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparatingRecipe;
+import com.jax3.barelyfunctionalcontraptions.recipe.SeparatingRecipe;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
@@ -15,10 +15,10 @@ public final class ModRecipes {
     /** Custom ingredient types: {@code barelyfunctionalcontraptions:resource_wool} and {@code barelyfunctionalcontraptions:wool_bale}. */
     public static final DeferredRegister<net.neoforged.neoforge.common.crafting.IngredientType<?>> INGREDIENT_TYPES =
             DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.INGREDIENT_TYPES, BarelyFunctionalContraptions.MOD_ID);
-    public static final java.util.function.Supplier<net.neoforged.neoforge.common.crafting.IngredientType<com.jax3.barelyfunctionalcontraptions.sheep.recipe.ResourceWoolIngredient>> RESOURCE_WOOL_INGREDIENT =
-            INGREDIENT_TYPES.register("resource_wool", () -> com.jax3.barelyfunctionalcontraptions.sheep.recipe.ResourceWoolIngredient.TYPE);
-    public static final java.util.function.Supplier<net.neoforged.neoforge.common.crafting.IngredientType<com.jax3.barelyfunctionalcontraptions.sheep.recipe.WoolBaleIngredient>> WOOL_BALE_INGREDIENT =
-            INGREDIENT_TYPES.register("wool_bale", () -> com.jax3.barelyfunctionalcontraptions.sheep.recipe.WoolBaleIngredient.TYPE);
+    public static final java.util.function.Supplier<net.neoforged.neoforge.common.crafting.IngredientType<com.jax3.barelyfunctionalcontraptions.recipe.ResourceWoolIngredient>> RESOURCE_WOOL_INGREDIENT =
+            INGREDIENT_TYPES.register("resource_wool", () -> com.jax3.barelyfunctionalcontraptions.recipe.ResourceWoolIngredient.TYPE);
+    public static final java.util.function.Supplier<net.neoforged.neoforge.common.crafting.IngredientType<com.jax3.barelyfunctionalcontraptions.recipe.WoolBaleIngredient>> WOOL_BALE_INGREDIENT =
+            INGREDIENT_TYPES.register("wool_bale", () -> com.jax3.barelyfunctionalcontraptions.recipe.WoolBaleIngredient.TYPE);
 
     public static final DeferredRegister<RecipeBookCategory> BOOK_CATEGORIES = DeferredRegister.create(Registries.RECIPE_BOOK_CATEGORY, BarelyFunctionalContraptions.MOD_ID);
 
@@ -30,8 +30,8 @@ public final class ModRecipes {
     public static final Supplier<RecipeBookCategory> SEPARATING_CATEGORY = BOOK_CATEGORIES.register("separating", RecipeBookCategory::new);
 
     /** Shapeless crafting of a Wool Bale back into its 9 wool ({@code "type": "barelyfunctionalcontraptions:unpack_wool_bale"}). */
-    public static final Supplier<RecipeSerializer<com.jax3.barelyfunctionalcontraptions.sheep.recipe.UnpackWoolBaleRecipe>> UNPACK_WOOL_BALE_SERIALIZER =
-            SERIALIZERS.register("unpack_wool_bale", () -> com.jax3.barelyfunctionalcontraptions.sheep.recipe.UnpackWoolBaleRecipe.SERIALIZER);
+    public static final Supplier<RecipeSerializer<com.jax3.barelyfunctionalcontraptions.recipe.UnpackWoolBaleRecipe>> UNPACK_WOOL_BALE_SERIALIZER =
+            SERIALIZERS.register("unpack_wool_bale", () -> com.jax3.barelyfunctionalcontraptions.recipe.UnpackWoolBaleRecipe.SERIALIZER);
 
     private ModRecipes() {}
 }

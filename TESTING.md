@@ -2,6 +2,17 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.37
+
+| Check | Command | Result |
+|---|---|---|
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.37-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`, no warnings; 574 classes each, as in 1.5.36, and none of them in `sheep/`, `mycelial/` or the harness |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ✅ All 242 required tests passed (`every_packet_is_registered` found the packets in their new package) |
+| Harness, one scene per scene class (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=status_panel` / `mycelial_window` / `themed_sheep` / `creative_sections` / `list_command` | ✅ each ran to the end and took all its screenshots (6, 1, 17, 5 and 1), the windows and sheep as in earlier runs; no errors beyond the usual missing OpenGL visual and OpenAL device |
+
+Not tested: the other 50 named scenes and the default scene (moved by script; they compile, but weren't run), and the
+client on 26.2 or 26.1 (built only).
+
 ## Results for 1.5.36
 
 | Check | Command | Result |

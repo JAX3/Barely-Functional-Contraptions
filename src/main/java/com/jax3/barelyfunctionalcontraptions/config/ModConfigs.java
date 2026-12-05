@@ -611,7 +611,7 @@ public final class ModConfigs {
                                     "minecraft:brown_mushroom;burn=400;energy=1.0;water=1.0;mycelium=1.0",
                                     "minecraft:red_mushroom;burn=600;energy=1.25;water=1.0;mycelium=1.0"),
                             () -> "minecraft:brown_mushroom;burn=400",
-                            com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelEntryParser::isValid);
+                            com.jax3.barelyfunctionalcontraptions.fuel.FuelEntryParser::isValid);
             b.pop();
 
             b.comment("Mycelium spreading: while running, a generator now and then turns a nearby dirt block into mycelium.",

@@ -1,11 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
+import com.jax3.barelyfunctionalcontraptions.item.ResourceWoolItem;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchItem;
+import com.jax3.barelyfunctionalcontraptions.item.WrenchItem;
 import net.minecraft.resources.Identifier;
 
 public final class ModItems {
@@ -23,18 +23,18 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> BLUE_STEEL_BLOCK = REGISTER.registerSimpleBlockItem(ModBlocks.BLUE_STEEL_BLOCK);
     /** A blank upgrade card: crafted into the Speed and Efficiency cards. */
     public static final DeferredItem<net.minecraft.world.item.Item> UPGRADE_BASE = REGISTER.registerSimpleItem("upgrade_base");
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> SPEED_UPGRADE = REGISTER.registerItem("speed_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.SPEED, p));
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> EFFICIENCY_UPGRADE = REGISTER.registerItem("efficiency_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.EFFICIENCY, p));
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> CAPACITY_UPGRADE = REGISTER.registerItem("capacity_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.CAPACITY, p));
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> RANGE_UPGRADE = REGISTER.registerItem("range_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.RANGE, p));
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> YIELD_UPGRADE = REGISTER.registerItem("yield_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.YIELD, p));
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem> MUFFLER_UPGRADE = REGISTER.registerItem("muffler_upgrade",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType.MUFFLER, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> SPEED_UPGRADE = REGISTER.registerItem("speed_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.SPEED, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> EFFICIENCY_UPGRADE = REGISTER.registerItem("efficiency_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.EFFICIENCY, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> CAPACITY_UPGRADE = REGISTER.registerItem("capacity_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.CAPACITY, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> RANGE_UPGRADE = REGISTER.registerItem("range_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.RANGE, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> YIELD_UPGRADE = REGISTER.registerItem("yield_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.YIELD, p));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.UpgradeItem> MUFFLER_UPGRADE = REGISTER.registerItem("muffler_upgrade",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.UpgradeItem(com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.MUFFLER, p));
 
     public static final DeferredItem<BlockItem> MECHANICAL_SEPARATOR = REGISTER.registerSimpleBlockItem(ModBlocks.MECHANICAL_SEPARATOR);
 
@@ -78,16 +78,16 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> THERMAL_REACTION_CHAMBER = REGISTER.registerSimpleBlockItem(ModBlocks.THERMAL_REACTION_CHAMBER);
 
     /** 9 resource wool in one; like resource wool, the {@link ModDataComponents#SHEEP_RESOURCE} component says which. */
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem> WOOL_BALE = REGISTER.registerItem("wool_bale",
-            p -> new com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem(ModBlocks.WOOL_BALE.get(), p.useBlockDescriptionPrefix()));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.WoolBaleItem> WOOL_BALE = REGISTER.registerItem("wool_bale",
+            p -> new com.jax3.barelyfunctionalcontraptions.item.WoolBaleItem(ModBlocks.WOOL_BALE.get(), p.useBlockDescriptionPrefix()));
 
     /** A sheep spawn egg per resource; the {@link ModDataComponents#SHEEP_RESOURCE} component says which, and the sheep comes infused. */
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem> RESOURCE_SHEEP_SPAWN_EGG = REGISTER.registerItem("resource_sheep_spawn_egg",
-            com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem::new);
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.ResourceSheepSpawnEggItem> RESOURCE_SHEEP_SPAWN_EGG = REGISTER.registerItem("resource_sheep_spawn_egg",
+            com.jax3.barelyfunctionalcontraptions.item.ResourceSheepSpawnEggItem::new);
 
     /** The in-game guide. */
-    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.sheep.items.GuideBookItem> CONTRAPTIONS_MANUAL = REGISTER.registerItem("contraptions_manual",
-            com.jax3.barelyfunctionalcontraptions.sheep.items.GuideBookItem::new, p -> p.stacksTo(1));
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.GuideBookItem> CONTRAPTIONS_MANUAL = REGISTER.registerItem("contraptions_manual",
+            com.jax3.barelyfunctionalcontraptions.item.GuideBookItem::new, p -> p.stacksTo(1));
 
     /**
      * An invisible placeholder for the main creative tab's section banners and the blanks after each section; the

@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity;
+import com.jax3.barelyfunctionalcontraptions.blockentity.ZeroPointEnergyModuleBlockEntity;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -92,7 +92,7 @@ public final class ModAdvancements {
     }
 
     /** Infusing a sheep: {@link #INFUSE_SHEEP}, plus the resource's own advancement if there is one. */
-    public static void onInfused(ServerPlayer player, com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource resource) {
+    public static void onInfused(ServerPlayer player, com.jax3.barelyfunctionalcontraptions.resource.SheepResource resource) {
         award(player, INFUSE_SHEEP);
         if (resource.id().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)) award(player, "contraptions/sheep/" + resource.id().getPath());
     }

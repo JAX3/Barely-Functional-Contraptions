@@ -5,8 +5,8 @@ Every machine and generator is built the same way: a **base machine frame** (`Ma
 inventory are each one module. A machine installs only the modules it needs, and the frame handles everything they
 have in common. The machine's own class only has to do its job.
 
-All of it is in `com.jax3.barelyfunctionalcontraptions.sheep.machine`, except the upgrade module, which lives with
-the cards in `sheep.upgrade`.
+All of it is in `com.jax3.barelyfunctionalcontraptions.machine`, except the upgrade module, which lives with
+the cards in `upgrade`.
 
 ## The frame
 

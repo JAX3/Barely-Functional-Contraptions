@@ -3,7 +3,7 @@ package com.jax3.barelyfunctionalcontraptions.registry;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import java.util.List;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
+import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusion;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,30 +20,30 @@ public final class ModAttachments {
                     .build());
 
     /** Bred stats of a sheep (yield, growth, endurance). Persisted once they differ from a wild sheep's, and synced. */
-    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats>> SHEEP_STATS = REGISTER.register("sheep_stats",
-            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats.WILD)
-                    .serialize(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats.CODEC, stats -> !stats.isWild())
-                    .sync(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats.STREAM_CODEC)
+    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.SheepStats>> SHEEP_STATS = REGISTER.register("sheep_stats",
+            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.SheepStats.WILD)
+                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.SheepStats.CODEC, stats -> !stats.isWild())
+                    .sync(com.jax3.barelyfunctionalcontraptions.entity.SheepStats.STREAM_CODEC)
                     .build());
 
     /** The player whose skin a sheep wears (fed a Melon Slice). Persisted only when set, and synced to tracking clients. */
-    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin>> SHEEP_SKIN = REGISTER.register("sheep_skin",
-            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin.NONE)
-                    .serialize(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin.CODEC, skin -> skin.profile().isPresent())
-                    .sync(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin.STREAM_CODEC)
+    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.SheepSkin>> SHEEP_SKIN = REGISTER.register("sheep_skin",
+            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.SheepSkin.NONE)
+                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.SheepSkin.CODEC, skin -> skin.profile().isPresent())
+                    .sync(com.jax3.barelyfunctionalcontraptions.entity.SheepSkin.STREAM_CODEC)
                     .build());
 
     /** How tired a sheep is from the Sheep Treadmill. Persisted while it isn't fresh; the server alone needs it. */
-    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker>> TREADMILL_WALKER = REGISTER.register("treadmill_walker",
-            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker.FRESH)
-                    .serialize(com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker.CODEC,
-                            walker -> !walker.equals(com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker.FRESH))
+    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.TreadmillWalker>> TREADMILL_WALKER = REGISTER.register("treadmill_walker",
+            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.TreadmillWalker.FRESH)
+                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.TreadmillWalker.CODEC,
+                            walker -> !walker.equals(com.jax3.barelyfunctionalcontraptions.entity.TreadmillWalker.FRESH))
                     .build());
 
     /** How worn a sheep's fleece is from a Thermal Reaction Chamber. Persisted while it isn't fresh; server only. */
-    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.sheep.entity.ThermalFatigue>> THERMAL_FATIGUE = REGISTER.register("thermal_fatigue",
-            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.sheep.entity.ThermalFatigue.FRESH)
-                    .serialize(com.jax3.barelyfunctionalcontraptions.sheep.entity.ThermalFatigue.CODEC,
+    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.ThermalFatigue>> THERMAL_FATIGUE = REGISTER.register("thermal_fatigue",
+            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.ThermalFatigue.FRESH)
+                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.ThermalFatigue.CODEC,
                             fatigue -> fatigue.ticks() > 0)
                     .build());
 

@@ -3,6 +3,20 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.37 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no change in game.
+
+### For developers
+- **One set of packages:** the `sheep/` and `mycelial/` halves, left from when this was two mods, are merged into
+  top-level packages (`block/`, `blockentity/`, `menu/`, `client/`, `network/`, `compat/` and so on; `sheep/blocks` and
+  `mycelial/block` became `block`, `sheep/items` and `mycelial/item` became `item`, `mycelial/net` joined `network`). No
+  class was renamed. Saved worlds aren't affected: nothing saved names a Java class.
+- **The screenshot harness is split:** the 6,600-line `DevScreenshotHarness` is now `client/harness/`, with the entry
+  point and a table of the 55 named scenes in `DevScreenshotHarness`, shared helpers in `HarnessActions`, and the
+  scenes in `UiScenes`, `MachineScenes`, `PowerScenes`, `SheepScenes` and `WorldScenes`. One unused field went.
+  It's still dev only and left out of the jar.
+
 ## 1.5.36 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.

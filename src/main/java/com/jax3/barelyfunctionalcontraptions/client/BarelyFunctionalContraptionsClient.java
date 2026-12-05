@@ -1,17 +1,17 @@
 package com.jax3.barelyfunctionalcontraptions.client;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.mycelial.client.screen.MycelialGeneratorScreen;
-import com.jax3.barelyfunctionalcontraptions.sheep.client.*;
+import com.jax3.barelyfunctionalcontraptions.client.screen.MycelialGeneratorScreen;
+import com.jax3.barelyfunctionalcontraptions.client.*;
 import com.jax3.barelyfunctionalcontraptions.compat.McClient;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
-import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
-import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
+import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusion;
+import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusionEvents;
+import com.jax3.barelyfunctionalcontraptions.recipe.SeparationLookup;
 import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
 import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
-import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
+import com.jax3.barelyfunctionalcontraptions.resource.SheepResourceRegistry;
 import java.util.Map;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.SheepRenderer;
@@ -110,11 +110,11 @@ public final class BarelyFunctionalContraptionsClient {
         NeoForge.EVENT_BUS.register(CreativeTabSections.class);
         NeoForge.EVENT_BUS.register(TreadmillWalkAnimation.class);
 
-        com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity.clientTickHandler = ZeroPointHumSound::tick;
-        com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity.clientLiningWarmer = CrateLiningTint::colourOf;
-        com.jax3.barelyfunctionalcontraptions.sheep.items.GuideBookItem.openGuide = () -> McClient.setScreen(net.minecraft.client.Minecraft.getInstance(), new GuideScreen());
+        com.jax3.barelyfunctionalcontraptions.blockentity.ZeroPointEnergyModuleBlockEntity.clientTickHandler = ZeroPointHumSound::tick;
+        com.jax3.barelyfunctionalcontraptions.blockentity.CrateBlockEntity.clientLiningWarmer = CrateLiningTint::colourOf;
+        com.jax3.barelyfunctionalcontraptions.item.GuideBookItem.openGuide = () -> McClient.setScreen(net.minecraft.client.Minecraft.getInstance(), new GuideScreen());
         if (Boolean.getBoolean("barelyfunctionalcontraptions.screenshotHarness")) {
-            BarelyFunctionalContraptions.devOnly("sheep.client.DevScreenshotHarness", "registerIfEnabled", null, null);
+            BarelyFunctionalContraptions.devOnly("client.harness.DevScreenshotHarness", "registerIfEnabled", null, null);
         }
     }
 
@@ -251,7 +251,7 @@ public final class BarelyFunctionalContraptionsClient {
         }
         if (event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.ENERGY_CABLE.get())) {
             event.getToolTip().add(1, net.minecraft.network.chat.Component.translatable("tooltip.barelyfunctionalcontraptions.energy_cable",
-                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CableNetwork.transferRate()))
+                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.blockentity.CableNetwork.transferRate()))
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         }
         for (var item : java.util.List.of(com.jax3.barelyfunctionalcontraptions.registry.ModItems.GLOW_PANEL,
@@ -274,12 +274,12 @@ public final class BarelyFunctionalContraptionsClient {
         }
         if (event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_PIPE.get())) {
             event.getToolTip().add(1, net.minecraft.network.chat.Component.translatable("tooltip.barelyfunctionalcontraptions.fluid_pipe",
-                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeKind.FLUID.transferRate()))
+                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.blockentity.PipeKind.FLUID.transferRate()))
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         }
         if (event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.ITEM_PIPE.get())) {
             event.getToolTip().add(1, net.minecraft.network.chat.Component.translatable("tooltip.barelyfunctionalcontraptions.item_pipe",
-                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeKind.ITEM.transferRate()))
+                    String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.blockentity.PipeKind.ITEM.transferRate()))
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         }
         if (event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_TANK.get())) {
