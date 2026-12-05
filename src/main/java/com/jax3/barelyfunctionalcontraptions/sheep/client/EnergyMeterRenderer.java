@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyMeterBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -54,18 +55,11 @@ public class EnergyMeterRenderer implements BlockEntityRenderer<EnergyMeterBlock
         state.screen = be.screenFace();
     }
 
-    /** 250, 12.5k, 1.2M... */
-    public static String shortRate(int rate) {
-        if (rate < 1_000) return Integer.toString(rate);
-        if (rate < 1_000_000) return String.format(Locale.ROOT, rate < 10_000 ? "%.1fk" : "%.0fk", rate / 1_000.0);
-        return String.format(Locale.ROOT, "%.1fM", rate / 1_000_000.0);
-    }
-
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         Font font = Minecraft.getInstance().font;
         boolean problem = state.rate == 0 && state.missing != 0;
-        var number = Component.literal(problem ? "NO" : shortRate(state.rate)).getVisualOrderText();
+        var number = Component.literal(problem ? "NO" : Numbers.fourChars(state.rate)).getVisualOrderText();
         var unit = Component.literal(!problem ? "FE/t" : switch (state.missing) {
             case EnergyMeterBlockEntity.MISSING_INPUT -> "INPUT";
             case EnergyMeterBlockEntity.MISSING_OUTPUT -> "OUTPUT";

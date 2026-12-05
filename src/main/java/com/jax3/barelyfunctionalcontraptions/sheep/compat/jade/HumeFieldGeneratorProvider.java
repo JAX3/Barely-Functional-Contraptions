@@ -100,7 +100,7 @@ public final class HumeFieldGeneratorProvider {
             }
             tooltip.add(Component.translatable(key + "average", Numbers.grouped(d.average())).withColor(GREY));
             if (d.sculk() > 0) tooltip.add(Component.translatable(key + "sculk", d.sculk()).withColor(0x29DFEB));
-            if (d.untilPulse() > 0) tooltip.add(Component.translatable(key + "pulse", (d.untilPulse() + 19) / 20).withColor(0x9A7ACF));
+            if (d.untilPulse() > 0) tooltip.add(Component.translatable(key + "pulse", Numbers.secondsLeft(d.untilPulse())).withColor(0x9A7ACF));
             tooltip.add(Component.translatable(key + "no_buffer").withColor(GREY));
         }
 

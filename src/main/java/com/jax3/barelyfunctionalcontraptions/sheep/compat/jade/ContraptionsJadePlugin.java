@@ -16,10 +16,11 @@ import snownee.jade.api.WailaPlugin;
  *     <li><b>Mechanical Separator</b>: Jade's progress arrow plus the machine status and FE/t. Stored energy and the
  *     inventory are shown by Jade's built-in support for NeoForge's energy and item capabilities.</li>
  * </ul>
- * Each part can be toggled in Jade's settings (Plugins &gt; Resourceful Sheep).
+ * The Mycelial Generator's parts come from {@code MycelialJade}. Each part can be toggled in Jade's settings
+ * (Plugins &gt; Barely Functional Contraptions).
  */
 @WailaPlugin
-public class ResourcefulSheepJadePlugin implements IWailaPlugin {
+public class ContraptionsJadePlugin implements IWailaPlugin {
     @Override
     public void register(IWailaCommonRegistration registration) {
         registration.registerBlockDataProvider(SeparatorStatusDataProvider.INSTANCE, MechanicalSeparatorBlockEntity.class);
@@ -48,6 +49,7 @@ public class ResourcefulSheepJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(GrassSeederProvider.Server.INSTANCE, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.class);
         registration.registerBlockDataProvider(ImplosionChamberProvider.Server.INSTANCE, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.class);
         registration.registerEntityDataProvider(ThermalFatigueProvider.Server.INSTANCE, net.minecraft.world.entity.animal.sheep.Sheep.class);
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jade.MycelialJade.register(registration);
     }
 
     @Override
@@ -87,5 +89,6 @@ public class ResourcefulSheepJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(GrassSeederProvider.Client.INSTANCE, com.jax3.barelyfunctionalcontraptions.sheep.blocks.GrassSeederBlock.class);
         registration.registerBlockComponent(ImplosionChamberProvider.Client.INSTANCE, com.jax3.barelyfunctionalcontraptions.sheep.blocks.ImplosionChamberBlock.class);
         registration.registerEntityComponent(ThermalFatigueProvider.Client.INSTANCE, net.minecraft.world.entity.animal.sheep.Sheep.class);
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jade.MycelialJade.registerClient(registration);
     }
 }

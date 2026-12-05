@@ -65,11 +65,11 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature;
 
 /**
- * In-world integration tests, run with {@code ./gradlew runGameTestServer} (a real dedicated-server environment,
- * which also proves no client classes are loaded on the server).
+ * In-world tests, run with {@code ./gradlew runGameTestServer} (a real dedicated-server environment, which also
+ * proves no client classes are loaded on the server).
  *
- * <p>This class registers every test (by name, in the maps below) and holds the helpers they share. The tests
- * themselves are in one file per area: {@link ShearsGameTests}, {@link SeparatorGameTests}, {@link EnergyGameTests},
+ * <p>This class registers every GameTest in the mod (by name, in the maps below) and holds the helpers they share.
+ * The tests themselves are in one file per area: {@link MycelialGameTests}, {@code IntegrationGameTests}, {@link ShearsGameTests}, {@link SeparatorGameTests}, {@link EnergyGameTests},
  * {@link FluidGameTests}, {@link ItemPipeGameTests}, {@link CrateGameTests}, {@link GeneratorGameTests},
  * {@link EchoChamberGameTests}, {@link ImplosionChamberGameTests}, {@link UpgradeGameTests},
  * {@link StatusPanelGameTests}, {@link FarmMachineGameTests}, {@link MachineGameTests}, {@link ThemedSheepGameTests}
@@ -87,6 +87,11 @@ public final class ModGameTests {
      */
     static final java.util.Map<String, Consumer<GameTestHelper>> ECHO_TESTS = new java.util.LinkedHashMap<>();
     static final Identifier BIG_STRUCTURE = BarelyFunctionalContraptions.id("tall_empty");
+    /**
+     * The Mycelial Generator's tests. Only their functions are registered here: their test instances (an empty
+     * platform, clear weather, 100 or 400 ticks) are data, in {@code data/barelyfunctionalcontraptions/test_instance/}.
+     */
+    static final java.util.Map<String, Consumer<GameTestHelper>> MYCELIAL_TESTS = new java.util.LinkedHashMap<>();
 
     /** The one test that needs more than 400 ticks: a whole bale takes 45 seconds. */
     static final String LONG_BALE_TEST = "separator_separates_a_whole_bale";
@@ -308,10 +313,18 @@ public final class ModGameTests {
         TESTS.put("wool_bale_unpacks_into_nine_wool", SheepGameTests::woolBaleUnpacks);
         TESTS.put(LONG_BALE_TEST, SeparatorGameTests::separatorSeparatesBale);
         RELOAD_TESTS.put("generated_resource_keeps_infusion", SheepGameTests::generatedResourceKeepsInfusion);
+        MYCELIAL_TESTS.put("single_generator_produces_energy", MycelialGameTests::singleGeneratorProducesEnergy);
+        MYCELIAL_TESTS.put("touching_generators_stand_alone", MycelialGameTests::touchingGeneratorsStandAlone);
+        MYCELIAL_TESTS.put("generator_without_water_stops", MycelialGameTests::generatorWithoutWaterStops);
+        MYCELIAL_TESTS.put("mycelium_converts_dirt", MycelialGameTests::myceliumConvertsDirt);
+        MYCELIAL_TESTS.put("converted_block_sprouts_huge_mushroom", MycelialGameTests::convertedBlockSproutsHugeMushroom);
+        MYCELIAL_TESTS.put("state_survives_save_and_load", MycelialGameTests::stateSurvivesSaveAndLoad);
         TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
         RELOAD_TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
         SOLO_TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
         ECHO_TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
+        MYCELIAL_TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
+        com.jax3.barelyfunctionalcontraptions.gametest.IntegrationGameTests.TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
     }
 
     private ModGameTests() {}
@@ -340,6 +353,12 @@ public final class ModGameTests {
             Holder<TestEnvironmentDefinition<?>> echoEnv = event.registerEnvironment(BarelyFunctionalContraptions.id("solo_" + name), new TestEnvironmentDefinition.AllOf());
             ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
             event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(echoEnv, BIG_STRUCTURE, 400, 0, true)));
+        }
+        // Where the sheep machines and the Mycelial Generator meet (IntegrationGameTests).
+        Holder<TestEnvironmentDefinition<?>> integrationEnv = event.registerEnvironment(BarelyFunctionalContraptions.id("integration"), new TestEnvironmentDefinition.AllOf());
+        for (String name : com.jax3.barelyfunctionalcontraptions.gametest.IntegrationGameTests.TESTS.keySet()) {
+            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
+            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(integrationEnv, STRUCTURE, 600, 0, true)));
         }
     }
 

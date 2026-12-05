@@ -388,7 +388,7 @@ public final class ResourceGenerator {
     private static void writePackMeta(Path pack) throws IOException {
         JsonObject meta = new JsonObject();
         JsonObject packObj = new JsonObject();
-        packObj.addProperty("description", "Resourceful Sheep: auto-generated resources");
+        packObj.addProperty("description", "Barely Functional Contraptions: wool types made by /bfc generate");
         int format = SharedConstants.getCurrentVersion().packVersion(net.minecraft.server.packs.PackType.SERVER_DATA).major();
         JsonArray fmt = new JsonArray();
         fmt.add(format);

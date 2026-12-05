@@ -145,7 +145,7 @@ public class BlazeFurnaceScreen extends AbstractContainerScreen<BlazeFurnaceMenu
         centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.sources", menu.getHeaters(), menu.getMaxHeaters()), 58, TEXT_DIM);
         if (menu.getBoostTicks() > 0) {
             centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.boost",
-                    BlazeFurnaceBlock.multiplier(menu.getBoostMultiplier()), seconds(menu.getBoostTicks())), 68, BOOST_COLOR);
+                    Numbers.trimmed(menu.getBoostMultiplier(), 2), Numbers.secondsLeft(menu.getBoostTicks())), 68, BOOST_COLOR);
         } else {
             centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.no_boost"), 68, TEXT_DIM);
         }
@@ -176,14 +176,14 @@ public class BlazeFurnaceScreen extends AbstractContainerScreen<BlazeFurnaceMenu
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.heat.desc").withStyle(ChatFormatting.GRAY));
             if (menu.getBoostTicks() > 0) {
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.heat.boosted",
-                        BlazeFurnaceBlock.multiplier(menu.getBoostMultiplier()), Numbers.grouped(menu.getGenerating())).withStyle(ChatFormatting.YELLOW));
+                        Numbers.trimmed(menu.getBoostMultiplier(), 2), Numbers.grouped(menu.getGenerating())).withStyle(ChatFormatting.YELLOW));
             }
         } else if (isHovering(80, 44, 88, 34, mouseX, mouseY)) {
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.boost.tooltip"));
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.boost.desc").withStyle(ChatFormatting.GRAY));
             if (menu.getBoostTicks() > 0) {
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.blaze_furnace.boost.left",
-                        seconds(menu.getBoostTicks()), seconds(menu.getBoostDuration())).withStyle(ChatFormatting.YELLOW));
+                        Numbers.secondsLeft(menu.getBoostTicks()), Numbers.secondsLeft(menu.getBoostDuration())).withStyle(ChatFormatting.YELLOW));
             }
         } else if (isHovering(LAMP_X, LAMP_Y - 1, 130, 10, mouseX, mouseY)) {
             lines.add(statusText().copy().withColor(status().color));
@@ -194,10 +194,6 @@ public class BlazeFurnaceScreen extends AbstractContainerScreen<BlazeFurnaceMenu
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.area.click").withStyle(ChatFormatting.DARK_GRAY));
         }
         if (!lines.isEmpty()) graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
-    }
-
-    private static String seconds(int ticks) {
-        return String.valueOf((ticks + 19) / 20);
     }
 
 }

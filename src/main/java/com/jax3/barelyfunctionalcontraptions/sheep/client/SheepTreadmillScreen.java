@@ -103,7 +103,7 @@ public class SheepTreadmillScreen extends AbstractContainerScreen<SheepTreadmill
         centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.zpe.generating", Numbers.grouped(menu.getGenerating())), 50, walking ? GEN_COLOR : TEXT_DIM);
         Component sheepLine = switch (menu.getState()) {
             case WALKING, FULL -> Component.translatable("gui.barelyfunctionalcontraptions.sheep_treadmill.stamina", Math.round(menu.getStamina() * 100));
-            case RESTING -> Component.translatable("gui.barelyfunctionalcontraptions.sheep_treadmill.resting", (menu.getRestLeft() + 19) / 20);
+            case RESTING -> Component.translatable("gui.barelyfunctionalcontraptions.sheep_treadmill.resting", Numbers.secondsLeft(menu.getRestLeft()));
             default -> Component.translatable("gui.barelyfunctionalcontraptions.sheep_treadmill.no_walker");
         };
         centred(graphics, sheepLine, 62, walking ? STAMINA_COLOR : TEXT_DIM);

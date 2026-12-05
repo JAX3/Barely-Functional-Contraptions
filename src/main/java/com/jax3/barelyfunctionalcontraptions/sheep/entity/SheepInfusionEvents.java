@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
@@ -212,7 +213,7 @@ public final class SheepInfusionEvents {
         }
         SheepInfusion current = getInfusion(sheep);
         if (!creativeBypass && current.onCooldown(sheep.level().getGameTime())) {
-            long seconds = (current.cooldownUntil() - sheep.level().getGameTime() + 19) / 20;
+            String seconds = Numbers.secondsLeft(current.cooldownUntil() - sheep.level().getGameTime());
             return Component.translatable("message.barelyfunctionalcontraptions.cooldown", seconds);
         }
         // An infusion whose wool type isn't loaded (pack removed, mod missing) never blocks a new one.
@@ -286,7 +287,7 @@ public final class SheepInfusionEvents {
         SheepInfusion infusion = getInfusion(sheep);
         if (!infusion.isInfused()) {
             if (infusion.onCooldown(sheep.level().getGameTime())) {
-                long seconds = (infusion.cooldownUntil() - sheep.level().getGameTime() + 19) / 20;
+                String seconds = Numbers.secondsLeft(infusion.cooldownUntil() - sheep.level().getGameTime());
                 return Component.translatable("message.barelyfunctionalcontraptions.inspect.cooldown", seconds).withStyle(ChatFormatting.GRAY);
             }
             return Component.translatable("message.barelyfunctionalcontraptions.inspect.none").withStyle(ChatFormatting.GRAY);

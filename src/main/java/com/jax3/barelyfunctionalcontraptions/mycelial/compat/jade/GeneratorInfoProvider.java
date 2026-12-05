@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jade;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
-import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -27,14 +27,14 @@ public enum GeneratorInfoProvider implements IBlockComponentProvider {
                     : state == GeneratorState.ENERGY_FULL ? ChatFormatting.GOLD : ChatFormatting.RED;
             tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.state", Component.translatable(state.translationKey()).withStyle(stateColor)));
             if (state == GeneratorState.RUNNING) {
-                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.generation", NumberFormatting.compact(d.generation()))
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.generation", Numbers.compact(d.generation()))
                         .withStyle(ChatFormatting.GRAY));
             }
             if (!d.fuelItem().isEmpty() && d.burnRemaining() > 0) {
                 Identifier id = Identifier.tryParse(d.fuelItem());
                 Component fuel = id == null ? Component.literal(d.fuelItem())
                         : BuiltInRegistries.ITEM.getOptional(id).map(item -> new ItemStack(item).getHoverName()).orElse(Component.literal(d.fuelItem()));
-                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.fuel", fuel, NumberFormatting.ticksToTime(d.burnRemaining()))
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.fuel", fuel, Numbers.ticksToTime(d.burnRemaining()))
                         .withStyle(ChatFormatting.GRAY));
             }
         });

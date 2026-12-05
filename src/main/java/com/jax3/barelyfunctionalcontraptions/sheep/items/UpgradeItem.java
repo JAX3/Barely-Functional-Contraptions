@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.items;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeType;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
@@ -29,10 +30,10 @@ public class UpgradeItem extends Item {
         String tip = "tooltip.barelyfunctionalcontraptions.upgrade.";
         switch (type) {
             case SPEED, EFFICIENCY -> {
-                tooltip.accept(Component.translatable(tip + "time", percent(type.time())).withStyle(type.time() <= 1 ? ChatFormatting.GREEN : ChatFormatting.RED));
-                tooltip.accept(Component.translatable(tip + "energy", percent(type.energy())).withStyle(type.energy() <= 1 ? ChatFormatting.GREEN : ChatFormatting.RED));
+                tooltip.accept(Component.translatable(tip + "time", Numbers.percent(type.time())).withStyle(type.time() <= 1 ? ChatFormatting.GREEN : ChatFormatting.RED));
+                tooltip.accept(Component.translatable(tip + "energy", Numbers.percent(type.energy())).withStyle(type.energy() <= 1 ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
-            case CAPACITY -> tooltip.accept(Component.translatable(tip + "capacity", percent(type.capacity())).withStyle(ChatFormatting.GREEN));
+            case CAPACITY -> tooltip.accept(Component.translatable(tip + "capacity", Numbers.percent(type.capacity())).withStyle(ChatFormatting.GREEN));
             case RANGE -> tooltip.accept(Component.translatable(tip + "range", type.range()).withStyle(ChatFormatting.GREEN));
             case YIELD -> tooltip.accept(Component.translatable(tip + "yield", type.yield()).withStyle(ChatFormatting.GREEN));
             case MUFFLER -> tooltip.accept(Component.translatable(tip + "muffler").withStyle(ChatFormatting.GREEN));
@@ -47,7 +48,4 @@ public class UpgradeItem extends Item {
         if (type != UpgradeType.MUFFLER) tooltip.accept(Component.translatable(tip + "second").withStyle(ChatFormatting.DARK_GRAY));
     }
 
-    private static String percent(double factor) {
-        return Math.round(factor * 100) + "%";
-    }
 }

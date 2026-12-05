@@ -17,14 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestData;
-import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.player.Player;
@@ -33,25 +27,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 /**
- * GameTests for the parts where the two modules meet. Run with {@code ./gradlew runGameTestServer} together with
- * the module tests.
+ * GameTests for where the sheep machines and the Mycelial Generator meet, and for the mod as a whole (its packets,
+ * advancements, old IDs). Run with {@code ./gradlew runGameTestServer} with the rest.
  */
 public final class IntegrationGameTests {
-    public static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =
-            DeferredRegister.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.MOD_ID);
-
     private static final Identifier STRUCTURE = BarelyFunctionalContraptions.id("test_platform");
     private static final Identifier IRON = BarelyFunctionalContraptions.id("iron");
     private static final Identifier RED_MUSHROOM = BarelyFunctionalContraptions.id("red_mushroom");
     private static final Identifier BROWN_MUSHROOM = BarelyFunctionalContraptions.id("brown_mushroom");
 
-    private static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
+    /** Registered, with every other test, by {@code sheep.gametest.ModGameTests}. */
+    public static final Map<String, Consumer<GameTestHelper>> TESTS = new LinkedHashMap<>();
 
     static {
         TESTS.put("integration_mycelial_generator_powers_separator", IntegrationGameTests::mycelialGeneratorPowersSeparator);
@@ -72,23 +61,10 @@ public final class IntegrationGameTests {
         TESTS.put("integration_fluid_reservoir_waters_generator", IntegrationGameTests::reservoirWatersGenerator);
         TESTS.put("integration_generator_charges_energy_cube", IntegrationGameTests::generatorChargesCube);
         TESTS.put("wrench_old_id_still_loads", IntegrationGameTests::wrenchOldIdLoads);
-        TESTS.forEach((name, fn) -> FUNCTIONS.register(name, () -> fn));
+        TESTS.put("every_packet_is_registered", IntegrationGameTests::everyPacketRegistered);
     }
 
     private IntegrationGameTests() {}
-
-    public static void register(IEventBus modBus) {
-        FUNCTIONS.register(modBus);
-        modBus.addListener(IntegrationGameTests::registerTests);
-    }
-
-    private static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(BarelyFunctionalContraptions.id("integration"), new TestEnvironmentDefinition.AllOf());
-        for (String name : TESTS.keySet()) {
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
-            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(env, STRUCTURE, 600, 0, true)));
-        }
-    }
 
     // ------------------------------------------------------------------ helpers
 
@@ -111,6 +87,32 @@ public final class IntegrationGameTests {
     }
 
     // ------------------------------------------------------------------ tests
+
+    /**
+     * Every packet in the mod is registered: finds each class implementing {@code CustomPacketPayload} in the mod's
+     * own files and checks its {@code TYPE} was registered by {@code ModNetwork}. (1.5.32 left two out, and the
+     * Mycelial Generator's window showed only zeros; no other test sends packets, so none noticed.)
+     */
+    private static void everyPacketRegistered(GameTestHelper h) {
+        var scan = net.neoforged.fml.ModList.get().getModFileById(BarelyFunctionalContraptions.MOD_ID).getFile().getScanResult();
+        org.objectweb.asm.Type payload = org.objectweb.asm.Type.getType(net.minecraft.network.protocol.common.custom.CustomPacketPayload.class);
+        java.util.List<String> found = new java.util.ArrayList<>(), missing = new java.util.ArrayList<>();
+        for (var data : scan.getClasses()) {
+            if (!data.interfaces().contains(payload)) continue;
+            try {
+                Class<?> type = Class.forName(data.clazz().getClassName());
+                found.add(type.getSimpleName());
+                if (!com.jax3.barelyfunctionalcontraptions.sheep.network.ModNetwork.registered().contains(type.getField("TYPE").get(null))) {
+                    missing.add(type.getSimpleName());
+                }
+            } catch (ReflectiveOperationException e) {
+                missing.add(data.clazz().getClassName() + " (no public static TYPE: " + e + ")");
+            }
+        }
+        h.assertTrue(found.size() >= 5, "found the mod's packets: " + found);
+        h.assertTrue(missing.isEmpty(), "packets not registered in ModNetwork: " + missing);
+        h.succeed();
+    }
 
     /** A Mycelial Generator placed against a Mechanical Separator powers it with no cables in between. */
     private static void mycelialGeneratorPowersSeparator(GameTestHelper h) {

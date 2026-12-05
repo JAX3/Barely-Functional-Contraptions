@@ -1552,7 +1552,7 @@ Requires **JDK 25**. Gradle 9 is downloaded by the wrapper.
 ./gradlew build -Pmc=26.1                # the same for Minecraft 26.1.2: build/mc26.1/libs/barelyfunctionalcontraptions-<version>-mc26.1.jar
 ./gradlew runClient                      # dev client (with JEI and Jade)
 ./gradlew runServer                      # dev dedicated server
-./gradlew runGameTestServer              # runs every GameTest (both modules + integration) headlessly, then exits
+./gradlew runGameTestServer              # runs every GameTest headlessly, then exits
 ./gradlew test                           # unit tests
 ./gradlew runClient -PscreenshotHarness  # stages a test world, saves screenshots to run/screenshots/ and quits
 ./gradlew runClient -PscreenshotHarness -PharnessScene=themed_sheep  # only the themed sheep: close-ups and a night shot
@@ -1590,22 +1590,25 @@ The build downloads from `maven.neoforged.net` (NeoForge), Mojang's servers (Min
 
 ```
 src/main/java/com/jax3/barelyfunctionalcontraptions/
-├── BarelyFunctionalContraptions.java        the single @Mod entry point; initialises both modules
-├── client/BarelyFunctionalContraptionsClient the single client entry point (config screen + both modules' client code)
-├── registry/ContraptionsCreativeTab the two creative tabs (machines and tools, resource wool)
-├── gametest/IntegrationGameTests   tests for the parts where the modules meet
-├── mycelial/                       Mycelial Power module (generator, wrench, mycelium, JEI/Jade)
-└── sheep/                          Resourceful Sheep module (infusion, wool, separator, commands, JEI/Jade)
+├── BarelyFunctionalContraptions.java        the one @Mod entry point: every registry, both config files, the packets, the event listeners
+├── client/BarelyFunctionalContraptionsClient the one client entry point (screens, renderers, tints, the config screen)
+├── config/                         ModConfigs (the two config files), Tuning (fixed values), ConfigMigration (old files)
+├── registry/                       blocks, items, block entities, menus, recipes, sounds, capabilities, creative tabs
+├── util/Numbers                    every number format the mod shows
+├── gametest/                       DevGameTests (registers them all) and IntegrationGameTests
+├── mycelial/                       the Mycelial Generator, wrench and mycelium spread (once a mod of its own)
+└── sheep/                          sheep, wool, every other machine, commands, JEI and Jade plugins, the other tests
 
 src/main/resources/
-├── assets/barelyfunctionalcontraptions/     models, textures, sounds and the merged en_us.json for both modules
+├── assets/barelyfunctionalcontraptions/     models, textures, sounds, en_us.json
 └── data/barelyfunctionalcontraptions/
     ├── barelyfunctionalcontraptions/sheep_resources/   built-in sheep resources (incl. red_mushroom, brown_mushroom)
     ├── recipe/, loot_table/, advancement/, loot_modifiers/
     └── structure/, test_environment/, test_instance/   GameTest data
 ```
 
-The modules keep their own registries, configs and networking. They share the mod id and namespace through `BarelyFunctionalContraptions.MOD_ID`, and each module's `init(...)` is called from the single entry point.
+Everything is registered from the one entry point: one set of registries, one pair of config files and one packet
+registration (`sheep/network/ModNetwork`). Every GameTest is listed in `sheep/gametest/ModGameTests`.
 
 ## License
 

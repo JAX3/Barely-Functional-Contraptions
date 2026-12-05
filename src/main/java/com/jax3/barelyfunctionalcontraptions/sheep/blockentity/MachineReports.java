@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import java.util.Locale;
 import net.minecraft.world.item.ItemStack;
 import java.util.Set;
@@ -61,10 +62,6 @@ public final class MachineReports {
         return new Report(status, level, number);
     }
 
-    private static String fe(int perTick) {
-        return perTick >= 10_000 ? String.format(Locale.ROOT, "%.1fk FE/t", perTick / 1000.0) : perTick + " FE/t";
-    }
-
     private static String percent(long amount, long capacity) {
         return (capacity <= 0 ? 0 : amount * 100 / capacity) + "%";
     }
@@ -107,15 +104,15 @@ public final class MachineReports {
         // Generators: their status, and the FE/t they make.
         if (be instanceof BlazeFurnaceBlockEntity b) {
             String status = b.generating() <= 0 ? "cold" : b.getEnergyHandler().getAmountAsLong() >= b.getEnergyHandler().getCapacityAsLong() ? "full" : "burning";
-            return of(status, fe(b.generating()));
+            return of(status, Numbers.rate(b.generating()) + " FE/t");
         }
-        if (be instanceof ThermalReactionChamberBlockEntity b) return of(b.state(), fe(b.generating()));
-        if (be instanceof EchoChamberBlockEntity b) return of(b.state(), fe(b.generating()));
+        if (be instanceof ThermalReactionChamberBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
+        if (be instanceof EchoChamberBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
         // Its output is random from tick to tick, so the panel shows its average over the last second.
-        if (be instanceof HumeFieldGeneratorBlockEntity b) return of(b.status(), fe(b.average()));
-        if (be instanceof StaticGeneratorBlockEntity b) return of(b.state(), fe(b.generating()));
-        if (be instanceof SheepTreadmillBlockEntity b) return of(b.state(), fe(b.generating()));
-        if (be instanceof GlowPanelBlockEntity b) return of(b.generating() > 0 ? "running" : "idle", fe(b.generating()));
+        if (be instanceof HumeFieldGeneratorBlockEntity b) return of(b.status(), Numbers.rate(b.average()) + " FE/t");
+        if (be instanceof StaticGeneratorBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
+        if (be instanceof SheepTreadmillBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
+        if (be instanceof GlowPanelBlockEntity b) return of(b.generating() > 0 ? "running" : "idle", Numbers.rate(b.generating()) + " FE/t");
         if (be instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity b) {
             var energy = b.getEnergyStorage();
             return of(b.getState(), percent(energy.getAmountAsLong(), energy.getCapacityAsLong()));
@@ -165,7 +162,7 @@ public final class MachineReports {
             return of(status, b.count() >= 10_000 ? String.format(Locale.ROOT, "%.1fk", b.count() / 1000.0) : Integer.toString(b.count()));
         }
         if (be instanceof EnergyCubeBlockEntity b) return of("stored", stored(b.getEnergyHandler()));
-        if (be instanceof EnergyMeterBlockEntity b) return of(b.rate() > 0 ? "running" : "idle", fe(b.rate()));
+        if (be instanceof EnergyMeterBlockEntity b) return of(b.rate() > 0 ? "running" : "idle", Numbers.rate(b.rate()) + " FE/t");
         if (be instanceof ZeroPointEnergyModuleBlockEntity b) return of("stored", stored(b.getEnergyHandler()));
         return null;
     }

@@ -1,4 +1,4 @@
-package com.jax3.barelyfunctionalcontraptions.mycelial.gametest;
+package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
@@ -23,10 +23,10 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 /**
  * In-game tests. Run with {@code gradlew runGameTestServer}. They assume the default server config.
  */
-public final class GeneratorGameTests {
+public final class MycelialGameTests {
     private static final double EPSILON = 1.0E-6;
 
-    private GeneratorGameTests() {
+    private MycelialGameTests() {
     }
 
     /** {@code GameTestHelper#assertTrue} takes a Component message since 1.21.5. */

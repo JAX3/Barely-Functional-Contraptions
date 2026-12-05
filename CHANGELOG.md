@@ -3,6 +3,31 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.35 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.
+
+### Fixed
+- **The jars carried leftovers** of code removed long ago: 28 compiled classes in the 26.3 jar (the Wool Burner,
+  Powered Furnace, woollen armour and others) and 14 in the 26.1 jar. They were never loaded, but they made the jars
+  bigger than they needed to be. The build now deletes any compiled class whose source is gone, so it can't happen
+  again; all three jars now hold the same classes.
+- **Blaze Sheep Furnace boost:** a multiplier that rounds up to a whole number (1.999) showed as "x2." with a stray
+  point; it now shows "x2".
+
+### Changed
+- **One JEI plugin and one Jade plugin** for the whole mod (there were two of each, from when it was two mods). JEI
+  and Jade show exactly the same pages and lines as before.
+- **Numbers are formatted the same way everywhere:** every window, tooltip and Jade line uses one set of formats.
+  The visible difference: the Machine Status Panel and similar readouts write 1,000 to 9,999 with a comma
+  ("4,200 FE/t"), as the windows already did.
+
+### For developers
+- A GameTest, `every_packet_is_registered`, finds every packet in the mod and fails if one isn't registered (the bug
+  fixed in 1.5.34 would have failed it).
+- Every GameTest is registered from one place (`sheep/gametest/ModGameTests`); the Mycelial tests are in
+  `MycelialGameTests`. `ResourcefulSheepCommand` is now `BfcCommand`.
+
 ## 1.5.34 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A fix for a bug 1.5.32 brought in.

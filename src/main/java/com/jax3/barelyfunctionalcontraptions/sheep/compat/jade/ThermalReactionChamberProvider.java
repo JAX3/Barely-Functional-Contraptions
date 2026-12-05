@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State;
@@ -88,7 +89,7 @@ public final class ThermalReactionChamberProvider {
                 tooltip.add(Component.translatable(key + (d.danger() > 0 ? "meltdown" : "freeze"), Math.abs(d.danger())).withColor(d.danger() > 0 ? 0xFF6A4A : COLD));
             }
             if (d.hotBurn() > 0 || d.coldBurn() > 0) {
-                tooltip.add(Component.translatable(key + "boosts", (d.hotBurn() + 19) / 20, (d.coldBurn() + 19) / 20).withColor(GREY));
+                tooltip.add(Component.translatable(key + "boosts", Numbers.secondsLeft(d.hotBurn()), Numbers.secondsLeft(d.coldBurn())).withColor(GREY));
             }
             if (d.spent() > 0) tooltip.add(Component.translatable(key + "spent", d.spent()).withColor(0xFF5555));
             if (d.area()) tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.area").withColor(GREY));

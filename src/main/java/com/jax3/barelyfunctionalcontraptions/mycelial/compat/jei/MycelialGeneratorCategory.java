@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.mycelial.config.EnergyRounding;
 import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
-import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -94,22 +94,22 @@ public class MycelialGeneratorCategory implements IRecipeCategory<MycelialFuelRe
         var def = recipe.definition();
         int y = 4;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.burn_time",
-                NumberFormatting.ticksToTime(def.burnTicks()), NumberFormatting.grouped(def.burnTicks())), TEXT_X, y, 0xFFE6DBFF, false);
+                Numbers.ticksToTime(def.burnTicks()), Numbers.grouped(def.burnTicks())), TEXT_X, y, 0xFFE6DBFF, false);
         y += 11;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.generation",
-                NumberFormatting.decimal(recipe.fePerTick())), TEXT_X, y, 0xFFC77DFF, false);
+                Numbers.decimal(recipe.fePerTick())), TEXT_X, y, 0xFFC77DFF, false);
         y += 11;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.total_energy",
-                NumberFormatting.compact(recipe.totalEnergy())), TEXT_X, y, 0xFFC77DFF, false);
+                Numbers.compact(recipe.totalEnergy())), TEXT_X, y, 0xFFC77DFF, false);
         y += 11;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.water",
-                NumberFormatting.grouped(recipe.waterPerItem())), TEXT_X, y, 0xFF7FB6FF, false);
+                Numbers.grouped(recipe.waterPerItem())), TEXT_X, y, 0xFF7FB6FF, false);
         y += 11;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.multipliers",
-                NumberFormatting.decimal(def.energyMultiplier()), NumberFormatting.decimal(def.waterMultiplier())), TEXT_X, y, 0xFFB0B0BE, false);
+                Numbers.decimal(def.energyMultiplier()), Numbers.decimal(def.waterMultiplier())), TEXT_X, y, 0xFFB0B0BE, false);
         y += 11;
         graphics.text(font, Component.translatable("jei.barelyfunctionalcontraptions.bonuses",
-                NumberFormatting.decimal(def.myceliumBonus())), TEXT_X, y, 0xFF8FD27A, false);
+                Numbers.decimal(def.myceliumBonus())), TEXT_X, y, 0xFF8FD27A, false);
     }
 
     @Override
@@ -126,7 +126,7 @@ public class MycelialGeneratorCategory implements IRecipeCategory<MycelialFuelRe
             case 0 -> List.of(Component.translatable("jei.barelyfunctionalcontraptions.tooltip.burn").withStyle(ChatFormatting.GRAY));
             case 1, 2 -> List.of(Component.translatable("jei.barelyfunctionalcontraptions.tooltip.output").withStyle(ChatFormatting.GRAY));
             case 3 -> List.of(Component.translatable("jei.barelyfunctionalcontraptions.tooltip.water",
-                    NumberFormatting.decimal(recipe.waterPerInterval()), NumberFormatting.grouped(recipe.waterInterval()))
+                    Numbers.decimal(recipe.waterPerInterval()), Numbers.grouped(recipe.waterInterval()))
                     .withStyle(ChatFormatting.GRAY));
             case 4 -> List.of(Component.translatable("jei.barelyfunctionalcontraptions.tooltip.multipliers").withStyle(ChatFormatting.GRAY));
             case 5 -> List.of(Component.translatable("jei.barelyfunctionalcontraptions.tooltip.bonuses").withStyle(ChatFormatting.GRAY),

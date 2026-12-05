@@ -2,6 +2,19 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.35
+
+| Check | Command | Result |
+|---|---|---|
+| Packet guard catches a missing registration (26.3) | `./gradlew runGameTestServer -Pmc=26.3` with the `FuelTransferPayload` line taken out of `ModNetwork` | ❌ as expected: `every_packet_is_registered` failed, "packets not registered in ModNetwork: [FuelTransferPayload]" |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3`, line restored | ✅ All 242 required tests passed (the Mycelial and integration tests now come from the one registry) |
+| Stale classes | jar contents compared across versions | Found: the 26.3 jars since the package moves shipped 28 classes whose sources were gone, and the 26.1 jar 14 stale nested classes; a stale `NumberFormattingTest` still ran in the 26.1 unit tests. The build now deletes them after compiling. ✅ All three 1.5.35 jars have the same 573 classes |
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.35-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`; unit tests pass on all three |
+| Client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=status_panel` / `blaze_furnace` / `mycelial_window` / `crate_controller` | ✅ status panel numbers grouped (1,000 to 9,999 now with a comma); Blaze Furnace "Boost x2: 19s" (was "x2."); Mycelial Generator window numbers as in 1.5.34; crate cells 900 / 1k / 2k / 200 / 412 / 64 / 37 |
+
+Not tested: JEI and Jade in game (the merged plugins built and registered, but no JEI or Jade screen was opened), and
+the client on 26.2 or 26.1 (built only).
+
 ## Results for 1.5.34
 
 | Check | Command | Result |

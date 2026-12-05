@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
@@ -200,7 +201,7 @@ public class HerdCounterScreen extends AbstractContainerScreen<HerdCounterMenu> 
         } else if (isHovering(LIST_X, LIST_Y, LIST_W, 10, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "totals.title", be.total()));
             lines.add(Component.translatable(key + "totals.desc", be.ready(), be.sheared(), be.lambs(), be.lowInfusion()).withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable(key + "stats", fmt(be.averageYield()), fmt(be.averageGrowth()), fmt(be.averageEndurance()),
+            lines.add(Component.translatable(key + "stats", Numbers.oneDecimal(be.averageYield()), Numbers.oneDecimal(be.averageGrowth()), Numbers.oneDecimal(be.averageEndurance()),
                     be.best().yield(), be.best().growth(), be.best().endurance()).withStyle(ChatFormatting.DARK_GRAY));
         } else if (isHovering(LIST_X, ROW_Y, LIST_W, ROWS * ROW_H, mouseX, mouseY)) {
             int i = (mouseY - topPos - ROW_Y) / ROW_H;
@@ -209,7 +210,7 @@ public class HerdCounterScreen extends AbstractContainerScreen<HerdCounterMenu> 
                 Row row = rows.get(i);
                 lines.add(name(row.key()).copy().append(Component.literal(" x" + row.count())));
                 lines.add(Component.translatable(key + "row.ready", row.ready(), row.count()).withColor(READY));
-                lines.add(Component.translatable(key + "row.stats", fmt(row.yield()), fmt(row.growth()), fmt(row.endurance())).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable(key + "row.stats", Numbers.oneDecimal(row.yield()), Numbers.oneDecimal(row.growth()), Numbers.oneDecimal(row.endurance())).withStyle(ChatFormatting.GRAY));
             } else if (rows.size() > ROWS) {
                 for (int k = ROWS - 1; k < rows.size(); k++) lines.add(name(rows.get(k).key()).copy().append(Component.literal(" x" + rows.get(k).count())));
             }
@@ -225,10 +226,6 @@ public class HerdCounterScreen extends AbstractContainerScreen<HerdCounterMenu> 
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.area.click").withStyle(ChatFormatting.DARK_GRAY));
         }
         if (!lines.isEmpty()) graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
-    }
-
-    private static String fmt(float value) {
-        return String.format(Locale.ROOT, "%.1f", value);
     }
 
     /** A small flat button with a label, lit while {@code on}. */

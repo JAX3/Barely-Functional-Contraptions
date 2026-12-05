@@ -127,6 +127,45 @@ neoForge {
 sourceSets.main.java.srcDir "src/mc/${mc}/java"
 sourceSets.main.resources.srcDir "src/mc/${mc}/resources"
 
+// Gradle's incremental compile can leave a class behind when its source file is deleted (the 26.3 jars carried the
+// removed Wool Burner, Powered Furnace and woollen armour this way). After compiling, delete every class whose source
+// file is gone, so a jar holds only what the sources build.
+// Deletes compiled classes whose source is gone: incremental builds can leave them behind, and they then ship in the jar
+// (or, for tests, still run). A nested class is stale when it's older than its outer class, since javac writes every class
+// of a source file together.
+[compileJava: sourceSets.main, compileTestJava: sourceSets.test].each { taskName, set ->
+    tasks.named(taskName) {
+        def srcDirs = set.java.srcDirs.collect { it } // read now: the configuration cache can't reach the project later
+        def outDir = destinationDirectory
+        doLast {
+            def sources = [] as Set
+            srcDirs.findAll { it.exists() }.each { dir ->
+                dir.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                    if (f.name.endsWith('.java')) sources << dir.toPath().relativize(f.toPath()).toString().replace('\\', '/').replaceAll(/\.java$/, '')
+                }
+            }
+            def out = outDir.get().asFile
+            def stale = []
+            if (out.exists()) out.eachFileRecurse(groovy.io.FileType.FILES) { cls ->
+                if (!cls.name.endsWith('.class')) return
+                def path = out.toPath().relativize(cls.toPath()).toString().replace('\\', '/').replaceAll(/\.class$/, '')
+                def name = path.replaceAll(/\$.*$/, '')
+                def outer = new File(out, name + '.class')
+                if (!sources.contains(name)) stale << cls
+                else if (path != name && outer.exists() && cls.lastModified() < outer.lastModified() - 2000) stale << cls
+            }
+            if (!stale.isEmpty()) {
+                println "Deleting ${stale.size()} compiled classes whose sources are gone"
+                stale.each { it.delete() }
+                // and the folders that leaves empty, deepest first
+                def dirs = []
+                out.eachDirRecurse { dirs << it }
+                dirs.sort { -it.path.length() }.each { if (it.list()?.length == 0) it.delete() }
+            }
+        }
+    }
+}
+
 // The loot tables and advancements in src/main are in 26.3's data format; the 26.2 and 26.1 builds convert them as they copy them
 // (see buildSrc/src/main/groovy/McDataDowngrade.groovy).
 if (mc == '26.2' || mc == '26.1') {

@@ -64,7 +64,7 @@ public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
     public void setRecipe(IRecipeLayoutBuilder builder, ThermalDisplay recipe, IFocusGroup focuses) {
         int max = ThermalReactionChamberBlockEntity.maxPairs();
         int seconds = ThermalReactionChamberBlockEntity.boostTicks() / 20;
-        String boost = multiplier(Tuning.THERMAL_BOOST_MULTIPLIER);
+        String boost = Numbers.trimmed(Tuning.THERMAL_BOOST_MULTIPLIER, 1);
         String pen = pen();
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 14)
                 .setBackground(slot, -1, -1)
@@ -144,10 +144,6 @@ public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
     private static String pen() {
         int side = Tuning.THERMAL_RADIUS * 2 + 1;
         return side + "x" + side;
-    }
-
-    private static String multiplier(double value) {
-        return value == Math.rint(value) ? Integer.toString((int) value) : String.format(Locale.ROOT, "%.1f", value);
     }
 
 }

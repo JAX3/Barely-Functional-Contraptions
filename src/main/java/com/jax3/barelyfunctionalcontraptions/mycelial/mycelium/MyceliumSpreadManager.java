@@ -200,10 +200,8 @@ public final class MyceliumSpreadManager {
     }
 
     private static FakePlayer fakePlayer(ServerLevel level, BlockPos origin) {
+        // Kept from when the mod was "Mycelial Power", so protection mods that already allow it keep doing so.
         String name = Tuning.MYCELIAL_FAKE_PLAYER_NAME;
-        if (name.isBlank() || name.length() > 16) {
-            name = "[MycelialPower]";
-        }
         UUID uuid = UUID.nameUUIDFromBytes(("barelyfunctionalcontraptions:" + name).getBytes(StandardCharsets.UTF_8));
         FakePlayer player = FakePlayerFactory.get(level, new GameProfile(uuid, name));
         player.setPos(origin.getX() + 0.5D, origin.getY() + 0.5D, origin.getZ() + 0.5D);

@@ -107,11 +107,6 @@ public class CrateControllerScreen extends AbstractContainerScreen<CrateControll
         g.text(font, label, ax + (NAV_SIZE - font.width(label)) / 2 + 1, ay + 2, enabled ? TEXT : TEXT_DIM, false);
     }
 
-    /** A count that fits a slot (three characters at most): 999 → "999", 1287 → "1k", 2048 → "2k". The tooltip has the exact count. */
-    static String compact(int n) {
-        return n < 1000 ? String.valueOf(n) : (n / 1000) + "k";
-    }
-
     @Override
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         g.text(font, title, titleLabelX, titleLabelY, TEXT, false);
@@ -134,7 +129,7 @@ public class CrateControllerScreen extends AbstractContainerScreen<CrateControll
             if (index >= crates.size()) break;
             Entry crate = crates.get(index);
             if (crate.count() <= 0) continue;
-            String count = compact(crate.count());
+            String count = Numbers.thousands(crate.count());
             int cx = GRID_X + (i % COLS) * CELL_W, cy = GRID_Y + (i / COLS) * CELL_H;
             g.text(font, count, cx + 18 - font.width(count), cy + 10, TEXT, true);
         }

@@ -145,7 +145,7 @@ public class ThermalReactionChamberScreen extends AbstractContainerScreen<Therma
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT_DIM, false);
         centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.thermal_reaction_chamber.pairs", menu.getPairs(), menu.getMaxPairs()), 20,
                 menu.getPairs() > 0 ? TEXT_COLOR : TEXT_DIM);
-        centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.thermal_reaction_chamber.rate", compact(menu.getGenerating())), 30,
+        centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.thermal_reaction_chamber.rate", Numbers.rate(menu.getGenerating())), 30,
                 menu.getGenerating() > 0 ? ENERGY_TEXT : TEXT_DIM);
         graphics.text(font, statusText(), LAMP_X + 13, LAMP_Y + 1, menu.getState().color, false);
     }
@@ -204,11 +204,6 @@ public class ThermalReactionChamberScreen extends AbstractContainerScreen<Therma
 
     private void spentLine(List<Component> lines, String key) {
         if (menu.getSpent() > 0) lines.add(Component.translatable(key + "spent", menu.getSpent()).withStyle(ChatFormatting.RED));
-    }
-
-    /** Short enough for the centre panel: "8,050", then "13.1k". */
-    private static String compact(int value) {
-        return value < 10_000 ? Numbers.grouped(value) : String.format(Locale.ROOT, "%.1fk", value / 1000.0);
     }
 
 }

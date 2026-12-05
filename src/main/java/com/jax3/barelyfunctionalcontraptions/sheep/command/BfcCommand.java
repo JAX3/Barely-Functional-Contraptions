@@ -39,8 +39,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  *     <li>{@code list} - lists every loaded resource.</li>
  * </ul>
  */
-public final class ResourcefulSheepCommand {
-    private ResourcefulSheepCommand() {}
+public final class BfcCommand {
+    private BfcCommand() {}
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
@@ -63,7 +63,7 @@ public final class ResourcefulSheepCommand {
                 .then(Commands.literal("generate")
                         .executes(ctx -> generate(ctx, false))
                         .then(Commands.literal("all").executes(ctx -> generate(ctx, true)))
-                        .then(Commands.literal("dedupe").executes(ResourcefulSheepCommand::dedupe))
+                        .then(Commands.literal("dedupe").executes(BfcCommand::dedupe))
                         .then(Commands.literal("material")
                                 .then(Commands.argument("material", StringArgumentType.word()).suggests(MATERIALS)
                                         .executes(ctx -> generateMaterial(ctx, StringArgumentType.getString(ctx, "material")))))
@@ -75,8 +75,8 @@ public final class ResourcefulSheepCommand {
                         .then(Commands.literal("remove")
                                 .then(Commands.argument("name", StringArgumentType.word()).suggests(GENERATED)
                                         .executes(ctx -> remove(ctx, StringArgumentType.getString(ctx, "name"))))))
-                .then(Commands.literal("preview").executes(ResourcefulSheepCommand::preview))
-                .then(Commands.literal("list").executes(ResourcefulSheepCommand::list)));
+                .then(Commands.literal("preview").executes(BfcCommand::preview))
+                .then(Commands.literal("list").executes(BfcCommand::list)));
     }
 
     private static int preview(CommandContext<CommandSourceStack> ctx) {

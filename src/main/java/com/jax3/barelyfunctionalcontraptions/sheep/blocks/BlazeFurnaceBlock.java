@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceBoostDataMap;
 import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
@@ -113,17 +114,13 @@ public class BlazeFurnaceBlock extends FacingMachineBlock {
         var message = Component.translatable(key, be.generating(), be.heaterCount()).withStyle(be.heaterCount() > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY);
         if (be.boostTicks() > 0) {
             message.append(Component.translatable("message.barelyfunctionalcontraptions.blaze_furnace.boosted",
-                    multiplier(be.boostMultiplier()), (be.boostTicks() + 19) / 20).withStyle(ChatFormatting.YELLOW));
+                    Numbers.trimmed(be.boostMultiplier(), 2), Numbers.secondsLeft(be.boostTicks())).withStyle(ChatFormatting.YELLOW));
         }
         if (!be.boostItems().isEmpty()) {
             message.append(Component.translatable("message.barelyfunctionalcontraptions.blaze_furnace.waiting",
                     be.boostItems().getCount(), be.boostItems().getHoverName()).withStyle(ChatFormatting.GRAY));
         }
         return message;
-    }
-
-    public static String multiplier(double value) {
-        return value == Math.rint(value) ? String.valueOf((long) value) : String.format(Locale.ROOT, "%.2f", value).replaceAll("0+$", "");
     }
 
     @Override

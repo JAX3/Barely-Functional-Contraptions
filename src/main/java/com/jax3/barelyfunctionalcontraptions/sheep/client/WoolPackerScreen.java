@@ -96,7 +96,7 @@ public class WoolPackerScreen extends MachineScreen<WoolPackerMenu> {
         boolean working = menu.getStatus() == MachineStatus.PROCESSING;
         centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.wool_packer.uses", Numbers.grouped(menu.getEnergyPerTick())),
                 56, working ? USE_COLOR : TEXT_DIM);
-        centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.wool_packer.time", seconds(menu.getMaxProgress())),
+        centred(graphics, Component.translatable("gui.barelyfunctionalcontraptions.wool_packer.time", Numbers.seconds(menu.getMaxProgress())),
                 68, working ? TIME_COLOR : TEXT_DIM);
         graphics.text(font, statusText(), LAMP_X + 13, LAMP_Y + 1, menu.getStatus().color, false);
     }
@@ -135,11 +135,6 @@ public class WoolPackerScreen extends MachineScreen<WoolPackerMenu> {
                     .withStyle(ChatFormatting.GRAY));
         }
         if (!lines.isEmpty()) graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
-    }
-
-    /** "2" for 40 ticks, "2.5" for 50. */
-    private static String seconds(int ticks) {
-        return ticks % 20 == 0 ? String.valueOf(ticks / 20) : String.format(Locale.ROOT, "%.1f", ticks / 20.0);
     }
 
 }

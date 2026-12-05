@@ -24,13 +24,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
- * JEI integration. Only loaded by JEI (via {@link JeiPlugin}), so the mod runs fine without JEI installed.
+ * The mod's one JEI plugin. Only loaded by JEI (via {@link JeiPlugin}), so the mod runs fine without JEI installed.
+ * The Mycelial Generator's pages come from {@code MycelialJei}, called from each method here.
  *
  * <p>Recipes are built from the client copy of the sheep resource definitions (synced before JEI starts) and the
  * {@code barelyfunctionalcontraptions:separating} recipes received from the server, i.e. exactly the data the machine uses.</p>
  */
 @JeiPlugin
-public class ResourcefulSheepJeiPlugin implements IModPlugin {
+public class ContraptionsJeiPlugin implements IModPlugin {
     private static final Identifier UID = BarelyFunctionalContraptions.id("jei_resourceful_sheep");
 
     @Override
@@ -52,6 +53,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(new InfusionCategory(gui), new AltarCategory(gui), new SeparationCategory(gui), new ThermalCategory(gui));
         registration.addRecipeCategories(new EchoCategory(gui), new StaticCategory(gui), new GrassSeederCategory(gui), new HerdCounterCategory(gui), new StatusPanelCategory(gui), new CrateCategory(gui), new CrateControllerCategory(gui), new FleeceTrawlerCategory(gui), new ImplosionCategory(gui));
         registration.addRecipeCategories(new HumeFieldCategory(gui));
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei.MycelialJei.registerCategories(registration);
     }
 
     @Override
@@ -149,6 +151,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
                 Component.translatable("jei.barelyfunctionalcontraptions.info.hume_field_generator.2"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.hume_field_generator.3"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.hume_field_generator.4"));
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei.MycelialJei.registerRecipes(registration);
     }
 
     /**
@@ -248,6 +251,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
                         return area == null ? List.of() : List.of(area);
                     }
                 });
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei.MycelialJei.registerGuiHandlers(registration);
     }
 
     @Override
@@ -267,5 +271,11 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
         registration.addCraftingStation(CrateCategory.TYPE, ModItems.CRATE.get());
         registration.addCraftingStation(CrateControllerCategory.TYPE, ModItems.CRATE_CONTROLLER.get());
         registration.addCraftingStation(FleeceTrawlerCategory.TYPE, ModItems.FLEECE_TRAWLER.get());
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei.MycelialJei.registerRecipeCatalysts(registration);
+    }
+
+    @Override
+    public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration registration) {
+        com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei.MycelialJei.registerRecipeTransferHandlers(registration);
     }
 }

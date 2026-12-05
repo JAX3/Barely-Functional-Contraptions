@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity;
@@ -195,10 +196,10 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
                 lines.add(Component.translatable(key + "slot.desc", Tuning.GRASS_SEEDER_BONE_MEAL_BLOCKS).withStyle(ChatFormatting.GRAY));
             }
         } else if (isHovering(ENERGY_X - 1, GAUGE_Y - 1, GAUGE_W + 2, GAUGE_H + 2, mouseX, mouseY)) {
-            lines.add(Component.translatable(key + "energy", fmt(menu.getEnergy()), fmt(menu.getCapacity())).withColor(ENERGY_TEXT));
-            lines.add(Component.translatable(key + "energy.desc", fmt(perBlock), water).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(key + "energy", Numbers.grouped(menu.getEnergy()), Numbers.grouped(menu.getCapacity())).withColor(ENERGY_TEXT));
+            lines.add(Component.translatable(key + "energy.desc", Numbers.grouped(perBlock), water).withStyle(ChatFormatting.GRAY));
         } else if (isHovering(WATER_X - 1, GAUGE_Y - 1, GAUGE_W + 2, GAUGE_H + 2, mouseX, mouseY)) {
-            lines.add(Component.translatable(key + "water", fmt(menu.getWater()), fmt(menu.getTankCapacity())).withColor(WATER_TEXT));
+            lines.add(Component.translatable(key + "water", Numbers.grouped(menu.getWater()), Numbers.grouped(menu.getTankCapacity())).withColor(WATER_TEXT));
             lines.add(Component.translatable(key + "water.desc", water).withStyle(ChatFormatting.GRAY));
         } else if (isHovering(MAP_X, MAP_Y, MAP_SIZE, MAP_SIZE, mouseX, mouseY)) {
             int size = menu.getRadius() * 2 + 1, cells = GrassSeederBlockEntity.mapCells(size);
@@ -224,7 +225,7 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         } else if (isHovering(BAR_X - 1, BAR_Y - 1, BAR_W + 2, BAR_H + 2, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "bar", menu.getGrass(), menu.getGrass() + menu.getDirt(), menu.getShortGrass()).withColor(GREEN_TEXT));
             if (menu.getTallGrass() > 0) lines.add(Component.translatable(key + "bar.tall", menu.getTallGrass()).withColor(OVERGROWN_TEXT));
-            lines.add(Component.translatable(key + "bar.desc", fmt(menu.getTended())).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(key + "bar.desc", Numbers.grouped(menu.getTended())).withStyle(ChatFormatting.GRAY));
         } else if (isHovering(104, 72, 64, 11, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "grazing.title", menu.getGrazing()));
             lines.add(Component.translatable(key + "grazing.desc").withStyle(ChatFormatting.GRAY));
@@ -242,7 +243,4 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         if (!lines.isEmpty()) graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
     }
 
-    private static String fmt(int value) {
-        return String.format(Locale.ROOT, "%,d", value);
-    }
 }

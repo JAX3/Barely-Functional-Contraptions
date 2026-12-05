@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.BlazeFurnaceBlock;
@@ -68,7 +69,7 @@ public final class BlazeFurnaceProvider {
             }
             if (data.boostTicks() > 0) {
                 tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.blaze_furnace.boost",
-                        BlazeFurnaceBlock.multiplier(data.multiplier()), (data.boostTicks() + 19) / 20).withColor(0xFFD25A));
+                        Numbers.trimmed(data.multiplier(), 2), Numbers.secondsLeft(data.boostTicks())).withColor(0xFFD25A));
             }
             if (!data.waiting().isEmpty()) {
                 tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.blaze_furnace.waiting",

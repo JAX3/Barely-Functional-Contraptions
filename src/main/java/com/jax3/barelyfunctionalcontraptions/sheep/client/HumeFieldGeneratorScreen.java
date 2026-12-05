@@ -115,7 +115,7 @@ public class HumeFieldGeneratorScreen extends AbstractContainerScreen<HumeFieldG
         String key = "gui.barelyfunctionalcontraptions.hume_field_generator.";
         graphics.text(font, title, titleLabelX, titleLabelY, TEXT_COLOR, false);
         if (menu.getUntilPulse() > 0) {
-            Component pulse = Component.translatable(key + "pulse", (menu.getUntilPulse() + 19) / 20);
+            Component pulse = Component.translatable(key + "pulse", Numbers.secondsLeft(menu.getUntilPulse()));
             long time = minecraft != null && minecraft.level != null ? minecraft.level.getGameTime() : 0;
             boolean soon = menu.getUntilPulse() <= 20;
             graphics.text(font, pulse, imageWidth - 8 - font.width(pulse), titleLabelY, soon && time % 20 < 10 ? 0xFFFFFFFF : soon ? FIELD : 0xFF9A7ACF, false);
@@ -163,7 +163,7 @@ public class HumeFieldGeneratorScreen extends AbstractContainerScreen<HumeFieldG
             if (menu.getSculk() > 0) lines.add(Component.translatable(key + "sculk", menu.getSculk()).withColor(SCULK));
             lines.add(Component.translatable(key + "range.desc").withStyle(ChatFormatting.DARK_GRAY));
         } else if (menu.getUntilPulse() > 0 && isHovering(imageWidth - 60, 3, 54, 12, mouseX, mouseY)) {
-            lines.add(Component.translatable(key + "pulse.title", (menu.getUntilPulse() + 19) / 20).withColor(FIELD));
+            lines.add(Component.translatable(key + "pulse.title", Numbers.secondsLeft(menu.getUntilPulse())).withColor(FIELD));
             lines.add(Component.translatable(key + "pulse.desc").withStyle(ChatFormatting.GRAY));
         } else if (isHovering(LAMP_X, LAMP_Y - 1, 150, 10, mouseX, mouseY)) {
             lines.add(statusText().copy().withColor(menu.getStatus().color));

@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Status;
@@ -118,7 +119,7 @@ public class ImplosionChamberScreen extends MachineScreen<ImplosionChamberMenu> 
         centred(graphics, Component.translatable(key + "making", Component.translatable(key + "target." + menu.getTarget().name().toLowerCase(Locale.ROOT))), 15, EMBER_TEXT);
         centred(graphics, Component.translatable(key + "sheep", menu.getReadySheep(), menu.getRegrowingSheep()), 60,
                 menu.getReadySheep() > 0 ? TEXT_COLOR : TEXT_DIM);
-        centred(graphics, Component.translatable(key + "blasts", fmt(menu.getBlasts()), fmt(menu.getCracked())), 72, TEXT_DIM);
+        centred(graphics, Component.translatable(key + "blasts", Numbers.grouped(menu.getBlasts()), Numbers.grouped(menu.getCracked())), 72, TEXT_DIM);
         graphics.text(font, statusText(), LAMP_X + 13, LAMP_Y + 1, menu.getStatus().color, false);
     }
 
@@ -144,8 +145,8 @@ public class ImplosionChamberScreen extends MachineScreen<ImplosionChamberMenu> 
                 lines.add(Component.translatable(key + "slot." + slot + ".desc", ImplosionChamberBlockEntity.batch()).withStyle(ChatFormatting.GRAY));
             }
         } else if (isHovering(ENERGY_X - 1, GAUGE_Y - 1, GAUGE_W + 2, GAUGE_H + 2, mouseX, mouseY)) {
-            lines.add(Component.translatable(key + "energy", fmt(menu.getEnergy()), fmt(menu.getCapacity())).withColor(ENERGY_TEXT));
-            lines.add(Component.translatable(key + "energy.desc", fmt(ImplosionChamberBlockEntity.sparkEnergy())).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(key + "energy", Numbers.grouped(menu.getEnergy()), Numbers.grouped(menu.getCapacity())).withColor(ENERGY_TEXT));
+            lines.add(Component.translatable(key + "energy.desc", Numbers.grouped(ImplosionChamberBlockEntity.sparkEnergy())).withStyle(ChatFormatting.GRAY));
         } else if (isHovering(FUSE_X - 1, FUSE_Y - 2, FUSE_W + 2, FUSE_H + 4, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "fuse", String.format(Locale.ROOT, "%.1f", menu.getCooldown() / 20.0)).withColor(EMBER_TEXT));
             lines.add(Component.translatable(key + "fuse.desc", String.format(Locale.ROOT, "%.0f", menu.getInterval() / 20.0)).withStyle(ChatFormatting.GRAY));
@@ -166,7 +167,4 @@ public class ImplosionChamberScreen extends MachineScreen<ImplosionChamberMenu> 
         if (!lines.isEmpty()) graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
     }
 
-    private static String fmt(int value) {
-        return String.format(Locale.ROOT, "%,d", value);
-    }
 }

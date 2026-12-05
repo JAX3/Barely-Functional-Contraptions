@@ -19,7 +19,7 @@ public final class CommonEvents {
 
     public static void onConfigReloading(ModConfigEvent.Reloading event) {
         if (event.getConfig().getSpec() == ModConfigs.SERVER_SPEC) {
-            BarelyFunctionalContraptions.LOGGER.info("Mycelial Power server config reloaded; rebuilding the fuel list");
+            BarelyFunctionalContraptions.LOGGER.info("Synced config reloaded; rebuilding the Mycelial Generator fuel list");
             invalidateCaches();
         }
     }

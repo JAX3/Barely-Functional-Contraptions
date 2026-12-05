@@ -88,7 +88,7 @@ public final class BarelyFunctionalContraptions {
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.class);
-        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.command.ResourcefulSheepCommand.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.sheep.command.BfcCommand.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchDismantling.class);
 
         // GameTests and the screenshot harness are dev tools: released jars leave them out (see build.gradle).

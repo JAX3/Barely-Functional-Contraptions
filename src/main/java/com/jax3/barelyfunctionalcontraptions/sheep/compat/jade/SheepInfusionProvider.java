@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
@@ -34,7 +35,7 @@ public enum SheepInfusionProvider implements IEntityComponentProvider {
         long now = accessor.getLevel().getGameTime();
         if (!infusion.isInfused()) {
             if (infusion.onCooldown(now)) {
-                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.cooldown", (infusion.cooldownUntil() - now + 19) / 20)
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.cooldown", Numbers.secondsLeft(infusion.cooldownUntil() - now))
                         .withStyle(ChatFormatting.GRAY));
             }
             return;

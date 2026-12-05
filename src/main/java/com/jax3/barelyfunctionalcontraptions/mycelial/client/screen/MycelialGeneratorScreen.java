@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.client.screen;
 
+import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.GeneratorStatus;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
-import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -158,58 +158,58 @@ public class MycelialGeneratorScreen extends AbstractContainerScreen<MycelialGen
         Component fuelValue;
         if (!s.fuelItem().isEmpty()) {
             fuelValue = Component.translatable("gui.barelyfunctionalcontraptions.fuel.burning", fuelName(s.fuelItem()),
-                    NumberFormatting.ticksToTime(s.burnRemaining()));
+                    Numbers.ticksToTime(s.burnRemaining()));
         } else {
             fuelValue = Component.translatable("gui.barelyfunctionalcontraptions.fuel.none");
         }
         row(graphics, 0, "gui.barelyfunctionalcontraptions.section.fuel", fuelValue, List.of(
                 Component.translatable("gui.barelyfunctionalcontraptions.section.fuel").withStyle(ChatFormatting.LIGHT_PURPLE),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.remaining", NumberFormatting.grouped(s.burnRemaining()),
-                        NumberFormatting.grouped(s.burnTotal())).withStyle(ChatFormatting.GRAY),
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.remaining", Numbers.grouped(s.burnRemaining()),
+                        Numbers.grouped(s.burnTotal())).withStyle(ChatFormatting.GRAY),
                 Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.hint").withStyle(ChatFormatting.DARK_GRAY)));
 
         // Water
-        String perInterval = NumberFormatting.decimal(s.waterPerInterval());
-        String interval = NumberFormatting.ticksToTime(s.waterInterval());
+        String perInterval = Numbers.decimal(s.waterPerInterval());
+        String interval = Numbers.ticksToTime(s.waterInterval());
         row(graphics, 1, "gui.barelyfunctionalcontraptions.section.water", Component.translatable("gui.barelyfunctionalcontraptions.water.line",
-                        NumberFormatting.grouped(s.fluidAmount()), NumberFormatting.grouped(s.tankCapacity()), perInterval, interval),
+                        Numbers.grouped(s.fluidAmount()), Numbers.grouped(s.tankCapacity()), perInterval, interval),
                 List.of(Component.translatable("gui.barelyfunctionalcontraptions.section.water").withStyle(ChatFormatting.AQUA),
-                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.amount", NumberFormatting.grouped(s.fluidAmount()),
-                                NumberFormatting.grouped(s.tankCapacity())).withStyle(ChatFormatting.GRAY),
-                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.rate", perInterval, NumberFormatting.grouped(s.waterInterval()))
+                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.amount", Numbers.grouped(s.fluidAmount()),
+                                Numbers.grouped(s.tankCapacity())).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.rate", perInterval, Numbers.grouped(s.waterInterval()))
                                 .withStyle(ChatFormatting.GRAY)));
 
         // Energy
         row(graphics, 2, "gui.barelyfunctionalcontraptions.section.energy", Component.translatable("gui.barelyfunctionalcontraptions.energy.line",
-                        NumberFormatting.compact(s.energy()), NumberFormatting.compact(s.energyCapacity())),
+                        Numbers.compact(s.energy()), Numbers.compact(s.energyCapacity())),
                 List.of(Component.translatable("gui.barelyfunctionalcontraptions.section.energy").withStyle(ChatFormatting.LIGHT_PURPLE),
-                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.stored", NumberFormatting.grouped(s.energy()),
-                                NumberFormatting.grouped(s.energyCapacity())).withStyle(ChatFormatting.GRAY)));
+                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.stored", Numbers.grouped(s.energy()),
+                                Numbers.grouped(s.energyCapacity())).withStyle(ChatFormatting.GRAY)));
         row(graphics, 3, null, Component.translatable("gui.barelyfunctionalcontraptions.energy.rates",
-                        NumberFormatting.compact(s.generation()), NumberFormatting.compact(s.extraction())),
-                List.of(Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.generation", NumberFormatting.decimal(s.generation()))
+                        Numbers.compact(s.generation()), Numbers.compact(s.extraction())),
+                List.of(Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.generation", Numbers.decimal(s.generation()))
                                 .withStyle(ChatFormatting.GRAY),
-                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.extraction", NumberFormatting.decimal(s.extraction()))
+                        Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.extraction", Numbers.decimal(s.extraction()))
                                 .withStyle(ChatFormatting.GRAY)));
 
         // Mycelium
         List<Component> myceliumTooltip = List.of(
                 Component.translatable("gui.barelyfunctionalcontraptions.section.mycelium").withStyle(ChatFormatting.DARK_GREEN),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.chance", NumberFormatting.percent(s.chance()))
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.chance", Numbers.percent(s.chance()))
                         .withStyle(ChatFormatting.GRAY),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.increase", NumberFormatting.percent(s.chanceIncrease()))
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.increase", Numbers.percent(s.chanceIncrease()))
                         .withStyle(ChatFormatting.GRAY),
                 Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.next",
-                        NumberFormatting.ticksToTime(Math.max(0, s.attemptInterval() - s.attemptProgress()))).withStyle(ChatFormatting.GRAY),
+                        Numbers.ticksToTime(Math.max(0, s.attemptInterval() - s.attemptProgress()))).withStyle(ChatFormatting.GRAY),
                 Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.rule").withStyle(ChatFormatting.DARK_GRAY),
                 Component.translatable("gui.barelyfunctionalcontraptions.tooltip.mycelium.huge").withStyle(ChatFormatting.DARK_GRAY));
         if (s.myceliumEnabled()) {
             row(graphics, 4, "gui.barelyfunctionalcontraptions.section.mycelium", Component.translatable("gui.barelyfunctionalcontraptions.mycelium.line",
-                    NumberFormatting.percent(s.chance()), NumberFormatting.percent(s.chanceIncrease())), myceliumTooltip);
+                    Numbers.percent(s.chance()), Numbers.percent(s.chanceIncrease())), myceliumTooltip);
             row(graphics, 5, null, Component.translatable("gui.barelyfunctionalcontraptions.mycelium.next"), myceliumTooltip);
             if (s.trackConversions()) {
                 row(graphics, 6, null, Component.translatable("gui.barelyfunctionalcontraptions.mycelium.converted_huge",
-                        NumberFormatting.grouped(s.converted()), NumberFormatting.grouped(s.hugeMushrooms())), myceliumTooltip);
+                        Numbers.grouped(s.converted()), Numbers.grouped(s.hugeMushrooms())), myceliumTooltip);
             }
         } else {
             row(graphics, 4, "gui.barelyfunctionalcontraptions.section.mycelium", Component.translatable("gui.barelyfunctionalcontraptions.mycelium.disabled"),
@@ -220,25 +220,25 @@ public class MycelialGeneratorScreen extends AbstractContainerScreen<MycelialGen
     private void addBarTooltips(GeneratorStatus s) {
         hoverAreas.add(new HoverArea(ENERGY_X, ENERGY_Y, BAR_W, BAR_H, List.of(
                 Component.translatable("gui.barelyfunctionalcontraptions.section.energy").withStyle(ChatFormatting.LIGHT_PURPLE),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.stored", NumberFormatting.grouped(s.energy()),
-                        NumberFormatting.grouped(s.energyCapacity())).withStyle(ChatFormatting.GRAY),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.generation", NumberFormatting.decimal(s.generation()))
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.stored", Numbers.grouped(s.energy()),
+                        Numbers.grouped(s.energyCapacity())).withStyle(ChatFormatting.GRAY),
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.generation", Numbers.decimal(s.generation()))
                         .withStyle(ChatFormatting.GRAY),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.extraction", NumberFormatting.decimal(s.extraction()))
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.energy.extraction", Numbers.decimal(s.extraction()))
                         .withStyle(ChatFormatting.GRAY))));
         Component fluidName = s.fluidId().isEmpty() ? Component.translatable("gui.barelyfunctionalcontraptions.tank.empty") : fluidName(s.fluidId());
         hoverAreas.add(new HoverArea(TANK_X, TANK_Y, BAR_W, BAR_H, List.of(
                 fluidName.copy().withStyle(ChatFormatting.AQUA),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.amount", NumberFormatting.grouped(s.fluidAmount()),
-                        NumberFormatting.grouped(s.tankCapacity())).withStyle(ChatFormatting.GRAY),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.rate", NumberFormatting.decimal(s.waterPerInterval()),
-                        NumberFormatting.grouped(s.waterInterval())).withStyle(ChatFormatting.GRAY),
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.amount", Numbers.grouped(s.fluidAmount()),
+                        Numbers.grouped(s.tankCapacity())).withStyle(ChatFormatting.GRAY),
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.rate", Numbers.decimal(s.waterPerInterval()),
+                        Numbers.grouped(s.waterInterval())).withStyle(ChatFormatting.GRAY),
                 Component.translatable("gui.barelyfunctionalcontraptions.tooltip.water.fill").withStyle(ChatFormatting.DARK_GRAY))));
         List<Component> burnTooltip = new ArrayList<>(List.of(
                 s.fuelItem().isEmpty() ? Component.translatable("gui.barelyfunctionalcontraptions.fuel.none")
                         : fuelName(s.fuelItem()).copy().withStyle(ChatFormatting.GOLD),
-                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.remaining", NumberFormatting.grouped(s.burnRemaining()),
-                        NumberFormatting.grouped(s.burnTotal())).withStyle(ChatFormatting.GRAY)));
+                Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.remaining", Numbers.grouped(s.burnRemaining()),
+                        Numbers.grouped(s.burnTotal())).withStyle(ChatFormatting.GRAY)));
         if (JEI_LOADED) {
             burnTooltip.add(Component.translatable("gui.barelyfunctionalcontraptions.tooltip.fuel.show_recipes").withStyle(ChatFormatting.DARK_GRAY));
         }

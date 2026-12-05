@@ -6,7 +6,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Sound events of the Resourceful Sheep half. Files and subtitles are in assets/barelyfunctionalcontraptions/sounds.json. */
+/** The mod's sound events. Files and subtitles are in assets/barelyfunctionalcontraptions/sounds.json. */
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> REGISTER = DeferredRegister.create(Registries.SOUND_EVENT, BarelyFunctionalContraptions.MOD_ID);
 
