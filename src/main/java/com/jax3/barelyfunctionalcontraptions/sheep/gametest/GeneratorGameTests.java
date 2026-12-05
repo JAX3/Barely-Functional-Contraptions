@@ -306,7 +306,19 @@ final class GeneratorGameTests {
         var player = McTest.mockServerPlayer(h, GameType.SURVIVAL);
         var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.HumeFieldGeneratorMenu) fed.createMenu(0, player.getInventory(), player);
         var loneMenu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.HumeFieldGeneratorMenu) lone.createMenu(1, player.getInventory(), player);
+        // Every roll the fed one makes, in order, watched as it happens: a roll resets its countdown, so the countdown
+        // going up (or set on the first look, if it has already rolled) is a new roll. A roll can be 0, or so small its
+        // bar rounds to nothing, so the trace is checked against these rather than by counting bars.
+        List<Integer> rolls = new java.util.ArrayList<>();
+        int[] lastUntil = {-1};
+        Runnable watch = () -> {
+            int until = fed.untilRoll();
+            if (lastUntil[0] < 0 ? until > 0 : until > lastUntil[0]) rolls.add(fed.generated());
+            lastUntil[0] = until;
+        };
+        h.onEachTick(watch);
         h.runAfterDelay(40, () -> {
+            watch.run(); // in case this runs before the watcher this tick (a repeat look changes nothing)
             h.assertTrue(menu.getGenerated() == fed.generated() && menu.getDelivered() == fed.delivered(), "the window shows this tick's output and what was taken");
             h.assertTrue(menu.getRangeMin() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(0) && menu.getRangeMax() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(0), "and its range (untuned, no Sculk sheep)");
             h.assertTrue(menu.getAverage() >= menu.getRangeMin() && menu.getAverage() <= menu.getRangeMax(), "an average within its range: " + menu.getAverage());
@@ -314,19 +326,21 @@ final class GeneratorGameTests {
                     || (fed.generated() == 0 && menu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.IDLE),
                     "a cube takes everything: " + menu.getStatus()); // (an untuned field can roll 0 now and then)
             h.assertTrue(menu.getReceivers() == 1, "one block takes its power: " + menu.getReceivers());
-            float low = menu.getRangeMin() / (float) menu.getRangeMax();
-            // 40 ticks is two or three rolls: the trace's last bars, the rest still empty.
-            int bars = 0;
+            // 40 ticks is two or three rolls: they fill the trace's last slots, oldest first, and the rest are empty.
+            h.assertTrue(rolls.size() >= 2 && rolls.size() <= 3, "two or three rolls in 40 ticks: " + rolls);
+            int top = Math.max(1, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.rangeMax());
+            int first = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.HISTORY - rolls.size();
             for (int i = 0; i < com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.HISTORY; i++) {
-                if (menu.sampleHeight(i) <= 0F) continue;
-                bars++;
-                h.assertTrue(menu.sampleHeight(i) >= low - 0.01F && menu.sampleHeight(i) <= 1F, "trace roll " + i + " within its range: " + menu.sampleHeight(i));
-                h.assertTrue(menu.sampleTaken(i) > 0.99F, "all of it taken in roll " + i);
-                h.assertTrue(loneMenu.sampleTaken(i) == 0F, "the lone one's trace is all lost, roll " + i);
+                int roll = i < first ? 0 : rolls.get(i - first);
+                h.assertTrue(roll >= menu.getRangeMin() && roll <= menu.getRangeMax(), "roll " + roll + " within its range");
+                float want = Math.min(255, (int) Math.round(255.0 * roll / top)) / 255F;
+                h.assertTrue(Math.abs(menu.sampleHeight(i) - want) < 1e-4F, "trace slot " + i + " shows " + (i < first ? "nothing" : "roll " + roll)
+                        + ": " + menu.sampleHeight(i) + ", rolls " + rolls);
+                if (menu.sampleHeight(i) > 0F) h.assertTrue(menu.sampleTaken(i) > 0.99F, "all of it taken in slot " + i);
+                h.assertTrue(loneMenu.sampleTaken(i) == 0F, "the lone one's trace is all lost, slot " + i);
             }
-            h.assertTrue(bars >= 2 && bars <= 3 && menu.sampleHeight(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.HISTORY - 1) > 0F,
-                    "a bar for each roll so far, the one now last: " + bars);
-            h.assertTrue(loneMenu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.NOTHING_CONNECTED
+            h.assertTrue((loneMenu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.NOTHING_CONNECTED
+                            || (lone.generated() == 0 && loneMenu.getStatus() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status.IDLE))
                     && loneMenu.getLost() == loneMenu.getGenerated(), "on its own it loses everything: " + loneMenu.getStatus());
             // Broken from a top corner: one generator drops, not twelve.
             BlockPos origin = h.absolutePos(new BlockPos(1, 1, 1));

@@ -2,6 +2,22 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Test fix after 1.5.33 (no release: GameTests aren't in the jar)
+
+`hume_field_generator_window_recipe_and_drop` failed now and then (seen once in the 1.5.32 runs). Cause: it counted the
+trace's bars and expected 2 or 3, but a bar's height is the roll rounded to 1/255 of the top of the range, so an
+untuned roll of 0 to 2 FE (out of 0 to 800) draws no bar; the lone generator's status check failed the same way on a
+roll of 0 (IDLE, not NOTHING_CONNECTED). The test now watches each roll as it happens and checks every trace slot
+against the roll it should show (empty slots included), and accepts IDLE for the lone one when it rolled 0.
+
+| Check | Command | Result |
+|---|---|---|
+| Old test, 300 extra copies (26.3) | `./gradlew runGameTestServer -Pmc=26.3` with the copies registered temporarily | ❌ as expected: 2 of 301 failed, "a bar for each roll so far, the one now last: 1" |
+| New test, 300 extra copies, twice (26.3) | the same | ✅ All 541 required tests passed, both runs (602 runs of the new test, none failed) |
+| Normal run, copies removed (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ✅ All 241 required tests passed |
+
+Not checked: whether any of those 602 runs actually rolled 0 to 2 FE (expected in roughly 1 in 100; nothing logged it).
+
 ## Results for 1.5.33
 
 | Check | Command | Result |
