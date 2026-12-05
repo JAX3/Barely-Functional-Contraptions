@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.Status;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.HumeFieldGeneratorBlock;
@@ -29,7 +29,7 @@ import snownee.jade.api.config.IPluginConfig;
  * north-west one, which holds the block entity ({@link #redirect}).
  */
 public final class HumeFieldGeneratorProvider {
-    public static final Identifier UID = ResourcefulSheep.id("hume_field_generator");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("hume_field_generator");
     private static final int GREY = 0xAAAAAA, FIELD = 0xC99BFF, ENERGY = 0xFFD27F, LOST = 0xE35D5D;
 
     private HumeFieldGeneratorProvider() {}

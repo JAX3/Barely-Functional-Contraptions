@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.Level;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.StatusPanelBlock;
@@ -23,7 +23,7 @@ import snownee.jade.api.config.IPluginConfig;
  * how many have a problem, and the first two problems (the machine's name and status).
  */
 public final class StatusPanelProvider {
-    public static final Identifier UID = ResourcefulSheep.id("status_panel");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("status_panel");
     private static final int GREY = 0xAAAAAA;
 
     private StatusPanelProvider() {}

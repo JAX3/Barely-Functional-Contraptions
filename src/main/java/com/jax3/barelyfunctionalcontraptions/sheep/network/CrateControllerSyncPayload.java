@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.network;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.CrateControllerMenu;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 public record CrateControllerSyncPayload(int containerId, List<Entry> crates, int missing, int taken, int maxCrates)
         implements CustomPacketPayload {
-    public static final Type<CrateControllerSyncPayload> TYPE = new Type<>(ResourcefulSheep.id("crate_controller_sync"));
+    public static final Type<CrateControllerSyncPayload> TYPE = new Type<>(BarelyFunctionalContraptions.id("crate_controller_sync"));
 
     /** Flags of an {@link Entry}. */
     public static final int LOCKED = 1, BULGING = 2, STRAPPED = 4, RISKY = 8;

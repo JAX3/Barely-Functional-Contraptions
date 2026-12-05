@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.FluidReservoirBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.FluidReservoirMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -153,7 +154,7 @@ public class FluidReservoirBlockEntity extends com.jax3.barelyfunctionalcontrapt
     }
 
     private void pushToNeighbours(ServerLevel level, BlockPos pos) {
-        int perTick = ModConfigs.getInt(ModConfigs.SERVER.reservoirOutputPerTick);
+        int perTick = Tuning.FLUID_RESERVOIR_OUTPUT_PER_TICK;
         if (perTick <= 0 || tank.getAmount() <= 0) return;
         for (Direction dir : Direction.values()) {
             if (dir == Direction.DOWN || tank.getAmount() <= 0) continue; // below is the water source

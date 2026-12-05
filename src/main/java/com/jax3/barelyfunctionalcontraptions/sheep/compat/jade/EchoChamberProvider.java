@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EchoChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EchoChamberBlockEntity.State;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -29,7 +29,7 @@ import snownee.jade.api.config.IPluginConfig;
  * Jade is pointed at the middle one, which holds the block entity ({@link #redirect}).
  */
 public final class EchoChamberProvider {
-    public static final Identifier UID = ResourcefulSheep.id("echo_chamber");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("echo_chamber");
     private static final int GREY = 0xAAAAAA, SCULK = 0xC99BFF;
 
     private EchoChamberProvider() {}

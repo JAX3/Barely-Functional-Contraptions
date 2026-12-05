@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -31,7 +32,7 @@ import net.minecraft.world.level.material.Fluids;
  * and without both boosts. Everything is read from the server's config, so it matches the machine.
  */
 public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
-    public static final IRecipeType<ThermalDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("thermal_reaction"), ThermalDisplay.class);
+    public static final IRecipeType<ThermalDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("thermal_reaction"), ThermalDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 146;
     private static final int ROW = 6, TABLE_Y = 60, LINE = 10;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, HOT_EDGE = 0xFFE8561A, COLD_EDGE = 0xFF3F8FCF;
@@ -63,7 +64,7 @@ public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
     public void setRecipe(IRecipeLayoutBuilder builder, ThermalDisplay recipe, IFocusGroup focuses) {
         int max = ThermalReactionChamberBlockEntity.maxPairs();
         int seconds = ThermalReactionChamberBlockEntity.boostTicks() / 20;
-        String boost = multiplier(ModConfigs.getDouble(ModConfigs.SERVER.thermalBoostMultiplier));
+        String boost = multiplier(Tuning.THERMAL_BOOST_MULTIPLIER);
         String pen = pen();
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 14)
                 .setBackground(slot, -1, -1)
@@ -141,7 +142,7 @@ public class ThermalCategory extends AbstractRecipeCategory<ThermalDisplay> {
     /** Each source resource's spawn egg, in a stack of up to {@code max} (the most pairs). */
 
     private static String pen() {
-        int side = ModConfigs.getInt(ModConfigs.SERVER.thermalRadius) * 2 + 1;
+        int side = Tuning.THERMAL_RADIUS * 2 + 1;
         return side + "x" + side;
     }
 

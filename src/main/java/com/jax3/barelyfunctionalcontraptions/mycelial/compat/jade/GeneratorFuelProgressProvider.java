@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.GeneratorStatus;
@@ -20,7 +20,7 @@ public enum GeneratorFuelProgressProvider implements IServerExtensionProvider<Pr
         IClientExtensionProvider<ProgressView.Data, ProgressView> {
     INSTANCE;
 
-    public static final Identifier UID = Identifier.fromNamespaceAndPath(MycelialPower.MOD_ID, "generator_fuel");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("generator_fuel");
 
     @Override
     public @Nullable List<ViewGroup<ProgressView.Data>> getGroups(Accessor<?> accessor) {

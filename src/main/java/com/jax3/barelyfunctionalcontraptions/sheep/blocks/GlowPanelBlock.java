@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;

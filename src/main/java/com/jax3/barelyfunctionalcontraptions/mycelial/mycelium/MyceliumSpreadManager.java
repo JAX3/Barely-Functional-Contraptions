@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.mycelium;
 
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.mojang.authlib.GameProfile;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.Matchers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,10 +45,10 @@ public final class MyceliumSpreadManager {
      * config) and runs once per attempt interval.
      */
     public static List<BlockPos> findTargets(ServerLevel level, BlockPos origin) {
-        int radius = ServerConfig.get(ServerConfig.SEARCH_RADIUS);
-        boolean airAbove = ServerConfig.get(ServerConfig.REQUIRE_AIR_ABOVE);
-        boolean needLight = ServerConfig.get(ServerConfig.REQUIRE_LIGHT);
-        int minLight = ServerConfig.get(ServerConfig.MIN_LIGHT);
+        int radius = ModConfigs.get(ModConfigs.SERVER.myceliumSearchRadius);
+        boolean airAbove = Tuning.MYCELIUM_REQUIRE_AIR_ABOVE;
+        boolean needLight = Tuning.MYCELIUM_REQUIRE_LIGHT;
+        int minLight = Tuning.MYCELIUM_MINIMUM_LIGHT_LEVEL;
         BlockState result = Matchers.conversionResult();
 
         List<BlockPos> targets = new ArrayList<>();
@@ -113,14 +114,14 @@ public final class MyceliumSpreadManager {
      * mushroom could touch must already be loaded.
      */
     private static boolean tryGrowHugeMushroom(ServerLevel level, BlockPos origin, BlockPos ground, RandomSource random) {
-        if (!ServerConfig.get(ServerConfig.HUGE_MUSHROOM_ENABLED)) {
+        if (!Tuning.MYCELIUM_HUGE_MUSHROOM_ENABLED) {
             return false;
         }
-        int minDistance = ServerConfig.get(ServerConfig.HUGE_MUSHROOM_MIN_DISTANCE);
+        int minDistance = Tuning.MYCELIUM_HUGE_MUSHROOM_MIN_DISTANCE;
         if (Math.max(Math.abs(ground.getX() - origin.getX()), Math.abs(ground.getZ() - origin.getZ())) < minDistance) {
             return false;
         }
-        if (random.nextDouble() >= ServerConfig.get(ServerConfig.HUGE_MUSHROOM_CHANCE)) {
+        if (random.nextDouble() >= ModConfigs.get(ModConfigs.SERVER.hugeMushroomChance)) {
             return false;
         }
         BlockPos stem = ground.above();
@@ -134,7 +135,7 @@ public final class MyceliumSpreadManager {
         if (!permitted(level, origin, stem)) {
             return false;
         }
-        boolean red = random.nextDouble() < ServerConfig.get(ServerConfig.HUGE_MUSHROOM_RED_RATIO);
+        boolean red = random.nextDouble() < Tuning.MYCELIUM_HUGE_MUSHROOM_RED_RATIO;
         if (!com.jax3.barelyfunctionalcontraptions.compat.HugeMushrooms.grow(level, random, stem, red)) {
             return false; // not enough room, or stopped by another mod
         }
@@ -146,8 +147,8 @@ public final class MyceliumSpreadManager {
 
     /** Spawn protection and protection-mod check for a position, without changing anything. */
     private static boolean permitted(ServerLevel level, BlockPos origin, BlockPos pos) {
-        boolean spawnProtection = ServerConfig.get(ServerConfig.RESPECT_SPAWN_PROTECTION);
-        boolean placeEvents = ServerConfig.get(ServerConfig.FIRE_PLACE_EVENTS);
+        boolean spawnProtection = Tuning.MYCELIAL_RESPECT_SPAWN_PROTECTION;
+        boolean placeEvents = ModConfigs.get(ModConfigs.SERVER.myceliumPlaceEvents);
         if (!spawnProtection && !placeEvents) {
             return true;
         }
@@ -173,10 +174,10 @@ public final class MyceliumSpreadManager {
         }
         BlockState newState = Matchers.conversionResult();
         FakePlayer player = null;
-        if (ServerConfig.get(ServerConfig.RESPECT_SPAWN_PROTECTION) || ServerConfig.get(ServerConfig.FIRE_PLACE_EVENTS)) {
+        if (Tuning.MYCELIAL_RESPECT_SPAWN_PROTECTION || ModConfigs.get(ModConfigs.SERVER.myceliumPlaceEvents)) {
             player = fakePlayer(level, origin);
         }
-        if (ServerConfig.get(ServerConfig.RESPECT_SPAWN_PROTECTION) && !level.mayInteract(player, target)) {
+        if (Tuning.MYCELIAL_RESPECT_SPAWN_PROTECTION && !level.mayInteract(player, target)) {
             return false;
         }
 
@@ -184,7 +185,7 @@ public final class MyceliumSpreadManager {
         if (!level.setBlock(target, newState, Block.UPDATE_ALL)) {
             return false;
         }
-        if (ServerConfig.get(ServerConfig.FIRE_PLACE_EVENTS)) {
+        if (ModConfigs.get(ModConfigs.SERVER.myceliumPlaceEvents)) {
             BlockEvent.EntityPlaceEvent event = new BlockEvent.EntityPlaceEvent(snapshot, level.getBlockState(target.below()), player);
             if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
                 // A protection mod vetoed the change: put the original block back.
@@ -199,7 +200,7 @@ public final class MyceliumSpreadManager {
     }
 
     private static FakePlayer fakePlayer(ServerLevel level, BlockPos origin) {
-        String name = ServerConfig.get(ServerConfig.FAKE_PLAYER_NAME);
+        String name = Tuning.MYCELIAL_FAKE_PLAYER_NAME;
         if (name.isBlank() || name.length() > 16) {
             name = "[MycelialPower]";
         }

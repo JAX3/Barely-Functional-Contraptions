@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ZeroPointEnergyModuleBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -41,7 +42,7 @@ public class ZeroPointBeamRenderer implements BlockEntityRenderer<ZeroPointEnerg
 
     /** The lit emitter's texture, on the block atlas. */
     private static final net.minecraft.resources.Identifier EMITTER_TEXTURE =
-            com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep.id("block/zero_point_energy_module/emitter_on");
+            BarelyFunctionalContraptions.id("block/zero_point_energy_module/emitter_on");
     /** Degrees the beam (the beacon's) and so the emitter turn per tick. */
     private static final float SPIN_PER_TICK = 2.25F;
 

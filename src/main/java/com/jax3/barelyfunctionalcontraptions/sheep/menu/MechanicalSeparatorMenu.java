@@ -5,8 +5,8 @@ import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparat
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModMenus;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;

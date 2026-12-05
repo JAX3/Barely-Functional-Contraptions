@@ -1,10 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.EchoChamberBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.EchoChamberMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -165,7 +166,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
     }
 
     public static int windowTicks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.echoWindowTicks);
+        return Tuning.ECHO_CHAMBER_WINDOW_TICKS;
     }
 
     public static int quietBelow() {
@@ -179,7 +180,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
     /** FE/t from {@code sheep} Warden sheep, with the noise in the sweet spot and perfectly steady. */
     public static int powerFrom(int sheep) {
         return BlazeFurnaceBlockEntity.combine(Collections.nCopies(Math.max(0, sheep), (double) ModConfigs.getInt(ModConfigs.SERVER.echoPowerPerSheep)),
-                maxSheep(), ModConfigs.getDouble(ModConfigs.SERVER.echoFalloff));
+                maxSheep(), Tuning.ECHO_CHAMBER_FALLOFF);
     }
 
     /** How much of the power a noise level gives: 1 in the sweet spot, less when too quiet or too loud. */
@@ -228,7 +229,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
 
     /** The listening pen: (2 radius + 1) square, starting one block out from its dish, at its bottom level and the one above. */
     public static AABB pen(BlockPos pos, Direction facing) {
-        int r = ModConfigs.getInt(ModConfigs.SERVER.echoRadius);
+        int r = Tuning.ECHO_CHAMBER_RADIUS;
         BlockPos centre = front(pos, facing).relative(facing, r + 1);
         return new AABB(centre.getX() - r, pos.getY(), centre.getZ() - r, centre.getX() + r + 1, pos.getY() + 2, centre.getZ() + r + 1);
     }
@@ -254,7 +255,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
 
         @Override
         public int getListenerRadius() {
-            return ModConfigs.getInt(ModConfigs.SERVER.echoListenRadius);
+            return Tuning.ECHO_CHAMBER_LISTEN_RADIUS;
         }
 
         @Override
@@ -303,7 +304,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState blockState) {
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.echoCapacity));
+        energy.resize(Tuning.ECHO_CHAMBER_CAPACITY);
         Direction facing = blockState.getValue(EchoChamberBlock.FACING);
         if (--scanCooldown <= 0) {
             scanCooldown = SCAN_INTERVAL;
@@ -362,9 +363,9 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
             setChanged();
             level.sendBlockUpdated(pos, blockState, blockState, Block.UPDATE_CLIENTS); // the ears stop popping while it sleeps or recovers
             if (state == State.LISTENING) {
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.ECHO_CHAMBER);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.ECHO_CHAMBER);
             }
         }
     }
@@ -418,7 +419,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
         int radius = ModConfigs.getInt(ModConfigs.SERVER.echoShriekRadius);
         if (radius > 0) {
             MobEffectUtil.addEffectToPlayersAround(level, null, dish, radius,
-                    new MobEffectInstance(MobEffects.DARKNESS, ModConfigs.getInt(ModConfigs.SERVER.echoDarknessTicks), 0, false, false), 200);
+                    new MobEffectInstance(MobEffects.DARKNESS, Tuning.ECHO_CHAMBER_DARKNESS_TICKS, 0, false, false), 200);
         }
     }
 
@@ -439,7 +440,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
 
     private void push(ServerLevel level, BlockPos pos, Direction facing) {
         EnergyHandler handler = level.getCapability(Capabilities.Energy.BLOCK, port(pos, facing).relative(facing.getOpposite()), facing);
-        energy.pushInto(handler, ModConfigs.getInt(ModConfigs.SERVER.echoOutput));
+        energy.pushInto(handler, Tuning.ECHO_CHAMBER_OUTPUT);
     }
 
     // ------------------------------------------------------------------ accessors
@@ -508,7 +509,7 @@ public class EchoChamberBlockEntity extends com.jax3.barelyfunctionalcontraption
     /** Empties its power buffer, as if something had taken it all (the screenshot harness). */
     public void emptyBuffer() {
         energy.resize(0);
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.echoCapacity));
+        energy.resize(Tuning.ECHO_CHAMBER_CAPACITY);
     }
 
     /** Vibrations heard so far in the fifth of the window being heard now (tests). */

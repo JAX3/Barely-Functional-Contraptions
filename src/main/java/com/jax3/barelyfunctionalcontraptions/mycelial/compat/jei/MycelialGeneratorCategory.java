@@ -1,9 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.mycelial.config.EnergyRounding;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
@@ -30,8 +30,8 @@ import java.util.List;
 
 /** JEI category listing every mushroom fuel with its generation, duration and water use. */
 public class MycelialGeneratorCategory implements IRecipeCategory<MycelialFuelRecipe> {
-    public static final IRecipeType<MycelialFuelRecipe> TYPE = IRecipeType.create(MycelialPower.MOD_ID, "mycelial_generator", MycelialFuelRecipe.class);
-    public static final Identifier TEXTURE = MycelialPower.id("textures/gui/jei_mycelial_generator.png");
+    public static final IRecipeType<MycelialFuelRecipe> TYPE = IRecipeType.create(BarelyFunctionalContraptions.MOD_ID, "mycelial_generator", MycelialFuelRecipe.class);
+    public static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/jei_mycelial_generator.png");
 
     public static final int WIDTH = 168;
     public static final int HEIGHT = 74;
@@ -83,7 +83,7 @@ public class MycelialGeneratorCategory implements IRecipeCategory<MycelialFuelRe
         for (Fluid fluid : recipe.fluids()) {
             water.add(fluid, amount);
         }
-        water.setFluidRenderer(Math.max(amount, ServerConfig.get(ServerConfig.TANK_CAPACITY)), false, 14, 40);
+        water.setFluidRenderer(Math.max(amount, ModConfigs.get(ModConfigs.SERVER.mycelialTankCapacity)), false, 14, 40);
     }
 
     @Override

@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -246,7 +246,7 @@ final class ShearsGameTests {
             h.assertTrue(sheep.isSheared(), "dispenser should shear the sheep");
             AABB box = new AABB(h.absolutePos(new BlockPos(3, 1, 3))).inflate(3);
             List<ItemEntity> items = h.getLevel().getEntitiesOfClass(ItemEntity.class, box);
-            h.assertTrue(items.stream().anyMatch(e -> ResourcefulSheep.id("gold").equals(ResourceWoolItem.getResourceId(e.getItem()))), "gold wool item entity expected");
+            h.assertTrue(items.stream().anyMatch(e -> BarelyFunctionalContraptions.id("gold").equals(ResourceWoolItem.getResourceId(e.getItem()))), "gold wool item entity expected");
             h.assertTrue(items.stream().noneMatch(e -> e.getItem().is(Vanilla.wool(DyeColor.WHITE))), "no plain wool expected");
         });
     }

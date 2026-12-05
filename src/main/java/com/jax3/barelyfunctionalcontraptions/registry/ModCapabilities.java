@@ -1,4 +1,4 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -15,7 +15,8 @@ public final class ModCapabilities {
                 ModBlockEntities.MECHANICAL_SEPARATOR.get(),
                 // the generators
                 ModBlockEntities.GLOW_PANEL.get(), ModBlockEntities.STATIC_GENERATOR.get(),
-                ModBlockEntities.BLAZE_FURNACE.get(), ModBlockEntities.THERMAL_REACTION_CHAMBER.get(), ModBlockEntities.ZERO_POINT_ENERGY_MODULE.get());
+                ModBlockEntities.BLAZE_FURNACE.get(), ModBlockEntities.THERMAL_REACTION_CHAMBER.get(), ModBlockEntities.ZERO_POINT_ENERGY_MODULE.get(),
+                ModBlockEntities.MYCELIAL_GENERATOR.get());
         // The Sheep Treadmill and Echo Chamber are on the frame too, but span several blocks, so they're offered per block.
         // Hume Energy Cube: the whole connected group, in and out, on every face.
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ModBlockEntities.HUME_ENERGY_CUBE.get(), (be, side) -> be.getEnergyHandler());

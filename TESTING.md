@@ -2,6 +2,21 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.32
+
+| Check | Command | Result |
+|---|---|---|
+| Builds | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.32-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar` |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ⚠️ then ✅ The first run after the last edits had 1 of 241 fail: `hume_field_generator_window_recipe_and_drop` counted 1 bar in the trace where it expects 2 or 3. That machine's code and settings didn't change in this release. The test counts only rolls above 0, and an untuned field can roll 0, so it looks like a rare flaky test (not fixed here). The next two runs: **All 241 required tests passed**, including the new `old_config_files_carry_over` |
+| Old config files carried over (real run, 26.3) | `runGameTestServer` with the dev run's old four files in `run/config/` | ✅ Log: "Carried 140 settings over from the old config files into barelyfunctionalcontraptions-synced.toml"; the old files were renamed to `.migrated`. A script compared every kept setting with the old files: all equal (including the dev run's own non-defaults, such as `blaze_furnace.radius = 1`) |
+| Client config carried over, config screens (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=config_audit` | ✅ 6 client settings carried over. All 184 options and sections on the config screens have English names (none show a raw key); the screen titles read *Barely Functional Contraptions: Gameplay* and *…: Client*. New pictures [`43`](docs/screenshots/43_config_sections.png), [`44`](docs/screenshots/44_config_zero_point.png) (its 64 is the dev run's own value) and [`45`](docs/screenshots/45_config_mycelium.png) |
+| Config docs match the code | `python3 tools/config_docs.py`, then the defaults file parsed and compared with the real synced file | ✅ same 140 keys; the values differ only where the dev run had changed them |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ up to date (44 pages, 31 diagrams) after three manual lines were corrected |
+
+Not tested: GameTests and the client on 26.2 and 26.1 (built only), so the carry-over into a world's `serverconfig/`
+there was not seen running. A 26.3 world's `syncedconfig/` copy under an old name is not carried over (see the
+changelog).
+
 ## Results for 1.5.31
 
 | Check | Command | Result |

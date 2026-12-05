@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State;
 import java.util.Locale;
@@ -22,7 +22,7 @@ import snownee.jade.api.config.IPluginConfig;
  * support for NeoForge's energy, fluid and item capabilities.
  */
 public final class ThermalReactionChamberProvider {
-    public static final Identifier UID = ResourcefulSheep.id("thermal_reaction_chamber");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("thermal_reaction_chamber");
     private static final int HOT = 0xFFB46A, COLD = 0xBFE8FF, GREY = 0xAAAAAA;
 
     private ThermalReactionChamberProvider() {}

@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.InfusionAltarBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.InfusionAltarMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.AltarRitual;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
@@ -61,7 +62,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     // Its modules: power in on every side, two upgrade slots, and the feeding slot in the centre with four catalyst
     // slots round it (in only: hoppers and pipes never take from it; saved as an item list).
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new MachineEnergy(
-            () -> ModConfigs.getInt(ModConfigs.SERVER.altarCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.altarMaxInput), this::setChanged))).handler();
+            () -> Tuning.INFUSION_ALTAR_ENERGY_CAPACITY, () -> Tuning.INFUSION_ALTAR_MAX_ENERGY_INPUT, this::setChanged))).handler();
     private final com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades(this));
     private final com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory inventory = install(altarSlots(this));
     private int progress;
@@ -194,7 +195,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     /** Holds the sheep being infused nearly still with Slowness, and lets go of any other one it was holding. */
     private void slow(ServerLevel level, LivingEntity sheep) {
         if (slowedId != sheep.getId()) unslow(level);
-        int amplifier = ModConfigs.getInt(ModConfigs.SERVER.altarSlowness) - 1;
+        int amplifier = Tuning.INFUSION_ALTAR_SHEEP_SLOWNESS - 1;
         if (amplifier < 0) return;
         slowedId = sheep.getId();
         MobEffectInstance current = sheep.getEffect(MobEffects.SLOWNESS);
@@ -315,7 +316,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
         // Whoever is nearby gets the infusion advancements, as if they had fed it.
         Player player = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 16, false);
         if (player instanceof ServerPlayer serverPlayer) {
-            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.onInfused(serverPlayer, resource);
+            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.onInfused(serverPlayer, resource);
         }
     }
 
@@ -330,7 +331,7 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
             inventory.get(slots[c]).shrink(resource.altar().catalysts().get(c).count());
         }
         progress = maxProgress / 2;
-        fizzleTicks = ModConfigs.getInt(ModConfigs.SERVER.altarFizzleSeconds) * 20;
+        fizzleTicks = Tuning.INFUSION_ALTAR_FIZZLE_SECONDS * 20;
         status = AltarStatus.FIZZLED;
         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH, net.minecraft.sounds.SoundSource.BLOCKS, 0.7F, 1.2F);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);

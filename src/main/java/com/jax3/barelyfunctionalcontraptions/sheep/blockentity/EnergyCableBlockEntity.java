@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;

@@ -28,7 +28,7 @@ A NeoForge mod for **Minecraft 26.1, 26.2 and 26.3** (Java 25) that combines two
 | Jade (optional) | 26.3.x (built against 26.3.5) | 26.2.x (built against 26.2.10) | 26.1.x (built against 26.1.12) |
 | GuideME (optional) | 26.3.x (built against 26.3.7-alpha) | 26.2.x (built against 26.2.2-alpha) | 26.1.x (built against 26.1.17-beta) |
 
-`<version>` is the mod's version, the same in every jar of a release (see the [changelog](../CHANGELOG.md)). Every jar has every feature. The 26.1 jar needs Minecraft 26.1.2; 26.1 and 26.1.1 aren't supported. One difference: on 26.1 and 26.2 the synced config (`barelyfunctionalcontraptions-sheep-synced.toml` and `-mycelial-synced.toml`) is a per-world server config, kept in `<world>/serverconfig/` rather than `config/`, because their NeoForge has no global synced config.
+`<version>` is the mod's version, the same in every jar of a release (see the [changelog](../CHANGELOG.md)). Every jar has every feature. The 26.1 jar needs Minecraft 26.1.2; 26.1 and 26.1.1 aren't supported. One difference: on 26.1 and 26.2 the synced config (`barelyfunctionalcontraptions-synced.toml`) is a per-world server config, kept in `<world>/serverconfig/` rather than `config/`, because their NeoForge has no global synced config.
 
 ---
 
@@ -247,12 +247,12 @@ With [Jade](https://www.curseforge.com/minecraft/mc-mods/jade) installed (26.3.x
 
 Each part can be switched off in Jade's settings under *Plugins → Barely Functional Contraptions*. Jade is optional: the mod runs fine without it.
 
-Full configuration reference: [docs/CONFIGURATION-MYCELIAL.md](CONFIGURATION-MYCELIAL.md). Defaults: [docs/barelyfunctionalcontraptions-mycelial-synced.toml](barelyfunctionalcontraptions-mycelial-synced.toml).
+Configuration: the `[mycelial_generator]`, `[mycelium]` and `[wrench]` sections in [docs/CONFIGURATION.md](CONFIGURATION.md). The generator only takes water, and only turns dirt into mycelium.
 
-Adding a modded fuel takes one line in `config/barelyfunctionalcontraptions-mycelial-synced.toml`:
+Adding a modded fuel takes one line in `config/barelyfunctionalcontraptions-synced.toml`:
 
 ```toml
-[fuel]
+[mycelial_generator]
 	fuels = ["minecraft:brown_mushroom;burn=400", "minecraft:red_mushroom;burn=600;energy=1.25", "#c:mushrooms;burn=400"]
 ```
 
@@ -1334,279 +1334,7 @@ Each part can be switched off in Jade's settings under *Plugins → Barely Funct
 
 ### Configuration
 
-#### Global config (per world, synced to clients)
-`config/barelyfunctionalcontraptions-sheep-synced.toml`, synced to every client. A copy placed in `<world>/syncedconfig/` overrides it for that world only. You can also edit it in-game from *Mods → Barely Functional Contraptions → Config*.
-
-**Faster machines (timing revisions 1 and 2):** the processing machines have been sped up twice: first by about a quarter, then by about half again. Now: the Mechanical Separator (`processingSpeedMultiplier` 2.0, was 1.35, first 1.0), Wool Packer (`ticksPerBale` 20, was 30), Infusion Altar (`ticks` 50, was 75), Snow Sheep Chiller (`ticksPerIce` 100, was 150) and Automatic Shears (`shearInterval` 10, was 15). Each job still costs the same FE. An older config file is brought up to date the first time it loads: any of these settings still at an old default moves to the new one, while one you changed is left as it was. `[revision] timingRevision = 2` records that this has been done.
-
-**`[sheep]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `feedingEnabled` | true | Master switch for feeding |
-| `feedingAmountOverride` | -1 | Items consumed per feeding (-1 = use each definition's value) |
-| `allowBabies` | false | Allow lambs to be infused by feeding (bred lambs inherit their infusion either way) |
-| `breedingKeepsInfusion` | true | Lambs bred from infused sheep are born infused with a parent's resource and a full set of shearings; different parents pass on one at random |
-| `breedingNeedsBothParents` | false | Only pass the infusion on when both parents are infused |
-| `allowFeedingShearedSheep` | true | Infuse a sheep that has no wool yet |
-| `allowReplacingInfusion` | false | Feed a different resource to replace an infusion |
-| `sameResourceRefreshesUses` | true | Re-feeding the same resource tops the uses back up |
-| `infusionConsumedByShearing` | true | `false` makes infusions **permanent** |
-| `infusionUsesOverride` | 100 | Shearings every infusion lasts, for every wool type. `-1` = each resource's own `infusion_uses` |
-| `infusionUsesMultiplier` | 1.0 | Scales every resource's `infusion_uses` |
-| `woolDropCountOverride` | -1 | Wool dropped per shearing |
-| `shearingBonusChance` / `shearingBonusAmount` | 0.0 / 1 | Chance of extra wool per shearing |
-| `killDropsEnabled` | true | Killing an infused sheep with its wool drops resource wool and the resource |
-| `killWoolBonus` | 1 | Extra resource wool from a kill, on top of one shearing's amount |
-| `killDropsResource` | true | Whether a kill also drops one separator roll of the resource (e.g. 2–4 Raw Iron) |
-| `preserveWoolColour` | true | Blend the dye colour into infused wool |
-| `feedingParticles` | true | Particles and sound when feeding |
-| `infusionCooldownTicks` | 0 | Rest time after an infusion runs out |
-| `creativeConsumesItems` | false | Whether feeding uses up items in creative |
-| `creativeIgnoresCooldown` | true | Creative players bypass the cooldown and the replacement lock |
-| `sneakToInspect` | true | Sneak-right-click inspection |
-
-**`[separator]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `energyCapacity` | 100000 | FE buffer |
-| `maxEnergyInput` | 1000 | FE accepted per tick; it always takes at least twice what the wool or bale in it uses a tick, so a costly one is never starved |
-| `defaultEnergyCost` | 20000 | FE per operation when a resource doesn't set one |
-| `energyPerTickOverride` | 0 | Fixed FE/t for every recipe (0 = derive from cost ÷ time) |
-| `defaultProcessingTicks` | 100 | Time when a resource doesn't set one |
-| `defaultStringOutput` | 2 | String when a resource doesn't set `secondary_count` |
-| `primaryOutputMultiplier` | 1.0 | Scales the resource output; fractional parts become a chance |
-| `bonusPrimaryChance` | 0.0 | Global chance of +1 resource output |
-| `energyCostMultiplier` | 1.0 | Efficiency multiplier for energy |
-| `processingSpeedMultiplier` | 2.0 | Speed multiplier (total energy is unchanged): 2.0 = half of each wool's `processing_ticks` |
-| `resetProgressWhenUnpowered` | false | Reset progress instead of pausing it |
-| `jamChance` / `jamSeconds` | 0.1 / 10 | Chance it jams when it starts on a different wool, and how long a jam lasts (shears clear it at once) |
-| `energyInputSides` | BACK, LEFT, RIGHT, TOP, BOTTOM | Faces that accept FE |
-| `itemInputSides` | TOP, BACK, LEFT, RIGHT | Faces that accept wool |
-| `itemOutputSides` | BOTTOM | Faces to extract from and auto-push into |
-| `pipesTakeOutputsFromAnySide` | true | Pipes (and other mods' item handlers) may take outputs from every face that has an item handler, not just `itemOutputSides`; auto-push still uses only those |
-| `autoPushOutputs` / `autoPushInterval` | true / 10 | Automatic output |
-| `redstoneControlEnabled` / `defaultRedstoneMode` | true / IGNORED | Redstone behaviour |
-
-**`[automatic_shears]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `shearInterval` | 10 | Ticks between shearing sweeps (10 = half a second) |
-| `energyPerShear` | 2000 | FE used per sheep sheared (0 = runs without power) |
-| `energyCapacity` | 50000 | FE buffer |
-| `maxEnergyInput` | 1000 | FE accepted per tick (every face except the front) |
-| `nickChance` | 0.05 | Chance the blades nick a sheep they shear for half a heart (never fatal). 0 = never |
-
-**`[sheep_stats]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `enabled` | true | Whether stats are bred and have any effect |
-| `maxStat` | 10 | Highest a stat can reach |
-| `increaseChance` / `decreaseChance` | 0.25 / 0.05 | Chance each of a lamb's stats comes out one higher / lower than its parents' average |
-| `yieldPerPoint` | 0.15 | Extra wool per shearing per Yield point above 1, as a share of the normal amount |
-| `growthPerPoint` | 0.01 | Chance a second, per Growth point above 1, that a sheared sheep regrows its wool |
-| `endurancePerPoint` | 0.1 | Extra shearings per Endurance point above 1, as a share of the infusion's uses |
-
-**`[infusion_altar]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `handFeedingMaxTier` | 0 | The highest tier that can still be fed by hand; above it, only the altar (0 = every sheep needs the altar, 3 = none do). Replaces `altarOnlyFromTier` |
-| `baseEnergy` / `highTierEnergy` | 20000 / 200000 | FE for a tier 1 / tier 2+ infusion when the definition doesn't say |
-| `ticks` | 50 | Ticks one infusion takes |
-| `energyCapacity` / `maxEnergyInput` | 250000 / 5000 | The altar's buffer and input rate |
-| `sheepSlowness` | 5 | Slowness level on the sheep while it is infused, taken off when it ends (0 = off) |
-| `fizzleChance` / `fizzleSeconds` | 0.1 / 5 | Chance a finished ritual fizzles (a catalyst used, no infusion, back to half way), and how long it smokes after (0 = never) |
-
-**`[sheep_treadmill]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `power` | 20 | FE/t while a sheep walks it, before bonuses |
-| `attractRadius` | 8 | How far it calls a sheep over from while it waits with food; 0 = it doesn't |
-| `ticksPerWheat` | 600 | Ticks of walking one Wheat feeds (a Hay Bale nine times as long) |
-| `walkTicks` / `restTicks` | 2400 / 600 | How long a sheep walks before it's worn out, and how long it then rests |
-| `enduranceBonus` | 0.25 | How much longer it walks per Endurance point above 1 |
-| `speedBonus` / `shearedBonus` | 0.2 / 0.25 | Extra power per level of Speed (Slowness takes as much off), and while sheared |
-| `capacity` / `output` | 20000 / 200 | Its buffer, and the most FE/t it pushes out |
-
-**`[thermal_reaction_chamber]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `powerPerPair` / `falloff` / `maxPairs` | 2500 / 0.13 / 6 | FE/t from the first pair, how much less each extra pair adds, and the most pairs counted |
-| `radius` | 2 | Size of each pen: 2 = 5x5 |
-| `waterPerTick` / `tankCapacity` | 250 / 16000 | Water it uses a tick while reacting, and how much it holds |
-| `boostTicks` / `boostMultiplier` | 600 / 2.0 | How long a Blaze Rod or Blue Ice burns, and the output multiplier while both burn |
-| `imbalancePenalty` | 0.25 | Output lost per step off balance |
-| `unstableTicks` | 600 | How long it can run hot or cold before it melts down or freezes |
-| `meltdownExplodes` / `meltdownPower` | true / 4.0 | Whether a meltdown explodes, and how big (TNT is 4) |
-| `fatigueTicks` | 72000 | Ticks a sheep can react before its fleece is spent; 0 = never |
-| `capacity` / `output` | 2000000 / 40000 | Its buffer, and the most FE/t it pushes out |
-| `hotSources` / `coldSources` | blaze / snow | Sheep resources that count on each side |
-
-**`[static_generator]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `powerPerSheep` / `falloff` / `maxSheep` | 100 / 0 / 6 | FE/t of charge from a sheep against a fresh comb, how much less each extra one adds, and the most counted |
-| `sheepPower` | copper=150, redstone=125 | Charge from sheep of particular resources, as `resource=power` |
-| `radius` / `maxCombs` / `combReach` | 2 / 4 / 1.5 | Its pen (2 = 5x5), the most combs it uses, and how close a sheep must stand to one |
-| `arcTicks` / `domeCapacity` | 60 / 100000 | Ticks between arcs into its buffer, and the charge its dome holds |
-| `shockAt` / `shockStrength` | 0.5 / 1.2 | How full the dome is before it shocks things in its pen, and how hard a shock knocks them back |
-| `wearTicks` / `waxedEfficiency` | 24000 / 0.85 | How long a comb is worked before it oxidises a stage, and what a waxed comb passes on |
-| `capacity` / `output` | 500000 / 2000 | Its buffer, and the most FE/t it pushes out |
-
-**`[echo_chamber]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `powerPerSheep` / `falloff` / `maxSheep` | 8000 / 0.25 / 4 | FE/t from the first Warden sheep (steady noise in the sweet spot), how much less each extra one adds, and the most counted |
-| `radius` | 2 | Size of the listening pen in front of its dish: 2 = 5x5 |
-| `listenRadius` | 8 | How far it hears vibrations from, in blocks, from the middle of its dish |
-| `windowTicks` | 200 | Ticks of noise the noise level averages over |
-| `quietBelow` / `loudAbove` | 5 / 10 | The sweet spot of noise levels |
-| `sleepTicks` / `wakeTicks` | 600 / 100 | How long it can be too quiet before its sheep fall asleep, and how long they take to settle once woken |
-| `shriekTicks` / `shriekCooldown` | 200 / 1200 | How long it can be too loud before it shrieks, and how long it stops for after |
-| `shriekRadius` / `darknessTicks` | 16 / 200 | How far from its dish survival players get Darkness when it shrieks (0 = none), and for how long |
-| `capacity` / `output` | 2000000 / 40000 | Its buffer, and the most FE/t it pushes out of its power port |
-| `sources` | warden | Sheep resources whose sheep listen for it |
-
-**`[sheep_attraction]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `enabled` | true | Whether Sheep Attractors work: a machine with one fitted calls its sheep back |
-| `range` | 4 | How far outside the working area, in blocks, a sheep is still called back |
-
-**`[grass_seeder]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `radius` | 2 | How far out it tends the ground: 2 = the 5x5 around it |
-| `tickInterval` | 40 | Ticks between the blocks it tends (2 seconds) |
-| `boneMealBlocks` | 8 | Blocks one Bone Meal tends |
-| `energyPerTick` / `waterPerBlock` | 20 / 10 | FE a tick while tending (800 FE a block) and mB of water a block, instead of Bone Meal |
-| `grazeMultiplier` | 4.0 | How much sooner sheared sheep in its area graze; 1 = no boost |
-| `shortGrass` | 0.4 | Share of its grass it keeps short grass growing on |
-| `overgrowth` / `overgrowthChance` | true / 0.25 | Whether it overgrows with tall grass when it has nothing to do and Trim is off, and the chance a turn |
-| `capacity` / `maxInput` / `tankCapacity` | 20,000 / 200 / 4,000 | FE it stores, FE it takes in a tick, mB of water it holds |
-
-**`[chiller]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `radius` | 2 | How far the chilling area reaches (2 = 5x5), at its level and the block above |
-| `maxColdSources` / `falloff` | 4 / 0.125 | Most Snow sheep counted, and how much less each extra one adds |
-| `ticksPerIce` | 100 | Ticks per Ice with one Snow sheep |
-| `waterPerIce` / `tankCapacity` | 1000 / 8000 | mB of water per Ice, and the tank |
-| `coldSources` | `barelyfunctionalcontraptions:snow` | Sheep resources whose sheep give cold |
-| `frostSeconds` / `thawSeconds` | 60 / 30 | How long it can stay full with sheep chilling it before it frosts over (0 = never), and how long it takes to thaw once there's room |
-
-**`[wool_packer]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `energyCapacity` | 20000 | FE each Wool Packer stores |
-| `maxEnergyInput` | 1000 | FE it accepts per tick |
-| `energyPerBale` | 1000 | FE to press one bale (0 = needs no power) |
-| `ticksPerBale` | 20 | Ticks to press one bale |
-| `looseChance` | 0.05 | Chance a bale is packed loose and one more wool is lost as fluff (0 = never) |
-| `baleYield` | 12.0 | What separating a bale gives, in wool's worth of outputs (a bale holds 9) |
-| `baleEnergy` | 15.0 | FE to separate a bale, in wool's worth |
-| `baleTime` | 9.0 | Time to separate a bale, in wool's worth |
-
-**`[fluid_reservoir]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `waterPerSecond` | 1000 | mB of water made per second |
-| `capacity` | 10000 | Tank size in mB (10 buckets) |
-| `requireInfiniteSource` | true | Only work over a self-refilling water source (false = any water source) |
-| `outputPerTick` | 1000 | mB pushed into neighbouring tanks (sides and top) per tick; 0 = no pushing |
-
-**`[fluid_tank]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `capacityPerTank` | 16000 | mB each tank adds to its group's capacity |
-| `transferPerTank` | 1000 | mB/t each tank adds to its group's transfer rate (in, out and pushing) |
-| `maxGroupSize` | 64 | Most tanks in one group; extra tanks form another group |
-| `autoOutput` | true | Push fluid into machines and pipes touching the group every tick (never into other tanks) |
-
-**`[energy_cube]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `capacityPerCube` | 1000000 | FE each cube adds to its group's buffer |
-| `transferPerCube` | 10000 | FE/t each cube adds to its group's transfer rate (in, out and pushing) |
-| `maxGroupSize` | 64 | Most cubes in one group; extra cubes form another group |
-| `autoOutput` | true | Push energy into touching machines and cables every tick |
-
-Changes to `waterPerSecond` and `capacity` apply to reservoirs that are already placed, straight away (the config screen works in-game). Shrinking the tank drops any water above the new size. The GUI gauge always has 10 marks, so with a different size each mark is a tenth of the tank instead of a bucket.
-
-**`[creative_generator]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `creativeGeneratorOutput` | 1000000 | FE pushed into each adjacent receiver per tick (0 = only allow pulling) |
-
-**`[zero_point_energy_module]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `energyPerBlock` | 1000 | FE/t a linked pair makes for every block of open space between the modules while its beam holds a Dragon sheep (nothing without one). The two share one pool, so all of it can be taken from either module |
-| `minGap` | 1 | Fewest blocks of open space needed between the modules before they link |
-| `maxRange` | 16 | Furthest apart (in blocks) two modules can be and still link |
-| `energyCapacity` | 50000 | FE each module adds to the pair's shared buffer (a linked pair holds twice this) |
-| `beamDamage` | 4.0 | Damage the beam does to anything living touching it (2 = one heart), at most twice a second. 0 = harmless, no fire |
-| `beamBurnSeconds` | 5 | Seconds the beam sets things on fire for. 0 = no fire |
-| `shuttleSpeed` | 3.0 | Blocks a second the beam carries its Dragon sheep from one module to the other and back |
-| `maxOutput` | 100000 | Most FE/t each module pushes into, or lets be pulled by, its neighbours. A linked module can always give out at least its pair's whole output, even when that is more than this |
-
-**`[energy_cable]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `transferRate` | 100000 | Most FE/t one cable network carries in total, however many cables and blocks are on it |
-| `maxNetworkSize` | 4096 | Most cables in one network. A longer run splits into separate networks, which only pass energy on through blocks plugged into both |
-
-**`[fluid_pipe]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `transferRate` | 4000 | Most mB per tick one pipe network carries in total, however many pipes and blocks are on it |
-| `maxNetworkSize` | 4096 | Most pipes in one network. A longer run splits into separate networks, which only pass fluid on through blocks plugged into both |
-
-**`[item_pipe]`**
-
-| Key | Default | Meaning |
-|---|---|---|
-| `transferRate` | 16 | Most items per tick one pipe network carries in total, however many pipes and blocks are on it |
-| `maxNetworkSize` | 4096 | Most pipes in one network. A longer run splits into separate networks, which only pass items on through blocks plugged into both |
-
-**`[generator]`** (limits for `/bfc generate`; see [What the generator may use](#what-the-generator-may-use))
-
-| Key | Default | Meaning |
-|---|---|---|
-| `allowedCreativeTabs` | `minecraft:building_blocks`, `minecraft:ingredients`, `minecraft:food_and_drinks` | A wool type's resource (its separator output) must be in one of these creative tabs. Empty list = any tab. |
-| `requireStackable` | true | Blacklist every item that doesn't stack (max stack size 1), both as a feeding item and as an output |
-
-#### Client config
-`config/barelyfunctionalcontraptions-sheep-client.toml`:
-
-| Key | What it controls |
-|---|---|
-| `ambientParticles` | Particles around infused sheep |
-| `dyeTintStrength` | How strongly the dye colour shows through infused wool |
-| `showResourceGrowths` | Small blocks of the resource growing out of infused fleece |
-| `showSheepSparkleOverlay` | The glinting overlay on infused fleece (not on block fleeces) |
-| `blockTexturedWool` | Infused sheep wear a fleece made of their resource's block (default on; not the themed sheep); off, a plain fleece in the resource's colour |
-| `detailedWoolTooltips` | Always show separator details in wool tooltips |
-| `detailedMachineTooltips` | Extra detail in the separator GUI tooltips |
+Every option, with its in-game name, default and range, is in [docs/CONFIGURATION.md](CONFIGURATION.md). The sheep and machine settings are in the synced file, `config/barelyfunctionalcontraptions-synced.toml`; the looks of infused sheep are in `config/barelyfunctionalcontraptions-client.toml`.
 
 ---
 
@@ -1711,7 +1439,7 @@ By default the generator only makes wool types whose resource is something from 
 - Modded items count when their mod adds them to one of the allowed tabs.
 - `generate item`/`hand` explain why an item is refused, for example *"Diamond Sword doesn't stack…"* or *"Redstone Torch isn't in the Building Blocks, Ingredients, Food & Drinks creative tabs…"*.
 - Definitions you already have, and hand-written or built-in ones, are never touched.
-- Change the tabs or switch the stack rule off in the `[generator]` section of `config/barelyfunctionalcontraptions-sheep-synced.toml`.
+- Change the tabs or switch the stack rule off in the `[generator]` section of `config/barelyfunctionalcontraptions-synced.toml`.
 
 How the generator chooses each value:
 - **Materials:** it scans the `c:storage_blocks/<material>` item tags that vanilla, NeoForge and nearly every content mod fill. With Mekanism, Thermal and similar mods installed, that covers tin, lead, osmium, uranium, silver and so on. Raw ore blocks (`raw_*`) and anything already defined are skipped.
@@ -1797,16 +1525,16 @@ your `saves` folder. Every scene stands on one square platform, in a grid of cel
 
 | File | Contents |
 |---|---|
-| `config/barelyfunctionalcontraptions-mycelial-synced.toml` | Mycelial Generator, wrench, water, fuels and mycelium spread. Synced to clients; a copy in `<world>/syncedconfig/` overrides it per world. |
-| `config/barelyfunctionalcontraptions-mycelial-client.toml` | Generator particles and sounds. |
-| `config/barelyfunctionalcontraptions-sheep-synced.toml` | Sheep infusion, the Mechanical Separator, Automatic Shears, Fluid Reservoir, Hume Energy Cube, Zero Point Energy Module, Energy Cable, Fluid and Item Pipes, the Creative Generator and the `generate` command. Synced to clients; a copy in `<world>/syncedconfig/` overrides it per world. |
-| `config/barelyfunctionalcontraptions-sheep-client.toml` | Sheep particles, tinting, overlays and tooltips. |
+| `config/barelyfunctionalcontraptions-synced.toml` | Gameplay and balance: sheep infusion, every machine, energy and pipes, the Mycelial Generator, mycelium spread, the wrench and the `generate` command. Synced to clients; on 26.3 a copy in `<world>/syncedconfig/` overrides it per world (on 26.1 and 26.2 it lives in `<world>/serverconfig/`). |
+| `config/barelyfunctionalcontraptions-client.toml` | Particles, fleece looks, tooltips and the generator's sound. |
 
-All four can be edited in-game from *Mods → Barely Functional Contraptions → Config*. The screen gives every section and option a plain English name, with its unit in brackets (for example *FE/t per Block of Gap* or *Network Rate (mB/t)*). Hover over an option for the full explanation. The tables in this README use the names as they appear in the `.toml` files.
+Until 1.5.31 these were four files (`-sheep-synced`, `-mycelial-synced`, `-sheep-client`, `-mycelial-client`); the first load of 1.5.32 or later copies their settings into the two new files and renames the old ones to `.migrated`. Every option is listed in [docs/CONFIGURATION.md](CONFIGURATION.md).
 
-| Sections | Options in a section |
-|---|---|
-| ![The config screen listing the sections: Sheep Infusion, Mechanical Separator, Creative Generator, Automatic Shears, Fluid Reservoir, Hume Energy Cube, Zero Point Energy Module](screenshots/43_config_sections.png) | ![The Zero Point Energy Module config section: FE/t per Block of Gap, Min Gap (blocks), Max Distance Apart (blocks), Buffer per Module (FE), Max Output (FE/t), Beam Damage (2 = One Heart), Beam Burn Time (seconds)](screenshots/44_config_zero_point.png) |
+Both can be edited in-game from *Mods → Barely Functional Contraptions → Config*. The screen gives every section and option a plain English name, with its unit in brackets (for example *FE/t per Block of Gap* or *Network Rate (mB/t)*). Hover over an option for the full explanation. [CONFIGURATION.md](CONFIGURATION.md) gives both names.
+
+| Sections | Options in a section | Mycelium |
+|---|---|---|
+| ![The Gameplay config screen listing its first sections: Sheep Infusion, Wild Wood and Stone Sheep, Sheep Attractors, Mechanical Separator, Creative Generator, Glow Panel, Hume Field Generator](screenshots/43_config_sections.png) | ![The Zero Point Energy Module config section: FE/t per Block of Gap, Most Distance Apart (blocks), Buffer per Module (FE), Max Output (FE/t), Beam Damage (2 = One Heart)](screenshots/44_config_zero_point.png) | ![The Mycelium Spreading config section: Mycelium Spreads, Search Radius (blocks), Huge Mushroom Chance, Check Protection Mods](screenshots/45_config_mycelium.png) |
 
 ## Commands
 

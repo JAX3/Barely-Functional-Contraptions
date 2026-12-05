@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -78,7 +78,7 @@ final class SeparatorGameTests {
         BlockPos pos = new BlockPos(2, 1, 2);
         h.setBlock(pos, ModBlocks.MECHANICAL_SEPARATOR.get());
         var sep = h.getBlockEntity(pos, MechanicalSeparatorBlockEntity.class);
-        sep.getInventory().setStack(SeparatorInventory.INPUT, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("wither"), 1));
+        sep.getInventory().setStack(SeparatorInventory.INPUT, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("wither"), 1));
         h.setBlock(pos.east(), ModBlocks.CREATIVE_GENERATOR.get());
         java.util.List<com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus> seen = new java.util.ArrayList<>();
         h.onEachTick(() -> seen.add(sep.getStatus()));
@@ -129,7 +129,7 @@ final class SeparatorGameTests {
             be.getInventory().setStack(SeparatorInventory.PRIMARY, ItemStack.EMPTY);
             be.getInventory().setStack(SeparatorInventory.SECONDARY, ItemStack.EMPTY);
             be.getInventory().setStack(SeparatorInventory.BONUS, ItemStack.EMPTY); // iron nuggets would block gold's
-            be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("gold"), 1));
+            be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("gold"), 1));
         });
         h.runAfterDelay(130, () -> {
             h.assertTrue(be.isJammed() && be.getStatus() == MachineStatus.JAMMED, "a different wool jams it: " + be.getStatus());
@@ -218,7 +218,7 @@ final class SeparatorGameTests {
         h.setBlock(new BlockPos(3, 1, 3), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.NORTH));
         h.setBlock(new BlockPos(3, 1, 2), Blocks.CHEST);
         HopperBlockEntity input = h.getBlockEntity(new BlockPos(3, 3, 3), HopperBlockEntity.class);
-        input.setItem(0, ResourceWoolItem.create(ResourcefulSheep.id("coal"), 2));
+        input.setItem(0, ResourceWoolItem.create(BarelyFunctionalContraptions.id("coal"), 2));
         h.succeedWhen(() -> {
             BlockEntity chest = h.getBlockEntity(new BlockPos(3, 1, 2), BlockEntity.class);
             int coal = 0, string = 0;
@@ -317,7 +317,7 @@ final class SeparatorGameTests {
         h.assertTrue(iron.effectiveEnergy() == 300_000 && iron.effectiveTicks() == 450,
                 "for 300,000 FE over 450 ticks, got " + iron.effectiveEnergy() + " / " + iron.effectiveTicks());
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup.find(h.getLevel(),
-                new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.WOOL_BALE.get())).isEmpty(), "a blank bale doesn't separate");
+                new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_BALE.get())).isEmpty(), "a blank bale doesn't separate");
         // Ender pearls stack to 16: a bale of pearl wool gives at most a stack.
         var pearls = new com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation(new net.minecraft.world.item.ItemStackTemplate(Items.ENDER_PEARL, 2), 4,
                 java.util.Optional.empty(), java.util.Optional.of(new com.jax3.barelyfunctionalcontraptions.sheep.resource.ChanceOutput(

@@ -1,8 +1,8 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import java.util.List;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModAttachments {
-    public static final DeferredRegister<AttachmentType<?>> REGISTER = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> REGISTER = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, BarelyFunctionalContraptions.MOD_ID);
 
     /** Infusion state of a sheep. Persisted with the entity (only when non-default) and synced to tracking clients. */
     public static final Supplier<AttachmentType<SheepInfusion>> SHEEP_INFUSION = REGISTER.register("sheep_infusion",

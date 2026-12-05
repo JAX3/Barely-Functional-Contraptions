@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
@@ -25,7 +25,7 @@ import snownee.jade.api.config.IPluginConfig;
  * sheared, lambs), and its three biggest resources.
  */
 public final class HerdCounterProvider {
-    public static final Identifier UID = ResourcefulSheep.id("herd_counter");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("herd_counter");
     private static final int GREY = 0xAAAAAA, LIT = 0x7CFF8A;
 
     private HerdCounterProvider() {}

@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -155,7 +155,7 @@ final class EnergyGameTests {
     static void cableZeroPoint(GameTestHelper h) {
         h.setBlock(new BlockPos(1, 1, 1), zpe(Direction.UP));
         h.setBlock(new BlockPos(1, 4, 1), zpe(Direction.DOWN));
-        sheepAt(h, new BlockPos(1, 2, 1), ResourcefulSheep.id("dragon")); // the beam needs one to make power
+        sheepAt(h, new BlockPos(1, 2, 1), BarelyFunctionalContraptions.id("dragon")); // the beam needs one to make power
         var target = cube(h, new BlockPos(4, 1, 1));
         for (int x = 2; x <= 3; x++) cable(h, new BlockPos(x, 1, 1));
         h.succeedWhen(() -> h.assertTrue(target.group().amount() >= 20_000,
@@ -194,10 +194,10 @@ final class EnergyGameTests {
         pour(tank(h, tankPos).getFluidHandler(), lava(), 5_000);
         breakLikeAPlayer(h, survival, cubePos);
         breakLikeAPlayer(h, survival, tankPos);
-        ItemStack cubeItem = droppedNear(h, cubePos, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get());
-        ItemStack tankItem = droppedNear(h, tankPos, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLUID_TANK.get());
-        var energy = cubeItem.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_CONTENTS.get());
-        var fluid = tankItem.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.FLUID_CONTENTS.get());
+        ItemStack cubeItem = droppedNear(h, cubePos, com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE.get());
+        ItemStack tankItem = droppedNear(h, tankPos, com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_TANK.get());
+        var energy = cubeItem.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_CONTENTS.get());
+        var fluid = tankItem.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.FLUID_CONTENTS.get());
         h.assertTrue(energy != null && energy.energy() == 300_000, "a survival-broken cube's item keeps 300,000 FE, got " + energy);
         h.assertTrue(fluid != null && fluid.copy().getAmount() == 5_000, "a survival-broken tank's item keeps 5,000 mB, got " + fluid);
         // Placed back by the player beside an empty cube / tank: the group holds it all.
@@ -225,13 +225,13 @@ final class EnergyGameTests {
         breakLikeAPlayer(h, creative, cCube);
         breakLikeAPlayer(h, creative, cTank);
         breakLikeAPlayer(h, creative, cEmpty);
-        var cEnergy = droppedNear(h, cCube, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get())
-                .get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_CONTENTS.get());
-        var cFluid = droppedNear(h, cTank, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLUID_TANK.get())
-                .get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.FLUID_CONTENTS.get());
+        var cEnergy = droppedNear(h, cCube, com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE.get())
+                .get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_CONTENTS.get());
+        var cFluid = droppedNear(h, cTank, com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_TANK.get())
+                .get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.FLUID_CONTENTS.get());
         h.assertTrue(cEnergy != null && cEnergy.energy() == 50_000, "a creative-broken charged cube drops with its 50,000 FE, got " + cEnergy);
         h.assertTrue(cFluid != null && cFluid.copy().getAmount() == 2_000, "a creative-broken tank drops with its 2,000 mB, got " + cFluid);
-        h.assertTrue(droppedNear(h, cEmpty, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get()).isEmpty(),
+        h.assertTrue(droppedNear(h, cEmpty, com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE.get()).isEmpty(),
                 "an empty cube broken in creative drops nothing");
         h.succeed();
     }
@@ -337,7 +337,7 @@ final class EnergyGameTests {
         }
         h.assertTrue(pulled.total() == 5_000, "a cancelled transfer isn't counted, total " + pulled.total());
         h.runAfterDelay(45, () -> {
-            int perTick = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.energyCubeTransferPerCube);
+            int perTick = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.energyCubeTransferPerCube);
             h.assertTrue(cube.getEnergyHandler().getAmountAsLong() > 0, "the cube in front is charged through the meter");
             h.assertTrue(pushed.rate() == perTick, "the meter reads the cube's " + perTick + " FE/t, got " + pushed.rate());
             h.assertTrue(pushed.total() >= cube.getEnergyHandler().getAmountAsLong(), "the total covers what reached the cube: " + pushed.total() + " vs " + cube.getEnergyHandler().getAmountAsLong());
@@ -398,7 +398,7 @@ final class EnergyGameTests {
         cc.storage().set(300_000);
         h.assertTrue(ca.group().amount() == 600_000, "600,000 FE in the group");
         var components = cb.collectComponents();
-        var contents = components.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_CONTENTS.get());
+        var contents = components.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_CONTENTS.get());
         h.assertTrue(contents != null && contents.energy() == 200_000, "the middle cube's item would keep its 200,000 FE");
         h.setBlock(b, net.minecraft.world.level.block.Blocks.AIR);
         h.assertTrue(ca.group().size() == 1 && cc.group().size() == 1, "split into two single cubes");

@@ -1,6 +1,6 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.InfusedSheepKillLootModifier;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.InfusedWoolLootModifier;
 import com.mojang.serialization.MapCodec;
@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModLootModifiers {
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> REGISTER =
-            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ResourcefulSheep.MOD_ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, BarelyFunctionalContraptions.MOD_ID);
 
     public static final Supplier<MapCodec<InfusedWoolLootModifier>> INFUSED_WOOL = REGISTER.register("infused_wool", () -> InfusedWoolLootModifier.CODEC);
     public static final Supplier<MapCodec<InfusedSheepKillLootModifier>> INFUSED_SHEEP_KILL = REGISTER.register("infused_sheep_kill", () -> InfusedSheepKillLootModifier.CODEC);

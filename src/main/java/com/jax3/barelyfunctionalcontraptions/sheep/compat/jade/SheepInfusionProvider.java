@@ -1,9 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -22,7 +22,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum SheepInfusionProvider implements IEntityComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("sheep_infusion");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("sheep_infusion");
 
     @Override
     public void appendTooltip(ITooltip tooltip, EntityAccessor accessor, IPluginConfig config) {

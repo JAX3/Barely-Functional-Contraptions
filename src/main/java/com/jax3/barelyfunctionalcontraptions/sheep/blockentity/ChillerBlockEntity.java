@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ChillerBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -111,7 +112,7 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
 
     /** {@link #chillingArea(BlockPos)} grown by {@code extra} blocks on every side (Range upgrade cards). */
     public static AABB chillingArea(BlockPos pos, int extra) {
-        return BlazeFurnaceBlockEntity.heatingArea(pos, ModConfigs.getInt(ModConfigs.SERVER.chillerRadius) + extra);
+        return BlazeFurnaceBlockEntity.heatingArea(pos, Tuning.CHILLER_RADIUS + extra);
     }
 
     public static int ticksPerIce() {
@@ -123,12 +124,12 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
     }
 
     public static int maxSources() {
-        return ModConfigs.getInt(ModConfigs.SERVER.chillerMaxSources);
+        return Tuning.CHILLER_MAX_COLD_SOURCES;
     }
 
     /** Speed (hundredths) from {@code count} Snow sheep: the first full, each after it falloff less. */
     public static int coldFrom(int count) {
-        return BlazeFurnaceBlockEntity.combine(Collections.nCopies(count, 100.0), maxSources(), ModConfigs.getDouble(ModConfigs.SERVER.chillerFalloff));
+        return BlazeFurnaceBlockEntity.combine(Collections.nCopies(count, 100.0), maxSources(), Tuning.CHILLER_FALLOFF);
     }
 
     public static int maxCold() {
@@ -147,7 +148,7 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState state) {
-        tank.resize(ModConfigs.getInt(ModConfigs.SERVER.chillerTankCapacity));
+        tank.resize(Tuning.CHILLER_TANK_CAPACITY);
         if (--scanCooldown <= 0) {
             scanCooldown = SCAN_INTERVAL;
             scan(level, pos, state);
@@ -186,9 +187,9 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
                 if (output.isEmpty()) inventory.set(0, new ItemStack(Items.ICE));
                 else output.grow(1);
                 if (!muffled()) level.playSound(null, pos, net.minecraft.sounds.SoundEvents.GLASS_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.4F);
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.CHILLER);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.CHILLER);
             }
             setChanged();
         }
@@ -204,7 +205,7 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.sh
     /** Left full too long with its Snow sheep still chilling it, it frosts over: it stops until it thaws. */
     private void frostOver(ServerLevel level, BlockPos pos) {
         fullTicks = 0;
-        thawTicks = ModConfigs.getInt(ModConfigs.SERVER.chillerThawSeconds) * 20;
+        thawTicks = Tuning.CHILLER_THAW_SECONDS * 20;
         progress = 0;
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 30, 0.5, 0.4, 0.5, 0.02);
         if (!muffled()) level.playSound(null, pos, net.minecraft.sounds.SoundEvents.POWDER_SNOW_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.8F);

@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;

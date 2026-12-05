@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.AutomaticShearsMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -58,7 +59,7 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
 
     // Its modules: power in on every side but the front, two upgrade slots, nine output-only slots, and its name.
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new MachineEnergy(
-            () -> ModConfigs.getInt(ModConfigs.SERVER.automaticShearsEnergyCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.automaticShearsMaxEnergyInput), this::setChanged))
+            () -> Tuning.AUTOMATIC_SHEARS_ENERGY_CAPACITY, () -> Tuning.AUTOMATIC_SHEARS_MAX_ENERGY_INPUT, this::setChanged))
             .onSides((state, side) -> side != state.getValue(AutomaticShearsBlock.FACING))).handler();
     private final com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades(this));
     private final com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory inventory = install(outputSlots());
@@ -67,7 +68,7 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
     private int interval = 20;
     private int shearingDisplay;
     private MachineStatus status = MachineStatus.IDLE;
-    private RedstoneMode redstoneMode = ModConfigs.get(ModConfigs.SERVER.defaultRedstoneMode);
+    private RedstoneMode redstoneMode = Tuning.SEPARATOR_DEFAULT_REDSTONE_MODE;
     private boolean powered;
     private boolean showArea;
 
@@ -126,7 +127,7 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
         interval = upgrades.effects().ticks(Math.max(1, ModConfigs.getInt(ModConfigs.SERVER.automaticShearsInterval)));
         if (cooldown > interval) cooldown = interval;
         if (shearingDisplay > 0) shearingDisplay--;
-        RedstoneMode mode = ModConfigs.getBool(ModConfigs.SERVER.redstoneControlEnabled) ? redstoneMode : ModConfigs.get(ModConfigs.SERVER.defaultRedstoneMode);
+        RedstoneMode mode = Tuning.SEPARATOR_REDSTONE_CONTROL_ENABLED ? redstoneMode : Tuning.SEPARATOR_DEFAULT_REDSTONE_MODE;
 
         if (!mode.allows(powered)) {
             status = MachineStatus.REDSTONE_DISABLED;
@@ -201,9 +202,9 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
         }
         if (sheared > 0) {
             setChanged();
-            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR);
+            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR);
         }
         return sheared;
     }
@@ -298,7 +299,7 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
     }
 
     public void cycleRedstoneMode() {
-        if (!ModConfigs.getBool(ModConfigs.SERVER.redstoneControlEnabled)) return;
+        if (!Tuning.SEPARATOR_REDSTONE_CONTROL_ENABLED) return;
         setRedstoneMode(redstoneMode.next());
     }
 

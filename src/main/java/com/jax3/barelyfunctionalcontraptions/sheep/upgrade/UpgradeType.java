@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.upgrade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.Locale;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -26,7 +27,7 @@ public enum UpgradeType {
     /** Silences the machine. */
     MUFFLER;
 
-    private final TagKey<Block> machines = TagKey.create(Registries.BLOCK, ResourcefulSheep.id("accepts_upgrade/" + id()));
+    private final TagKey<Block> machines = TagKey.create(Registries.BLOCK, BarelyFunctionalContraptions.id("accepts_upgrade/" + id()));
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
@@ -57,16 +58,16 @@ public enum UpgradeType {
 
     /** Multiplier on the energy buffer and the most FE taken in a tick, with one card. */
     public double capacity() {
-        return this == CAPACITY ? ModConfigs.getDouble(ModConfigs.SERVER.capacityUpgradeMultiplier) : 1;
+        return this == CAPACITY ? Tuning.UPGRADES_CAPACITY_MULTIPLIER : 1;
     }
 
     /** Extra of each output a job gives, with one card. */
     public int yield() {
-        return this == YIELD ? ModConfigs.getInt(ModConfigs.SERVER.yieldUpgradeBonus) : 0;
+        return this == YIELD ? Tuning.UPGRADES_YIELD_BONUS : 0;
     }
 
     /** Blocks added to the working area on every side, with one card. */
     public int range() {
-        return this == RANGE ? ModConfigs.getInt(ModConfigs.SERVER.rangeUpgradeBlocks) : 0;
+        return this == RANGE ? Tuning.UPGRADES_RANGE_BLOCKS : 0;
     }
 }

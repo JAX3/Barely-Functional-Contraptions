@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.BlazeFurnaceBlock;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Blaze Sheep Furnace: what it is making and from how many heat sources, its boost, and the waiting boost items. */
 public final class BlazeFurnaceProvider {
-    public static final Identifier UID = ResourcefulSheep.id("blaze_furnace");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("blaze_furnace");
 
     private BlazeFurnaceProvider() {}
 

@@ -2,7 +2,7 @@ package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei;
 
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
 import com.jax3.barelyfunctionalcontraptions.mycelial.net.FuelTransferPayload;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModMenus;
+import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;

@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ImplosionChamberBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule;
 import com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory;
@@ -105,7 +106,7 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
     }
 
     private final MachineEnergy energy = install(EnergyModule.of(new MachineEnergy(
-            () -> ModConfigs.getInt(ModConfigs.SERVER.implosionCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.implosionMaxInput), this::setChanged))).handler();
+            () -> Tuning.IMPLOSION_CHAMBER_CAPACITY, () -> Tuning.IMPLOSION_CHAMBER_MAX_INPUT, this::setChanged))).handler();
     private final MachineInventory inventory = install(MachineInventory.builder()
             .input("input", this::acceptsInput)
             .slot("cracked", stack -> false, false)
@@ -165,13 +166,13 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
     };
 
     public ImplosionChamberBlockEntity(BlockPos pos, BlockState state) {
-        super(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities.IMPLOSION_CHAMBER.get(), pos, state);
+        super(com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities.IMPLOSION_CHAMBER.get(), pos, state);
     }
 
     // ------------------------------------------------------------------ settings
 
     public static int radius() {
-        return ModConfigs.getInt(ModConfigs.SERVER.implosionRadius);
+        return Tuning.IMPLOSION_CHAMBER_RADIUS;
     }
 
     public static int sparkInterval() {
@@ -381,7 +382,7 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
                 ModConfigs.getDouble(ModConfigs.SERVER.implosionSpillChance), spillChanceOverride);
         if (chance <= 0 || level.getRandom().nextDouble() >= chance || catchesSpills(level, worldPosition)) return;
         ItemStack out = inventory.get(OUTPUT);
-        int n = Math.min(out.getCount(), ModConfigs.getInt(ModConfigs.SERVER.implosionSpillCount));
+        int n = Math.min(out.getCount(), Tuning.IMPLOSION_CHAMBER_SPILL_COUNT);
         if (n <= 0) return;
         ItemStack thrown = out.split(n);
         if (out.isEmpty()) inventory.set(OUTPUT, ItemStack.EMPTY);

@@ -3,6 +3,34 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.32 (5 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.
+
+### Changed
+- **Config pruned from 317 options to 146.** The ones nobody would realistically change (cooldowns, internal intervals,
+  sound volumes, particle counts, tooltip details and the like) are now fixed at the defaults they always had, so
+  nothing plays differently. Every power rate, buffer, main timing and chance is still in the config. Every option
+  left is listed in the new `docs/CONFIGURATION.md`.
+- **Four config files became two:** `barelyfunctionalcontraptions-synced.toml` (gameplay) and
+  `barelyfunctionalcontraptions-client.toml` (looks and sounds). The Mycelial Generator's settings are now the
+  `[mycelial_generator]`, `[mycelium]` and `[wrench]` sections of the synced file. **Your settings carry over:** the
+  first time 1.5.32 loads, it copies them out of the old files beside the new ones and renames the old files to
+  `<name>.migrated`. On 26.1 and 26.2 that happens in each world's `serverconfig/` when the world loads. On 26.3 a
+  per-world override copy in `<world>/syncedconfig/` under an old name is not carried over: rename it, or set those
+  values again.
+- **The Mycelial Generator only takes water and only turns dirt into mycelium,** as its defaults always did; the
+  options to change the fluid and the blocks are gone.
+- **One mod inside:** the code still has its `sheep` and `mycelial` parts, but there is now one entry point, one set of
+  registries and one way of building IDs. Block and item IDs are unchanged, so worlds load as before.
+
+### Docs
+- `docs/CONFIGURATION.md` and the two default config files in `docs/` are written from the code by
+  `tools/config_docs.py`. The old per-half config docs and default files are gone, and the README's long config
+  tables now point to it.
+- The manual no longer promises options that became fixed values.
+- `Custom block.txt`, an old ideas list, was removed.
+
 ## 1.5.31 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no new features.

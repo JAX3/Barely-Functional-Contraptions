@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CreativeGeneratorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;

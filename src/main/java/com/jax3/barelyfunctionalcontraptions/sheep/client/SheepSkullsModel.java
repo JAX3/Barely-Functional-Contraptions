@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -23,7 +23,7 @@ import net.minecraft.util.Mth;
  * graze with it.</p>
  */
 public class SheepSkullsModel extends EntityModel<SheepRenderState> {
-    public static final ModelLayerLocation LAYER = new ModelLayerLocation(ResourcefulSheep.id("sheep_skulls"), "main");
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(BarelyFunctionalContraptions.id("sheep_skulls"), "main");
     public static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/skeleton/wither_skeleton.png");
 
     /** 8 pixels scaled to about 5, a little smaller than the sheep's 6-pixel head. */

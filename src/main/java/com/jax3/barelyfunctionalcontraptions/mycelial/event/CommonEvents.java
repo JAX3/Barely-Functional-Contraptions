@@ -1,9 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.event;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry;
-import com.jax3.barelyfunctionalcontraptions.mycelial.util.Matchers;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 
@@ -13,25 +12,23 @@ public final class CommonEvents {
     }
 
     public static void onConfigLoading(ModConfigEvent.Loading event) {
-        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
+        if (event.getConfig().getSpec() == ModConfigs.SERVER_SPEC) {
             invalidateCaches();
         }
     }
 
     public static void onConfigReloading(ModConfigEvent.Reloading event) {
-        if (event.getConfig().getSpec() == ServerConfig.SPEC) {
-            MycelialPower.LOGGER.info("Mycelial Power server config reloaded; rebuilding the fuel list");
+        if (event.getConfig().getSpec() == ModConfigs.SERVER_SPEC) {
+            BarelyFunctionalContraptions.LOGGER.info("Mycelial Power server config reloaded; rebuilding the fuel list");
             invalidateCaches();
         }
     }
 
     private static void invalidateCaches() {
         FuelRegistry.invalidate();
-        Matchers.invalidateAll();
     }
 
     public static void onTagsUpdated(TagsUpdatedEvent event) {
         FuelRegistry.invalidate();
-        Matchers.invalidateAll();
     }
 }

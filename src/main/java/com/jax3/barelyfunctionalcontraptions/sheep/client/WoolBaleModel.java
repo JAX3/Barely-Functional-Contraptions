@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * {@code {"type": "barelyfunctionalcontraptions:wool_bale", "model": ..., "resources": {resource: model}, "x": 90}}.
  */
 public final class WoolBaleModel implements DynamicBlockStateModel {
-    public static final Identifier TYPE = ResourcefulSheep.id("wool_bale");
+    public static final Identifier TYPE = BarelyFunctionalContraptions.id("wool_bale");
 
     private final BlockStateModelPart fallback;
     private final Map<Identifier, BlockStateModelPart> byResource;

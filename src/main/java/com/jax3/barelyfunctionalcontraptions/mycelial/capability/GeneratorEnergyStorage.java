@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.capability;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
@@ -22,7 +22,7 @@ public class GeneratorEnergyStorage implements EnergyHandler {
     }
 
     public int capacity() {
-        return Math.max(1, ServerConfig.get(ServerConfig.MAX_ENERGY_STORAGE));
+        return Math.max(1, ModConfigs.get(ModConfigs.SERVER.mycelialEnergyCapacity));
     }
 
     /** Adds generated energy directly (not part of a transaction). Returns the amount stored. */
@@ -91,7 +91,7 @@ public class GeneratorEnergyStorage implements EnergyHandler {
 
     @Override
     public int extract(int amount, TransactionContext transaction) {
-        int limit = Math.min(amount, ServerConfig.get(ServerConfig.OUTPUT_TRANSFER_RATE));
+        int limit = Math.min(amount, ModConfigs.get(ModConfigs.SERVER.mycelialOutputRate));
         int extracted = Math.min(energy, Math.max(0, limit));
         if (extracted > 0) {
             journal.updateSnapshots(transaction);

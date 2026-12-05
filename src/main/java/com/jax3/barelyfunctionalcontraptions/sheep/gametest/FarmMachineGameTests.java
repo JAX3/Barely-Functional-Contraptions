@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -233,17 +233,17 @@ final class FarmMachineGameTests {
         echoSheep(h, at.offset(0, 0, 3), "iron").setSheared(true);
         plainSheep(h, at.offset(-2, 0, 3)).setAge(-24000);
         Sheep gold = echoSheep(h, at.offset(2, 0, 3), "gold");
-        SheepInfusionEvents.setInfusion(gold, new SheepInfusion(Optional.of(ResourcefulSheep.id("gold")), 1, 0)); // one shearing left
+        SheepInfusionEvents.setInfusion(gold, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("gold")), 1, 0)); // one shearing left
         plainSheep(h, at.offset(0, 0, -2)); // behind its screen: not in its pen
         var state = level.getBlockState(at);
         be.count(level, at, state);
         h.assertTrue(be.total() == 5 && be.lambs() == 1 && be.sheared() == 1 && be.ready() == 3 && be.lowInfusion() == 1,
                 "5 sheep: 1 lamb, 1 sheared, 3 ready, 1 low on infusion; got " + be.total() + ", " + be.lambs() + ", " + be.sheared() + ", " + be.ready() + ", " + be.lowInfusion());
-        h.assertTrue(be.byResource().getOrDefault(ResourcefulSheep.id("iron").toString(), 0) == 3
-                        && be.byResource().keySet().iterator().next().equals(ResourcefulSheep.id("iron").toString()),
+        h.assertTrue(be.byResource().getOrDefault(BarelyFunctionalContraptions.id("iron").toString(), 0) == 3
+                        && be.byResource().keySet().iterator().next().equals(BarelyFunctionalContraptions.id("iron").toString()),
                 "3 iron sheep, the most, got " + be.byResource());
         h.assertTrue(be.value() == 5 && be.comparatorSignal() == 5, "Count: 5, signal 5, got " + be.value() + " / " + be.comparatorSignal());
-        be.setFilter(ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1));
+        be.setFilter(ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1));
         be.count(level, at, state);
         h.assertTrue(be.value() == 3, "Count, iron only: 3, got " + be.value());
         be.setMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode.READY);
@@ -330,7 +330,7 @@ final class FarmMachineGameTests {
         be.look(h.getLevel());
         h.assertTrue(be.pool() == 18 && be.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity.Status.NO_SHEEP,
                 "18 water and a plain sheep: " + be.pool() + " " + be.status());
-        sheepAt(h, new BlockPos(5, 2, 3), ResourcefulSheep.id("tide"));
+        sheepAt(h, new BlockPos(5, 2, 3), BarelyFunctionalContraptions.id("tide"));
         h.runAfterDelay(5, () -> { // (once it's ticked, the game knows it's in the water)
             be.look(h.getLevel());
             h.assertTrue(be.sheepCount() == 1 && be.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity.Status.HAULING,
@@ -344,7 +344,7 @@ final class FarmMachineGameTests {
     /** A plain haul brings up fishing loot; with Iron Wool on its lure, Raw Iron, the wool lasting 8 resource hauls. */
     static void trawlerLures(GameTestHelper h) {
         var be = trawler(h, true);
-        sheepAt(h, new BlockPos(4, 2, 3), ResourcefulSheep.id("tide"));
+        sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("tide"));
         be.look(h.getLevel());
         var random = net.minecraft.util.RandomSource.create(7);
         be.haul(h.getLevel(), random, false, false, false);
@@ -368,7 +368,7 @@ final class FarmMachineGameTests {
     /** A tangled net stops it; shears cut it free (and give back string). */
     static void trawlerTangles(GameTestHelper h) {
         var be = trawler(h, true);
-        sheepAt(h, new BlockPos(4, 2, 3), ResourcefulSheep.id("tide"));
+        sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("tide"));
         be.haul(h.getLevel(), net.minecraft.util.RandomSource.create(1), true, false, false);
         h.assertTrue(be.tangled() && be.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity.Status.TANGLED, "tangled: " + be.status());
         var player = h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
@@ -385,7 +385,7 @@ final class FarmMachineGameTests {
     /** With four Tide sheep in its pool it hauls by itself before long. */
     static void trawlerRuns(GameTestHelper h) {
         var be = trawler(h, true);
-        for (int i = 0; i < 4; i++) sheepAt(h, new BlockPos(3 + (i % 2) * 2, 2, 2 + (i / 2) * 2), ResourcefulSheep.id("tide"));
+        for (int i = 0; i < 4; i++) sheepAt(h, new BlockPos(3 + (i % 2) * 2, 2, 2 + (i / 2) * 2), BarelyFunctionalContraptions.id("tide"));
         h.succeedWhen(() -> h.assertTrue(be.hauls() > 0 || be.tangled(), "a haul: " + be.status() + " " + be.progressPercent() + "%"));
     }
 }

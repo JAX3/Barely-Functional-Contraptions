@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -19,14 +20,14 @@ public record PipeKind<T extends Resource>(String name, T empty, long slotCapaci
                                            java.util.function.Function<net.minecraft.world.item.ItemStack, java.util.Optional<net.minecraft.resources.Identifier>> filterEntry,
                                            java.util.function.Function<net.minecraft.resources.Identifier, net.minecraft.network.chat.Component> nameOf) {
     public static final PipeKind<FluidResource> FLUID = new PipeKind<>("fluid", FluidResource.EMPTY, 0, Capabilities.Fluid.BLOCK,
-            () -> ModConfigs.getInt(ModConfigs.SERVER.pipeTransferRate), () -> ModConfigs.getInt(ModConfigs.SERVER.pipeMaxNetworkSize),
+            () -> ModConfigs.getInt(ModConfigs.SERVER.pipeTransferRate), () -> Tuning.FLUID_PIPE_MAX_NETWORK_SIZE,
             be -> be instanceof FluidTankBlockEntity,
             fluid -> net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getFluid()),
             PipeKind::fluidIn,
             id -> net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(id)
                     .map(f -> FluidResource.of(f).getHoverName()).orElse(net.minecraft.network.chat.Component.literal(id.toString())));
     public static final PipeKind<ItemResource> ITEM = new PipeKind<>("item", ItemResource.EMPTY, 64, Capabilities.Item.BLOCK,
-            () -> ModConfigs.getInt(ModConfigs.SERVER.itemPipeTransferRate), () -> ModConfigs.getInt(ModConfigs.SERVER.itemPipeMaxNetworkSize),
+            () -> ModConfigs.getInt(ModConfigs.SERVER.itemPipeTransferRate), () -> Tuning.ITEM_PIPE_MAX_NETWORK_SIZE,
             be -> false,
             item -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()),
             stack -> stack.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem())),

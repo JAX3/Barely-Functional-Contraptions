@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -93,7 +93,7 @@ final class SheepGameTests {
      * one infused parent isn't enough; with breedingKeepsInfusion off nothing is passed on.
      */
     static void breedingRules(GameTestHelper h) {
-        Identifier gold = ResourcefulSheep.id("gold");
+        Identifier gold = BarelyFunctionalContraptions.id("gold");
         Sheep iron = sheepAt(h, new BlockPos(1, 1, 1), IRON), golden = sheepAt(h, new BlockPos(1, 1, 2), gold), plain = sheepAt(h, new BlockPos(1, 1, 3), null);
         var random = net.minecraft.util.RandomSource.create(42);
         java.util.Set<Identifier> seen = new java.util.HashSet<>();
@@ -194,39 +194,61 @@ final class SheepGameTests {
     }
 
     /**
-     * A config file from before the second speed-up (revision 1): settings still at its defaults move to the new ones,
-     * one the player changed (the shears' interval) is kept, and it's recorded as done; a file that never had the first
-     * pass goes through both.
+     * Settings carried over from the four config files of 1.5.31 and earlier: a sheep file from before the second
+     * speed-up moves settings still at its old defaults to the new ones and keeps one the player changed; a Mycelial
+     * file's settings move to their new sections; and real old files beside the new one are read, applied to the live
+     * config and renamed so it happens once.
      */
-    static void timingMigration(GameTestHelper h) {
+    static void configMigration(GameTestHelper h) {
+        var sheep = com.jax3.barelyfunctionalcontraptions.config.ConfigMigration.carryOver(java.util.Map.of(
+                "revision.timingRevision", 1, "separator.processingSpeedMultiplier", 1.35, "wool_packer.ticksPerBale", 30,
+                "automatic_shears.shearInterval", 12, "crate.stacks", 40), true);
+        h.assertTrue(Double.valueOf(2.0).equals(sheep.get("separator.processingSpeedMultiplier")) && Double.valueOf(20).equals(sheep.get("wool_packer.ticksPerBale")),
+                "old defaults move to the new ones, got " + sheep);
+        h.assertTrue(Integer.valueOf(12).equals(sheep.get("automatic_shears.shearInterval")) && Integer.valueOf(40).equals(sheep.get("crate.stacks")),
+                "changed settings are kept, got " + sheep);
+        h.assertFalse(sheep.containsKey("revision.timingRevision"), "the bookkeeping setting is dropped");
+        var both = com.jax3.barelyfunctionalcontraptions.config.ConfigMigration.carryOver(java.util.Map.of(
+                "separator.processingSpeedMultiplier", 1.0, "automatic_shears.shearInterval", 20), true);
+        h.assertTrue(Double.valueOf(2.0).equals(both.get("separator.processingSpeedMultiplier")) && Double.valueOf(10).equals(both.get("automatic_shears.shearInterval")),
+                "a file from before both speed-ups gets both, got " + both);
+        var mycelial = com.jax3.barelyfunctionalcontraptions.config.ConfigMigration.carryOver(java.util.Map.of(
+                "energy.baseGeneration", 300.0, "compatibility.firePlaceEvents", false, "performance.guiSyncInterval", 7), false);
+        h.assertTrue(Double.valueOf(300.0).equals(mycelial.get("mycelial_generator.baseGeneration"))
+                        && Boolean.FALSE.equals(mycelial.get("mycelium.firePlaceEvents")) && mycelial.size() == 2,
+                "Mycelial settings move and dropped ones go, got " + mycelial);
+
         var c = ModConfigs.SERVER;
-        int revision = c.timingRevision.get();
+        java.nio.file.Path dir = null;
         try {
-            c.timingRevision.set(1);
-            c.processingSpeedMultiplier.set(1.35);
-            c.woolPackerTicksPerBale.set(30);
-            c.altarTicks.set(75);
-            c.chillerTicksPerIce.set(150);
-            c.automaticShearsInterval.set(12); // the player's own
-            ModConfigs.applyTimingPasses();
-            h.assertTrue(c.processingSpeedMultiplier.get() == 2.0 && c.woolPackerTicksPerBale.get() == 20 && c.altarTicks.get() == 50 && c.chillerTicksPerIce.get() == 100,
-                    "old defaults move to the new ones");
-            h.assertTrue(c.automaticShearsInterval.get() == 12, "a changed setting is kept, was " + c.automaticShearsInterval.get());
-            h.assertTrue(c.timingRevision.get() == 2, "and the file is marked done");
-            // From before either pass: both apply, one after the other.
-            c.timingRevision.set(0);
-            c.processingSpeedMultiplier.set(1.0);
-            c.automaticShearsInterval.set(20);
-            ModConfigs.applyTimingPasses();
-            h.assertTrue(c.processingSpeedMultiplier.get() == 2.0 && c.automaticShearsInterval.get() == 10,
-                    "a file from before both passes gets both, got " + c.processingSpeedMultiplier.get() + " / " + c.automaticShearsInterval.get());
+            dir = java.nio.file.Files.createTempDirectory("bfc-config-migration");
+            java.nio.file.Files.writeString(dir.resolve(BarelyFunctionalContraptions.MOD_ID + "-sheep-synced.toml"),
+                    "[revision]\ntimingRevision = 2\n[crate]\nstacks = 48\nburstChance = 0.5\n[separator]\njamChance = 2.0\n");
+            java.nio.file.Files.writeString(dir.resolve(BarelyFunctionalContraptions.MOD_ID + "-mycelial-synced.toml"),
+                    "[energy]\nbaseGeneration = 250.0\n[wrench]\ndismantle_blocks = false\n");
+            int carried = com.jax3.barelyfunctionalcontraptions.config.ConfigMigration.carryOverFrom(dir, true);
+            h.assertTrue(carried == 3, "three settings carried over (an out-of-range one and a fixed one are not), got " + carried);
+            h.assertTrue(c.crateStacks.get() == 48 && c.mycelialBaseGeneration.get() == 250.0 && !c.wrenchDismantle.get(),
+                    "the live config holds the old values");
+            h.assertTrue(c.separatorJamChance.get() == 0.1, "an out-of-range old value is left at the default");
+            h.assertTrue(java.nio.file.Files.exists(dir.resolve(BarelyFunctionalContraptions.MOD_ID + "-sheep-synced.toml.migrated"))
+                            && !java.nio.file.Files.exists(dir.resolve(BarelyFunctionalContraptions.MOD_ID + "-sheep-synced.toml")),
+                    "the old files are renamed so it happens once");
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.config.ConfigMigration.carryOverFrom(dir, true) == -1, "and a second run finds nothing");
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
         } finally {
-            c.processingSpeedMultiplier.set(2.0);
-            c.woolPackerTicksPerBale.set(20);
-            c.altarTicks.set(50);
-            c.chillerTicksPerIce.set(100);
-            c.automaticShearsInterval.set(10);
-            c.timingRevision.set(Math.max(revision, 2));
+            c.crateStacks.set(32);
+            c.mycelialBaseGeneration.set(200.0);
+            c.wrenchDismantle.set(true);
+            c.separatorJamChance.set(0.1);
+            if (dir != null) {
+                try (var files = java.nio.file.Files.list(dir)) {
+                    for (var f : files.toList()) java.nio.file.Files.deleteIfExists(f);
+                    java.nio.file.Files.deleteIfExists(dir);
+                } catch (java.io.IOException ignored) {
+                }
+            }
         }
         h.succeed();
     }
@@ -236,8 +258,8 @@ final class SheepGameTests {
      * takes an Iron Ingot or a Block of Iron any more (but Blue Steel's own).
      */
     static void blueSteel(GameTestHelper h) {
-        var steel = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL.get();
-        var block = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL_BLOCK.get();
+        var steel = com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLUE_STEEL.get();
+        var block = com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLUE_STEEL_BLOCK.get();
         ItemStack made = craft(h, 2, 1, List.of(new ItemStack(Items.IRON_INGOT), new ItemStack(com.jax3.barelyfunctionalcontraptions.compat.Vanilla.wool(net.minecraft.world.item.DyeColor.LIME))));
         h.assertTrue(made.is(steel) && made.getCount() == 1, "an Iron Ingot and lime wool make Blue Steel: " + made);
         List<ItemStack> nine = new java.util.ArrayList<>();
@@ -248,7 +270,7 @@ final class SheepGameTests {
         h.assertTrue(back.is(steel) && back.getCount() == 9, "and the block gives nine back: " + back);
         int checked = 0;
         for (var holder : h.getLevel().getServer().getRecipeManager().getRecipes()) {
-            if (!holder.id().identifier().getNamespace().equals(ResourcefulSheep.MOD_ID) || holder.id().identifier().getPath().startsWith("blue_steel")) continue;
+            if (!holder.id().identifier().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID) || holder.id().identifier().getPath().startsWith("blue_steel")) continue;
             if (!(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe crafting)) continue;
             for (var ingredient : crafting.placementInfo().ingredients()) {
                 h.assertFalse(ingredient.test(new ItemStack(Items.IRON_INGOT)) || ingredient.test(new ItemStack(Items.IRON_BLOCK)),
@@ -266,9 +288,9 @@ final class SheepGameTests {
      * still build the Infusion Altar that makes its first Copper sheep.
      */
     static void copperWoolRecipes(GameTestHelper h) {
-        ItemStack wool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("copper"), 1);
-        ItemStack ironWool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1);
-        ItemStack bale = com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("copper"), 1);
+        ItemStack wool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("copper"), 1);
+        ItemStack ironWool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1);
+        ItemStack bale = com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("copper"), 1);
         ItemStack ingot = new ItemStack(Items.COPPER_INGOT), glass = new ItemStack(Items.GLASS), hopper = new ItemStack(Items.HOPPER);
         ItemStack steel = new ItemStack(ModItems.BLUE_STEEL.get()), redstone = new ItemStack(Items.REDSTONE);
         java.util.function.Function<ItemStack, List<ItemStack>> pipe = c -> List.of(c, c, c, glass, hopper, glass, c, c, c);
@@ -298,7 +320,7 @@ final class SheepGameTests {
         };
         var source = server.createCommandSourceStack().withSource(collector);
         server.getCommands().performPrefixedCommand(source, "bfc list");
-        ResourcefulSheep.LOGGER.info("[list test] {}", lines);
+        BarelyFunctionalContraptions.LOGGER.info("[list test] {}", lines);
         int loaded = SheepResourceRegistry.server().all().size();
         h.assertTrue(lines.size() == loaded + 1, "a header and " + loaded + " sheep, got " + lines);
         h.succeed();
@@ -307,7 +329,7 @@ final class SheepGameTests {
     static void definitionsLoaded(GameTestHelper h) {
         SheepResourceRegistry reg = SheepResourceRegistry.server();
         for (String name : List.of("iron", "gold", "copper", "diamond", "emerald", "redstone", "lapis", "coal", "netherite", "stone", "wood", "quartz")) {
-            h.assertTrue(reg.byId(ResourcefulSheep.id(name)).isPresent(), "missing built-in resource " + name);
+            h.assertTrue(reg.byId(BarelyFunctionalContraptions.id(name)).isPresent(), "missing built-in resource " + name);
         }
         h.assertTrue(reg.byFeedingItem(new ItemStack(Items.IRON_INGOT)).map(SheepResource::id).orElse(null) != null
                 && reg.byFeedingItem(new ItemStack(Items.IRON_INGOT)).get().id().equals(IRON), "iron ingot should map to iron");
@@ -435,7 +457,7 @@ final class SheepGameTests {
                     sheep[0] = sheep(h);
                     feed(playerHolding(h, new ItemStack(Items.SLIME_BLOCK, 2)), sheep[0]); // generated resources take 2 blocks
                     var infusion = SheepInfusionEvents.getInfusion(sheep[0]);
-                    ResourcefulSheep.LOGGER.info("[generated test] after feeding: {}", infusion);
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] after feeding: {}", infusion);
                     h.assertTrue(infusion.resource().map(slime::equals).orElse(false), "fed a slime block: infused with generated slime, got " + infusion);
                     h.assertTrue(SheepInfusionEvents.getInfusedResource(sheep[0]).isPresent(), "infusion resolves to the loaded resource");
 
@@ -443,11 +465,11 @@ final class SheepGameTests {
                     sheep[0].saveWithoutId(out);
                     Sheep loaded = (Sheep) EntityType.create(Vanilla.SHEEP, TagValueInput.create(ProblemReporter.DISCARDING,
                             h.getLevel().registryAccess(), out.buildResult()), h.getLevel(), EntitySpawnReason.LOAD).orElseThrow();
-                    ResourcefulSheep.LOGGER.info("[generated test] after save/load: {}", SheepInfusionEvents.getInfusion(loaded));
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] after save/load: {}", SheepInfusionEvents.getInfusion(loaded));
                     h.assertTrue(SheepInfusionEvents.getInfusion(loaded).equals(infusion), "save/load kept " + SheepInfusionEvents.getInfusion(loaded));
 
                     List<ItemStack> drops = shear(h, sheep[0]);
-                    ResourcefulSheep.LOGGER.info("[generated test] first shear drops {}, infusion {}", drops, SheepInfusionEvents.getInfusion(sheep[0]));
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] first shear drops {}, infusion {}", drops, SheepInfusionEvents.getInfusion(sheep[0]));
                     h.assertTrue(drops.stream().anyMatch(st -> slime.equals(ResourceWoolItem.getResourceId(st))), "slime wool dropped: " + drops);
                     h.assertTrue(SheepInfusionEvents.getInfusion(sheep[0]).resource().isPresent(), "still infused after one shearing");
                     sheep[0].ate(); // regrow (the same call grass-eating makes)
@@ -455,12 +477,12 @@ final class SheepGameTests {
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "reload");
                 })
                 .thenExecuteAfter(40, () -> {
-                    ResourcefulSheep.LOGGER.info("[generated test] after /reload: {} (resource loaded: {})",
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] after /reload: {} (resource loaded: {})",
                             SheepInfusionEvents.getInfusion(sheep[0]), SheepResourceRegistry.server().byId(slime).isPresent());
                     h.assertTrue(SheepResourceRegistry.server().byId(slime).isPresent(), "generated resource still loaded after /reload");
                     h.assertTrue(SheepInfusionEvents.getInfusedResource(sheep[0]).isPresent(), "still infused after /reload");
                     List<ItemStack> drops = shear(h, sheep[0]);
-                    ResourcefulSheep.LOGGER.info("[generated test] second shear drops {}, infusion {}", drops, SheepInfusionEvents.getInfusion(sheep[0]));
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] second shear drops {}, infusion {}", drops, SheepInfusionEvents.getInfusion(sheep[0]));
                     h.assertTrue(drops.stream().anyMatch(st -> slime.equals(ResourceWoolItem.getResourceId(st))), "slime wool again: " + drops);
                     // Now the case that used to break: a wool type added on its own with "generate item"...
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "bfc generate item minecraft:amethyst_block");
@@ -477,7 +499,7 @@ final class SheepGameTests {
                 })
                 .thenWaitUntil(() -> h.assertTrue(SheepResourceRegistry.server() != REGISTRY_BEFORE[0], "generate reloaded"))
                 .thenExecute(() -> {
-                    ResourcefulSheep.LOGGER.info("[generated test] after plain generate: amethyst loaded {}, infusion {}",
+                    BarelyFunctionalContraptions.LOGGER.info("[generated test] after plain generate: amethyst loaded {}, infusion {}",
                             SheepResourceRegistry.server().byId(AMETHYST_GEN).isPresent(), SheepInfusionEvents.getInfusion(sheep[0]));
                     h.assertTrue(SheepResourceRegistry.server().byId(AMETHYST_GEN).isPresent(), "running generate again must keep the amethyst wool type");
                     h.assertTrue(SheepResourceRegistry.server().byId(slime).isPresent(), "and slime");
@@ -527,7 +549,7 @@ final class SheepGameTests {
             Sheep sheep = sheep(h);
             feed(playerHolding(h, new ItemStack(Items.DIAMOND)), sheep); // diamond: 1 use
             List<ItemStack> first = shear(h, sheep);
-            h.assertTrue(first.stream().anyMatch(s -> ResourcefulSheep.id("diamond").equals(ResourceWoolItem.getResourceId(s))), "diamond wool dropped");
+            h.assertTrue(first.stream().anyMatch(s -> BarelyFunctionalContraptions.id("diamond").equals(ResourceWoolItem.getResourceId(s))), "diamond wool dropped");
             h.assertFalse(SheepInfusionEvents.getInfusion(sheep).isInfused(), "single-use infusion must be cleared after shearing");
             sheep.setSheared(false); // regrow
             List<ItemStack> second = shear(h, sheep);
@@ -591,7 +613,7 @@ final class SheepGameTests {
                 }""";
         var ops = h.getLevel().registryAccess().createSerializationContext(JsonOps.INSTANCE);
         SheepResource.Definition def = SheepResource.DEFINITION_CODEC.parse(ops, JsonParser.parseString(json)).getOrThrow();
-        SheepResource r = SheepResource.withId(ResourcefulSheep.id("test_metal"), def);
+        SheepResource r = SheepResource.withId(BarelyFunctionalContraptions.id("test_metal"), def);
         h.assertTrue(r.feedingItem().test(new ItemStack(Items.IRON_BLOCK)), "tag-based feeding item should accept iron blocks");
         h.assertTrue(r.woolColor() == 0x123456 && r.accentColor() == 0xFF0000, "colours parsed");
         h.assertTrue(r.effectiveFeedingAmount() == 2, "feeding amount");
@@ -627,14 +649,14 @@ final class SheepGameTests {
         var plan = com.jax3.barelyfunctionalcontraptions.sheep.command.ResourceGenerator.plan(registries, SheepResourceRegistry.server(), true, filter);
         h.assertFalse(plan.isEmpty(), "filtered plan should still find storage-block materials");
         var unfiltered = com.jax3.barelyfunctionalcontraptions.sheep.command.ResourceGenerator.plan(registries, SheepResourceRegistry.server(), true);
-        ResourcefulSheep.LOGGER.info("Generator filter: kept {}, dropped {}",
+        BarelyFunctionalContraptions.LOGGER.info("Generator filter: kept {}, dropped {}",
                 plan.stream().map(g -> g.name() + "->" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(g.output()).getPath()).toList(),
                 unfiltered.stream().map(g -> g.name()).filter(n -> plan.stream().noneMatch(g -> g.name().equals(n))).toList());
         for (var g : plan) {
             h.assertTrue(filter.allowsOutput(g.output()), g.name() + " output " + g.output() + " should pass the filter");
             var parsed = SheepResource.DEFINITION_CODEC.parse(registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE), g.json());
             h.assertTrue(parsed.result().isPresent(), g.name() + " should parse: " + parsed.error().map(Object::toString).orElse(""));
-            for (var item : SheepResource.withId(com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions.id(g.name()), parsed.result().get()).feedingItems()) {
+            for (var item : SheepResource.withId(BarelyFunctionalContraptions.id(g.name()), parsed.result().get()).feedingItems()) {
                 h.assertTrue(filter.allowsFeeding(item.value()), g.name() + " feeds with non-stacking " + item.value());
             }
         }
@@ -672,7 +694,7 @@ final class SheepGameTests {
         for (var g : plan) {
             var parsed = SheepResource.DEFINITION_CODEC.parse(ops, g.json());
             h.assertTrue(parsed.error().isEmpty(), g.name() + " does not parse: " + parsed.error().map(Object::toString).orElse(""));
-            SheepResource r = SheepResource.withId(ResourcefulSheep.id(g.name()), parsed.getOrThrow());
+            SheepResource r = SheepResource.withId(BarelyFunctionalContraptions.id(g.name()), parsed.getOrThrow());
             h.assertTrue(r.feedingItem().items().findAny().isPresent(), g.name() + " feeds nothing");
         }
         // Writing produces one file per definition plus pack.mcmeta.
@@ -774,7 +796,7 @@ final class SheepGameTests {
                 java.util.Map.<String, net.minecraft.world.item.Item>entry("wood", Items.OAK_LOG), java.util.Map.<String, net.minecraft.world.item.Item>entry("quartz", Items.QUARTZ_BLOCK),
                 java.util.Map.<String, net.minecraft.world.item.Item>entry("red_mushroom", Items.RED_MUSHROOM_BLOCK), java.util.Map.<String, net.minecraft.world.item.Item>entry("brown_mushroom", Items.BROWN_MUSHROOM_BLOCK));
         expected.forEach((name, item) -> {
-            ItemStack growth = registry.byId(ResourcefulSheep.id(name)).orElseThrow().growthStack();
+            ItemStack growth = registry.byId(BarelyFunctionalContraptions.id(name)).orElseThrow().growthStack();
             h.assertTrue(growth.is(item), name + " should grow " + item + ", grows " + growth);
         });
         for (SheepResource resource : registry.all()) {
@@ -792,7 +814,7 @@ final class SheepGameTests {
         java.util.function.Function<String, net.minecraft.world.item.crafting.Ingredient> parse = json ->
                 net.minecraft.world.item.crafting.Ingredient.CODEC.parse(ops, JsonParser.parseString(json)).getOrThrow();
         var ironWool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(IRON, 1);
-        var diamondWool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("diamond"), 1);
+        var diamondWool = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("diamond"), 1);
         var iron = parse.apply("{\"neoforge:ingredient_type\": \"barelyfunctionalcontraptions:resource_wool\", \"resource\": \"barelyfunctionalcontraptions:iron\"}");
         h.assertTrue(iron.test(ironWool) && !iron.test(diamondWool) && !iron.test(new ItemStack(Items.IRON_INGOT)), "the resource wool ingredient matches only Iron Wool");
         var gems = parse.apply("{\"neoforge:ingredient_type\": \"barelyfunctionalcontraptions:resource_wool\", \"category\": \"gem\"}");
@@ -849,11 +871,11 @@ final class SheepGameTests {
         ItemStack out = craft.apply(grid.apply(bale));
         h.assertTrue(out.getCount() == 9 && out.getItem() instanceof ResourceWoolItem && IRON.equals(ResourceWoolItem.getResourceId(out)),
                 "an Iron Wool Bale unpacks into 9 Iron Wool, got " + out);
-        var gold = com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("gold"), 1);
+        var gold = com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("gold"), 1);
         List<ItemStack> corner = new java.util.ArrayList<>(java.util.Collections.nCopies(9, ItemStack.EMPTY));
         corner.set(0, gold);
         ItemStack goldOut = craft.apply(corner);
-        h.assertTrue(goldOut.getCount() == 9 && ResourcefulSheep.id("gold").equals(ResourceWoolItem.getResourceId(goldOut)),
+        h.assertTrue(goldOut.getCount() == 9 && BarelyFunctionalContraptions.id("gold").equals(ResourceWoolItem.getResourceId(goldOut)),
                 "anywhere in the grid, and it keeps the wool: " + goldOut);
         List<ItemStack> two = grid.apply(bale);
         two.set(0, bale.copy());
@@ -896,7 +918,7 @@ final class SheepGameTests {
 
     /** A resource egg on the ground spawns a sheep already infused for its full shearings; on a sheep, an infused lamb. */
     static void spawnEggs(GameTestHelper h) {
-        var egg = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(ResourcefulSheep.id("diamond"), 2);
+        var egg = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id("diamond"), 2);
         Player player = playerHolding(h, egg);
         h.assertTrue(egg.getHoverName().getString().equals("Diamond Sheep Spawn Egg"), "named for its sheep, was " + egg.getHoverName().getString());
         BlockPos floor = h.absolutePos(new BlockPos(2, 0, 2));
@@ -906,14 +928,14 @@ final class SheepGameTests {
         var spawned = h.getLevel().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(floor.above()).inflate(1));
         h.assertTrue(spawned.size() == 1, "one sheep spawns, got " + spawned.size());
         Sheep sheep = spawned.get(0);
-        int uses = SheepResourceRegistry.server().byId(ResourcefulSheep.id("diamond")).orElseThrow().effectiveInfusionUses();
-        h.assertTrue(SheepInfusionEvents.getInfusion(sheep).resource().map(ResourcefulSheep.id("diamond")::equals).orElse(false), "it comes infused with Diamond");
+        int uses = SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("diamond")).orElseThrow().effectiveInfusionUses();
+        h.assertTrue(SheepInfusionEvents.getInfusion(sheep).resource().map(BarelyFunctionalContraptions.id("diamond")::equals).orElse(false), "it comes infused with Diamond");
         h.assertTrue(SheepInfusionEvents.getInfusion(sheep).usesRemaining() == uses, "for its full shearings, has " + SheepInfusionEvents.getInfusion(sheep).usesRemaining());
         h.assertTrue(egg.getCount() == 1, "one egg used");
 
         var lamb = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.spawnLamb(h.getLevel(), player, sheep, egg);
         h.assertTrue(lamb.isPresent() && lamb.get().isBaby(), "used on a sheep it gives a lamb");
-        h.assertTrue(SheepInfusionEvents.getInfusion(lamb.get()).resource().map(ResourcefulSheep.id("diamond")::equals).orElse(false), "and the lamb is infused too");
+        h.assertTrue(SheepInfusionEvents.getInfusion(lamb.get()).resource().map(BarelyFunctionalContraptions.id("diamond")::equals).orElse(false), "and the lamb is infused too");
         h.succeed();
     }
 }

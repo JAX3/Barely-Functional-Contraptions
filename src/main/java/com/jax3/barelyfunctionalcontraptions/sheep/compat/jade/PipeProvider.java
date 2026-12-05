@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -14,7 +14,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum PipeProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("pipes");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("pipes");
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {

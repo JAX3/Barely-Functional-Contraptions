@@ -1,11 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.gametest;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -53,11 +53,11 @@ public final class GeneratorGameTests {
             check(helper, generator.getState() == GeneratorState.RUNNING, "Generator should be running, was " + generator.getState());
             check(helper, generator.getInventory().getStackInSlot(GeneratorItemHandler.FUEL_SLOT).getCount() == 1,
                     "Exactly one mushroom should have been consumed");
-            double expected = ServerConfig.get(ServerConfig.BASE_GENERATION) * 1.25D;
+            double expected = ModConfigs.get(ModConfigs.SERVER.mycelialBaseGeneration) * 1.25D;
             check(helper, Math.abs(generator.getLastExactOutput() - expected) < EPSILON,
                     "Expected " + expected + " FE/t, got " + generator.getLastExactOutput());
             check(helper, generator.getEnergyStorage().getAmountAsInt() > 0, "Energy should have been generated");
-            int per = ServerConfig.get(ServerConfig.WATER_PER_INTERVAL);
+            int per = ModConfigs.get(ModConfigs.SERVER.mycelialWaterUse);
             int water = generator.getTank().getFluidAmount();
             check(helper, water <= 1000 - per && water >= 1000 - 3 * per,
                     "About two water consumptions should have happened, tank has " + water);
@@ -88,8 +88,8 @@ public final class GeneratorGameTests {
 
     /** A converted block far enough from the generator sprouts a huge mushroom when the chance is 100%. */
     public static void convertedBlockSproutsHugeMushroom(GameTestHelper helper) {
-        double previousChance = ServerConfig.HUGE_MUSHROOM_CHANCE.get();
-        ServerConfig.HUGE_MUSHROOM_CHANCE.set(1.0D);
+        double previousChance = ModConfigs.SERVER.hugeMushroomChance.get();
+        ModConfigs.SERVER.hugeMushroomChance.set(1.0D);
         BlockPos dirt = new BlockPos(5, 1, 5);
         BlockPos stem = dirt.above();
         helper.setBlock(dirt, Blocks.DIRT);
@@ -98,7 +98,7 @@ public final class GeneratorGameTests {
         helper.succeedWhen(() -> {
             helper.assertBlockPresent(Blocks.MYCELIUM, dirt);
             helper.assertBlockPresent(Blocks.MUSHROOM_STEM, stem);
-            ServerConfig.HUGE_MUSHROOM_CHANCE.set(previousChance);
+            ModConfigs.SERVER.hugeMushroomChance.set(previousChance);
         });
     }
 
@@ -111,7 +111,7 @@ public final class GeneratorGameTests {
             var registries = helper.getLevel().registryAccess();
             CompoundTag saved = generator.saveWithFullMetadata(registries);
             MycelialGeneratorBlockEntity copy = new MycelialGeneratorBlockEntity(generator.getBlockPos(), generator.getBlockState());
-            try (ProblemReporter.ScopedCollector problems = new ProblemReporter.ScopedCollector(copy.problemPath(), MycelialPower.LOGGER)) {
+            try (ProblemReporter.ScopedCollector problems = new ProblemReporter.ScopedCollector(copy.problemPath(), BarelyFunctionalContraptions.LOGGER)) {
                 copy.loadWithComponents(TagValueInput.create(problems, registries, saved));
             }
             check(helper, copy.getEnergyStorage().getAmountAsInt() == generator.getEnergyStorage().getAmountAsInt(), "Energy lost");
@@ -130,7 +130,7 @@ public final class GeneratorGameTests {
         MycelialGeneratorBlockEntity b = place(helper, new BlockPos(3, 1, 2), new ItemStack(Items.BROWN_MUSHROOM, 4), 4000);
         MycelialGeneratorBlockEntity c = place(helper, new BlockPos(4, 1, 2), new ItemStack(Items.BROWN_MUSHROOM, 4), 4000);
         helper.succeedWhen(() -> {
-            double base = ServerConfig.get(ServerConfig.BASE_GENERATION);
+            double base = ModConfigs.get(ModConfigs.SERVER.mycelialBaseGeneration);
             for (MycelialGeneratorBlockEntity generator : new MycelialGeneratorBlockEntity[]{a, b, c}) {
                 check(helper, generator.getState() == GeneratorState.RUNNING, "all three run");
                 check(helper, Math.abs(generator.getLastExactOutput() - base) < EPSILON,

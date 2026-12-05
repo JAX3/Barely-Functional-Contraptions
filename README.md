@@ -12,7 +12,7 @@ Everything runs on Forge Energy. You can make it from mushrooms in **Mycelial Ge
 
 ### Make it your own
 
-- **Config:** four config files, editable in game from *Mods → Barely Functional Contraptions → Config*. Every power rate, buffer, time and chance can be changed, and a world can have its own copy.
+- **Config:** two config files (gameplay, and looks and sounds), editable in game from *Mods → Barely Functional Contraptions → Config*. Power rates, buffers, main timings and chances can be changed, and a world can have its own copy.
 - **Data packs:**
   - **Add sheep:** a new sheep needs only a JSON file. It sets the feeding item, the colours, the separator's outputs, its tier and altar catalysts, and extra looks such as wings, extra heads, glowing or a bigger size.
   - **More data:** furnace heat sources and boost items, and separator recipes are data too.

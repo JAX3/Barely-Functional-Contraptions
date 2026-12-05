@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AltarStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.InfusionAltarBlockEntity;
 import java.util.Locale;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Infusion Altar: what it is doing and how far the infusion is. Its energy and slots are Jade's own. */
 public final class InfusionAltarProvider {
-    public static final Identifier UID = ResourcefulSheep.id("infusion_altar");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("infusion_altar");
 
     private InfusionAltarProvider() {}
 

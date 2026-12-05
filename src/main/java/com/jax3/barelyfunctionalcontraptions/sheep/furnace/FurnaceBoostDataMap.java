@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.furnace;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +33,7 @@ public final class FurnaceBoostDataMap {
         ).apply(i, Boost::new));
     }
 
-    public static final DataMapType<Item, Boost> TYPE = DataMapType.builder(ResourcefulSheep.id("blaze_furnace_boost"), Registries.ITEM, Boost.CODEC)
+    public static final DataMapType<Item, Boost> TYPE = DataMapType.builder(BarelyFunctionalContraptions.id("blaze_furnace_boost"), Registries.ITEM, Boost.CODEC)
             .synced(Boost.CODEC, false)
             .build();
 

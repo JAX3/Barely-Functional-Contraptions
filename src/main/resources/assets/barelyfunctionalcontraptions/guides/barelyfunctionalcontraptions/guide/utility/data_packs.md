@@ -22,4 +22,4 @@ A separating recipe whose ingredient matches a Wool Bale (barelyfunctionalcontra
 - /bfc generate: a resource for every material in the modpack.
 - /bfc generate item `<item>:` a resource fed with any item.
 
-Every number in the mod can be changed in its config files, from the mod list's Config button.
+The main numbers (power, buffers, speeds and chances) can be changed in the config, from the mod list's Config button.

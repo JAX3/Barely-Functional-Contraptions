@@ -1,9 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.Level;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -26,7 +26,7 @@ import net.minecraft.world.item.Items;
  * comparator out (how many have a problem); then what each colour on its screen means.
  */
 public class StatusPanelCategory extends AbstractRecipeCategory<StatusPanelDisplay> {
-    public static final IRecipeType<StatusPanelDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("status_panel"), StatusPanelDisplay.class);
+    public static final IRecipeType<StatusPanelDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("status_panel"), StatusPanelDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 100;
     private static final int TABLE_Y = 42;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, ARROW = 0xFF6A6F80;
@@ -63,7 +63,7 @@ public class StatusPanelCategory extends AbstractRecipeCategory<StatusPanelDispl
     public void setRecipe(IRecipeLayoutBuilder builder, StatusPanelDisplay recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 14)
                 .setBackground(slot, -1, -1)
-                .add(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())
+                .add(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get())
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                         Component.translatable("jei.barelyfunctionalcontraptions.status_panel.wrench", StatusPanelBlockEntity.range()).withStyle(ChatFormatting.GRAY)));
         List<ItemStack> machines = new ArrayList<>();

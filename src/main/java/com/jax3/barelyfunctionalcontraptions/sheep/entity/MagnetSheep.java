@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.machine.Quirks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,7 +86,7 @@ public final class MagnetSheep {
     }
 
     public static int bagStacks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.magnetSheepBagStacks);
+        return Tuning.MAGNET_SHEEP_BAG_STACKS;
     }
 
     /** How full its fleece is, 0 to 1, by stacks used (what makes it puff up). */
@@ -272,7 +273,7 @@ public final class MagnetSheep {
         level.sendParticles(new DustParticleOptions(NORTH_RED, 1.0F), from.x, from.y, from.z, 14, 0.5, 0.3, 0.5, 0);
         level.sendParticles(new DustParticleOptions(SOUTH_BLUE, 1.0F), from.x, from.y, from.z, 14, 0.5, 0.3, 0.5, 0);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, from.x, from.y, from.z, 12, 0.4, 0.3, 0.4, 0.3);
-        RESTING.put(sheep, level.getGameTime() + ModConfigs.getInt(ModConfigs.SERVER.magnetSheepRestSeconds) * 20L);
+        RESTING.put(sheep, level.getGameTime() + Tuning.MAGNET_SHEEP_REST_SECONDS * 20L);
     }
 
     /** Dying drops what's in its fleece. */

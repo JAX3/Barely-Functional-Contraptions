@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -75,7 +75,7 @@ final class MachineGameTests {
      * becomes a Wither sheep, and the star, the catalysts and exactly 200,000 FE are used.
      */
     static void altarWither(GameTestHelper h) {
-        Identifier wither = ResourcefulSheep.id("wither");
+        Identifier wither = BarelyFunctionalContraptions.id("wither");
         Sheep byHand = sheepAt(h, new BlockPos(6, 1, 6), null);
         Player player = playerHolding(h, new ItemStack(Items.NETHER_STAR));
         feed(player, byHand);
@@ -146,7 +146,7 @@ final class MachineGameTests {
     static void machineFrame(GameTestHelper h) {
         var furnace = cardMachine(h, new BlockPos(1, 1, 1), true, ResourceWoolItem.create(IRON, 5));
         furnace.inventory().set(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.OUTPUT, new ItemStack(Items.IRON_INGOT, 3));
-        furnace.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get()));
+        furnace.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get()));
         int energy = furnace.getEnergyHandler().getAmountAsInt();
         var saved = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess());
         furnace.saveWithoutMetadata(saved);
@@ -157,7 +157,7 @@ final class MachineGameTests {
         copy.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess(), tag));
         h.assertTrue(IRON.equals(ResourceWoolItem.getResourceId(copy.input())) && copy.input().getCount() == 5 && copy.output().getCount() == 3, "its items load back");
         h.assertTrue(copy.getEnergyHandler().getAmountAsInt() == energy, "its energy loads back");
-        h.assertTrue(copy.upgrades().getItem(0).is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get()), "its card loads back");
+        h.assertTrue(copy.upgrades().getItem(0).is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get()), "its card loads back");
         var level = h.getLevel();
         BlockPos at = h.absolutePos(new BlockPos(1, 1, 1));
         h.assertTrue(level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, at, Direction.UP) != null
@@ -221,7 +221,7 @@ final class MachineGameTests {
         var thermalTag = caps.saved(thermal);
         for (String key : List.of("tank", "energy", "hot_boost")) h.assertTrue(thermalTag.contains(key), "it saves " + key + " as before: " + thermalTag);
 
-        h.setBlock(mycelial, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get());
+        h.setBlock(mycelial, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get());
         h.assertTrue(caps.has(mycelial, energyCap) && caps.has(mycelial, itemCap) && caps.has(mycelial, fluidCap), "the Mycelial Generator offers power, items and water");
         var mycelialTag = caps.saved(mycelial);
         for (String key : List.of("Inventory", "Tank", "Energy")) h.assertTrue(mycelialTag.contains(key), "it saves " + key + " in its own format: " + mycelialTag);
@@ -235,7 +235,7 @@ final class MachineGameTests {
     static void wrenchDismantles(GameTestHelper h) {
         var player = McTest.mockServerPlayer(h, GameType.SURVIVAL);
         player.getInventory().clearContent();
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
         BlockPos burnerPos = new BlockPos(2, 1, 2);
         var burner = packer(h, burnerPos, ResourceWoolItem.create(IRON, 5), false);
         var state = h.getBlockState(burnerPos);
@@ -252,7 +252,7 @@ final class MachineGameTests {
 
     /** The wrench is in c:tools, c:tools/wrench (so other mods treat it as a wrench) and c:storable_item. */
     static void wrenchTags(GameTestHelper h) {
-        ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get());
+        ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get());
         for (String tag : new String[]{"tools", "tools/wrench", "storable_item"}) {
             var key = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath("c", tag));
             h.assertTrue(wrench.is(key), "the wrench is in #c:" + tag);
@@ -270,7 +270,7 @@ final class MachineGameTests {
         BlockPos pos = new BlockPos(1, 1, 1);
         h.setBlock(pos, ModBlocks.CHILLER.get());
         var chiller = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ChillerBlockEntity.class);
-        Sheep stray = sheepAt(h, new BlockPos(5, 1, 5), ResourcefulSheep.id("snow"));
+        Sheep stray = sheepAt(h, new BlockPos(5, 1, 5), BarelyFunctionalContraptions.id("snow"));
         stray.setNoAi(false);
         stray.goalSelector.removeAllGoals(goal -> true);
         h.assertFalse(chiller.attractsSheep(), "without an attractor it doesn't call sheep");
@@ -299,7 +299,7 @@ final class MachineGameTests {
 
     /** The Sheep Attractor's recipe takes Magnet Wool either side of the Blue Steel, and no other wool. */
     static void sheepAttractorRecipe(GameTestHelper h) {
-        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, ResourcefulSheep.id("sheep_attractor"));
+        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, BarelyFunctionalContraptions.id("sheep_attractor"));
         var holder = h.getLevel().getServer().getRecipeManager().byKey(key).orElse(null);
         h.assertTrue(holder != null && holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe, "the attractor recipe is loaded and shaped");
         var recipe = (net.minecraft.world.item.crafting.ShapedRecipe) holder.value();
@@ -308,7 +308,7 @@ final class MachineGameTests {
         for (int col : new int[]{0, 2}) {
             var wool = ingredients.get(w + col).orElseThrow();
             h.assertTrue(wool.test(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(MAGNET, 1)), "Magnet Wool fits beside the Blue Steel");
-            h.assertFalse(wool.test(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1)), "Iron Wool doesn't");
+            h.assertFalse(wool.test(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1)), "Iron Wool doesn't");
             h.assertFalse(wool.test(new ItemStack(Vanilla.wool(net.minecraft.world.item.DyeColor.WHITE))), "nor does plain wool");
         }
         h.assertTrue(recipe.assemble(net.minecraft.world.item.crafting.CraftingInput.of(3, 2, java.util.List.of(
@@ -355,7 +355,7 @@ final class MachineGameTests {
         h.setBlock(pos, ModBlocks.CHILLER.get());
         var be = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ChillerBlockEntity.class);
         fitAttractor(h, pos, Direction.WEST);
-        Sheep stray = sheepAt(h, new BlockPos(5, 1, 5), ResourcefulSheep.id("snow"));
+        Sheep stray = sheepAt(h, new BlockPos(5, 1, 5), BarelyFunctionalContraptions.id("snow"));
         stray.setNoAi(false);
         stray.goalSelector.removeAllGoals(goal -> true); // no wandering off the platform: only the chiller moves it
         var area = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ChillerBlockEntity.chillingArea(h.absolutePos(pos));
@@ -378,7 +378,7 @@ final class MachineGameTests {
         var be = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ChillerBlockEntity.class);
         be.setFrostSecondsOverride(1);
         for (int i = 0; i < 3; i++) be.fillFromBucket();
-        sheepAt(h, new BlockPos(1, 1, 2), ResourcefulSheep.id("snow"));
+        sheepAt(h, new BlockPos(1, 1, 2), BarelyFunctionalContraptions.id("snow"));
         be.inventory().set(0, new ItemStack(Items.ICE, 64));
         h.runAfterDelay(40, () -> {
             h.assertTrue(be.isFrosted() && be.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus.FROSTED,
@@ -387,7 +387,7 @@ final class MachineGameTests {
         });
         h.runAfterDelay(60, () -> {
             h.assertTrue(be.isFrosted() && be.output().isEmpty(), "emptied, it still has to thaw");
-            sheepAt(h, new BlockPos(3, 1, 2), ResourcefulSheep.id("blaze"));
+            sheepAt(h, new BlockPos(3, 1, 2), BarelyFunctionalContraptions.id("blaze"));
         });
         h.runAfterDelay(80, () -> {
             h.assertTrue(!be.isFrosted(), "a Blaze sheep thaws it at once");
@@ -399,7 +399,7 @@ final class MachineGameTests {
     }
 
     static void chiller(GameTestHelper h) {
-        Identifier snowId = ResourcefulSheep.id("snow");
+        Identifier snowId = BarelyFunctionalContraptions.id("snow");
         var chillerBlock = ModBlocks.CHILLER.get();
         // A chiller with two Snow sheep and three buckets of water.
         BlockPos pos = new BlockPos(2, 1, 2);
@@ -492,7 +492,7 @@ final class MachineGameTests {
         feeder.interactOn(handFed, InteractionHand.MAIN_HAND, handFed.position());
         h.assertFalse(SheepInfusionEvents.getInfusion(handFed).isInfused(), "an Iron Ingot can't be fed by hand");
         h.assertTrue(feeder.getMainHandItem().getCount() == 1, "and isn't used");
-        sheepAt(h, new BlockPos(5, 1, 6), ResourcefulSheep.id("gold"));
+        sheepAt(h, new BlockPos(5, 1, 6), BarelyFunctionalContraptions.id("gold"));
         Sheep tough = sheepAt(h, new BlockPos(6, 1, 5), null);
         SheepInfusionEvents.setStats(tough, new com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats(1, 1, 10));
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.InfusionAltarBlockEntity.isCatalyst(h.getLevel(), new ItemStack(Items.SOUL_SAND)), "soul sand is a catalyst");
@@ -524,10 +524,10 @@ final class MachineGameTests {
         int checked = 0;
         for (var block : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
             var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
-            if (!id.getNamespace().equals(ResourcefulSheep.MOD_ID)) continue;
-            if (block == com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.SHEEP_GLOW.get()) continue; // invisible light, never placed by hand
-            if (block == com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.WOOL_BALE.get()) continue; // wool, so it sounds like wool
-            if (block == com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.CRATE.get() || block == com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.CRATE_CONTROLLER.get()) continue; // wooden crates, so they sound like wood
+            if (!id.getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)) continue;
+            if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.SHEEP_GLOW.get()) continue; // invisible light, never placed by hand
+            if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.WOOL_BALE.get()) continue; // wool, so it sounds like wool
+            if (block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.CRATE.get() || block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.CRATE_CONTROLLER.get()) continue; // wooden crates, so they sound like wood
             var sound = block.defaultBlockState().getSoundType();
             h.assertTrue(sound == net.minecraft.world.level.block.SoundType.IRON && sound.getPlaceSound() == ironPlace,
                     id + " should use the iron block sound type");
@@ -539,16 +539,16 @@ final class MachineGameTests {
 
     static void machineBlockRecipes(GameTestHelper h) {
         var recipes = h.getLevel().getServer().getRecipeManager();
-        var casing = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK.get();
+        var casing = com.jax3.barelyfunctionalcontraptions.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK.get();
         var own = recipes.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-                ResourcefulSheep.id("functional_machine_block"))).orElse(null);
+                BarelyFunctionalContraptions.id("functional_machine_block"))).orElse(null);
         h.assertTrue(own != null && own.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe,
                 "the Functional Machine Block has a shaped recipe");
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.FUNCTIONAL_MACHINE_BLOCK.get().defaultBlockState()
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.FUNCTIONAL_MACHINE_BLOCK.get().defaultBlockState()
                 .is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE), "mined with a pickaxe");
         for (String machine : List.of("mycelial_generator", "mechanical_separator", "automatic_shears", "fluid_reservoir", "hume_energy_cube", "fluid_tank", "zero_point_energy_module", "blaze_furnace", "wool_packer", "infusion_altar")) {
             var holder = recipes.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
-                    ResourcefulSheep.id(machine))).orElse(null);
+                    BarelyFunctionalContraptions.id(machine))).orElse(null);
             h.assertTrue(holder != null && holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe, "missing recipe " + machine);
             var shaped = (net.minecraft.world.item.crafting.ShapedRecipe) holder.value();
             @SuppressWarnings("deprecation")
@@ -566,7 +566,7 @@ final class MachineGameTests {
     static void blazeFurnaceFires(GameTestHelper h) {
         var furnace = furnace(h);
         furnace.setFireChanceOverride(1.0);
-        sheepAt(h, new BlockPos(2, 1, 3), ResourcefulSheep.id("blaze"));
+        sheepAt(h, new BlockPos(2, 1, 3), BarelyFunctionalContraptions.id("blaze"));
         for (int z = 1; z <= 5; z++) h.setBlock(new BlockPos(0, 1, z), Blocks.OAK_PLANKS);
         h.succeedWhen(() -> {
             h.assertTrue(furnace.fires() > 0, "it lit a fire");
@@ -581,7 +581,7 @@ final class MachineGameTests {
     static void blazeFurnaceHeat(GameTestHelper h) {
         var furnace = furnace(h);
         var cube = cube(h, FURNACE_POS.below());
-        Identifier blaze = ResourcefulSheep.id("blaze");
+        Identifier blaze = BarelyFunctionalContraptions.id("blaze");
         sheepAt(h, new BlockPos(2, 1, 3), blaze);
         Sheep plain = sheepAt(h, new BlockPos(4, 1, 3), null);
         h.runAfterDelay(25, () -> {
@@ -635,7 +635,7 @@ final class MachineGameTests {
             h.assertTrue(furnace.boostItems().getCount() == 5, "the hopper adds its two rods and none are burnt without heat, got " + furnace.boostItems());
             h.assertTrue(furnace.boostTicks() == 0, "nothing burns while there's no heat to boost");
             h.assertTrue(feeder.getItem(1).is(Items.DIRT), "dirt stays in the hopper");
-            sheepAt(h, new BlockPos(2, 1, 3), ResourcefulSheep.id("blaze"));
+            sheepAt(h, new BlockPos(2, 1, 3), BarelyFunctionalContraptions.id("blaze"));
             h.runAfterDelay(25, () -> {
                 h.assertTrue(furnace.boostTicks() > 0 && furnace.boostItems().getCount() == 4, "a sheep's heat burns one rod, left " + furnace.boostItems());
                 h.assertTrue(furnace.generating() == 160, "a Blaze Rod doubles 80 FE/t to 160, got " + furnace.generating());
@@ -651,8 +651,8 @@ final class MachineGameTests {
     static void blazeFurnaceData(GameTestHelper h) {
         h.getLevel().resetWeatherCycle();
         var sources = com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeatManager.sources();
-        h.assertTrue(sources.stream().anyMatch(e -> e.getKey().equals(ResourcefulSheep.id("blaze_sheep")))
-                && sources.stream().anyMatch(e -> e.getKey().equals(ResourcefulSheep.id("fiery_sheep"))), "the built-in heat sources load: " + sources);
+        h.assertTrue(sources.stream().anyMatch(e -> e.getKey().equals(BarelyFunctionalContraptions.id("blaze_sheep")))
+                && sources.stream().anyMatch(e -> e.getKey().equals(BarelyFunctionalContraptions.id("fiery_sheep"))), "the built-in heat sources load: " + sources);
         var ops = net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, h.getLevel().registryAccess());
         var codec = com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeat.CODEC;
         java.util.function.Function<String, com.mojang.serialization.DataResult<com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeat>> parse =
@@ -664,8 +664,8 @@ final class MachineGameTests {
         var glowing = parse.apply("{\"feature\": \"glowing\", \"power\": 10}").getOrThrow();
         var cow = h.spawn(Vanilla.COW, new BlockPos(1, 1, 1));
         cow.setNoAi(true);
-        Sheep blaze = sheepAt(h, new BlockPos(3, 1, 3), ResourcefulSheep.id("blaze"));
-        Sheep glowInk = sheepAt(h, new BlockPos(5, 1, 1), ResourcefulSheep.id("glow_ink"));
+        Sheep blaze = sheepAt(h, new BlockPos(3, 1, 3), BarelyFunctionalContraptions.id("blaze"));
+        Sheep glowInk = sheepAt(h, new BlockPos(5, 1, 1), BarelyFunctionalContraptions.id("glow_ink"));
         h.assertTrue(cowHeat.matches(cow) && !cowHeat.matches(blaze), "an entity source matches that entity only");
         h.assertTrue(glowing.matches(glowInk) && !glowing.matches(blaze), "a feature source matches sheep showing that look");
         var heat = com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeatManager.heatOf(blaze).orElseThrow();
@@ -675,7 +675,7 @@ final class MachineGameTests {
                 "four of five count, with falloff");
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity.combine(List.of(10.0, 30.0), 4, 0.0) == 40, "no falloff just adds");
         // Standing in water: half its heat.
-        Sheep wet = sheepAt(h, new BlockPos(5, 1, 5), ResourcefulSheep.id("blaze"));
+        Sheep wet = sheepAt(h, new BlockPos(5, 1, 5), BarelyFunctionalContraptions.id("blaze"));
         h.setBlock(new BlockPos(5, 1, 5), Blocks.WATER);
         h.runAfterDelay(3, () -> {
             h.assertTrue(heat.powerFor(wet) == 40 && heat.powerFor(blaze) == 80, "in water it gives half: " + heat.powerFor(wet));
@@ -701,7 +701,7 @@ final class MachineGameTests {
         // The area follows [blaze_furnace] radius: 1 is 3x3, 2 (the default) is 5x5, always two blocks tall.
         BlockPos abs = h.absolutePos(FURNACE_POS);
         h.assertTrue(furnace.displayedArea().equals(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity.heatingArea(abs,
-                com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.blazeFurnaceRadius))),
+                com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.blazeFurnaceRadius))),
                 "the area uses the configured radius");
         var r1 = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity.heatingArea(abs, 1);
         var r2 = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity.heatingArea(abs, 2);
@@ -747,7 +747,7 @@ final class MachineGameTests {
     /** 20 Iron Wool: two bales, 1,000 FE each over 20 ticks, and 2 wool left waiting. */
     static void woolPackerPresses(GameTestHelper h) {
         var be = packer(h, new BlockPos(1, 1, 1), ResourceWoolItem.create(IRON, 20), true);
-        var gold = packer(h, new BlockPos(4, 1, 1), ResourceWoolItem.create(ResourcefulSheep.id("gold"), 8), true);
+        var gold = packer(h, new BlockPos(4, 1, 1), ResourceWoolItem.create(BarelyFunctionalContraptions.id("gold"), 8), true);
         h.assertFalse(be.canPlaceItem(0, new ItemStack(Vanilla.wool(DyeColor.WHITE))), "plain wool can't be baled");
         h.assertTrue(be.canPlaceItem(0, ResourceWoolItem.create(IRON, 1)), "resource wool can");
         h.assertFalse(be.canPlaceItem(1, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(IRON, 1)), "nothing goes into the bale slot");
@@ -772,7 +772,7 @@ final class MachineGameTests {
         var full = packer(h, new BlockPos(3, 1, 1), ResourceWoolItem.create(IRON, 9), true);
         full.setItem(1, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(IRON, 64));
         var mixed = packer(h, new BlockPos(5, 1, 1), ResourceWoolItem.create(IRON, 9), true);
-        mixed.setItem(1, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("gold"), 1));
+        mixed.setItem(1, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("gold"), 1));
         // Hopper above with 12 Iron Wool and a dirt; hopper below pulls.
         BlockPos fedPos = new BlockPos(3, 2, 4);
         var fed = packer(h, fedPos, ItemStack.EMPTY, true);
@@ -792,7 +792,7 @@ final class MachineGameTests {
             int bales = 0, wool = 0;
             for (int i = 0; i < bottom.getContainerSize(); i++) {
                 ItemStack st = bottom.getItem(i);
-                if (st.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.WOOL_BALE.get())) bales += st.getCount();
+                if (st.is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_BALE.get())) bales += st.getCount();
                 if (st.getItem() instanceof ResourceWoolItem) wool += st.getCount();
             }
             h.assertTrue(wool == 0, "the hopper below never takes the wool");

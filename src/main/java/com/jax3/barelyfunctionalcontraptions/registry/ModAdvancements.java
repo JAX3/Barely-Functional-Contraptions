@@ -1,6 +1,6 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -63,7 +63,7 @@ public final class ModAdvancements {
 
     /** Grants every remaining criterion of the mod's advancement {@code path}. Does nothing if it isn't loaded. */
     public static void award(ServerPlayer player, String path) {
-        AdvancementHolder advancement = player.level().getServer().getAdvancements().get(ResourcefulSheep.id(path));
+        AdvancementHolder advancement = player.level().getServer().getAdvancements().get(BarelyFunctionalContraptions.id(path));
         if (advancement == null) return;
         var progress = player.getAdvancements().getOrStartProgress(advancement);
         for (String criterion : progress.getRemainingCriteria()) {
@@ -72,7 +72,7 @@ public final class ModAdvancements {
     }
 
     public static boolean isDone(ServerPlayer player, String path) {
-        AdvancementHolder advancement = player.level().getServer().getAdvancements().get(ResourcefulSheep.id(path));
+        AdvancementHolder advancement = player.level().getServer().getAdvancements().get(BarelyFunctionalContraptions.id(path));
         return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();
     }
 
@@ -94,7 +94,7 @@ public final class ModAdvancements {
     /** Infusing a sheep: {@link #INFUSE_SHEEP}, plus the resource's own advancement if there is one. */
     public static void onInfused(ServerPlayer player, com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource resource) {
         award(player, INFUSE_SHEEP);
-        if (resource.id().getNamespace().equals(ResourcefulSheep.MOD_ID)) award(player, "contraptions/sheep/" + resource.id().getPath());
+        if (resource.id().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)) award(player, "contraptions/sheep/" + resource.id().getPath());
     }
 
     public static void onLivingDeath(LivingDeathEvent event) {

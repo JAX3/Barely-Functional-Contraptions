@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -211,7 +211,7 @@ final class GeneratorGameTests {
      */
     static void humeFieldSculk(GameTestHelper h) {
         var be = humeFieldAt(h, new BlockPos(1, 1, 1));
-        for (int z = 1; z <= 3; z++) sheepAt(h, new BlockPos(4, 1, z), ResourcefulSheep.id("warden"));
+        for (int z = 1; z <= 3; z++) sheepAt(h, new BlockPos(4, 1, z), BarelyFunctionalContraptions.id("warden"));
         sheepAt(h, new BlockPos(4, 1, 4), null);
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(0) == 0 && com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(0) == 800, "untuned it rolls 0-800");
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMin(4) == 600 && com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity.steadyMax(4) == 1200, "four Sculk sheep tune it to 600-1,200");
@@ -407,9 +407,9 @@ final class GeneratorGameTests {
         BlockPos pos = new BlockPos(1, 1, 1);
         h.setBlock(pos, ModBlocks.GLOW_PANEL.get());
         h.setBlock(pos.above(3), Blocks.STONE);
-        sheepAt(h, pos.above(), ResourcefulSheep.id("glow_ink"));
+        sheepAt(h, pos.above(), BarelyFunctionalContraptions.id("glow_ink"));
         var panel = h.getBlockEntity(pos, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.class);
-        int rate = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.glowPanelLightRate);
+        int rate = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.glowPanelLightRate);
         panel.setDust(100);
         h.runAfterDelay(25, () -> {
             int dusty = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.afterDust(rate, 100);
@@ -488,7 +488,7 @@ final class GeneratorGameTests {
         sheepOn(h, shornPos).setSheared(true);
         // This one has nearly walked its limit.
         Sheep weary = sheepOn(h, tiredPos);
-        weary.setData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.TREADMILL_WALKER,
+        weary.setData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.TREADMILL_WALKER,
                 new com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker(
                         com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity.walkLimit(weary) - 5, 0));
         h.runAfterDelay(20, () -> {
@@ -503,10 +503,10 @@ final class GeneratorGameTests {
             h.assertTrue(hungry.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity.State.HUNGRY
                     && hungry.getEnergyHandler().getAmountAsInt() == 0, "without wheat it's hungry and makes nothing, was " + hungry.state());
             h.assertTrue(tired.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity.State.RESTING
-                    && weary.getData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.TREADMILL_WALKER).resting(h.getLevel().getGameTime()),
+                    && weary.getData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.TREADMILL_WALKER).resting(h.getLevel().getGameTime()),
                     "a worn-out sheep stops to rest, was " + tired.state());
-            h.assertTrue(h.getLevel().getServer().getAdvancements().get(ResourcefulSheep.id(
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SHEEP_TREADMILL)) != null, "its advancement, Running Ewe Ragged, is loaded");
+            h.assertTrue(h.getLevel().getServer().getAdvancements().get(BarelyFunctionalContraptions.id(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.SHEEP_TREADMILL)) != null, "its advancement, Running Ewe Ragged, is loaded");
             h.assertTrue(empty.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity.State.NO_SHEEP
                     && empty.food().getCount() == 1, "with no sheep nothing happens and no wheat is eaten");
             h.succeed();
@@ -569,22 +569,22 @@ final class GeneratorGameTests {
      */
     static void thermalFatigue(GameTestHelper h) {
         var be = chamber(h, 1, 0, 16);
-        Sheep snow = sheepAt(h, new BlockPos(2, 1, 3), ResourcefulSheep.id("snow"));
-        snow.setData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.THERMAL_FATIGUE,
+        Sheep snow = sheepAt(h, new BlockPos(2, 1, 3), BarelyFunctionalContraptions.id("snow"));
+        snow.setData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.THERMAL_FATIGUE,
                 new com.jax3.barelyfunctionalcontraptions.sheep.entity.ThermalFatigue(ModConfigs.getInt(ModConfigs.SERVER.thermalFatigueTicks)));
         h.runAfterDelay(25, () -> {
             h.assertTrue(be.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State.NEEDS_HERDS,
                     "a spent sheep doesn't count, state " + be.state());
             h.assertTrue(be.spent() == 1, "it notices the spent sheep");
             h.assertTrue(be.instability() == 0, "and a lone Blaze sheep can't overheat it");
-            var resource = SheepResourceRegistry.server().byId(ResourcefulSheep.id("snow")).orElseThrow();
+            var resource = SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("snow")).orElseThrow();
             h.assertTrue(SheepInfusionEvents.checkSheep(snow, resource, false) == null, "a spent sheep can be infused again");
             SheepInfusionEvents.infuseFromAltar(h.getLevel(), snow, resource);
             h.assertTrue(!com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.isSpent(snow), "which renews its fleece");
         });
         h.runAfterDelay(50, () -> {
             h.assertTrue(be.state() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State.REACTING, "then it reacts, state " + be.state());
-            h.assertTrue(snow.getData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.THERMAL_FATIGUE).ticks() > 0, "and the fleece wears again");
+            h.assertTrue(snow.getData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.THERMAL_FATIGUE).ticks() > 0, "and the fleece wears again");
             h.succeed();
         });
     }
@@ -597,7 +597,7 @@ final class GeneratorGameTests {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(6, 0, 6))) h.setBlock(p, Blocks.STONE);
         var be = chamber(h, 2, 1, 16);
         fitAttractor(h, TRC, Direction.UP);
-        Sheep stray = sheepAt(h, new BlockPos(1, 1, 0), ResourcefulSheep.id("snow"));
+        Sheep stray = sheepAt(h, new BlockPos(1, 1, 0), BarelyFunctionalContraptions.id("snow"));
         stray.setNoAi(false);
         stray.goalSelector.removeAllGoals(goal -> true); // only the chamber moves it
         h.succeedWhen(() -> {
@@ -755,8 +755,8 @@ final class GeneratorGameTests {
         var pLow = zpeAt(h, poolLow);
         var pHigh = zpeAt(h, poolHigh);
         // Dragon sheep in both beams, so both pairs make power.
-        sheepAt(h, floor.above(), ResourcefulSheep.id("dragon"));
-        sheepAt(h, poolLow.above(), ResourcefulSheep.id("dragon"));
+        sheepAt(h, floor.above(), BarelyFunctionalContraptions.id("dragon"));
+        sheepAt(h, poolLow.above(), BarelyFunctionalContraptions.id("dragon"));
 
         // A Hume Energy Cube touching only the floor module gets the pair's whole output, drawing the ceiling
         // module's half through the pool, so the ceiling module's buffer never builds up.
@@ -858,9 +858,9 @@ final class GeneratorGameTests {
         h.setBlock(east, zpe(Direction.WEST));
         for (int x = 1; x <= 4; x++) h.setBlock(new BlockPos(x, 1, 2), Blocks.STONE);
         // The beam runs along y 2.5: a sheep standing on the stone at y 2 is in it.
-        Sheep dragon = sheepAt(h, new BlockPos(2, 2, 2), ResourcefulSheep.id("dragon"));
+        Sheep dragon = sheepAt(h, new BlockPos(2, 2, 2), BarelyFunctionalContraptions.id("dragon"));
         dragon.setNoAi(false);
-        Sheep second = sheepAt(h, new BlockPos(4, 2, 2), ResourcefulSheep.id("dragon"));
+        Sheep second = sheepAt(h, new BlockPos(4, 2, 2), BarelyFunctionalContraptions.id("dragon"));
         // A second pair with only a plain sheep in its beam: it isn't caught and the pair makes nothing.
         BlockPos plainFloor = new BlockPos(1, 1, 5), plainCeiling = new BlockPos(1, 4, 5);
         h.setBlock(plainFloor, zpe(Direction.UP));
@@ -946,7 +946,7 @@ final class GeneratorGameTests {
         BlockPos lit = new BlockPos(1, 1, 1);
         h.setBlock(lit, ModBlocks.GLOW_PANEL.get());
         h.setBlock(lit.above(3), Blocks.STONE);
-        sheepAt(h, lit.above(), ResourcefulSheep.id("glow_ink"));
+        sheepAt(h, lit.above(), BarelyFunctionalContraptions.id("glow_ink"));
         var cube = cube(h, lit.east());
         // A plain sheep on a roofed panel: no light at all.
         BlockPos plain = new BlockPos(1, 1, 5);
@@ -959,7 +959,7 @@ final class GeneratorGameTests {
         h.setBlock(dark.above(), Blocks.STONE);
         h.runAfterDelay(25, () -> {
             var panel = h.getBlockEntity(lit, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.class);
-            int rate = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.glowPanelLightRate);
+            int rate = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.glowPanelLightRate);
             h.assertTrue(panel.sheepLit() && panel.generating() == rate, "a Glow Ink sheep gives the full " + rate + " FE/t, got " + panel.generating());
             var plainPanel = h.getBlockEntity(plain, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity.class);
             // (The Glow Ink sheep's own light reaches it a little, four blocks off.)

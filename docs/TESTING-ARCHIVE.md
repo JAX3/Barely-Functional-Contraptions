@@ -123,7 +123,7 @@ Not checked in a real client this release: the fizzle, loose-bale, dust and spil
 | In-world GameTests | `./gradlew runGameTestServer` | ✅ **All 170 required tests passed** on a dedicated-server GameTest server: 15 Mycelial Power, 135 Resourceful Sheep, 19 integration, 1 NeoForge built-in |
 | Real client | `./gradlew runClient -PscreenshotHarness` | ✅ Loads with JEI and Jade, with no errors or warnings from the mod in the log. The 51 screenshots and 12 crafting-table recipe shots are in [`docs/screenshots/`](screenshots) |
 
-### Themed sheep (the ideas in `Custom block.txt`)
+### Themed sheep (the ideas list, since removed)
 | Check | Result |
 |---|---|
 | GameTest `themed_sheep_have_their_features` | ✅ All ten themed resources load with their features; Hay uses the hay-bale fleece; a Nether Star makes a Wither sheep, whose wool separates into nether stars; the original 14 resources have no extra features |

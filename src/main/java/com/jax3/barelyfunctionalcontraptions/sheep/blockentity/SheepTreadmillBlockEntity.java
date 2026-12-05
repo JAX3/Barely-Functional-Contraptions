@@ -1,12 +1,13 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepTreadmillBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.TreadmillWalker;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.SheepTreadmillMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -122,7 +123,7 @@ public class SheepTreadmillBlockEntity extends com.jax3.barelyfunctionalcontrapt
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState blockState) {
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.treadmillCapacity));
+        energy.resize(Tuning.SHEEP_TREADMILL_CAPACITY);
         Direction facing = blockState.getValue(SheepTreadmillBlock.FACING);
         long now = level.getGameTime();
         generating = 0;
@@ -172,9 +173,9 @@ public class SheepTreadmillBlockEntity extends com.jax3.barelyfunctionalcontrapt
         boolean running = state == State.WALKING;
         if (running && !blockState.getValue(SheepTreadmillBlock.RUNNING)) {
             // A sheep has just started walking it: everyone nearby earns "Running Ewe Ragged".
-            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SHEEP_TREADMILL);
+            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.SHEEP_TREADMILL);
         }
         if (blockState.getValue(SheepTreadmillBlock.RUNNING) != running) {
             level.setBlock(pos, blockState.setValue(SheepTreadmillBlock.RUNNING, running), Block.UPDATE_ALL);
@@ -209,7 +210,7 @@ public class SheepTreadmillBlockEntity extends com.jax3.barelyfunctionalcontrapt
      * waiting on another treadmill, and ones being led on a lead, are left alone.
      */
     private void attract(ServerLevel level, BlockPos pos, Direction facing, long now) {
-        int radius = ModConfigs.getInt(ModConfigs.SERVER.treadmillAttractRadius);
+        int radius = Tuning.SHEEP_TREADMILL_ATTRACT_RADIUS;
         if (radius <= 0 || (fed <= 0 && feedValue(inventory.get(0)) <= 0) || energy.getAmountAsInt() >= energy.getCapacityAsInt()) return;
         CALLED.values().removeIf(until -> until < now);
         Vec3 lane = lane(pos, facing);
@@ -256,19 +257,19 @@ public class SheepTreadmillBlockEntity extends com.jax3.barelyfunctionalcontrapt
 
     /** Ticks this sheep walks before it's worn out: longer with Endurance. */
     public static int walkLimit(Sheep sheep) {
-        double bonus = ModConfigs.getDouble(ModConfigs.SERVER.treadmillEnduranceBonus) * Math.max(0, SheepInfusionEvents.getStats(sheep).endurance() - 1);
+        double bonus = Tuning.SHEEP_TREADMILL_ENDURANCE_BONUS * Math.max(0, SheepInfusionEvents.getStats(sheep).endurance() - 1);
         return Math.max(1, (int) Math.round(ModConfigs.getInt(ModConfigs.SERVER.treadmillWalkTicks) * (1 + bonus)));
     }
 
     /** FE/t this sheep makes: more with Speed and while sheared, less with Slowness. */
     public static int power(Sheep sheep) {
         double factor = 1.0;
-        double perLevel = ModConfigs.getDouble(ModConfigs.SERVER.treadmillSpeedBonus);
+        double perLevel = Tuning.SHEEP_TREADMILL_SPEED_BONUS;
         MobEffectInstance speed = sheep.getEffect(MobEffects.SPEED);
         if (speed != null) factor += perLevel * (speed.getAmplifier() + 1);
         MobEffectInstance slow = sheep.getEffect(MobEffects.SLOWNESS);
         if (slow != null) factor -= perLevel * (slow.getAmplifier() + 1);
-        if (sheep.isSheared()) factor += ModConfigs.getDouble(ModConfigs.SERVER.treadmillShearedBonus);
+        if (sheep.isSheared()) factor += Tuning.SHEEP_TREADMILL_SHEARED_BONUS;
         return (int) Math.round(ModConfigs.getInt(ModConfigs.SERVER.treadmillPower) * Math.max(0.1, factor));
     }
 
@@ -301,7 +302,7 @@ public class SheepTreadmillBlockEntity extends com.jax3.barelyfunctionalcontrapt
     }
 
     private void push(ServerLevel level, BlockPos pos) {
-        energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.treadmillOutput), (dir, target) -> level.getBlockState(target).getBlock() instanceof SheepTreadmillBlock); // not its own front, nor other treadmills
+        energy.pushToNeighbours(level, pos, Tuning.SHEEP_TREADMILL_OUTPUT, (dir, target) -> level.getBlockState(target).getBlock() instanceof SheepTreadmillBlock); // not its own front, nor other treadmills
     }
 
     // ------------------------------------------------------------------ accessors

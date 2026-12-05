@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.Status;
 import java.util.Locale;
@@ -21,7 +21,7 @@ import snownee.jade.api.config.IPluginConfig;
  * and how many blocks the Bone Meal it has open will still tend. Jade's own lines show its Bone Meal, water and FE.
  */
 public final class GrassSeederProvider {
-    public static final Identifier UID = ResourcefulSheep.id("grass_seeder");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("grass_seeder");
     private static final int GREY = 0xAAAAAA, GREEN = 0x8FE07A;
 
     private GrassSeederProvider() {}

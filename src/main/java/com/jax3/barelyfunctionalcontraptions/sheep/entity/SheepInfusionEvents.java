@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.util.Optional;
@@ -71,7 +72,7 @@ public final class SheepInfusionEvents {
         Level level = event.getLevel();
 
         if (stack.isEmpty()) {
-            if (player.isShiftKeyDown() && ModConfigs.getBool(ModConfigs.SERVER.sneakToInspect)
+            if (player.isShiftKeyDown() && Tuning.SHEEP_SNEAK_TO_INSPECT
                     && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) {
                 if (!level.isClientSide()) player.sendOverlayMessage(describe(living));
                 event.setCanceled(true);
@@ -115,7 +116,7 @@ public final class SheepInfusionEvents {
 
     /** Whether this sheep was given the melon skin (by the {@link #MELON_SKIN_PLAYER} player feeding it a Melon Slice). */
     public static boolean isMelonSheep(Entity entity) {
-        var attachment = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_SKIN;
+        var attachment = com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_SKIN;
         return entity.hasData(attachment) && entity.getData(attachment).profile()
                 .map(p -> MELON_SKIN_PLAYER.equals(p.partialProfile().id())).orElse(false);
     }
@@ -129,7 +130,7 @@ public final class SheepInfusionEvents {
      * it drops. A sheep that already has the skin doesn't eat another slice.
      */
     private static void feedMelonSlice(PlayerInteractEvent.EntityInteract event, Player player, Sheep sheep, ItemStack stack) {
-        var attachment = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_SKIN;
+        var attachment = com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_SKIN;
         if (isMelonSheep(sheep)) return; // already wearing it: leave the slice alone
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
@@ -163,7 +164,7 @@ public final class SheepInfusionEvents {
         if (inherited.isEmpty()) return;
         SheepResource resource = inherited.get();
         setInfusion(child, SheepInfusion.NONE.withResource(resource.id(), infusionUses(child, resource)));
-        if (ModConfigs.getBool(ModConfigs.SERVER.feedingParticles)) {
+        if (Tuning.SHEEP_FEEDING_PARTICLES) {
             double x = child.getX(), y = child.getY() + 0.5, z = child.getZ();
             level.sendParticles(new DustParticleOptions(resource.woolColor(), 1.0F), x, y, z, 14, 0.3, 0.25, 0.3, 0.02);
         }
@@ -187,11 +188,11 @@ public final class SheepInfusionEvents {
         if (resource.altar().altarOnly()) {
             return Component.translatable("message.barelyfunctionalcontraptions.needs_altar", resource.name(), resource.altar().tier());
         }
-        boolean creativeBypass = player.hasInfiniteMaterials() && ModConfigs.getBool(ModConfigs.SERVER.creativeIgnoresCooldown);
+        boolean creativeBypass = player.hasInfiniteMaterials() && Tuning.SHEEP_CREATIVE_IGNORES_COOLDOWN;
         Component refusal = checkSheep(sheep, resource, creativeBypass);
         if (refusal != null) return refusal;
         int needed = resource.effectiveFeedingAmount();
-        if (stack.getCount() < needed && !(player.hasInfiniteMaterials() && !ModConfigs.getBool(ModConfigs.SERVER.creativeConsumesItems))) {
+        if (stack.getCount() < needed && !(player.hasInfiniteMaterials() && !Tuning.SHEEP_CREATIVE_CONSUMES_ITEMS)) {
             return Component.translatable("message.barelyfunctionalcontraptions.needs_more", needed, stack.getHoverName());
         }
         return null;
@@ -206,7 +207,7 @@ public final class SheepInfusionEvents {
         if (sheep.isBaby() && !ModConfigs.getBool(ModConfigs.SERVER.allowBabies)) {
             return Component.translatable("message.barelyfunctionalcontraptions.too_young");
         }
-        if (sheep instanceof Sheep vanillaSheep && vanillaSheep.isSheared() && !ModConfigs.getBool(ModConfigs.SERVER.allowFeedingShearedSheep)) {
+        if (sheep instanceof Sheep vanillaSheep && vanillaSheep.isSheared() && !Tuning.SHEEP_ALLOW_FEEDING_SHEARED_SHEEP) {
             return Component.translatable("message.barelyfunctionalcontraptions.needs_wool");
         }
         SheepInfusion current = getInfusion(sheep);
@@ -219,9 +220,9 @@ public final class SheepInfusionEvents {
             boolean same = current.resource().get().equals(resource.id());
             if (same) {
                 int max = infusionUses(sheep, resource);
-                boolean canRefresh = ModConfigs.getBool(ModConfigs.SERVER.sameResourceRefreshesUses) && max > 0 && current.usesRemaining() < max;
+                boolean canRefresh = Tuning.SHEEP_SAME_RESOURCE_REFRESHES_USES && max > 0 && current.usesRemaining() < max;
                 // A fleece spent in a Thermal Reaction Chamber can always be infused again to renew it.
-                if (sheep.getData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.THERMAL_FATIGUE).spent()) canRefresh = true;
+                if (sheep.getData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.THERMAL_FATIGUE).spent()) canRefresh = true;
                 if (!canRefresh) return Component.translatable("message.barelyfunctionalcontraptions.already_infused", resource.name());
             } else if (!creativeBypass && !ModConfigs.getBool(ModConfigs.SERVER.allowReplacingInfusion)) {
                 return Component.translatable("message.barelyfunctionalcontraptions.already_infused_other",
@@ -234,7 +235,7 @@ public final class SheepInfusionEvents {
     /** Infuses {@code sheep} with {@code resource} without a player (the Infusion Altar), with the usual effects. */
     public static void infuseFromAltar(ServerLevel level, LivingEntity sheep, SheepResource resource) {
         setInfusion(sheep, getInfusion(sheep).withResource(resource.id(), infusionUses(sheep, resource)));
-        sheep.removeData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.THERMAL_FATIGUE); // a fresh fleece
+        sheep.removeData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.THERMAL_FATIGUE); // a fresh fleece
         sheep.gameEvent(GameEvent.EAT);
         level.playSound(null, sheep, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 0.8F);
         level.playSound(null, sheep, SoundEvents.SHEEP_AMBIENT, SoundSource.NEUTRAL, 1.0F, 1.3F);
@@ -247,13 +248,13 @@ public final class SheepInfusionEvents {
     static void infuse(ServerLevel level, Player player, LivingEntity sheep, SheepResource resource, ItemStack stack) {
         SheepInfusion current = getInfusion(sheep);
         setInfusion(sheep, current.withResource(resource.id(), infusionUses(sheep, resource)));
-        sheep.removeData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.THERMAL_FATIGUE); // a fresh fleece
+        sheep.removeData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.THERMAL_FATIGUE); // a fresh fleece
 
-        boolean consume = !player.hasInfiniteMaterials() || ModConfigs.getBool(ModConfigs.SERVER.creativeConsumesItems);
+        boolean consume = !player.hasInfiniteMaterials() || Tuning.SHEEP_CREATIVE_CONSUMES_ITEMS;
         if (consume) stack.shrink(resource.effectiveFeedingAmount());
 
         sheep.gameEvent(GameEvent.EAT, player);
-        if (ModConfigs.getBool(ModConfigs.SERVER.feedingParticles)) {
+        if (Tuning.SHEEP_FEEDING_PARTICLES) {
             level.playSound(null, sheep, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 1.0F, 1.2F);
             level.playSound(null, sheep, SoundEvents.SHEEP_AMBIENT, SoundSource.NEUTRAL, 1.0F, 1.3F);
             double x = sheep.getX(), y = sheep.getY() + sheep.getBbHeight() * 0.7, z = sheep.getZ();
@@ -263,7 +264,7 @@ public final class SheepInfusionEvents {
         }
         player.sendOverlayMessage(Component.translatable("message.barelyfunctionalcontraptions.infused", resource.name()).withStyle(ChatFormatting.GREEN));
         if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.onInfused(serverPlayer, resource);
+            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.onInfused(serverPlayer, resource);
         }
     }
 

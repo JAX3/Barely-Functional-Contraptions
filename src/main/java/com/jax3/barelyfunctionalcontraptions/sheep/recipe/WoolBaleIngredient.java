@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.recipe;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

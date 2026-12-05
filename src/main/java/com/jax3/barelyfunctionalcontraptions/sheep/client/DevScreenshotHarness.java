@@ -1,17 +1,17 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.McClient;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.MechanicalSeparatorBlock;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.io.IOException;
 import java.util.Optional;
@@ -57,7 +57,7 @@ public final class DevScreenshotHarness {
 
     public static void registerIfEnabled() {
         if (!Boolean.getBoolean("barelyfunctionalcontraptions.screenshotHarness")) return;
-        ResourcefulSheep.LOGGER.warn("Barely Functional Contraptions screenshot harness enabled");
+        BarelyFunctionalContraptions.LOGGER.warn("Barely Functional Contraptions screenshot harness enabled");
         NeoForge.EVENT_BUS.addListener(DevScreenshotHarness::onScreenOpened);
         NeoForge.EVENT_BUS.addListener(DevScreenshotHarness::onTick);
     }
@@ -70,7 +70,7 @@ public final class DevScreenshotHarness {
         String existing = System.getProperty("barelyfunctionalcontraptions.screenshotHarness.world");
         if (existing != null && !existing.isBlank()) {
             // Add to a world that's already there (the test world) instead of starting a fresh one.
-            mc.execute(() -> mc.createWorldOpenFlows().openWorld(existing, () -> ResourcefulSheep.LOGGER.error("Harness could not open world {}", existing)));
+            mc.execute(() -> mc.createWorldOpenFlows().openWorld(existing, () -> BarelyFunctionalContraptions.LOGGER.error("Harness could not open world {}", existing)));
             return;
         }
         mc.execute(() -> {
@@ -83,7 +83,7 @@ public final class DevScreenshotHarness {
                                 ? net.minecraft.world.level.levelgen.presets.WorldPresets::createNormalWorldDimensions : McTest::testWorldDimensions,
                         new net.minecraft.client.gui.screens.TitleScreen());
             } catch (IOException e) {
-                ResourcefulSheep.LOGGER.error("Harness could not create world", e);
+                BarelyFunctionalContraptions.LOGGER.error("Harness could not create world", e);
             }
         });
     }
@@ -98,7 +98,7 @@ public final class DevScreenshotHarness {
                 if (child instanceof net.minecraft.client.gui.components.Button button && button.getMessage().getString().equals("I Know What I'm Doing!")) {
                     confirmedExperimental = true;
                     button.onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0));
-                    ResourcefulSheep.LOGGER.info("Harness: confirmed the world's experimental settings");
+                    BarelyFunctionalContraptions.LOGGER.info("Harness: confirmed the world's experimental settings");
                     break;
                 }
             }
@@ -155,19 +155,19 @@ public final class DevScreenshotHarness {
                     origin = player.blockPosition();
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "gamemode survival @a");
                     player.getInventory().clearContent();
-                    player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+                    player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
                     player.getInventory().setSelectedSlot(0);
                     BlockPos at = origin.offset(0, 0, -2);
                     player.level().setBlock(at, ModBlocks.WOOL_PACKER.get().defaultBlockState(), 3);
                     if (player.level().getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity be) {
-                        be.setItem(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 7));
+                        be.setItem(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 7));
                     }
                 });
                 case 70 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 35", origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5));
                 case 90 -> net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
                 case 110 -> server.execute(() -> {
                     ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                    ResourcefulSheep.LOGGER.warn("DISMANTLE block now {}, furnaces {}, raw iron {}",
+                    BarelyFunctionalContraptions.LOGGER.warn("DISMANTLE block now {}, furnaces {}, raw iron {}",
                             player.level().getBlockState(origin.offset(0, 0, -2)).getBlock(),
                             player.getInventory().countItem(ModItems.WOOL_PACKER.get()), player.getInventory().countItem(Items.RAW_IRON));
                 });
@@ -276,9 +276,9 @@ public final class DevScreenshotHarness {
                     var st = level.getBlockState(new BlockPos(-10, y, 0));
                     if (!st.isAir()) col.append(y).append('=').append(st.getBlock().getDescriptionId()).append(' ');
                 }
-                ResourcefulSheep.LOGGER.warn("SURVEY column -10,0: {}", col);
+                BarelyFunctionalContraptions.LOGGER.warn("SURVEY column -10,0: {}", col);
                 for (var e : level.getAllEntities()) {
-                    if (!(e instanceof ServerPlayer)) ResourcefulSheep.LOGGER.warn("SURVEY entity {} at {}", net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath(), e.blockPosition());
+                    if (!(e instanceof ServerPlayer)) BarelyFunctionalContraptions.LOGGER.warn("SURVEY entity {} at {}", net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath(), e.blockPosition());
                 }
             });
             if (tick == 320) mc.stop();
@@ -354,7 +354,7 @@ public final class DevScreenshotHarness {
                 case 60 -> server.execute(() -> showRecipe(server, "sheep_attractor"));
                 case 70 -> server.execute(() -> {
                     if (server.getPlayerList().getPlayers().getFirst().containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu) {
-                        ResourcefulSheep.LOGGER.warn("ATTRACTOR RECIPE result: {}", menu.getSlot(0).getItem());
+                        BarelyFunctionalContraptions.LOGGER.warn("ATTRACTOR RECIPE result: {}", menu.getSlot(0).getItem());
                     }
                 });
                 case 90 -> { McClient.clearChat(mc); shot(mc, "attractor_recipe_crafting"); }
@@ -376,9 +376,8 @@ public final class DevScreenshotHarness {
         }
         if ("config_audit".equals(System.getProperty("barelyfunctionalcontraptions.screenshotHarness.scene"))) {
             // The audit, then a few config screens with the longest labels.
-            String[][] screens = {{"sheep-synced", null}, {"sheep-synced", "Sheep Stats"}, {"sheep-synced", "Snow Sheep Chiller"},
-                    {"sheep-synced", "Thermal Reaction Chamber"}, {"sheep-synced", "Wild Wood and Stone Sheep"}, {"sheep-synced", "Magnet Sheep"},
-                    {"mycelial-synced", "Mycelium Spreading"}, {"sheep-client", null}};
+            String[][] screens = {{"synced", null}, {"synced", "Zero Point Energy Module"}, {"synced", "Mycelium Spreading"},
+                    {"synced", "Sheep Stats"}, {"synced", "Thermal Reaction Chamber"}, {"synced", "Mycelial Generator"}, {"client", null}};
             if (tick == 40) configAudit();
             int i = (tick - 60) / 30, step = (tick - 60) % 30;
             if (tick >= 60 && i < screens.length) {
@@ -460,8 +459,8 @@ public final class DevScreenshotHarness {
             case 460 -> {
                 shot(mc, "06_jei_separation");
                 if (ModList.get().isLoaded("jei")) {
-                    ResourcefulSheep.LOGGER.warn("Harness JEI report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.separatorReport());
-                    ResourcefulSheep.LOGGER.warn("Harness JEI tag report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.tagReport());
+                    BarelyFunctionalContraptions.LOGGER.warn("Harness JEI report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.separatorReport());
+                    BarelyFunctionalContraptions.LOGGER.warn("Harness JEI tag report: {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.tagReport());
                 }
             }
             case 470 -> {
@@ -631,7 +630,7 @@ public final class DevScreenshotHarness {
             case 1695 -> {
                 var advancements = mc.player.connection.getAdvancements();
                 McClient.setScreen(mc, new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(advancements));
-                advancements.setSelectedTab(advancements.get(ResourcefulSheep.id("contraptions/root")), true);
+                advancements.setSelectedTab(advancements.get(BarelyFunctionalContraptions.id("contraptions/root")), true);
             }
             case 1712 -> McClient.clearToasts(mc);
             case 1715 -> shot(mc, "36_advancements");
@@ -685,13 +684,13 @@ public final class DevScreenshotHarness {
             case 2002 -> shot(mc, "recipe_item_pipe");
             case 2005 -> {
                 mc.player.closeContainer();
-                openConfig(mc, "barelyfunctionalcontraptions-sheep-synced.toml");
+                openConfig(mc, "barelyfunctionalcontraptions-synced.toml");
             }
             case 2025 -> shot(mc, "43_config_sections");
             case 2027 -> pressButton(mc, "Zero Point Energy Module");
             case 2045 -> shot(mc, "44_config_zero_point");
             case 2047 -> {
-                openConfig(mc, "barelyfunctionalcontraptions-mycelial-synced.toml");
+                openConfig(mc, "barelyfunctionalcontraptions-synced.toml");
                 pressButton(mc, "Mycelium Spreading");
             }
             case 2065 -> shot(mc, "45_config_mycelium");
@@ -748,7 +747,7 @@ public final class DevScreenshotHarness {
                 mc.player.closeContainer();
                 McClient.setScreen(mc, null);
                 setHudHidden(mc, false);
-                ResourcefulSheep.LOGGER.warn("Screenshot harness finished; client definitions loaded: {}", SheepResourceRegistry.client().size());
+                BarelyFunctionalContraptions.LOGGER.warn("Screenshot harness finished; client definitions loaded: {}", SheepResourceRegistry.client().size());
                 mc.stop();
             }
             default -> {}
@@ -764,14 +763,14 @@ public final class DevScreenshotHarness {
         com.google.gson.JsonArray rows = new com.google.gson.JsonArray();
         for (var entry : net.neoforged.fml.config.ModConfigs.getFileMap().entrySet()) {
             var config = entry.getValue();
-            if (!config.getModId().equals(ResourcefulSheep.MOD_ID) || !(config.getSpec() instanceof net.neoforged.neoforge.common.ModConfigSpec spec)) continue;
+            if (!config.getModId().equals(BarelyFunctionalContraptions.MOD_ID) || !(config.getSpec() instanceof net.neoforged.neoforge.common.ModConfigSpec spec)) continue;
             auditLevel(rows, entry.getKey(), spec, spec.getSpec(), new java.util.ArrayList<>());
         }
         try {
             java.nio.file.Files.writeString(java.nio.file.Path.of("config_audit.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(rows));
-            ResourcefulSheep.LOGGER.warn("CONFIG AUDIT wrote {} entries", rows.size());
+            BarelyFunctionalContraptions.LOGGER.warn("CONFIG AUDIT wrote {} entries", rows.size());
         } catch (IOException e) {
-            ResourcefulSheep.LOGGER.error("CONFIG AUDIT failed", e);
+            BarelyFunctionalContraptions.LOGGER.error("CONFIG AUDIT failed", e);
         }
     }
 
@@ -791,7 +790,7 @@ public final class DevScreenshotHarness {
                 key = spec.getLevelTranslationKey(keyPath);
                 comment = spec.getLevelComment(keyPath);
             }
-            if (key == null) key = ResourcefulSheep.MOD_ID + ".configuration." + e.getKey();
+            if (key == null) key = BarelyFunctionalContraptions.MOD_ID + ".configuration." + e.getKey();
             com.google.gson.JsonObject row = new com.google.gson.JsonObject();
             row.addProperty("file", file);
             row.addProperty("path", String.join(".", keyPath));
@@ -811,11 +810,11 @@ public final class DevScreenshotHarness {
     private static void openConfig(Minecraft mc, String fileName) {
         var config = net.neoforged.fml.config.ModConfigs.getFileMap().get(fileName);
         if (config == null) {
-            ResourcefulSheep.LOGGER.warn("Harness: no config file {}", fileName);
+            BarelyFunctionalContraptions.LOGGER.warn("Harness: no config file {}", fileName);
             return;
         }
         var parent = new net.neoforged.neoforge.client.gui.ConfigurationScreen(
-                ModList.get().getModContainerById(ResourcefulSheep.MOD_ID).orElseThrow(), null);
+                ModList.get().getModContainerById(BarelyFunctionalContraptions.MOD_ID).orElseThrow(), null);
         McClient.setScreen(mc, new net.neoforged.neoforge.client.gui.ConfigurationScreen.ConfigurationSectionScreen(parent, config.getType(), config,
                 net.minecraft.network.chat.Component.translatable("barelyfunctionalcontraptions.configuration.section." + fileName.replace("barelyfunctionalcontraptions-", "barelyfunctionalcontraptions.").replace("-", ".") + ".title")));
     }
@@ -823,7 +822,7 @@ public final class DevScreenshotHarness {
     /** Presses the button labelled {@code label} on the open screen (searching nested lists), like a click. */
     private static void pressButton(Minecraft mc, String label) {
         if (McClient.screen(mc) == null || !pressIn(McClient.screen(mc).children(), label)) {
-            ResourcefulSheep.LOGGER.warn("Harness: no button '{}' on {}", label, McClient.screen(mc));
+            BarelyFunctionalContraptions.LOGGER.warn("Harness: no button '{}' on {}", label, McClient.screen(mc));
         }
     }
 
@@ -853,7 +852,7 @@ public final class DevScreenshotHarness {
             field.setAccessible(true);
             field.set(null, tab);
         } catch (ReflectiveOperationException e) {
-            ResourcefulSheep.LOGGER.warn("Harness: could not preselect the creative tab", e);
+            BarelyFunctionalContraptions.LOGGER.warn("Harness: could not preselect the creative tab", e);
         }
         McClient.setScreen(mc, new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(
                 mc.player, mc.player.connection.enabledFeatures(), true));
@@ -879,7 +878,7 @@ public final class DevScreenshotHarness {
         var sepState = ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH);
         var shearsState = ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, Direction.SOUTH);
-        var genState = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        var genState = com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH);
         BlockPos[] positions = {row.offset(-5, 0, 0), row.offset(-4, 0, 0), row.offset(-1, 0, 0), row.offset(0, 0, 0), row.offset(3, 0, 0), row.offset(4, 0, 0)};
         var states = new net.minecraft.world.level.block.state.BlockState[]{genState, genState, sepState, sepState, shearsState, shearsState};
@@ -920,7 +919,7 @@ public final class DevScreenshotHarness {
             be.setItem(0, new ItemStack(Items.BUCKET, 3));
         }
         BlockPos generatorPos = reservoirPos.west();
-        level.setBlock(generatorPos, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        level.setBlock(generatorPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(generatorPos) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
             generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT,
@@ -958,10 +957,10 @@ public final class DevScreenshotHarness {
         player.getInventory().clearContent();
         BlockPos table = player.blockPosition().above(2);
         level.setBlock(table, Blocks.CRAFTING_TABLE.defaultBlockState(), 3);
-        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, ResourcefulSheep.id(name));
+        var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, BarelyFunctionalContraptions.id(name));
         var holder = server.getRecipeManager().byKey(key).orElse(null);
         if (holder == null || !(holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe recipe)) {
-            ResourcefulSheep.LOGGER.warn("Harness: no shaped recipe {}", key);
+            BarelyFunctionalContraptions.LOGGER.warn("Harness: no shaped recipe {}", key);
             return;
         }
         player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) -> new net.minecraft.world.inventory.CraftingMenu(
@@ -1002,7 +1001,7 @@ public final class DevScreenshotHarness {
         for (int x = -2; x <= 2; x++) for (int z = -1; z <= 1; z++) level.setBlock(base.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
         level.setBlock(base.west(), ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(base.west()) instanceof MechanicalSeparatorBlockEntity separator) {
-            separator.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("gold"), 16));
+            separator.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("gold"), 16));
         }
         level.setBlock(base.east(), ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, Direction.SOUTH), 3);
@@ -1050,7 +1049,7 @@ public final class DevScreenshotHarness {
             level.setBlock(base.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
             for (int y = 0; y <= 4; y++) level.setBlock(base.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
         }
-        level.setBlock(base, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        level.setBlock(base, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(base) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
             generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT, new ItemStack(Items.RED_MUSHROOM, 32));
@@ -1059,7 +1058,7 @@ public final class DevScreenshotHarness {
         placeCube(level, base.east(5), 0);
         level.setBlock(base.offset(3, 0, 3), ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(base.offset(3, 0, 3)) instanceof MechanicalSeparatorBlockEntity be) {
-            be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 16));
+            be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 16));
         }
         level.setBlock(base.offset(1, 3, 0), ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, Direction.SOUTH), 3);
@@ -1089,7 +1088,7 @@ public final class DevScreenshotHarness {
         }
         for (int x = -1; x <= 0; x++) for (int z = -1; z <= 0; z++) level.setBlock(base.offset(x, -1, z), Blocks.WATER.defaultBlockState(), 3);
         level.setBlock(base, ModBlocks.FLUID_RESERVOIR.get().defaultBlockState(), 3);
-        var generator = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        var generator = com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH);
         level.setBlock(base.offset(5, 0, 1), generator, 3);
         for (int y = 0; y <= 1; y++) level.setBlock(base.offset(3, y, -2), Blocks.STONE_BRICKS.defaultBlockState(), 3);
@@ -1120,8 +1119,8 @@ public final class DevScreenshotHarness {
         level.setBlock(base, ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(base) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity shears) {
-            shears.setItem(0, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
-            shears.setItem(1, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+            shears.setItem(0, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
+            shears.setItem(1, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
         }
         BlockPos separatorPos = base.offset(3, 1, 0);
         level.setBlock(separatorPos, ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH), 3);
@@ -1191,7 +1190,7 @@ public final class DevScreenshotHarness {
                 sh.setNoAi(true);
                 sh.snapTo(base.getX() + i * 3 + 0.5 + k * 1.2, base.getY(), base.getZ() - 0.5, 200, 0);
                 if (pairs[i][k] != null) {
-                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id(pairs[i][k])), 9, 0));
+                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(pairs[i][k])), 9, 0));
                 }
                 level.addFreshEntity(sh);
                 if (k == 0) a = sh; else b = sh;
@@ -1271,7 +1270,7 @@ public final class DevScreenshotHarness {
         for (int x = -1; x <= 9; x++) {
             for (int z = -1; z <= 2; z++) level.setBlock(cubeBase.offset(x, -1, z), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
         }
-        level.setBlock(cubeBase, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        level.setBlock(cubeBase, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(cubeBase) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
             generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT, new ItemStack(Items.RED_MUSHROOM, 32));
@@ -1353,7 +1352,7 @@ public final class DevScreenshotHarness {
             sh.setNoAi(true);
             sh.setColor((DyeColor) s[1]);
             if (s[0] != null) {
-                SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id((String) s[0])), 9, 0));
+                SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id((String) s[0])), 9, 0));
             }
             level.addFreshEntity(sh);
         }
@@ -1364,7 +1363,7 @@ public final class DevScreenshotHarness {
         level.setBlock(o.offset(0, 0, -8), ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.WEST), 3);
         // The running separator is powered by a Mycelial Generator on its east face (Barely Functional Contraptions integration).
         BlockPos generatorPos = o.offset(3, 0, -8);
-        level.setBlock(generatorPos, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        level.setBlock(generatorPos, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(generatorPos) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
             generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT,
@@ -1388,7 +1387,7 @@ public final class DevScreenshotHarness {
             sh.snapTo(o.getX() + (int) s[1] + 0.5, o.getY(), o.getZ() + (int) s[2] + 0.5, 90, 0);
             sh.setNoAi(true);
             sh.setColor(DyeColor.WHITE);
-            if (s[0] != null) SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id((String) s[0])), 9, 0));
+            if (s[0] != null) SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id((String) s[0])), 9, 0));
             level.addFreshEntity(sh);
         }
         // Inventory: every wool type plus the machine.
@@ -1396,8 +1395,8 @@ public final class DevScreenshotHarness {
         player.getInventory().add(new ItemStack(ModItems.MECHANICAL_SEPARATOR.get(), 4));
         player.getInventory().add(new ItemStack(ModItems.CREATIVE_GENERATOR.get(), 1));
         player.getInventory().add(new ItemStack(ModItems.AUTOMATIC_SHEARS.get(), 2));
-        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIAL_GENERATOR.get(), 4));
-        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MYCELIAL_GENERATOR.get(), 4));
+        player.getInventory().add(new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
         player.getInventory().add(new ItemStack(Items.RED_MUSHROOM_BLOCK, 8));
         SheepResourceRegistry.server().all().forEach(r -> player.getInventory().add(ResourceWoolItem.create(r.id(), 16)));
         player.getInventory().add(new ItemStack(Items.IRON_BLOCK, 8));
@@ -1410,7 +1409,7 @@ public final class DevScreenshotHarness {
             for (int i = 0; i < 200; i++) be.getEnergy().insert(1000, tx);
             tx.commit();
         }
-        be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), wool));
+        be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), wool));
     }
 
     private static void openSeparator(MinecraftServer server) {
@@ -1466,7 +1465,7 @@ public final class DevScreenshotHarness {
                             ? be.rate() + " FE/t, total " + be.total() : "no meter";
                     BlockPos end = meterEnd(row);
                     var handler = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, end, null);
-                    ResourcefulSheep.LOGGER.warn("METER row {} ({}): {} {} -> end block {} holds {}", row, METER_ROWS[row],
+                    BarelyFunctionalContraptions.LOGGER.warn("METER row {} ({}): {} {} -> end block {} holds {}", row, METER_ROWS[row],
                             state.hasProperty(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.FACING) ? state.getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyMeterBlock.FACING) : "-",
                             reading, level.getBlockState(end).getBlock(), handler == null ? "?" : handler.getAmountAsLong());
                 }
@@ -1509,7 +1508,7 @@ public final class DevScreenshotHarness {
         BlockPos o = origin;
         for (BlockPos p : BlockPos.betweenClosed(o.offset(-6, 0, -16), o.offset(6, 4, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
         for (BlockPos p : BlockPos.betweenClosed(o.offset(-6, -1, -16), o.offset(6, -1, 4))) level.setBlock(p, Blocks.STONE.defaultBlockState(), 2);
-        var genState = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        var genState = com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH);
         // The separator faces south, so its west (left) side takes energy.
         var sepState = ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH);
@@ -1524,7 +1523,7 @@ public final class DevScreenshotHarness {
         java.util.function.Consumer<BlockPos> separator = pos -> {
             level.setBlock(pos, sepState, 3);
             if (level.getBlockEntity(pos) instanceof MechanicalSeparatorBlockEntity be) {
-                be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+                be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
             }
         };
         java.util.function.Consumer<BlockPos> cableAt = pos -> level.setBlock(pos, cable.withConnections(cable.defaultBlockState(), level, pos), 3);
@@ -1586,7 +1585,7 @@ public final class DevScreenshotHarness {
                 for (BlockPos p : BlockPos.betweenClosed(b.offset(-6, -1, -6), b.offset(6, -1, 2))) level.setBlock(p, Blocks.STONE.defaultBlockState(), 2);
                 // A running generator at (-2, 0, -3), a Hume Energy Cube two blocks east of it; the meter goes in between.
                 BlockPos gen = b.offset(-2, 0, -3);
-                level.setBlock(gen, com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+                level.setBlock(gen, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                         .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
                 if (level.getBlockEntity(gen) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
                     generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT, new ItemStack(Items.RED_MUSHROOM, 32));
@@ -1599,7 +1598,7 @@ public final class DevScreenshotHarness {
                 level.setBlock(b.offset(3, 0, -3), pipeBlock.withConnections(pipeBlock.defaultBlockState(), level, b.offset(3, 0, -3)), 3);
                 player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                 player.getInventory().setItem(0, new ItemStack(ModItems.ENERGY_METER.get(), 4));
-                player.getInventory().setItem(1, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+                player.getInventory().setItem(1, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
                 // Stand south of the gap, looking north at it: how a player would usually place the meter.
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                         String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 30", gen.getX() + 1.5, gen.getY(), gen.getZ() + 2.5));
@@ -1610,19 +1609,19 @@ public final class DevScreenshotHarness {
                 BlockPos floor = origin.offset(-1, -1, -3);
                 var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false);
                 var result = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
-                ResourcefulSheep.LOGGER.warn("INTERACTION meter place result {}", result);
+                BarelyFunctionalContraptions.LOGGER.warn("INTERACTION meter place result {}", result);
             }
             case 90 -> server.execute(() -> {
                 BlockPos meter = origin.offset(-1, 0, -3);
                 var state = server.overworld().getBlockState(meter);
-                ResourcefulSheep.LOGGER.warn("INTERACTION meter state {}", state);
+                BarelyFunctionalContraptions.LOGGER.warn("INTERACTION meter state {}", state);
             });
             case 160 -> server.execute(() -> {
                 BlockPos meter = origin.offset(-1, 0, -3);
                 var level = server.overworld();
                 String rate = level.getBlockEntity(meter) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyMeterBlockEntity be ? be.rate() + " FE/t, total " + be.total() : "no meter";
                 long cube = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, origin.offset(0, 0, -3), Direction.UP) instanceof net.neoforged.neoforge.transfer.energy.EnergyHandler h ? h.getAmountAsLong() : -1;
-                ResourcefulSheep.LOGGER.warn("INTERACTION meter reads {}; cube holds {}", rate, cube);
+                BarelyFunctionalContraptions.LOGGER.warn("INTERACTION meter reads {}; cube holds {}", rate, cube);
             });
             case 170 -> {
                 // Sneak + right-click the pipe's west plug with the wrench.
@@ -1635,11 +1634,11 @@ public final class DevScreenshotHarness {
                 // On the top of the pipe's middle, not on the plug: the easy click to make.
                 var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pipe).add(0, 0.19, 0), Direction.UP, pipe, false);
                 var result = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
-                ResourcefulSheep.LOGGER.warn("INTERACTION wrench sneak-click result {} (client sneaking {})", result, mc.player.isShiftKeyDown());
+                BarelyFunctionalContraptions.LOGGER.warn("INTERACTION wrench sneak-click result {} (client sneaking {})", result, mc.player.isShiftKeyDown());
             }
             case 195 -> {
                 mc.options.keyShift.setDown(false);
-                ResourcefulSheep.LOGGER.warn("INTERACTION screen after sneak-click: {}", McClient.screen(mc));
+                BarelyFunctionalContraptions.LOGGER.warn("INTERACTION screen after sneak-click: {}", McClient.screen(mc));
                 shot(mc, "66_interaction_filter");
             }
             case 200 -> mc.stop();
@@ -1664,7 +1663,7 @@ public final class DevScreenshotHarness {
                 var side = com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeSide.DEFAULT.withMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeSide.Mode.PULL);
                 for (String id : new String[]{"iron_ingot", "gold_ingot", "copper_ingot", "diamond", "redstone"}) side = side.toggle(net.minecraft.resources.Identifier.withDefaultNamespace(id));
                 pipe.setSide(Direction.WEST, side);
-                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
                 player.getInventory().setItem(1, new ItemStack(Items.EMERALD, 16));
                 player.getInventory().setItem(2, new ItemStack(Items.LAPIS_LAZULI, 32));
                 player.getInventory().setItem(3, new ItemStack(Items.COAL, 64));
@@ -1778,7 +1777,7 @@ public final class DevScreenshotHarness {
             ServerLevel level = server.overworld();
             for (BlockPos p : BlockPos.betweenClosed(origin.offset(-10, -2, -10), origin.offset(10, 4, 10))) {
                 if (level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity panel) {
-                    ResourcefulSheep.LOGGER.info("PANEL at {} generating={} source={} glow={}", p.immutable(),
+                    BarelyFunctionalContraptions.LOGGER.info("PANEL at {} generating={} source={} glow={}", p.immutable(),
                             panel.generating(), panel.source(), panel.getBlockState().getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.GlowPanelBlock.GLOW));
                 }
             }
@@ -1861,7 +1860,7 @@ public final class DevScreenshotHarness {
         extendReturn = new net.minecraft.world.phys.Vec3(sx + 0.5, 35, south - 1.5);
         extendYaw = 180;
         extendPitch = 10;
-        ResourcefulSheep.LOGGER.info("EXTEND platform to z {}; spawn {} 35 {}", south, sx, south - 2);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND platform to z {}; spawn {} 35 {}", south, sx, south - 2);
     }
 
     /**
@@ -1930,7 +1929,7 @@ public final class DevScreenshotHarness {
         }
         if (level.getBlockEntity(controller) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity c) {
             c.refresh(level);
-            ResourcefulSheep.LOGGER.info("EXTEND crates: the controller has {} crates", c.crateCount());
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND crates: the controller has {} crates", c.crateCount());
         }
         label(server, g.above(6).relative(Direction.NORTH, 4), "Wool-Lined Crates and a Crate Controller", "gold");
         label(server, burst.above(3), "Overfilled: bursts", "red");
@@ -1940,9 +1939,9 @@ public final class DevScreenshotHarness {
         if (level.getBlockEntity(panelMaster) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity panel) {
             var result = panel.links().contains(burst) ? null : panel.toggleLink(level, burst);
             var store = panel.links().contains(controller) ? null : panel.toggleLink(level, controller);
-            ResourcefulSheep.LOGGER.info("EXTEND crates: linked the overfilled crate to the status panel: {}, and the controller: {}", result, store);
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND crates: linked the overfilled crate to the status panel: {}, and the controller: {}", result, store);
         }
-        ResourcefulSheep.LOGGER.info("EXTEND crates built round {}", g);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND crates built round {}", g);
     }
     /**
      * The Fleece Trawler's cell (1, 6): a full pool (7 by 7, 4 deep, its surface level with the platform) sunk through
@@ -1970,7 +1969,7 @@ public final class DevScreenshotHarness {
         level.setBlock(g, ModBlocks.FLEECE_TRAWLER.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.FleeceTrawlerBlock.FACING, Direction.NORTH), 3);
         if (level.getBlockEntity(g) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity t) {
-            t.addLure(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 16));
+            t.addLure(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 16));
         }
         // Under it, a hopper into a chest in the floor.
         level.setBlock(g.below(), Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING, Direction.SOUTH), 3);
@@ -1988,7 +1987,7 @@ public final class DevScreenshotHarness {
         for (int i = 0; i < 3; i++) {
             Sheep sh = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
             sh.snapTo(g.getX() - 1.5 + i * 2, g.getY() - 1.5, g.getZ() - 3.5 - (i == 1 ? 2 : 0), 90, 0);
-            SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id("tide")), 9, 0));
+            SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("tide")), 9, 0));
             sh.setPersistenceRequired();
             level.addFreshEntity(sh);
         }
@@ -1997,9 +1996,9 @@ public final class DevScreenshotHarness {
         BlockPos panelMaster = new BlockPos(128, 37, 152);
         if (level.getBlockEntity(panelMaster) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity panel) {
             var result = panel.links().contains(g) ? null : panel.toggleLink(level, g);
-            ResourcefulSheep.LOGGER.info("EXTEND trawler: linked to the status panel: {}", result);
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND trawler: linked to the status panel: {}", result);
         }
-        ResourcefulSheep.LOGGER.info("EXTEND trawler built at {}", g);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND trawler built at {}", g);
     }
 
     /**
@@ -2028,7 +2027,7 @@ public final class DevScreenshotHarness {
             level.setBlock(at.above(2), Blocks.CHEST.defaultBlockState(), 3);
             level.setBlock(at.below(), Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.SOUTH), 3);
             if (level.getBlockEntity(at.above(2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity feed) {
-                for (int i = 0; i < 9; i++) feed.setItem(i, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+                for (int i = 0; i < 9; i++) feed.setItem(i, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
             }
             if (r[1] != null && level.getBlockEntity(at) instanceof MechanicalSeparatorBlockEntity be) {
                 be.upgrades().setItem(0, new ItemStack((net.minecraft.world.item.Item) r[1]));
@@ -2036,7 +2035,7 @@ public final class DevScreenshotHarness {
             label(server, at.above(4), (String) r[2], r[1] == null ? "gray" : "aqua");
         }
         label(server, g.above(6).north(2), "Upgrade cards: the same Iron Wool, three ways", "gold");
-        ResourcefulSheep.LOGGER.info("EXTEND upgrades built round {}", g);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND upgrades built round {}", g);
     }
 
     /** The test world's offsets of its three Hume Field Generators' cores from the cell's middle (see {@link #humeFieldWorldScene}). */
@@ -2086,12 +2085,12 @@ public final class DevScreenshotHarness {
         level.setBlock(furnace.below(), Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING, Direction.DOWN), 3);
         level.setBlock(furnace.below(2), Blocks.CHEST.defaultBlockState(), 3);
         if (level.getBlockEntity(furnace.above(2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity feed) {
-            for (int i = 0; i < feed.getContainerSize(); i++) feed.setItem(i, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+            for (int i = 0; i < feed.getContainerSize(); i++) feed.setItem(i, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
         }
         label(server, g.above(7).north(3), "Hume Field Generator: random power, no buffer", "light_purple");
         label(server, g.above(6).north(3), "A new amount every second", "yellow");
         linkHumeFieldToPanel(server);
-        ResourcefulSheep.LOGGER.info("EXTEND hume field built round {}", g);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND hume field built round {}", g);
     }
 
     /**
@@ -2131,7 +2130,7 @@ public final class DevScreenshotHarness {
         if (level.getBlockEntity(chamber.above(2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity feed) {
             for (int i = 0; i < feed.getContainerSize(); i++) feed.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
         }
-        var explosive = ResourcefulSheep.id("explosive");
+        var explosive = BarelyFunctionalContraptions.id("explosive");
         int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(explosive).orElseThrow().effectiveInfusionUses();
         double[][] spots = {{-2.0, -1.5}, {1.5, 1.5}, {-1.5, 2.0}, {7.5, 0.5}, {9.5, 0.5}};
         for (double[] sp : spots) {
@@ -2156,9 +2155,9 @@ public final class DevScreenshotHarness {
         BlockPos panelMaster = new BlockPos(128, 37, 152);
         if (level.getBlockEntity(panelMaster) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity panel
                 && !panel.links().contains(chamber)) {
-            ResourcefulSheep.LOGGER.info("EXTEND implosion chamber at {} linked to the status panel: {}", chamber, panel.toggleLink(level, chamber));
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND implosion chamber at {} linked to the status panel: {}", chamber, panel.toggleLink(level, chamber));
         }
-        ResourcefulSheep.LOGGER.info("EXTEND implosion chamber built at {}", chamber);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND implosion chamber built at {}", chamber);
     }
 
     /**
@@ -2177,7 +2176,7 @@ public final class DevScreenshotHarness {
         origin = player.blockPosition();
         BlockPos chamber = origin.offset(0, 0, -3).offset(-3, 0, -1); // as implosionWorldScene places it
         BlockPos spot = chamber.offset(9, 0, -2);
-        var magnet = ResourcefulSheep.id("magnet");
+        var magnet = BarelyFunctionalContraptions.id("magnet");
         for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(spot).inflate(2, 3, 2),
                 e -> e instanceof net.minecraft.world.entity.Display.TextDisplay
                         || (e instanceof net.minecraft.world.entity.animal.sheep.Sheep sh && com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sh)))) e.discard();
@@ -2194,7 +2193,7 @@ public final class DevScreenshotHarness {
                 e -> e instanceof net.minecraft.world.entity.Display.TextDisplay)) e.discard();
         label(server, spot.above(4), "Magnet sheep: sweeps up the wool they pop off", "aqua");
         label(server, spot.above(3), "Shear it to get it all back. Full, its poles flip", "gray");
-        ResourcefulSheep.LOGGER.info("EXTEND magnet sheep at {}, {} from the Explosive sheep at {} and {}", sheep.position(),
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND magnet sheep at {}, {} from the Explosive sheep at {} and {}", sheep.position(),
                 String.format(java.util.Locale.ROOT, "%.1f", sheep.position().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(chamber).add(7.5, 0, 0.5))),
                 chamber.offset(8, 0, 1), chamber.offset(10, 0, 1));
     }
@@ -2218,7 +2217,7 @@ public final class DevScreenshotHarness {
         for (BlockPos p : BlockPos.betweenClosed(pen.offset(-1, 0, -2), pen.offset(1, 0, 2))) {
             level.setBlock(p, level.getBlockState(p).getBlock().defaultBlockState(), 3); // let the fences join up
         }
-        var energy = ResourcefulSheep.id("energy");
+        var energy = BarelyFunctionalContraptions.id("energy");
         int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(energy).orElseThrow().effectiveInfusionUses();
         var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         sheep.snapTo(pen.getX() + 0.5, pen.getY(), pen.getZ() + 0.5, 90, 0);
@@ -2235,16 +2234,16 @@ public final class DevScreenshotHarness {
         level.setBlock(furnace.below(), Blocks.HOPPER.defaultBlockState().setValue(net.minecraft.world.level.block.HopperBlock.FACING, Direction.DOWN), 3);
         level.setBlock(furnace.below(2), Blocks.CHEST.defaultBlockState(), 3);
         if (level.getBlockEntity(furnace.above(2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity feed) {
-            for (int i = 0; i < feed.getContainerSize(); i++) feed.setItem(i, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+            for (int i = 0; i < feed.getContainerSize(); i++) feed.setItem(i, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
         }
         label(server, furnace.above(4), "Energy sheep: drains the cubes,", "yellow");
         label(server, furnace.above(3), "powers this packer wirelessly", "yellow");
-        ResourcefulSheep.LOGGER.info("EXTEND energy sheep at {} by the cubes at {}, its furnace at {}", pen, cubes, furnace);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND energy sheep at {} by the cubes at {}, its furnace at {}", pen, cubes, furnace);
     }
 
     /** A grown, infused sheep of this resource at the middle of {@code at}, facing {@code yaw}; kept when the world is saved. */
     private static net.minecraft.world.entity.animal.sheep.Sheep infusedWorldSheep(ServerLevel level, BlockPos at, String resource, float yaw, boolean still) {
-        var id = ResourcefulSheep.id(resource);
+        var id = BarelyFunctionalContraptions.id(resource);
         int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(id).orElseThrow().effectiveInfusionUses();
         var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         sheep.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0);
@@ -2293,10 +2292,10 @@ public final class DevScreenshotHarness {
                 i++; // leave a block between them
             }
             placed += here;
-            ResourcefulSheep.LOGGER.info("EXTEND zero point pair at {} facing {} gap {}: {} Dragon sheep", lead, facing, distance - 1, here);
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND zero point pair at {} facing {} gap {}: {} Dragon sheep", lead, facing, distance - 1, here);
             if (here > 0) label(server, lead.relative(facing, distance / 2).above(upLabel(facing)), "The beam shuttles its Dragon sheep", "light_purple");
         }
-        ResourcefulSheep.LOGGER.info("EXTEND zero point dragons: {} placed round {}", placed, origin);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND zero point dragons: {} placed round {}", placed, origin);
     }
 
     /** How far above a beam's middle its Dragon sheep label goes: clear of an upright beam's side, over a sideways one. */
@@ -2328,7 +2327,7 @@ public final class DevScreenshotHarness {
         infusedWorldSheep(level, inside.east(), "warden", 180, false);
         infusedWorldSheep(level, inside.south(), "warden", 180, false);
         label(server, core.offset(1, 3, -3), "Sculk sheep steady its field", "aqua");
-        ResourcefulSheep.LOGGER.info("EXTEND hume field sculk sheep at {} for the generator at {}", inside, core);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND hume field sculk sheep at {} for the generator at {}", inside, core);
     }
 
     /**
@@ -2397,8 +2396,8 @@ public final class DevScreenshotHarness {
             case 355 -> {
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
                     boolean shown = com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.show(
-                            com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("brown_mushroom"), 1), false);
-                    ResourcefulSheep.LOGGER.warn("REWORK jei shown {}", shown);
+                            com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("brown_mushroom"), 1), false);
+                    BarelyFunctionalContraptions.LOGGER.warn("REWORK jei shown {}", shown);
                 }
             }
             case 380 -> shot(mc, "mycelial_wool_fuel");
@@ -2413,12 +2412,12 @@ public final class DevScreenshotHarness {
             for (BlockPos p : new BlockPos[]{origin.offset(0, 0, -8), origin.offset(15, 0, -8)}) {
                 if (!(level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity be)) continue;
                 var sheep = be.heldSheep();
-                ResourcefulSheep.LOGGER.warn("REWORK zpe {}: gap {}, holding {}, {} FE/t, sheep at {}", p, be.getLinkDistance() - 1, be.isHolding(),
+                BarelyFunctionalContraptions.LOGGER.warn("REWORK zpe {}: gap {}, holding {}, {} FE/t, sheep at {}", p, be.getLinkDistance() - 1, be.isHolding(),
                         be.getPairOutput(), sheep == null ? "-" : sheep.position());
             }
             for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.animal.sheep.Sheep.class, new net.minecraft.world.phys.AABB(origin).inflate(30),
                     com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity::isDragonSheep))
-                ResourcefulSheep.LOGGER.warn("REWORK dragon at {} (origin {}) noAi {} noGravity {}", e.position(), origin, e.isNoAi(), e.isNoGravity());
+                BarelyFunctionalContraptions.LOGGER.warn("REWORK dragon at {} (origin {}) noAi {} noGravity {}", e.position(), origin, e.isNoAi(), e.isNoGravity());
         });
     }
 
@@ -2438,7 +2437,7 @@ public final class DevScreenshotHarness {
             for (String c : new String[]{"time set noon", "gamemode creative @a"}) command(server, c);
             for (BlockPos p : BlockPos.betweenClosed(origin.offset(-4, 0, -30), origin.offset(30, 6, -4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
             for (int k = 0; k < ATTRACTOR_MACHINES.length; k++) {
-                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(ResourcefulSheep.id(ATTRACTOR_MACHINES[k]));
+                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(BarelyFunctionalContraptions.id(ATTRACTOR_MACHINES[k]));
                 BlockPos at = origin.offset(k * 6, 0, -8);
                 level.setBlock(at, block.defaultBlockState(), 3);
                 if (block.defaultBlockState().getBlock() instanceof net.minecraft.world.level.block.EntityBlock) block.setPlacedBy(level, at, level.getBlockState(at), player, new ItemStack(block));
@@ -2472,14 +2471,14 @@ public final class DevScreenshotHarness {
             var hit = new net.minecraft.world.phys.BlockHitResult(centre, face, target, false);
             var result = mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
             BlockPos placedAt = target.relative(face);
-            ResourcefulSheep.LOGGER.warn("ATTRACTOR {} {}: click {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", result);
+            BarelyFunctionalContraptions.LOGGER.warn("ATTRACTOR {} {}: click {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", result);
         } else if (step == 30) {
             BlockPos target = machine;
             // The outer face: the last block of the machine that way (the Echo Chamber is 3x3x3).
             while (mc.level.getBlockState(target.relative(face)).is(mc.level.getBlockState(machine).getBlock())) target = target.relative(face);
             BlockPos placedAt = target.relative(face);
             boolean placed = server.overworld().getBlockState(placedAt).getBlock() instanceof com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock;
-            ResourcefulSheep.LOGGER.warn("ATTRACTOR {} {}: placed {}, window open {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", placed,
+            BarelyFunctionalContraptions.LOGGER.warn("ATTRACTOR {} {}: placed {}, window open {}", ATTRACTOR_MACHINES[k], side ? "side" : "top", placed,
                     McClient.screen(mc) == null ? "no" : McClient.screen(mc).getClass().getSimpleName());
             if ((k == 0 || k == 4) && side) shot(mc, "attractor_side_" + ATTRACTOR_MACHINES[k]);
         }
@@ -2510,12 +2509,12 @@ public final class DevScreenshotHarness {
             case 70 -> server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 if (player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu) {
-                    ResourcefulSheep.LOGGER.warn("MUFFLER RECIPE result with base + red + light blue + black wool: {}", menu.getSlot(0).getItem());
+                    BarelyFunctionalContraptions.LOGGER.warn("MUFFLER RECIPE result with base + red + light blue + black wool: {}", menu.getSlot(0).getItem());
                     // Without one of the wools it shouldn't match.
                     var held = menu.getSlot(5).getItem().copy();
                     menu.getSlot(5).set(ItemStack.EMPTY);
                     menu.slotsChanged(menu.getSlot(1).container);
-                    ResourcefulSheep.LOGGER.warn("MUFFLER RECIPE result with only one plain wool: {}", menu.getSlot(0).getItem());
+                    BarelyFunctionalContraptions.LOGGER.warn("MUFFLER RECIPE result with only one plain wool: {}", menu.getSlot(0).getItem());
                     menu.getSlot(5).set(held);
                     menu.slotsChanged(menu.getSlot(1).container);
                 }
@@ -2565,12 +2564,12 @@ public final class DevScreenshotHarness {
                         continue;
                     }
                     fitted++;
-                    ResourcefulSheep.LOGGER.info("EXTEND sheep attractor on the {} at {} ({} of {})", kind.getName().getString(), machine, face, part);
+                    BarelyFunctionalContraptions.LOGGER.info("EXTEND sheep attractor on the {} at {} ({} of {})", kind.getName().getString(), machine, face, part);
                     break fit;
                 }
             }
         }
-        ResourcefulSheep.LOGGER.info("EXTEND fitted {} sheep attractors", fitted);
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND fitted {} sheep attractors", fitted);
     }
 
     /** Links the test world's three Hume Field Generators (cell (3, 6)) to its Machine Status Panel, if they aren't yet. */
@@ -2581,7 +2580,7 @@ public final class DevScreenshotHarness {
         for (int dx : HUME_WORLD_X) {
             BlockPos core = new BlockPos(101 + dx, 35, 176);
             var result = panel.links().contains(core) ? null : panel.toggleLink(level, core);
-            ResourcefulSheep.LOGGER.info("EXTEND hume field at {} linked to the status panel: {}", core, result);
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND hume field at {} linked to the status panel: {}", core, result);
         }
     }
 
@@ -2605,7 +2604,7 @@ public final class DevScreenshotHarness {
             for (int i = 0; i < 8; i++) be.fillFromBucket();
             be.setShowsArea(true);
         }
-        var snow = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(ResourcefulSheep.id("snow")).orElseThrow();
+        var snow = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("snow")).orElseThrow();
         double[][] spots = {{-1.5, -0.5}, {1.5, 0.5}, {0.5, -2.0}};
         for (double[] s : spots) {
             var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -2665,11 +2664,11 @@ public final class DevScreenshotHarness {
                 ServerLevel level = server.overworld();
                 for (BlockPos p : new BlockPos[]{upright, sideways}) {
                     if (level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity be) {
-                        ResourcefulSheep.LOGGER.info("CHECK zero point {}: gap {}, {} Dragon sheep, {} FE/t", p, be.getLinkDistance() - 1, be.getDragons(), be.getPairOutput());
+                        BarelyFunctionalContraptions.LOGGER.info("CHECK zero point {}: gap {}, {} Dragon sheep, {} FE/t", p, be.getLinkDistance() - 1, be.getDragons(), be.getPairOutput());
                     }
                 }
                 if (level.getBlockEntity(hume) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("CHECK hume field {}: {} Sculk sheep, range {}-{}, making {}", hume, be.sculk(), be.steadyMin(), be.steadyMax(), be.generated());
+                    BarelyFunctionalContraptions.LOGGER.info("CHECK hume field {}: {} Sculk sheep, range {}-{}, making {}", hume, be.sculk(), be.steadyMin(), be.steadyMax(), be.generated());
                 }
             });
             case 150 -> shot(mc, "check_zero_point_dragon_upright");
@@ -2696,7 +2695,7 @@ public final class DevScreenshotHarness {
             case 294 -> setHudHidden(mc, true);
             case 340 -> server.execute(() -> {
                 if (server.overworld().getBlockEntity(new BlockPos(39, 35, 82)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("CHECK glow panel 39 35 82 at midnight: sheep {}, {} FE/t", be.sheepLit(), be.generating());
+                    BarelyFunctionalContraptions.LOGGER.info("CHECK glow panel 39 35 82 at midnight: sheep {}, {} FE/t", be.sheepLit(), be.generating());
                 }
             });
             case 345 -> shot(mc, "check_glow_ink_panel_night");
@@ -2720,7 +2719,7 @@ public final class DevScreenshotHarness {
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-16, 0, -14), origin.offset(16, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-16, -1, -14), origin.offset(16, -1, 2))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
-                var energy = ResourcefulSheep.id("energy");
+                var energy = BarelyFunctionalContraptions.id("energy");
                 int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(energy).orElseThrow().effectiveInfusionUses();
                 int capacity = com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.capacity();
                 float[] charges = {0F, 0.5F, 1F};
@@ -2761,7 +2760,7 @@ public final class DevScreenshotHarness {
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, 0, -12), origin.offset(14, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-14, -1, -12), origin.offset(14, -1, 2))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
-                var magnet = ResourcefulSheep.id("magnet");
+                var magnet = BarelyFunctionalContraptions.id("magnet");
                 int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(magnet).orElseThrow().effectiveInfusionUses();
                 int[] stacks = {0, 5, 8};
                 for (int i = 0; i < 3; i++) {
@@ -2801,8 +2800,8 @@ public final class DevScreenshotHarness {
             case 202 -> server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 ServerLevel level = player.level();
-                var magnet = ResourcefulSheep.id("magnet");
-                var iron = ResourcefulSheep.id("iron");
+                var magnet = BarelyFunctionalContraptions.id("magnet");
+                var iron = BarelyFunctionalContraptions.id("iron");
                 net.minecraft.core.Direction.Axis[] axes = {net.minecraft.core.Direction.Axis.Y, net.minecraft.core.Direction.Axis.X, net.minecraft.core.Direction.Axis.Z, net.minecraft.core.Direction.Axis.Y};
                 for (int i = 0; i < 4; i++) {
                     BlockPos at = origin.offset(-3 + i * 2, 0, -3);
@@ -2846,7 +2845,7 @@ public final class DevScreenshotHarness {
                 for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamemode creative @a", "effect give @a minecraft:night_vision infinite 0 true"}) command(server, c);
                 var found = level.findClosestBiome3d(b -> b.is(net.minecraft.tags.BiomeTags.IS_FOREST), player.blockPosition(), 6400, 32, 64);
                 wildForest = found == null ? player.blockPosition() : found.getFirst();
-                ResourcefulSheep.LOGGER.info("WILD forest at {} ({})", wildForest, found == null ? "none" : found.getSecond().getRegisteredName());
+                BarelyFunctionalContraptions.LOGGER.info("WILD forest at {} ({})", wildForest, found == null ? "none" : found.getSecond().getRegisteredName());
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %d 140 %d 0 60", wildForest.getX(), wildForest.getZ()));
                 player.getAbilities().flying = true;
                 player.onUpdateAbilities();
@@ -2859,7 +2858,7 @@ public final class DevScreenshotHarness {
                     counts.merge(infusionOf(sh), 1, Integer::sum);
                     if (level.getBiome(sh.blockPosition()).is(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepNaturalSpawns.WOOD_SHEEP_BIOMES)) forestSheep++;
                 }
-                ResourcefulSheep.LOGGER.info("WILD forest sheep: {} in all, {} in forest/taiga biomes, by infusion {}", sheep.size(), forestSheep, counts);
+                BarelyFunctionalContraptions.LOGGER.info("WILD forest sheep: {} in all, {} in forest/taiga biomes, by infusion {}", sheep.size(), forestSheep, counts);
                 sheep.stream().filter(sh -> infusionOf(sh).endsWith(":wood")).findFirst().ifPresent(sh -> {
                     sh.setNoAi(true);
                     origin = sh.blockPosition();
@@ -2873,21 +2872,21 @@ public final class DevScreenshotHarness {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 var found = level.findClosestBiome3d(b -> b.is(net.minecraft.world.level.biome.Biomes.DRIPSTONE_CAVES), player.blockPosition(), 6400, 32, 32);
                 wildCave = found == null ? player.blockPosition().atY(0) : found.getFirst();
-                ResourcefulSheep.LOGGER.info("WILD dripstone caves at {}", wildCave);
-                wildCaveSecondsWas = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.get();
-                com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.set(1);
+                BarelyFunctionalContraptions.LOGGER.info("WILD dripstone caves at {}", wildCave);
+                wildCaveSecondsWas = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.caveSheepSeconds.get();
+                com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.caveSheepSeconds.set(1);
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %d %d %d", wildCave.getX(), wildCave.getY(), wildCave.getZ()));
             });
             case 1700 -> server.execute(() -> {
-                com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.caveSheepSeconds.set(wildCaveSecondsWas);
+                com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.caveSheepSeconds.set(wildCaveSecondsWas);
                 var sheep = level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(wildCave).inflate(80));
                 java.util.Map<String, Integer> counts = new java.util.TreeMap<>();
                 for (Sheep sh : sheep) {
                     counts.merge(infusionOf(sh), 1, Integer::sum);
-                    ResourcefulSheep.LOGGER.info("WILD cave sheep {} at {} on {}, sky {}", infusionOf(sh), sh.blockPosition(),
+                    BarelyFunctionalContraptions.LOGGER.info("WILD cave sheep {} at {} on {}, sky {}", infusionOf(sh), sh.blockPosition(),
                             level.getBlockState(sh.blockPosition().below()).getBlock(), level.canSeeSky(sh.blockPosition()));
                 }
-                ResourcefulSheep.LOGGER.info("WILD cave sheep near {}: {} in all, by infusion {}", wildCave, sheep.size(), counts);
+                BarelyFunctionalContraptions.LOGGER.info("WILD cave sheep near {}: {} in all, by infusion {}", wildCave, sheep.size(), counts);
                 sheep.stream().filter(sh -> infusionOf(sh).endsWith(":stone")).findFirst().ifPresent(sh -> {
                     sh.setNoAi(true);
                     command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f facing entity %s", sh.getX() + 2.5, sh.getY() + 1.0, sh.getZ() + 1.5, sh.getStringUUID()));
@@ -2921,7 +2920,7 @@ public final class DevScreenshotHarness {
                 for (BlockPos p : new BlockPos[]{origin.offset(3, 0, -9), origin.offset(4, 0, -4)}) {
                     level.setBlock(p, ModBlocks.WOOL_PACKER.get().defaultBlockState(), 3);
                 }
-                var energy = ResourcefulSheep.id("energy");
+                var energy = BarelyFunctionalContraptions.id("energy");
                 int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(energy).orElseThrow().effectiveInfusionUses();
                 var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                 sheep.snapTo(bank.getX() + 2.0, origin.getY(), bank.getZ() + 0.0, 250, 0);
@@ -2986,7 +2985,7 @@ public final class DevScreenshotHarness {
                     be.fillEnergy();
                     be.insertInput(new ItemStack(Items.COBBLESTONE, 64));
                 }
-                var explosive = ResourcefulSheep.id("explosive");
+                var explosive = BarelyFunctionalContraptions.id("explosive");
                 int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(explosive).orElseThrow().effectiveInfusionUses();
                 double[][] spots = {{-1.5, -1.0}, {2.0, 0.5}, {-1.0, 2.0}};
                 for (double[] sp : spots) {
@@ -3045,7 +3044,7 @@ public final class DevScreenshotHarness {
             case 248 -> {
                 McClient.setScreen(mc, null);
                 server.execute(() -> server.getPlayerList().getPlayers().getFirst().setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
-                        new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())));
+                        new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get())));
                 command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %.1f %.1f 180 40", origin.getX() + 0.5, origin.getY() + 4.0, origin.getZ() + 2.5));
             }
             case 266 -> shot(mc, "117_wrench_shows_areas");
@@ -3069,7 +3068,7 @@ public final class DevScreenshotHarness {
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-6, 0, -8), origin.offset(6, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-6, -1, -8), origin.offset(6, -1, 2))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-                var explosive = ResourcefulSheep.id("explosive");
+                var explosive = BarelyFunctionalContraptions.id("explosive");
                 int uses = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(explosive).orElseThrow().effectiveInfusionUses();
                 for (int i = 0; i < 3; i++) {
                     var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -3117,7 +3116,7 @@ public final class DevScreenshotHarness {
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, -14), origin.offset(8, 4, 2))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, -1, -14), origin.offset(8, -1, 2))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-                var snow = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(ResourcefulSheep.id("snow")).orElseThrow();
+                var snow = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("snow")).orElseThrow();
                 for (int i = 0; i < 3; i++) {
                     var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                     sheep.snapTo(origin.getX() - 5.5 + i * 4, origin.getY(), origin.getZ() - 10.5 + i * 2, 0, 0);
@@ -3186,7 +3185,7 @@ public final class DevScreenshotHarness {
             level.setBlock(o.offset(x, -1, z), Blocks.WATER.defaultBlockState(), 3);
         }
         level.setBlock(o.offset(8, 0, 1), ModBlocks.FLUID_RESERVOIR.get().defaultBlockState(), 3);
-        level.setBlock(o.offset(7, 0, 1), com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+        level.setBlock(o.offset(7, 0, 1), com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                 .setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.FACING, Direction.SOUTH), 3);
         if (level.getBlockEntity(o.offset(7, 0, 1)) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity generator) {
             generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler.FUEL_SLOT, new ItemStack(Items.RED_MUSHROOM, 64));
@@ -3214,7 +3213,7 @@ public final class DevScreenshotHarness {
             var sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             sheep.snapTo(o.getX() + spot[0] + 0.5, o.getY(), o.getZ() + spot[1] + 0.5, 180, 0);
             level.addFreshEntity(sheep);
-            SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id("iron")), 100, 0));
+            SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("iron")), 100, 0));
         }
         label(server, o.offset(3, 2, -2), "Ore processing line", "white");
     }
@@ -3315,7 +3314,7 @@ public final class DevScreenshotHarness {
         level.setBlock(north.north(2), Blocks.REDSTONE_LAMP.defaultBlockState(), 3);
         if (level.getBlockEntity(north) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity be) {
             be.setMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode.READY);
-            be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1));
+            be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1));
             be.setSteady(true);
         }
         String[] kinds = {"iron", "iron", "iron", "gold", "gold", "copper", "", ""};
@@ -3325,7 +3324,7 @@ public final class DevScreenshotHarness {
             sheep.snapTo(g.getX() + 0.5 + spots[i][0], g.getY(), g.getZ() + 0.5 + spots[i][1], i * 45, 0);
             sheep.setPersistenceRequired();
             if (!kinds[i].isEmpty()) {
-                var resource = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(ResourcefulSheep.id(kinds[i])).orElseThrow();
+                var resource = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id(kinds[i])).orElseThrow();
                 SheepInfusionEvents.setInfusion(sheep, SheepInfusion.NONE.withResource(resource.id(), resource.effectiveInfusionUses()));
             }
             if (i == 4) sheep.setSheared(true);
@@ -3380,7 +3379,7 @@ public final class DevScreenshotHarness {
         nearest.values().stream().sorted(java.util.Comparator.comparingDouble(p -> p.distSqr(topLeft))).limit(20)
                 .forEach(p -> panel.toggleLink(level, p));
         label(server, g.above(4).relative(Direction.NORTH, 2), "Machine Status Panel", "aqua");
-        ResourcefulSheep.LOGGER.info("EXTEND status panel linked {} machines: {}", panel.links().size(), panel.rows().stream()
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND status panel linked {} machines: {}", panel.links().size(), panel.rows().stream()
                 .map(r -> r.name().replace("block.barelyfunctionalcontraptions.", "")).toList());
     }
 
@@ -3439,7 +3438,7 @@ public final class DevScreenshotHarness {
                     }
                 }
                 if (level.getBlockEntity(origin.east(2)) instanceof MechanicalSeparatorBlockEntity sep) report.append(" separatorIn:").append(sep.getInventory().getStack(SeparatorInventory.INPUT));
-                ResourcefulSheep.LOGGER.warn(report.toString());
+                BarelyFunctionalContraptions.LOGGER.warn(report.toString());
             });
             case 604 -> {
                 setHudHidden(mc, false);
@@ -3540,9 +3539,9 @@ public final class DevScreenshotHarness {
                 server.execute(() -> {
                     var level = server.getPlayerList().getPlayers().getFirst().level();
                     var be = level.getBlockEntity(origin.offset(2, 0, -3));
-                    ResourcefulSheep.LOGGER.warn("CALLED state {}, advancement {}", be instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity t ? t.state() : null,
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
-                                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SHEEP_TREADMILL));
+                    BarelyFunctionalContraptions.LOGGER.warn("CALLED state {}, advancement {}", be instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity t ? t.state() : null,
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
+                                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.SHEEP_TREADMILL));
                 });
             }
             case 405 -> mc.stop();
@@ -3598,7 +3597,7 @@ public final class DevScreenshotHarness {
                     Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
                     sheep.snapTo(at.getX() + 0.5 + dir * (1.6 + (i % 2) * 2.2), at.getY(), at.getZ() + 0.5 + (i - 1) * 1.6, dir > 0 ? 90 : 270, 0);
                     sheep.setNoAi(true);
-                    SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id(side == 0 ? "blaze" : "snow")), 9, 0));
+                    SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(side == 0 ? "blaze" : "snow")), 9, 0));
                     level.addFreshEntity(sheep);
                 }
             }
@@ -3739,7 +3738,7 @@ public final class DevScreenshotHarness {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 BlockPos core = origin.offset(-1, 0, -4);
                 if (player.level().getBlockEntity(core) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity be) {
-                    ResourcefulSheep.LOGGER.warn("HUME {}: made {}, taken {} by {} blocks, average {}", be.status(), be.generated(), be.delivered(), be.receivers(), be.average());
+                    BarelyFunctionalContraptions.LOGGER.warn("HUME {}: made {}, taken {} by {} blocks, average {}", be.status(), be.generated(), be.delivered(), be.receivers(), be.average());
                     player.openMenu(be, core);
                 }
             });
@@ -3775,7 +3774,7 @@ public final class DevScreenshotHarness {
                 BlockPos core = origin.offset(-1, 0, -4);
                 if (player.level().getBlockEntity(core) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity be) {
                     be.pulse(player.level(), core);
-                    ResourcefulSheep.LOGGER.warn("HUME pulsed; the player's nausea: {}", player.getEffect(net.minecraft.world.effect.MobEffects.NAUSEA));
+                    BarelyFunctionalContraptions.LOGGER.warn("HUME pulsed; the player's nausea: {}", player.getEffect(net.minecraft.world.effect.MobEffects.NAUSEA));
                 }
             });
             case 304 -> shot(mc, "hume_field_pulse");
@@ -3845,7 +3844,7 @@ public final class DevScreenshotHarness {
                     Sheep listener = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
                     listener.snapTo(at.getX() + 0.5 + p[0], at.getY(), at.getZ() + p[1], 180, 0);
                     listener.setNoAi(true);
-                    SheepInfusionEvents.setInfusion(listener, new SheepInfusion(Optional.of(ResourcefulSheep.id("warden")), 9, 0));
+                    SheepInfusionEvents.setInfusion(listener, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("warden")), 9, 0));
                     level.addFreshEntity(listener);
                 }
                 Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
@@ -3853,7 +3852,7 @@ public final class DevScreenshotHarness {
                 sheep.setYHeadRot(150);
                 sheep.setYBodyRot(150);
                 sheep.setNoAi(true);
-                SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id("warden")), 9, 0));
+                SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("warden")), 9, 0));
                 level.addFreshEntity(sheep);
             });
             case 70 -> setHudHidden(mc, true);
@@ -3892,8 +3891,8 @@ public final class DevScreenshotHarness {
                 var be = echoChamber(server);
                 if (be != null) {
                     be.hearSteadily(7);
-                    be.setMeters(0, com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(
-                            com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.echoShriekTicks) - 2);
+                    be.setMeters(0, com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(
+                            com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.echoShriekTicks) - 2);
                 }
             });
             case 530 -> McClient.clearChat(mc);
@@ -3972,7 +3971,7 @@ public final class DevScreenshotHarness {
                     Sheep sheep = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
                     sheep.snapTo(g.getX() + 0.5 + spots[i][0], g.getY(), g.getZ() + 0.5 + spots[i][1], i % 2 == 0 ? 90 : 270, 0);
                     sheep.setNoAi(true);
-                    SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(ResourcefulSheep.id(kinds[i])), 9, 0));
+                    SheepInfusionEvents.setInfusion(sheep, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(kinds[i])), 9, 0));
                     level.addFreshEntity(sheep);
                 }
                 if (level.getBlockEntity(g) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity be) be.setShowsArea(true);
@@ -4028,9 +4027,9 @@ public final class DevScreenshotHarness {
             // Into the overcharged pen: the next arc throws the player back out, which earns "Shocking!".
             case 340 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 180 0", origin.getX() + 0.5, origin.getY() + 0.0, origin.getZ() - 2.5));
             case 410 -> shot(mc, "107_static_generator_shock");
-            case 412 -> server.execute(() -> ResourcefulSheep.LOGGER.warn("SHOCK player at {}, Shocking! {}", server.getPlayerList().getPlayers().getFirst().position(),
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.STATIC_SHOCK)));
+            case 412 -> server.execute(() -> BarelyFunctionalContraptions.LOGGER.warn("SHOCK player at {}, Shocking! {}", server.getPlayerList().getPlayers().getFirst().position(),
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.STATIC_SHOCK)));
             case 418 -> mc.stop();
             default -> {}
         }
@@ -4113,7 +4112,7 @@ public final class DevScreenshotHarness {
             case 172 -> server.execute(() -> {
                 ServerLevel level = server.overworld();
                 if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity be) {
-                    ResourcefulSheep.LOGGER.warn("SEEDER {} grass {} dirt {} short {} tended {} bone {}+{} grazing {} sheared sheep left {}", be.status(), be.grass(), be.dirt(),
+                    BarelyFunctionalContraptions.LOGGER.warn("SEEDER {} grass {} dirt {} short {} tended {} bone {}+{} grazing {} sheared sheep left {}", be.status(), be.grass(), be.dirt(),
                             be.shortGrass(), be.tended(), be.boneMeal().getCount(), be.boneCharges(), be.grazing(),
                             level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(at).inflate(4), Sheep::isSheared).size());
                 }
@@ -4147,7 +4146,7 @@ public final class DevScreenshotHarness {
                     ServerLevel level = server.overworld();
                     if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity be) {
                         for (int i = 0; i < 160; i++) be.work(level, at);
-                        ResourcefulSheep.LOGGER.warn("SEEDER overgrown: {} tall {} short {} tended {}", be.status(), be.tallGrass(), be.shortGrass(), be.tended());
+                        BarelyFunctionalContraptions.LOGGER.warn("SEEDER overgrown: {} tall {} short {} tended {}", be.status(), be.tallGrass(), be.shortGrass(), be.tended());
                     }
                 });
             }
@@ -4182,14 +4181,14 @@ public final class DevScreenshotHarness {
                             level.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
                         }
                         for (int i = 0; i < 40; i++) be.work(level, at);
-                        ResourcefulSheep.LOGGER.warn("SEEDER trimmed: {} tall {} short {} tended {}", be.status(), be.tallGrass(), be.shortGrass(), be.tended());
+                        BarelyFunctionalContraptions.LOGGER.warn("SEEDER trimmed: {} tall {} short {} tended {}", be.status(), be.tallGrass(), be.shortGrass(), be.tended());
                     }
                 });
             }
             case 320 -> shot(mc, "108_grass_seeder_trimmed");
-            case 322 -> server.execute(() -> ResourcefulSheep.LOGGER.warn("SEEDER Keep Off the Grass: {}",
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.KEEP_OFF_THE_GRASS)));
+            case 322 -> server.execute(() -> BarelyFunctionalContraptions.LOGGER.warn("SEEDER Keep Off the Grass: {}",
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.KEEP_OFF_THE_GRASS)));
             // Range cards to 9x9, then (a bigger radius as well) 17x17: its map at both sizes.
             case 326 -> server.execute(() -> {
                 ServerLevel level = server.overworld();
@@ -4201,7 +4200,7 @@ public final class DevScreenshotHarness {
                         if ((p.getX() * 7 + p.getZ() * 3 & 7) == 0 && !p.equals(at.below())) level.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
                     }
                     be.work(level, at);
-                    ResourcefulSheep.LOGGER.warn("SEEDER reach for the 9x9 shot: {}", be.reach());
+                    BarelyFunctionalContraptions.LOGGER.warn("SEEDER reach for the 9x9 shot: {}", be.reach());
                 }
             });
             case 330 -> openSeederWindow(server, at);
@@ -4212,16 +4211,16 @@ public final class DevScreenshotHarness {
                 server.execute(() -> {
                     ServerLevel level = server.overworld();
                     if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity be) {
-                        com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.seederRadius.set(8 - (be.reach() - com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.radius()));
+                        com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.seederRadius.set(8 - (be.reach() - com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.radius()));
                         be.work(level, at);
-                        ResourcefulSheep.LOGGER.warn("SEEDER reach for the big shot: {}", be.reach());
+                        BarelyFunctionalContraptions.LOGGER.warn("SEEDER reach for the big shot: {}", be.reach());
                     }
                 });
             }
             case 350 -> openSeederWindow(server, at);
             case 356 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
             case 364 -> shot(mc, "108_grass_seeder_gui_17x17");
-            case 366 -> com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.seederRadius.set(2);
+            case 366 -> com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.seederRadius.set(2);
             case 370 -> mc.stop();
             default -> {}
         }
@@ -4263,7 +4262,7 @@ public final class DevScreenshotHarness {
                     sheep.snapTo(pen.getX() + 0.5 + spots[i][0], pen.getY(), pen.getZ() + 0.5 + spots[i][1], i * 45, 0);
                     sheep.setNoAi(true);
                     if (!kinds[i].isEmpty()) {
-                        var resource = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(ResourcefulSheep.id(kinds[i])).orElseThrow();
+                        var resource = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id(kinds[i])).orElseThrow();
                         SheepInfusionEvents.setInfusion(sheep, SheepInfusion.NONE.withResource(resource.id(), resource.effectiveInfusionUses()));
                     }
                     if (i == 4) sheep.setSheared(true);
@@ -4280,7 +4279,7 @@ public final class DevScreenshotHarness {
             case 172 -> server.execute(() -> {
                 if (server.overworld().getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity be) {
                     be.setMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode.READY);
-                    be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1));
+                    be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1));
                 }
             });
             case 190 -> shot(mc, "109_herd_counter_ready");
@@ -4299,7 +4298,7 @@ public final class DevScreenshotHarness {
             case 222 -> server.execute(() -> {
                 ServerLevel level = server.overworld();
                 if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity be) {
-                    ResourcefulSheep.LOGGER.warn("HERD total {} lambs {} ready {} sheared {} low {} by {} value {} signal {} lamp {}", be.total(), be.lambs(), be.ready(),
+                    BarelyFunctionalContraptions.LOGGER.warn("HERD total {} lambs {} ready {} sheared {} low {} by {} value {} signal {} lamp {}", be.total(), be.lambs(), be.ready(),
                             be.sheared(), be.lowInfusion(), be.byResource(), be.value(), be.comparatorSignal(),
                             level.getBlockState(at.west(2)).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT));
                 }
@@ -4311,7 +4310,7 @@ public final class DevScreenshotHarness {
                 server.execute(() -> {
                     if (server.overworld().getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity be) {
                         be.setMode(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode.READY);
-                        be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 1));
+                        be.setFilter(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 1));
                     }
                 });
             }
@@ -4389,7 +4388,7 @@ public final class DevScreenshotHarness {
                 placeCrate(level, w.offset(-5, 0, 2), null, false, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.EMPTY);
                 placeCrate(level, w.offset(-5, 1, 2), null, false,
                         new com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents(new ItemStack(Items.EMERALD), 37, true, 0));
-                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+                player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
                 player.getInventory().setSelectedSlot(0);
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
                         String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 200 15", o.getX() + 0.5, o.getY(), o.getZ() + 0.5));
@@ -4400,19 +4399,19 @@ public final class DevScreenshotHarness {
                 BlockPos target = tick == 100 ? wall.offset(-5, 0, 2) : wall;
                 Direction face = tick == 100 ? Direction.EAST : Direction.SOUTH;
                 var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(target).add(face.getStepX() * 0.5, 0, face.getStepZ() * 0.5), face, target, false);
-                ResourcefulSheep.LOGGER.warn("CONTROLLER wrench click {} on {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit), target);
+                BarelyFunctionalContraptions.LOGGER.warn("CONTROLLER wrench click {} on {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit), target);
             }
             case 140 -> server.execute(() -> {
                 ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
                 if (level.getBlockEntity(wall) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity c) {
                     c.refresh(level);
-                    ResourcefulSheep.LOGGER.warn("CONTROLLER {} crates, {} / {} ({}%), {} empty, {} could burst, links {}, report {}", c.crateCount(), c.stored(), c.capacity(),
+                    BarelyFunctionalContraptions.LOGGER.warn("CONTROLLER {} crates, {} / {} ({}%), {} empty, {} could burst, links {}, report {}", c.crateCount(), c.stored(), c.capacity(),
                             c.percent(), c.empties(), c.risky(), c.links(), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.report(c));
                     var handler = c.getItemHandler();
                     try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
                         int in = handler.insert(net.neoforged.neoforge.transfer.item.ItemResource.of(Items.WHEAT), 200, tx);
                         tx.commit();
-                        ResourcefulSheep.LOGGER.warn("CONTROLLER took {} wheat; the far empty crate now {}", in,
+                        BarelyFunctionalContraptions.LOGGER.warn("CONTROLLER took {} wheat; the far empty crate now {}", in,
                                 level.getBlockEntity(wall.offset(-5, 0, 2)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity e ? e.contents() : null);
                     }
                 }
@@ -4499,7 +4498,7 @@ public final class DevScreenshotHarness {
                 mc.player.getInventory().setSelectedSlot(0);
                 BlockPos crate = row.offset(-4, 0, 0);
                 var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(crate).add(0, 0, 0.5), Direction.SOUTH, crate, false);
-                ResourcefulSheep.LOGGER.warn("CRATE store click {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+                BarelyFunctionalContraptions.LOGGER.warn("CRATE store click {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
             }
             case 165 -> {
                 // Left-click it: a stack back.
@@ -4515,12 +4514,12 @@ public final class DevScreenshotHarness {
             case 180 -> {
                 BlockPos crate = row;
                 var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(crate).add(0.5, 0, 0), Direction.EAST, crate, false);
-                ResourcefulSheep.LOGGER.warn("CRATE sneak lining click {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
+                BarelyFunctionalContraptions.LOGGER.warn("CRATE sneak lining click {}", mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
             }
             case 185 -> mc.options.keyShift.setDown(false);
             case 195 -> server.execute(() -> {
                 ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
-                ResourcefulSheep.LOGGER.warn("CRATE cobblestone {} ; lime {} ; player slot0 {} slot1 {} slot3 {}", crateLine(level, row.offset(-4, 0, 0)),
+                BarelyFunctionalContraptions.LOGGER.warn("CRATE cobblestone {} ; lime {} ; player slot0 {} slot1 {} slot3 {}", crateLine(level, row.offset(-4, 0, 0)),
                         crateLine(level, row), server.getPlayerList().getPlayers().getFirst().getInventory().getItem(0),
                         server.getPlayerList().getPlayers().getFirst().getInventory().getItem(1),
                         server.getPlayerList().getPlayers().getFirst().getInventory().getItem(3));
@@ -4533,9 +4532,9 @@ public final class DevScreenshotHarness {
             case 233 -> shot(mc, "111_crate_burst");
             case 240 -> server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                ResourcefulSheep.LOGGER.warn("CRATE burst: redstone {} ; Bursting at the Seams {}", crateLine(player.level(), row.offset(-2, 0, 0)),
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player,
-                                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.BURSTING_AT_THE_SEAMS));
+                BarelyFunctionalContraptions.LOGGER.warn("CRATE burst: redstone {} ; Bursting at the Seams {}", crateLine(player.level(), row.offset(-2, 0, 0)),
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player,
+                                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.BURSTING_AT_THE_SEAMS));
             });
             case 245 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %d %.2f 180 22", row.getX() + 0.5, row.getY(), row.getZ() + 2.6));
             case 270 -> shot(mc, "111_crate_relined");
@@ -4583,7 +4582,7 @@ public final class DevScreenshotHarness {
                 BlockPos furnace = o.offset(-4, 0, -3), seeder = o.offset(4, 0, -3), cube = o.offset(-4, 0, 0), counter = o.offset(4, 0, 0);
                 level.setBlock(furnace, ModBlocks.WOOL_PACKER.get().defaultBlockState(), 3);
                 level.setBlock(furnace.north(), ModBlocks.CREATIVE_GENERATOR.get().defaultBlockState(), 3);
-                if (level.getBlockEntity(furnace) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity f) f.setItem(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 64));
+                if (level.getBlockEntity(furnace) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity f) f.setItem(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 64));
                 for (BlockPos p : BlockPos.betweenClosed(seeder.offset(-1, -1, -1), seeder.offset(1, -1, 1))) level.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
                 level.setBlock(seeder, ModBlocks.GRASS_SEEDER.get().defaultBlockState(), 3);
                 level.setBlock(cube, ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
@@ -4620,12 +4619,12 @@ public final class DevScreenshotHarness {
                     for (BlockPos m : more) be.toggleLink(level, m);
                 }
                 // The last one through the wrench, as a player does it: the panel, the machine, the panel.
-                ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get());
+                ItemStack wrench = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get());
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wrench);
                 for (BlockPos click : new BlockPos[]{panel, counter, panel}) {
                     var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(click), Direction.UP, click, false);
                     var result = wrench.getItem().onItemUseFirst(wrench, new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND, hit));
-                    ResourcefulSheep.LOGGER.warn("PANEL wrench click on {}: {}", level.getBlockState(click).getBlock(), result);
+                    BarelyFunctionalContraptions.LOGGER.warn("PANEL wrench click on {}: {}", level.getBlockState(click).getBlock(), result);
                 }
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             });
@@ -4637,10 +4636,10 @@ public final class DevScreenshotHarness {
             case 172 -> server.execute(() -> {
                 ServerLevel level = server.overworld();
                 if (level.getBlockEntity(at.offset(-1, 2, 0)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity be) {
-                    for (var row : be.rows()) ResourcefulSheep.LOGGER.warn("PANEL row {} {} {} {}", row.name(), row.report().status(), row.report().level(), row.report().number());
-                    ResourcefulSheep.LOGGER.warn("PANEL signal {} lamp {}", be.comparatorSignal(), level.getBlockState(at.south(2)));
-                    ResourcefulSheep.LOGGER.warn("PANEL Mission Control: {}", com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(
-                            server.getPlayerList().getPlayers().getFirst(), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.MISSION_CONTROL));
+                    for (var row : be.rows()) BarelyFunctionalContraptions.LOGGER.warn("PANEL row {} {} {} {}", row.name(), row.report().status(), row.report().level(), row.report().number());
+                    BarelyFunctionalContraptions.LOGGER.warn("PANEL signal {} lamp {}", be.comparatorSignal(), level.getBlockState(at.south(2)));
+                    BarelyFunctionalContraptions.LOGGER.warn("PANEL Mission Control: {}", com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(
+                            server.getPlayerList().getPlayers().getFirst(), com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.MISSION_CONTROL));
                 }
             });
             // Its window, with a machine named and the green theme; then the screen in green, Jade, and its JEI page.
@@ -4713,7 +4712,7 @@ public final class DevScreenshotHarness {
      */
     private static void listCommandTick(Minecraft mc) {
         switch (tick) {
-            case 60 -> { if (mc.player != null) mc.player.connection.sendCommand(ResourcefulSheep.MOD_ID + " list"); }
+            case 60 -> { if (mc.player != null) mc.player.connection.sendCommand(BarelyFunctionalContraptions.MOD_ID + " list"); }
             case 70 -> McClient.setScreen(mc, new net.minecraft.client.gui.screens.ChatScreen("", false));
             case 90 -> shot(mc, "list_command");
             case 96 -> mc.stop();
@@ -4741,7 +4740,7 @@ public final class DevScreenshotHarness {
             case 80 -> server.execute(() -> {
                 var lit = server.overworld().getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(explosive).inflate(1.2),
                         com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::hasFuse).stream().findFirst();
-                ResourcefulSheep.LOGGER.info("MAGNET CHECK magnet sheep {}, lit an Explosive sheep: {}", magnetSheep.get(),
+                BarelyFunctionalContraptions.LOGGER.info("MAGNET CHECK magnet sheep {}, lit an Explosive sheep: {}", magnetSheep.get(),
                         lit.map(com.jax3.barelyfunctionalcontraptions.sheep.entity.ExplosiveSheep::light).orElse(false));
             });
             case 116 -> shot(mc, "119_magnet_sheep_world_pop");
@@ -4749,7 +4748,7 @@ public final class DevScreenshotHarness {
                 shot(mc, "119_magnet_sheep_world");
                 server.execute(() -> {
                     Sheep sheep = magnetSheep.get();
-                    ResourcefulSheep.LOGGER.info("MAGNET CHECK fleece {}, loose wool left {}", sheep == null ? null : com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep),
+                    BarelyFunctionalContraptions.LOGGER.info("MAGNET CHECK fleece {}, loose wool left {}", sheep == null ? null : com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep),
                             server.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(spot).inflate(6)).size());
                 });
             }
@@ -4790,7 +4789,7 @@ public final class DevScreenshotHarness {
                             && level.getBlockEntity(sepPos.below()) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity out) {
                         int iron = 0;
                         for (int i = 0; i < out.getContainerSize(); i++) if (out.getItem(i).is(Items.RAW_IRON)) iron += out.getItem(i).getCount();
-                        ResourcefulSheep.LOGGER.warn("TOUR upgrades separator at {} with {}: {} Raw Iron out, status {}", sepPos, sep.upgrades().cards(), iron, sep.getStatus());
+                        BarelyFunctionalContraptions.LOGGER.warn("TOUR upgrades separator at {} with {}: {} Raw Iron out, status {}", sepPos, sep.upgrades().cards(), iron, sep.getStatus());
                     }
                 }
                 // The Implosion Chamber in cell (4, 6): its blasts and the Sand in its chest under the floor.
@@ -4800,7 +4799,7 @@ public final class DevScreenshotHarness {
                     if (level.getBlockEntity(implosion.below(2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c) {
                         for (int k = 0; k < c.getContainerSize(); k++) if (c.getItem(k).is(Items.SAND)) sand += c.getItem(k).getCount();
                     }
-                    ResourcefulSheep.LOGGER.warn("TOUR implosion chamber {}: {} blasts, {} cracked, {} ready / {} regrowing sheep, {} Sand in its chest, slots {}",
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR implosion chamber {}: {} blasts, {} cracked, {} ready / {} regrowing sheep, {} Sand in its chest, slots {}",
                             ic.status(), ic.blasts(), ic.crackedTotal(), ic.readySheep(), ic.regrowingSheep(), sand, ic.inventory().stacks());
                 }
                 // The Energy sheep in cell (3, 6) and its furnace.
@@ -4808,14 +4807,14 @@ public final class DevScreenshotHarness {
                         com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep::isEnergySheep)) {
                     String furnaceInfo = level.getBlockEntity(new BlockPos(92, 35, 181)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity f
                             ? f.status() + " " + f.getEnergyHandler().getAmountAsLong() + " FE" : "missing";
-                    ResourcefulSheep.LOGGER.warn("TOUR energy sheep at {}: charge {}; its furnace {}", sh.blockPosition(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR energy sheep at {}: charge {}; its furnace {}", sh.blockPosition(),
                             com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.charge(sh), furnaceInfo);
                 }
                 // The Hume Field Generators in cell (3, 6): delivering, wasting and alone.
                 for (int dx : HUME_WORLD_X) {
                     BlockPos core = new BlockPos(101 + dx, 35, 176);
                     if (level.getBlockEntity(core) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity hume) {
-                        ResourcefulSheep.LOGGER.warn("TOUR hume field at {}: {}, made {} taken {} by {} blocks, average {}, {} delivered in all, {} pulses",
+                        BarelyFunctionalContraptions.LOGGER.warn("TOUR hume field at {}: {}, made {} taken {} by {} blocks, average {}, {} delivered in all, {} pulses",
                                 core, hume.status(), hume.generated(), hume.delivered(), hume.receivers(), hume.average(), hume.totalDelivered(), hume.pulses());
                     }
                 }
@@ -4823,7 +4822,7 @@ public final class DevScreenshotHarness {
                 if (level.getBlockEntity(new BlockPos(91, 35, 38)) instanceof com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity gen
                         && level.getBlockEntity(new BlockPos(95, 35, 38)) instanceof MechanicalSeparatorBlockEntity sep
                         && level.getBlockEntity(new BlockPos(99, 35, 38)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity shears) {
-                    ResourcefulSheep.LOGGER.warn("TOUR cabled generator {} {} FE; separator {} FE, {} {}; shears {} FE, {}", gen.getState(), gen.createStatus().energy(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR cabled generator {} {} FE; separator {} FE, {} {}; shears {} FE, {}", gen.getState(), gen.createStatus().energy(),
                             sep.getEnergy().getEnergy(), sep.getInventory().getStack(SeparatorInventory.INPUT), sep.getInventory().getStack(SeparatorInventory.PRIMARY),
                             shears.getEnergy().getEnergy(), shears.getStatus());
                 }
@@ -4832,12 +4831,12 @@ public final class DevScreenshotHarness {
                     if (level.getBlockEntity(new BlockPos(45, 34, 178)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c) {
                         for (int s = 0; s < c.getContainerSize(); s++) if (!c.getItem(s).isEmpty()) chest.append(' ').append(c.getItem(s));
                     }
-                    ResourcefulSheep.LOGGER.warn("TOUR trawler {}: pool {}, sheep {}, {}%, hauls {}, lure {}; chest{}", t.status(), t.pool(), t.sheepCount(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR trawler {}: pool {}, sheep {}, {}%, hauls {}, lure {}; chest{}", t.status(), t.pool(), t.sheepCount(),
                             t.progressPercent(), t.hauls(), t.getItem(0), chest);
                 }
                 if (level.getBlockEntity(new BlockPos(128, 37, 152)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity panel) {
                     if (level.getBlockEntity(new BlockPos(17, 37, 173)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity cc) {
-                        ResourcefulSheep.LOGGER.warn("TOUR crate controller: {} crates, {} / {} ({}%), {} empty, report {}", cc.crateCount(), cc.stored(), cc.capacity(),
+                        BarelyFunctionalContraptions.LOGGER.warn("TOUR crate controller: {} crates, {} / {} ({}%), {} empty, report {}", cc.crateCount(), cc.stored(), cc.capacity(),
                                 cc.percent(), cc.empties(), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.report(cc));
                     }
                     StringBuilder wallReport = new StringBuilder();
@@ -4846,45 +4845,45 @@ public final class DevScreenshotHarness {
                             wallReport.append(' ').append(w.item().getItem()).append('=').append(w.count());
                         }
                     }
-                    ResourcefulSheep.LOGGER.warn("TOUR crate wall:{}", wallReport);
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR crate wall:{}", wallReport);
                     if (level.getBlockEntity(new BlockPos(18, 37, 173)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity bread) {
-                        ResourcefulSheep.LOGGER.warn("TOUR the controller's empty crate now {}", bread.contents());
+                        BarelyFunctionalContraptions.LOGGER.warn("TOUR the controller's empty crate now {}", bread.contents());
                     }
                     for (BlockPos p : new BlockPos[]{new BlockPos(13, 35, 178), new BlockPos(21, 35, 178), new BlockPos(16, 35, 173)}) {
                         if (level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity crate) {
-                            ResourcefulSheep.LOGGER.warn("TOUR crate at {}: {} {}", p, crate.contents(), level.getBlockState(p));
+                            BarelyFunctionalContraptions.LOGGER.warn("TOUR crate at {}: {} {}", p, crate.contents(), level.getBlockState(p));
                         }
                     }
-                    ResourcefulSheep.LOGGER.warn("TOUR status panel: {} machines, signal {}, lamp {}", panel.rows().size(), panel.comparatorSignal(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR status panel: {} machines, signal {}, lamp {}", panel.rows().size(), panel.comparatorSignal(),
                             level.getBlockState(new BlockPos(129, 35, 154)));
-                    for (var row : panel.rows()) ResourcefulSheep.LOGGER.warn("TOUR   {} {} {} at {}", row.name().replace("block.barelyfunctionalcontraptions.", ""),
+                    for (var row : panel.rows()) BarelyFunctionalContraptions.LOGGER.warn("TOUR   {} {} {} at {}", row.name().replace("block.barelyfunctionalcontraptions.", ""),
                             row.report().status(), row.report().number(), row.pos());
                 }
                 for (BlockPos p : new BlockPos[]{new BlockPos(97, 35, 154), new BlockPos(101, 35, 150)}) {
                     if (level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity hc) {
-                        ResourcefulSheep.LOGGER.warn("TOUR herd counter at {}: {} {} (target {}), total {}, signal {}, steady {}, lamp {}", p, hc.mode(), hc.value(), hc.target(),
+                        BarelyFunctionalContraptions.LOGGER.warn("TOUR herd counter at {}: {} {} (target {}), total {}, signal {}, steady {}, lamp {}", p, hc.mode(), hc.value(), hc.target(),
                                 hc.total(), hc.comparatorSignal(), hc.steady(), level.getBlockState(p.relative(level.getBlockState(p)
                                         .getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.HerdCounterBlock.FACING).getOpposite(), 2)));
                     }
                 }
                 if (level.getBlockEntity(new BlockPos(73, 35, 154)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity seeder) {
-                    ResourcefulSheep.LOGGER.warn("TOUR seeder {} grass {}/{} short {} tended {} grazing {} bone {}+{}", seeder.status(), seeder.grass(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR seeder {} grass {}/{} short {} tended {} grazing {} bone {}+{}", seeder.status(), seeder.grass(),
                             seeder.grass() + seeder.dirt(), seeder.shortGrass(), seeder.tended(), seeder.grazing(), seeder.boneMeal().getCount(), seeder.boneCharges());
                 }
                 if (level.getBlockEntity(new BlockPos(73, 35, 151)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity shears) {
                     int wool = 0;
                     for (int i = 0; i < shears.getContainerSize(); i++) wool += shears.getItem(i).getCount();
-                    ResourcefulSheep.LOGGER.warn("TOUR shears hold {} wool", wool);
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR shears hold {} wool", wool);
                 }
                 if (level.getBlockEntity(new BlockPos(17, 35, 154)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity be) {
-                    ResourcefulSheep.LOGGER.warn("TOUR static {} {} FE/t, {} sheep, {} combs, comb wear {}", be.state(), be.generating(), be.herd(),
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR static {} {} FE/t, {} sheep, {} combs, comb wear {}", be.state(), be.generating(), be.herd(),
                             be.combs().size(), be.combs().isEmpty() ? 0 : be.wear(be.combs().getFirst()));
                 }
                 if (level.getBlockEntity(new BlockPos(129, 35, 131)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EchoChamberBlockEntity echo) {
-                    ResourcefulSheep.LOGGER.warn("TOUR echo {} {} FE/t, {} sheep, noise {}", echo.state(), echo.generating(), echo.herd(), echo.noise());
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR echo {} {} FE/t, {} sheep, noise {}", echo.state(), echo.generating(), echo.herd(), echo.noise());
                 }
                 for (BlockPos p : new BlockPos[]{new BlockPos(17, 35, 153), new BlockPos(17, 35, 152)}) {
-                    ResourcefulSheep.LOGGER.warn("TOUR at {}: {} / {}", p, level.getBlockState(p), level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyMeterBlockEntity m
+                    BarelyFunctionalContraptions.LOGGER.warn("TOUR at {}: {} / {}", p, level.getBlockState(p), level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyMeterBlockEntity m
                             ? "meter rate " + m.rate() : String.valueOf(level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, p, Direction.NORTH) instanceof net.neoforged.neoforge.transfer.energy.EnergyHandler h ? h.getAmountAsLong() : -1));
                 }
             });
@@ -5025,7 +5024,7 @@ public final class DevScreenshotHarness {
             boolean labelled = entities.get(i).stream().anyMatch(e -> e instanceof net.minecraft.world.entity.Display.TextDisplay);
             int[] centre = new int[]{(b[0] + b[1] + 1) / 2 + o[0], (b[2] + b[3] + 1) / 2 + o[2]};
             if (!labelled) label(server, new BlockPos(centre[0], 41, (b[2] + o[2]) - 1), (String) SQUARE_SCENES[i][0], "white");
-            ResourcefulSheep.LOGGER.warn("SQUARE '{}' moved by {} {} {} ({} entities), centre now {} {}", SQUARE_SCENES[i][0], o[0], o[1], o[2],
+            BarelyFunctionalContraptions.LOGGER.warn("SQUARE '{}' moved by {} {} {} ({} entities), centre now {} {}", SQUARE_SCENES[i][0], o[0], o[1], o[2],
                     entities.get(i).size(), centre[0], centre[1]);
         }
         // A crafting table left over from an old screenshot.
@@ -5041,7 +5040,7 @@ public final class DevScreenshotHarness {
         run.accept(String.format(java.util.Locale.ROOT, "setworldspawn %d 35 %d", sx, SQUARE_Z + SQUARE_SIDE - 3));
         ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
         player.teleportTo(level, sx + 0.5, 35, SQUARE_Z + SQUARE_SIDE - 2.5, java.util.Set.of(), 180, 10, true);
-        ResourcefulSheep.LOGGER.warn("SQUARE done; spawn {} 35 {}", sx, SQUARE_Z + SQUARE_SIDE - 3);
+        BarelyFunctionalContraptions.LOGGER.warn("SQUARE done; spawn {} 35 {}", sx, SQUARE_Z + SQUARE_SIDE - 3);
     }
 
     /** Logs each separate group of blocks above the superflat ground (the scenes), with its bounds and entities. */
@@ -5080,13 +5079,13 @@ public final class DevScreenshotHarness {
                     var st = level.getBlockState(new BlockPos(xx, yy, zz));
                     if (!st.isAir()) names.add(st.getBlock().getDescriptionId().replace("block.minecraft.", "").replace("block.barelyfunctionalcontraptions.", "bfc:"));
                 }
-                ResourcefulSheep.LOGGER.warn("SURVEY blocks {}", names);
+                BarelyFunctionalContraptions.LOGGER.warn("SURVEY blocks {}", names);
             }
             var box = new net.minecraft.world.phys.AABB(minX + x0, minY + y0, minZ + z0, maxX + x0 + 1, maxY + y0 + 1, maxZ + z0 + 1).inflate(1, 4, 1);
             var ents = level.getEntities((net.minecraft.world.entity.Entity) null, box, e -> !(e instanceof ServerPlayer));
             java.util.Map<String, Integer> kinds = new java.util.TreeMap<>();
             for (var e : ents) kinds.merge(net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath(), 1, Integer::sum);
-            ResourcefulSheep.LOGGER.warn("SURVEY x {}..{} y {}..{} z {}..{} blocks {} entities {}", minX + x0, maxX + x0, minY + y0, maxY + y0, minZ + z0, maxZ + z0, count, kinds);
+            BarelyFunctionalContraptions.LOGGER.warn("SURVEY x {}..{} y {}..{} z {}..{} blocks {} entities {}", minX + x0, maxX + x0, minY + y0, maxY + y0, minZ + z0, maxZ + z0, count, kinds);
         }
     }
 
@@ -5122,7 +5121,7 @@ public final class DevScreenshotHarness {
                         if (chunk == null) continue;
                         for (var be : chunk.getBlockEntities().values()) {
                             var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
-                            if (id != null && id.getNamespace().equals(ResourcefulSheep.MOD_ID)) {
+                            if (id != null && id.getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)) {
                                 ours++;
                                 kinds.merge(id.getPath(), 1, Integer::sum);
                             }
@@ -5136,9 +5135,9 @@ public final class DevScreenshotHarness {
                         if (com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.getInfusion(sh).isInfused()) infused++;
                     }
                 }
-                ResourcefulSheep.LOGGER.warn("PERF tick {}: last {} ticks mean {} ms, max {} ms; {} mod block entities, {} sheep ({} infused)",
+                BarelyFunctionalContraptions.LOGGER.warn("PERF tick {}: last {} ticks mean {} ms, max {} ms; {} mod block entities, {} sheep ({} infused)",
                         tick, n, String.format(java.util.Locale.ROOT, "%.2f", n == 0 ? 0 : mean / n), String.format(java.util.Locale.ROOT, "%.2f", max), ours, sheep, infused);
-                if (tick == 240) ResourcefulSheep.LOGGER.warn("PERF block entities: {}", kinds);
+                if (tick == 240) BarelyFunctionalContraptions.LOGGER.warn("PERF block entities: {}", kinds);
             });
         }
         if (tick == 1460) mc.stop();
@@ -5157,7 +5156,7 @@ public final class DevScreenshotHarness {
                 extendReturn = player.position();
                 extendYaw = player.getYRot();
                 extendPitch = player.getXRot();
-                ResourcefulSheep.LOGGER.info("EXTEND player starts at {}", extendReturn);
+                BarelyFunctionalContraptions.LOGGER.info("EXTEND player starts at {}", extendReturn);
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "forceload add 0 160 145 200");
                 extendPlatform(server); // (moves the return spot to the new spawn)
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "forceload remove 0 160 145 200");
@@ -5197,7 +5196,7 @@ public final class DevScreenshotHarness {
                         case "magnet sheep" -> magnetSheepWorldScene(server);
                         default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
-                    ResourcefulSheep.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);
+                    BarelyFunctionalContraptions.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);
                 });
             }
         }
@@ -5225,9 +5224,9 @@ public final class DevScreenshotHarness {
                             tx.commit();
                         }
                     }
-                    ResourcefulSheep.LOGGER.info("EXTEND drained {} to {}", p, handler.getAmountAsLong());
+                    BarelyFunctionalContraptions.LOGGER.info("EXTEND drained {} to {}", p, handler.getAmountAsLong());
                 }
-                ResourcefulSheep.LOGGER.info("EXTEND player back at {}", player.position());
+                BarelyFunctionalContraptions.LOGGER.info("EXTEND player back at {}", player.position());
             });
         }
         if (tick == end + 60) mc.stop();
@@ -5266,13 +5265,13 @@ public final class DevScreenshotHarness {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
                 for (var e : player.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(origin).inflate(6))) {
                     ItemStack item = e.getItem();
-                    ResourcefulSheep.LOGGER.info("DROPPED {} energy={} fluid={}", item,
-                            item.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_CONTENTS.get()),
-                            java.util.Optional.ofNullable(item.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.FLUID_CONTENTS.get())).map(f -> f.copy().getAmount() + " " + f.copy().getHoverName().getString()).orElse("none"));
+                    BarelyFunctionalContraptions.LOGGER.info("DROPPED {} energy={} fluid={}", item,
+                            item.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_CONTENTS.get()),
+                            java.util.Optional.ofNullable(item.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.FLUID_CONTENTS.get())).map(f -> f.copy().getAmount() + " " + f.copy().getHoverName().getString()).orElse("none"));
                     player.getInventory().add(item.copy());
                     e.discard();
                 }
-                ResourcefulSheep.LOGGER.info("BLOCKS cube={} tank={}", player.level().getBlockState(origin.offset(0, 0, -2)), player.level().getBlockState(origin.offset(1, 0, -2)));
+                BarelyFunctionalContraptions.LOGGER.info("BLOCKS cube={} tank={}", player.level().getBlockState(origin.offset(0, 0, -2)), player.level().getBlockState(origin.offset(1, 0, -2)));
             });
             case 115 -> command(server, "gamemode survival @a");
             case 125 -> { if (mc.player != null) McClient.setScreen(mc, new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)); }
@@ -5295,7 +5294,7 @@ public final class DevScreenshotHarness {
             }
             case 75 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 180 28", origin.getX() + 0.5, origin.getY() + 5, origin.getZ() + 2.5));
             case 158, 228 -> {
-                if (mc.player != null) ResourcefulSheep.LOGGER.info("CAMERA at {} yaw={} pitch={} origin={}", mc.player.position(), mc.player.getYRot(), mc.player.getXRot(), origin);
+                if (mc.player != null) BarelyFunctionalContraptions.LOGGER.info("CAMERA at {} yaw={} pitch={} origin={}", mc.player.position(), mc.player.getYRot(), mc.player.getXRot(), origin);
             }
             case 160 -> shot(mc, "showcase_blocks");
             case 162 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.1f %d %.1f 0 33", origin.getX() + 0.5, origin.getY() + 7, origin.getZ() + 11.0));
@@ -5365,7 +5364,7 @@ public final class DevScreenshotHarness {
             String[] names = SHOWCASE_ROWS[row];
             for (int i = 0; i < names.length; i++) {
                 BlockPos at = o.offset((int) Math.round((i - (names.length - 1) / 2.0) * 4), y, z);
-                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(ResourcefulSheep.id(names[i]));
+                var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(BarelyFunctionalContraptions.id(names[i]));
                 net.minecraft.world.level.block.state.BlockState state = block.defaultBlockState();
                 for (var prop : state.getProperties()) {
                     if (prop.getName().equals("facing") && prop.getPossibleValues().contains(Direction.SOUTH)) {
@@ -5374,7 +5373,7 @@ public final class DevScreenshotHarness {
                 }
                 level.setBlock(at, state, 3);
                 if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
-                    bale.setResource(ResourcefulSheep.id("gold"));
+                    bale.setResource(BarelyFunctionalContraptions.id("gold"));
                     level.sendBlockUpdated(at, bale.getBlockState(), bale.getBlockState(), 3);
                 }
                 net.minecraft.network.chat.Component name = new ItemStack(block).getHoverName();
@@ -5385,7 +5384,7 @@ public final class DevScreenshotHarness {
         }
         // Every built-in sheep in a pen further back, each with its name.
         var resources = com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().all().stream()
-                .filter(r -> r.id().getNamespace().equals(ResourcefulSheep.MOD_ID)).toList();
+                .filter(r -> r.id().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)).toList();
         // As square a grid as the count allows (5 x 5 for the 25 built-in sheep), so no row is left nearly empty.
         int perRow = (int) Math.ceil(Math.sqrt(resources.size()));
         for (int i = 0; i < resources.size(); i++) {
@@ -5447,10 +5446,10 @@ public final class DevScreenshotHarness {
             case 175 -> shot(mc, "94_altar_infusing");
             case 176, 260 -> server.execute(() -> {
                 if (server.overworld().getBlockEntity(altar) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.InfusionAltarBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("ALTAR status={} progress={}/{} energy={}", be.status(), be.progress(), be.maxProgress(), be.getEnergyHandler().getAmountAsInt());
+                    BarelyFunctionalContraptions.LOGGER.info("ALTAR status={} progress={}/{} energy={}", be.status(), be.progress(), be.maxProgress(), be.getEnergyHandler().getAmountAsInt());
                 }
                 for (var sheep : server.overworld().getEntitiesOfClass(net.minecraft.world.entity.animal.sheep.Sheep.class, new net.minecraft.world.phys.AABB(origin).inflate(12))) {
-                    ResourcefulSheep.LOGGER.info("SHEEP {} infusion={} stats={}", sheep.getId(),
+                    BarelyFunctionalContraptions.LOGGER.info("SHEEP {} infusion={} stats={}", sheep.getId(),
                             com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.getInfusion(sheep),
                             com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.getStats(sheep));
                 }
@@ -5478,7 +5477,7 @@ public final class DevScreenshotHarness {
             case 327 -> {
                 McClient.setScreen(mc, null);
                 if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
-                    ResourcefulSheep.LOGGER.info("JEI {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showAltar());
+                    BarelyFunctionalContraptions.LOGGER.info("JEI {}", com.jax3.barelyfunctionalcontraptions.sheep.compat.jei.JeiDevHook.showAltar());
                 }
             }
             case 345 -> shot(mc, "98_jei_altar");
@@ -5536,9 +5535,9 @@ public final class DevScreenshotHarness {
         level.addFreshEntity(bred);
         com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setStats(bred, new com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats(7, 4, 9));
         int uses = com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.infusionUses(bred,
-                com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(ResourcefulSheep.id("gold")).orElseThrow());
+                com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("gold")).orElseThrow());
         com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents.setInfusion(bred,
-                com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(ResourcefulSheep.id("gold"), uses));
+                com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion.NONE.withResource(BarelyFunctionalContraptions.id("gold"), uses));
         label(server, altar.above(), "Infusion Altar", "light_purple");
     }
 
@@ -5551,17 +5550,17 @@ public final class DevScreenshotHarness {
             case 150 -> server.execute(() -> {
                 ServerLevel level = server.overworld();
                 if (level.getBlockEntity(packer) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("PACKER status={} progress={}/{} input={} output={} energy={} active={}", be.status(), be.progress(), be.maxProgress(),
+                    BarelyFunctionalContraptions.LOGGER.info("PACKER status={} progress={}/{} input={} output={} energy={} active={}", be.status(), be.progress(), be.maxProgress(),
                             be.input(), be.output(), be.getEnergyHandler().getAmountAsInt(),
                             be.getBlockState().getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolPackerBlock.ACTIVE));
                 }
                 if (level.getBlockEntity(origin.offset(3, 0, -4)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity sep) {
-                    ResourcefulSheep.LOGGER.info("SEPARATOR status={} progress={}/{} energyPerTick={} input={}", sep.getStatus(), sep.getProgress(), sep.getMaxProgress(),
+                    BarelyFunctionalContraptions.LOGGER.info("SEPARATOR status={} progress={}/{} energyPerTick={} input={}", sep.getStatus(), sep.getProgress(), sep.getMaxProgress(),
                             sep.getEnergyPerTick(), sep.getInventory().getStack(0));
                 }
                 for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, 1), origin.offset(8, 0, 3))) {
                     if (level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
-                        ResourcefulSheep.LOGGER.info("BALE at {} resource={}", p.immutable(), bale.resource());
+                        BarelyFunctionalContraptions.LOGGER.info("BALE at {} resource={}", p.immutable(), bale.resource());
                     }
                 }
             });
@@ -5601,14 +5600,14 @@ public final class DevScreenshotHarness {
                 command(server, "gamemode survival @a"); // the survival inventory, with its crafting grid
                 server.execute(() -> {
                     ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                    player.inventoryMenu.getSlot(1).set(com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("diamond"), 3));
+                    player.inventoryMenu.getSlot(1).set(com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("diamond"), 3));
                     player.inventoryMenu.slotsChanged(player.inventoryMenu.getCraftSlots());
                     player.inventoryMenu.broadcastChanges();
                 });
             }
             case 288 -> { if (mc.player != null) McClient.setScreen(mc, new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)); }
             case 296 -> {
-                if (mc.player != null) ResourcefulSheep.LOGGER.info("UNPACK result={}", mc.player.inventoryMenu.getSlot(0).getItem());
+                if (mc.player != null) BarelyFunctionalContraptions.LOGGER.info("UNPACK result={}", mc.player.inventoryMenu.getSlot(0).getItem());
                 com.jax3.barelyfunctionalcontraptions.compat.McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); // no tooltip over the grid
             }
             case 310 -> shot(mc, "90_unpack_wool_bale");
@@ -5631,7 +5630,7 @@ public final class DevScreenshotHarness {
             if (mc.level == null) return;
             for (BlockPos p : BlockPos.betweenClosed(origin.offset(-8, 0, 1), origin.offset(8, 0, 3))) {
                 if (mc.level.getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
-                    ResourcefulSheep.LOGGER.info("CLIENT BALE at {} resource={}", p.immutable(), bale.resource());
+                    BarelyFunctionalContraptions.LOGGER.info("CLIENT BALE at {} resource={}", p.immutable(), bale.resource());
                 }
             }
         }
@@ -5649,7 +5648,7 @@ public final class DevScreenshotHarness {
         for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, -1, -10), o.offset(8, -1, 6))) level.setBlock(p, Blocks.POLISHED_ANDESITE.defaultBlockState(), 2);
         var south = Direction.SOUTH;
         // Two packers fed from chests through hoppers, powered by a creative generator behind each.
-        net.minecraft.resources.Identifier[] wools = {ResourcefulSheep.id("iron"), ResourcefulSheep.id("gold")};
+        net.minecraft.resources.Identifier[] wools = {BarelyFunctionalContraptions.id("iron"), BarelyFunctionalContraptions.id("gold")};
         for (int i = 0; i < 2; i++) {
             BlockPos at = o.offset(-3 - i * 3, 0, -4);
             level.setBlock(at, ModBlocks.WOOL_PACKER.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolPackerBlock.FACING, south), 3);
@@ -5671,7 +5670,7 @@ public final class DevScreenshotHarness {
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.MechanicalSeparatorBlock.FACING, south), 3);
         level.setBlock(sep.east(), ModBlocks.CREATIVE_GENERATOR.get().defaultBlockState(), 3);
         if (level.getBlockEntity(sep) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity be) {
-            be.getInventory().setStack(0, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id("iron"), 3));
+            be.getInventory().setStack(0, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("iron"), 3));
         }
         label(server, sep.above(), "Separating a bale", "gold");
         // A row of placed bales, every built-in wool, some lying down.
@@ -5681,7 +5680,7 @@ public final class DevScreenshotHarness {
             Direction.Axis axis = i % 3 == 1 ? Direction.Axis.X : i % 3 == 2 ? Direction.Axis.Z : Direction.Axis.Y;
             level.setBlock(at, ModBlocks.WOOL_BALE.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolBaleBlock.AXIS, axis), 3);
             if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
-                bale.setResource(ResourcefulSheep.id(ids.get(i)));
+                bale.setResource(BarelyFunctionalContraptions.id(ids.get(i)));
                 level.sendBlockUpdated(at, bale.getBlockState(), bale.getBlockState(), 3);
             }
         }
@@ -5699,7 +5698,7 @@ public final class DevScreenshotHarness {
             case 130 -> server.execute(() -> {
                 ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
                 if (level.getBlockEntity(origin.offset(0, 0, -4)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.BlazeFurnaceBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("FURNACE generating={} heat={} heaters={} boost={}t x{} waiting={} lit={} message='{}'", be.generating(), be.heat(),
+                    BarelyFunctionalContraptions.LOGGER.info("FURNACE generating={} heat={} heaters={} boost={}t x{} waiting={} lit={} message='{}'", be.generating(), be.heat(),
                             be.heaterCount(), be.boostTicks(), be.boostMultiplier(), be.boostItems(), be.getBlockState().getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.BlazeFurnaceBlock.LIT),
                             com.jax3.barelyfunctionalcontraptions.sheep.blocks.BlazeFurnaceBlock.statusMessage(be).getString());
                 }
@@ -5740,7 +5739,7 @@ public final class DevScreenshotHarness {
             case 336 -> clickGui(mc, 154 + 8, 4 + 8);
             case 340 -> server.execute(() -> {
                 if (server.overworld().getBlockEntity(origin.offset(5, 0, -4)) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity be) {
-                    ResourcefulSheep.LOGGER.info("REDSTONE after a click on the shears' redstone button: {}", be.getRedstoneMode());
+                    BarelyFunctionalContraptions.LOGGER.info("REDSTONE after a click on the shears' redstone button: {}", be.getRedstoneMode());
                 }
             });
             // Hide the furnace's area with its window button, close the window and look: only the shears' box is left.
@@ -5803,11 +5802,11 @@ public final class DevScreenshotHarness {
     private static void logArea(MinecraftServer server, BlockPos pos, String what) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && mc.level.getBlockEntity(pos) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AreaDisplay client) {
-            ResourcefulSheep.LOGGER.info("AREA (client) after a click on the {}: shown={}", what, client.showsArea());
+            BarelyFunctionalContraptions.LOGGER.info("AREA (client) after a click on the {}: shown={}", what, client.showsArea());
         }
         server.execute(() -> {
             if (server.overworld().getBlockEntity(pos) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AreaDisplay area) {
-                ResourcefulSheep.LOGGER.info("AREA after a click on the {}: shown={}", what, area.showsArea());
+                BarelyFunctionalContraptions.LOGGER.info("AREA after a click on the {}: shown={}", what, area.showsArea());
             }
         });
     }
@@ -5843,7 +5842,7 @@ public final class DevScreenshotHarness {
             sh.setYBodyRot(yaw);
             sh.yBodyRotO = yaw;
             sh.setNoAi(true);
-            if (i < 4) SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id("blaze")), 9, 0));
+            if (i < 4) SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("blaze")), 9, 0));
             level.addFreshEntity(sh);
         }
         // Automatic Shears to the right, facing the camera, with their shearing area shown.
@@ -6021,7 +6020,7 @@ public final class DevScreenshotHarness {
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-4, -1, -6), o.offset(4, -1, 2))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
                 level.setBlock(s, ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState().setValue(MechanicalSeparatorBlock.FACING, Direction.SOUTH), 3);
                 if (level.getBlockEntity(s) instanceof MechanicalSeparatorBlockEntity be) {
-                    be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(ResourcefulSheep.id("iron"), 16));
+                    be.getInventory().setStack(SeparatorInventory.INPUT, ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 16));
                     be.upgrades().setItem(0, new ItemStack(ModItems.SPEED_UPGRADE.get()));
                 }
                 level.setBlock(s.north(), ModBlocks.CREATIVE_GENERATOR.get().defaultBlockState(), 3);
@@ -6052,12 +6051,12 @@ public final class DevScreenshotHarness {
             });
             case 110 -> server.execute(() -> {
                 ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-                ResourcefulSheep.LOGGER.warn("UPGRADES advancements: Some Assembly Required {}, Maximum Overdrive {}",
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SOME_ASSEMBLY_REQUIRED),
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player, com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.MAXIMUM_OVERDRIVE));
+                BarelyFunctionalContraptions.LOGGER.warn("UPGRADES advancements: Some Assembly Required {}, Maximum Overdrive {}",
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.SOME_ASSEMBLY_REQUIRED),
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.MAXIMUM_OVERDRIVE));
             });
             case 120 -> { McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4); McClient.clearChat(mc); } // (no player names in the shots)
-            case 130 -> ResourcefulSheep.LOGGER.warn("UPGRADES client sees the separator muffled: {}",
+            case 130 -> BarelyFunctionalContraptions.LOGGER.warn("UPGRADES client sees the separator muffled: {}",
                     mc.level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.upgrade.Upgradeable u && u.muffled());
             case 135 -> shot(mc, "116_upgrades_gui");
             case 140 -> {
@@ -6165,7 +6164,7 @@ public final class DevScreenshotHarness {
                     server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format(java.util.Locale.ROOT,
                             "fillbiome %d %d %d %d %d %d minecraft:plains", o.getX() - 48, o.getY() - 4, o.getZ() + z, o.getX() + 48, o.getY() + 12, o.getZ() + z + 7));
                 }
-                ResourcefulSheep.LOGGER.warn("COVER biome under the sheep: {}", level.getBiome(o).getRegisteredName());
+                BarelyFunctionalContraptions.LOGGER.warn("COVER biome under the sheep: {}", level.getBiome(o).getRegisteredName());
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-40, 0, -40), o.offset(40, 10, 14))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-40, -2, -40), o.offset(40, -2, 14))) level.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-40, -1, -40), o.offset(40, -1, 14))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
@@ -6193,7 +6192,7 @@ public final class DevScreenshotHarness {
                     sh.snapTo(o.getX() + first + i * spacing, o.getY(), o.getZ() + (i % 2 == 0 ? 0.3 : -0.3), i % 2 == 0 ? 55 : 75, 0);
                     sh.setYHeadRot(i % 2 == 0 ? 40 : 70);
                     sh.setYBodyRot(i % 2 == 0 ? 55 : 75);
-                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id(row[i])), 9, 0));
+                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(row[i])), 9, 0));
                     sh.setNoAi(true);
                     sh.setPersistenceRequired();
                     level.addFreshEntity(sh);
@@ -6237,12 +6236,12 @@ public final class DevScreenshotHarness {
                 level.setBlock(d, ModBlocks.FLEECE_TRAWLER.get().defaultBlockState()
                         .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.FleeceTrawlerBlock.FACING, Direction.NORTH), 3);
                 if (level.getBlockEntity(d) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity t) {
-                    t.addLure(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("iron"), 4));
+                    t.addLure(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("iron"), 4));
                 }
                 for (int i = 0; i < 3; i++) {
                     Sheep sh = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
                     sh.snapTo(d.getX() - 1.5 + i * 2, d.getY() - 1.4, d.getZ() - 3.5 + (i == 1 ? -1.5 : 0), 90, 0);
-                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id("tide")), 9, 0));
+                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("tide")), 9, 0));
                     if (i == 0) sh.setNoAi(true);
                     level.addFreshEntity(sh);
                 }
@@ -6259,13 +6258,13 @@ public final class DevScreenshotHarness {
                 ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
                 if (level.getBlockEntity(dock) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity t) {
                     t.look(level);
-                    ResourcefulSheep.LOGGER.warn("TRAWLER {}: pool {}, sheep {}, {}%", t.status(), t.pool(), t.sheepCount(), t.progressPercent());
+                    BarelyFunctionalContraptions.LOGGER.warn("TRAWLER {}: pool {}, sheep {}, {}%", t.status(), t.pool(), t.sheepCount(), t.progressPercent());
                     for (int i = 0; i < 6; i++) t.haul(level, level.getRandom(), false, false, i % 2 == 0);
                     StringBuilder caught = new StringBuilder();
                     for (int i = 1; i < t.getContainerSize(); i++) if (!t.getItem(i).isEmpty()) caught.append(' ').append(t.getItem(i));
-                    ResourcefulSheep.LOGGER.warn("TRAWLER after 6 hauls ({} total): lure {}, caught{}; Reel Ewe In {}", t.hauls(), t.getItem(0), caught,
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
-                                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.REEL_EWE_IN));
+                    BarelyFunctionalContraptions.LOGGER.warn("TRAWLER after 6 hauls ({} total): lure {}, caught{}; Reel Ewe In {}", t.hauls(), t.getItem(0), caught,
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(server.getPlayerList().getPlayers().getFirst(),
+                                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.REEL_EWE_IN));
                 }
             });
             case 232 -> {
@@ -6324,7 +6323,7 @@ public final class DevScreenshotHarness {
                     sh.setYBodyRot(90);
                     sh.yBodyRotO = 90;
                     sh.setNoAi(true);
-                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id(ALL_RESOURCES[i])), 9, 0));
+                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(ALL_RESOURCES[i])), 9, 0));
                     level.addFreshEntity(sh);
                     label(server, BlockPos.containing(x, o.getY() + 2.2, z), ALL_RESOURCES[i].replace('_', ' '), "white");
                 }
@@ -6367,7 +6366,7 @@ public final class DevScreenshotHarness {
             String root = "guides/barelyfunctionalcontraptions/guide/";
             guidePages = mc.getResourceManager().listResources("guides/barelyfunctionalcontraptions/guide", id -> id.getPath().endsWith(".md"))
                     .keySet().stream().map(id -> id.getPath().substring(root.length())).filter(p -> java.util.Arrays.stream(only.split(",")).anyMatch(p::startsWith)).sorted().toList();
-            ResourcefulSheep.LOGGER.info("[harness] {} GuideME pages", guidePages.size());
+            BarelyFunctionalContraptions.LOGGER.info("[harness] {} GuideME pages", guidePages.size());
         }
         if (tick < start) return;
         int i = (tick - start) / per, step = (tick - start) % per;
@@ -6408,7 +6407,7 @@ public final class DevScreenshotHarness {
                     BlockPos at = o.offset(-6 + col * 3, 0, -4 - row * 3);
                     level.setBlock(at, ModBlocks.WOOL_BALE.get().defaultBlockState().setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolBaleBlock.AXIS, axes[row]), 3);
                     if (level.getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolBaleBlockEntity bale) {
-                        bale.setResource(ResourcefulSheep.id(PLAIN_RESOURCES[i]));
+                        bale.setResource(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]));
                         level.sendBlockUpdated(at, bale.getBlockState(), bale.getBlockState(), 3);
                     }
                     command(server, String.format(java.util.Locale.ROOT,
@@ -6429,9 +6428,9 @@ public final class DevScreenshotHarness {
                 inv.clearContent();
                 for (int i = 0; i < PLAIN_RESOURCES.length; i++) {
                     // Wool along the top rows, bales below it.
-                    inv.setItem(9 + i, ResourceWoolItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 16));
-                    if (i < 9) inv.setItem(i, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 4));
-                    else inv.setItem(24 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 4));
+                    inv.setItem(9 + i, ResourceWoolItem.create(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]), 16));
+                    if (i < 9) inv.setItem(i, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]), 4));
+                    else inv.setItem(24 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]), 4));
                 }
             });
             case 150 -> mc.execute(() -> McClient.setScreen(mc, new InventoryScreen(mc.player)));
@@ -6442,8 +6441,8 @@ public final class DevScreenshotHarness {
                 var inv = server.getPlayerList().getPlayers().getFirst().getInventory();
                 inv.clearContent();
                 for (int i = 0; i < PLAIN_RESOURCES.length; i++) {
-                    inv.setItem(i < 9 ? i : 27 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 1));
-                    inv.setItem(9 + i, ResourceWoolItem.create(ResourcefulSheep.id(PLAIN_RESOURCES[i]), 1));
+                    inv.setItem(i < 9 ? i : 27 + i - 9, com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]), 1));
+                    inv.setItem(9 + i, ResourceWoolItem.create(BarelyFunctionalContraptions.id(PLAIN_RESOURCES[i]), 1));
                 }
             });
             case 200 -> shot(mc, "121_spawn_eggs_inventory");
@@ -6453,7 +6452,7 @@ public final class DevScreenshotHarness {
                 inv.clearContent();
                 String[] ids = {"contraptions_manual", "wrench", "blue_steel", "upgrade_base", "speed_upgrade", "functional_machine_block"};
                 for (int i = 0; i < ids.length; i++) {
-                    inv.setItem(i, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(ResourcefulSheep.id(ids[i]))));
+                    inv.setItem(i, new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(BarelyFunctionalContraptions.id(ids[i]))));
                 }
                 com.jax3.barelyfunctionalcontraptions.sheep.compat.guideme.GuideMeCompat.guideItem().ifPresent(guide -> inv.setItem(9, guide));
                 inv.setSelectedSlot(0);
@@ -6486,7 +6485,7 @@ public final class DevScreenshotHarness {
                 BlockPos o = origin;
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, 0, -8), o.offset(8, 5, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
                 for (BlockPos p : BlockPos.betweenClosed(o.offset(-8, -1, -8), o.offset(8, -1, 4))) level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-                var gen = com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
+                var gen = com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState()
                         .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.SOUTH);
                 level.setBlock(o.offset(-2, 0, -3), gen, 2);
                 level.setBlock(o.offset(0, 0, -3), gen.setValue(com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock.ACTIVE, true), 2);
@@ -6500,7 +6499,7 @@ public final class DevScreenshotHarness {
                 command(server, "gamemode survival @a");
                 var inv = player.getInventory();
                 inv.clearContent();
-                inv.setItem(0, new net.minecraft.world.item.ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIAL_GENERATOR.get()));
+                inv.setItem(0, new net.minecraft.world.item.ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MYCELIAL_GENERATOR.get()));
                 inv.setItem(1, new net.minecraft.world.item.ItemStack(ModBlocks.CREATIVE_GENERATOR.get()));
                 inv.setSelectedSlot(4);
             });
@@ -6544,7 +6543,7 @@ public final class DevScreenshotHarness {
             sh.setYBodyRot(90);
             sh.yBodyRotO = 90;
             sh.setNoAi(true);
-            SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id(THEMED[i])), 9, 0));
+            SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(THEMED[i])), 9, 0));
             level.addFreshEntity(sh);
         }
         // Sheep fed Melon Slices, facing the camera at an angle: plain, sheared to show the body, and infused with iron.
@@ -6560,9 +6559,9 @@ public final class DevScreenshotHarness {
             sh.setNoAi(true);
             sh.setSheared(Boolean.parseBoolean(skinned[i][2]));
             var profile = net.minecraft.world.item.component.ResolvableProfile.createUnresolved(java.util.UUID.fromString(skinned[i][0]));
-            sh.setData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_SKIN, com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin.of(profile));
+            sh.setData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_SKIN, com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin.of(profile));
             if (!skinned[i][1].isEmpty()) {
-                SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(ResourcefulSheep.id(skinned[i][1])), 9, 0));
+                SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id(skinned[i][1])), 9, 0));
             }
             level.addFreshEntity(sh);
         }
@@ -6572,6 +6571,6 @@ public final class DevScreenshotHarness {
 
     private static void shot(Minecraft mc, String name) {
         Screenshot.grab(mc.gameDirectory, name + ".png", McClient.mainTarget(mc), 1,
-                msg -> ResourcefulSheep.LOGGER.warn("Harness screenshot {}: {}", name, msg.getString()));
+                msg -> BarelyFunctionalContraptions.LOGGER.warn("Harness screenshot {}: {}", name, msg.getString()));
     }
 }

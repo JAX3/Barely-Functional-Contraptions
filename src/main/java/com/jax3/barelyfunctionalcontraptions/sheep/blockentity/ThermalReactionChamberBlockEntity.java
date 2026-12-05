@@ -1,12 +1,13 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ThermalReactionChamberBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.ThermalReactionChamberMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -175,7 +176,7 @@ public class ThermalReactionChamberBlockEntity extends com.jax3.barelyfunctional
 
     /** The pen against {@code side}: (2 radius + 1) square, starting one block out, at its level and the one above. */
     public static AABB pen(BlockPos pos, Direction side) {
-        int r = ModConfigs.getInt(ModConfigs.SERVER.thermalRadius);
+        int r = Tuning.THERMAL_RADIUS;
         BlockPos centre = pos.relative(side, r + 1);
         return new AABB(centre.getX() - r, pos.getY(), centre.getZ() - r, centre.getX() + r + 1, pos.getY() + 2, centre.getZ() + r + 1);
     }
@@ -189,19 +190,19 @@ public class ThermalReactionChamberBlockEntity extends com.jax3.barelyfunctional
     }
 
     public static int boostTicks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.thermalBoostTicks);
+        return Tuning.THERMAL_BOOST_TICKS;
     }
 
     /** FE/t from {@code pairs} balanced pairs, before boosts. */
     public static int powerFrom(int pairs) {
         return BlazeFurnaceBlockEntity.combine(Collections.nCopies(Math.max(0, pairs), (double) ModConfigs.getInt(ModConfigs.SERVER.thermalPowerPerPair)),
-                maxPairs(), ModConfigs.getDouble(ModConfigs.SERVER.thermalFalloff));
+                maxPairs(), Tuning.THERMAL_FALLOFF);
     }
 
     /** FE/t from {@code pairs}, with both boosts burning or not, and the balance {@code balance} steps off. */
     public static int power(int pairs, boolean boosted, int balance) {
-        double factor = boosted ? ModConfigs.getDouble(ModConfigs.SERVER.thermalBoostMultiplier) : 1.0;
-        factor *= Math.max(0.0, 1.0 - ModConfigs.getDouble(ModConfigs.SERVER.thermalImbalancePenalty) * Math.abs(balance));
+        double factor = boosted ? Tuning.THERMAL_BOOST_MULTIPLIER : 1.0;
+        factor *= Math.max(0.0, 1.0 - Tuning.THERMAL_IMBALANCE_PENALTY * Math.abs(balance));
         return (int) Math.round(powerFrom(pairs) * factor);
     }
 
@@ -230,8 +231,8 @@ public class ThermalReactionChamberBlockEntity extends com.jax3.barelyfunctional
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState blockState) {
-        tank.resize(ModConfigs.getInt(ModConfigs.SERVER.thermalTankCapacity));
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.thermalCapacity));
+        tank.resize(Tuning.THERMAL_TANK_CAPACITY);
+        energy.resize(Tuning.THERMAL_CAPACITY);
         Direction facing = blockState.getValue(ThermalReactionChamberBlock.FACING);
         State previous = state;
         if (--scanCooldown <= 0) {
@@ -485,7 +486,7 @@ public class ThermalReactionChamberBlockEntity extends com.jax3.barelyfunctional
     }
 
     private void push(ServerLevel level, BlockPos pos) {
-        energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.thermalOutput), (dir, target) -> false);
+        energy.pushToNeighbours(level, pos, Tuning.THERMAL_OUTPUT, (dir, target) -> false);
     }
 
     // ------------------------------------------------------------------ accessors

@@ -3,7 +3,7 @@ package com.jax3.barelyfunctionalcontraptions.sheep.menu;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.PipeSide;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ConduitBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModMenus;
+import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;

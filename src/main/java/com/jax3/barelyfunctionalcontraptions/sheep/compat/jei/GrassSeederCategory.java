@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.List;
 import java.util.Locale;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -26,7 +27,7 @@ import net.minecraft.world.item.Items;
  * config, so it matches the machine.
  */
 public class GrassSeederCategory extends AbstractRecipeCategory<GrassSeederDisplay> {
-    public static final IRecipeType<GrassSeederDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("grass_seeder"), GrassSeederDisplay.class);
+    public static final IRecipeType<GrassSeederDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("grass_seeder"), GrassSeederDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 122;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, GRASS = 0xFF5AA13A, GREEN_TEXT = 0xFF8FE07A, ARROW = 0xFF6A6F80;
 
@@ -61,7 +62,7 @@ public class GrassSeederCategory extends AbstractRecipeCategory<GrassSeederDispl
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, GrassSeederDisplay recipe, IFocusGroup focuses) {
-        int blocks = ModConfigs.getInt(ModConfigs.SERVER.seederBoneMealBlocks);
+        int blocks = Tuning.GRASS_SEEDER_BONE_MEAL_BLOCKS;
         String perBlock = String.format(Locale.ROOT, "%,d", GrassSeederBlockEntity.energyPerBlock());
         int water = GrassSeederBlockEntity.waterPerBlock();
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 14)
@@ -89,7 +90,7 @@ public class GrassSeederCategory extends AbstractRecipeCategory<GrassSeederDispl
                 .setBackground(slot, -1, -1)
                 .add(Items.SHORT_GRASS)
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.short",
-                        Math.round(ModConfigs.getDouble(ModConfigs.SERVER.seederShortGrass) * 100)).withStyle(ChatFormatting.GRAY)));
+                        Math.round(Tuning.GRASS_SEEDER_SHORT_GRASS * 100)).withStyle(ChatFormatting.GRAY)));
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 44)
                 .setBackground(slot, -1, -1)
                 .add(Items.SHEEP_SPAWN_EGG)
@@ -113,7 +114,7 @@ public class GrassSeederCategory extends AbstractRecipeCategory<GrassSeederDispl
         builder.addText(List.of(
                         Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.area", size, size,
                                 String.format(Locale.ROOT, "%.1f", seconds).replaceAll("\\.0$", "")),
-                        Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.fuel", ModConfigs.getInt(ModConfigs.SERVER.seederBoneMealBlocks)),
+                        Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.fuel", Tuning.GRASS_SEEDER_BONE_MEAL_BLOCKS),
                         Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.fuel_power",
                                 String.format(Locale.ROOT, "%,d", GrassSeederBlockEntity.energyPerBlock()), GrassSeederBlockEntity.waterPerBlock()),
                         Component.translatable("jei.barelyfunctionalcontraptions.grass_seeder.rest")), WIDTH - 12, 48)

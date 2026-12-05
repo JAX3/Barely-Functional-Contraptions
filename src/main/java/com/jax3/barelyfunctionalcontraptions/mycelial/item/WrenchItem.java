@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.item;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -104,10 +104,10 @@ public class WrenchItem extends Item {
         switch (result) {
             case LINKED -> {
                 ok(player, Component.translatable("message.barelyfunctionalcontraptions.status_panel.linked", name, panel.links().size(), panel.capacity()));
-                if (panel.links().size() >= com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.MISSION_CONTROL_MACHINES
+                if (panel.links().size() >= com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.MISSION_CONTROL_MACHINES
                         && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.award(serverPlayer,
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.MISSION_CONTROL);
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.award(serverPlayer,
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.MISSION_CONTROL);
                 }
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.8F, 1.8F);
             }
@@ -190,7 +190,7 @@ public class WrenchItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.desc").withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.empty());
-        if (ServerConfig.get(ServerConfig.WRENCH_DISMANTLE)) {
+        if (ModConfigs.get(ModConfigs.SERVER.wrenchDismantle)) {
             tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.help.dismantle").withStyle(ChatFormatting.WHITE));
         }
         tooltip.accept(Component.translatable("item.barelyfunctionalcontraptions.wrench.flavor").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));

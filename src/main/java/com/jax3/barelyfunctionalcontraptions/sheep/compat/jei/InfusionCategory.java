@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import java.util.List;
@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 /** "Resource Infusion": feeding item + sheep -> resource wool. */
 public class InfusionCategory extends AbstractRecipeCategory<InfusionDisplay> {
-    public static final IRecipeType<InfusionDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("resource_infusion"), InfusionDisplay.class);
+    public static final IRecipeType<InfusionDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("resource_infusion"), InfusionDisplay.class);
     public static final int WIDTH = 150, HEIGHT = 58;
 
     private final IDrawable sheep;

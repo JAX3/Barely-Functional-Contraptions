@@ -3,7 +3,7 @@ package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeGroup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

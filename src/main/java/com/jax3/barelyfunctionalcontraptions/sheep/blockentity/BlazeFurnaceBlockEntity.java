@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.BlazeFurnaceBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceBoostDataMap;
 import com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeat;
 import com.jax3.barelyfunctionalcontraptions.sheep.furnace.FurnaceHeatManager;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -119,7 +120,7 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
     /** Most heat a furnace can get from the hottest heat sources (before a boost): the top of the window's column. */
     public static int maxHeat() {
         int max = ModConfigs.getInt(ModConfigs.SERVER.blazeFurnaceMaxHeaters);
-        return combine(java.util.Collections.nCopies(max, (double) bestPower()), max, ModConfigs.getDouble(ModConfigs.SERVER.blazeFurnaceFalloff));
+        return combine(java.util.Collections.nCopies(max, (double) bestPower()), max, Tuning.BLAZE_FURNACE_FALLOFF);
     }
 
     public BlazeFurnaceBlockEntity(BlockPos pos, BlockState state) {
@@ -160,7 +161,7 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState state) {
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.blazeFurnaceCapacity));
+        energy.resize(Tuning.BLAZE_FURNACE_CAPACITY);
         if (--scanCooldown <= 0) {
             scanCooldown = SCAN_INTERVAL;
             scan(level, pos, state);
@@ -205,7 +206,7 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
         // Keep its Blaze sheep close: call strays back while it has room for more heat.
         SheepAttraction.claim(found, level.getGameTime());
         if (attractsSheep()) SheepAttraction.attract(level, area, s -> FurnaceHeatManager.heatOf(s).isPresent(), max - found.size(), level.getGameTime());
-        int newHeat = combine(powers, max, ModConfigs.getDouble(ModConfigs.SERVER.blazeFurnaceFalloff));
+        int newHeat = combine(powers, max, Tuning.BLAZE_FURNACE_FALLOFF);
         int[] ids = found.stream().limit(max).mapToInt(Entity::getId).sorted().toArray();
         boolean changed = !Arrays.equals(ids, heaters);
         heat = newHeat;
@@ -214,9 +215,9 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
             setChanged();
             level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
             if (ids.length > 0) {
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.BLAZE_FURNACE);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.BLAZE_FURNACE);
             }
         }
     }
@@ -285,7 +286,7 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
     }
 
     private void push(ServerLevel level, BlockPos pos) {
-        energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.blazeFurnaceOutput), (dir, target) -> level.getBlockEntity(target) instanceof BlazeFurnaceBlockEntity); // furnaces don't charge each other
+        energy.pushToNeighbours(level, pos, Tuning.BLAZE_FURNACE_OUTPUT_PER_TICK, (dir, target) -> level.getBlockEntity(target) instanceof BlazeFurnaceBlockEntity); // furnaces don't charge each other
     }
 
     // ------------------------------------------------------------------ accessors

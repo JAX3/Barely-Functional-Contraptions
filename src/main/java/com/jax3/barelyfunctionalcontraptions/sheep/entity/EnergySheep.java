@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCableBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature;
 import java.util.ArrayList;
 import java.util.List;
@@ -110,8 +111,8 @@ public final class EnergySheep {
         Nearby known = NEARBY.get(sheep);
         BlockPos at = sheep.blockPosition();
         if (known != null && known.at().equals(at) && level.getGameTime() - known.time() < CACHE_TICKS) return known;
-        int drainRadius = ModConfigs.getInt(ModConfigs.SERVER.energySheepDrainRadius);
-        int chargeRadius = ModConfigs.getInt(ModConfigs.SERVER.energySheepChargeRadius);
+        int drainRadius = Tuning.ENERGY_SHEEP_DRAIN_RADIUS;
+        int chargeRadius = Tuning.ENERGY_SHEEP_CHARGE_RADIUS;
         List<BlockPos> cubes = new ArrayList<>(), targets = new ArrayList<>();
         for (BlockEntity be : blockEntitiesNear(level, sheep.position(), Math.max(drainRadius, chargeRadius))) {
             BlockPos p = be.getBlockPos();
@@ -130,7 +131,7 @@ public final class EnergySheep {
     /** The wrench: right-click pauses it or starts it again; sneak-right-click shows its reach for a while. */
     @SubscribeEvent
     public static void onInteract(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract event) {
-        if (!(event.getTarget() instanceof Sheep sheep) || !event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())) return;
+        if (!(event.getTarget() instanceof Sheep sheep) || !event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get())) return;
         if (!sheep.hasData(ModAttachments.SHEEP_INFUSION) || SheepInfusionEvents.getInfusedResource(sheep)
                 .map(r -> !r.appearance().has(Feature.CHARGED)).orElse(true)) return;
         Player player = event.getEntity();
@@ -145,7 +146,7 @@ public final class EnergySheep {
                 }
                 player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(show
                         ? "message.barelyfunctionalcontraptions.energy_sheep.reach" : "message.barelyfunctionalcontraptions.energy_sheep.reach_hidden",
-                        ModConfigs.getInt(ModConfigs.SERVER.energySheepDrainRadius), ModConfigs.getInt(ModConfigs.SERVER.energySheepChargeRadius))
+                        Tuning.ENERGY_SHEEP_DRAIN_RADIUS, Tuning.ENERGY_SHEEP_CHARGE_RADIUS)
                         .withColor(0xFFE14A));
             } else {
                 boolean paused = !isPaused(sheep);
@@ -169,8 +170,8 @@ public final class EnergySheep {
     /** Dust along the edges of its two reaches: purple, the cubes it drains; yellow, what it charges. */
     private static void showReach(ServerLevel level, Sheep sheep) {
         BlockPos at = sheep.blockPosition();
-        outline(level, at, ModConfigs.getInt(ModConfigs.SERVER.energySheepDrainRadius), new net.minecraft.core.particles.DustParticleOptions(0x9A52F0, 1.2F));
-        outline(level, at, ModConfigs.getInt(ModConfigs.SERVER.energySheepChargeRadius), new net.minecraft.core.particles.DustParticleOptions(0xFFE14A, 1.4F));
+        outline(level, at, Tuning.ENERGY_SHEEP_DRAIN_RADIUS, new net.minecraft.core.particles.DustParticleOptions(0x9A52F0, 1.2F));
+        outline(level, at, Tuning.ENERGY_SHEEP_CHARGE_RADIUS, new net.minecraft.core.particles.DustParticleOptions(0xFFE14A, 1.4F));
     }
 
     private static void outline(ServerLevel level, BlockPos at, int radius, net.minecraft.core.particles.ParticleOptions dust) {
@@ -192,7 +193,7 @@ public final class EnergySheep {
     /** Draws FE from the Hume Energy Cubes near it, up to {@code drainPerTick} a tick and what its fleece has room for. */
     public static int drain(ServerLevel level, Sheep sheep) {
         int room = capacity() - charge(sheep);
-        int budget = Math.min(room, ModConfigs.getInt(ModConfigs.SERVER.energySheepDrainPerTick) * INTERVAL);
+        int budget = Math.min(room, Tuning.ENERGY_SHEEP_DRAIN_PER_TICK * INTERVAL);
         if (budget <= 0) return 0;
         int drawn = 0;
         for (BlockPos p : nearby(level, sheep).cubes()) {
@@ -213,7 +214,7 @@ public final class EnergySheep {
     public static int share(ServerLevel level, Sheep sheep) {
         int budget = Math.min(charge(sheep), ModConfigs.getInt(ModConfigs.SERVER.energySheepChargePerTick) * INTERVAL);
         if (budget <= 0) return 0;
-        int radius = ModConfigs.getInt(ModConfigs.SERVER.energySheepChargeRadius);
+        int radius = Tuning.ENERGY_SHEEP_CHARGE_RADIUS;
         List<EnergyHandler> targets = new ArrayList<>();
         List<Vec3> where = new ArrayList<>();
         for (BlockPos p : nearby(level, sheep).targets()) {

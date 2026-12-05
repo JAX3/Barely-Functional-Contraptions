@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature;
 import java.util.ArrayList;
@@ -31,7 +31,7 @@ import net.minecraft.util.Mth;
  * {@code eyes} render type ({@link #eyes}).</p>
  */
 public class SheepExtrasModel extends EntityModel<SheepRenderState> {
-    public static final ModelLayerLocation LAYER = new ModelLayerLocation(ResourcefulSheep.id("sheep_extras"), "main");
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(BarelyFunctionalContraptions.id("sheep_extras"), "main");
 
     /** Spider legs: z positions along the body, and how far each one fans forwards or backwards. */
     private static final float[][] SPIDER_LEGS = {{-3.0F, 0.45F}, {2.0F, -0.45F}};

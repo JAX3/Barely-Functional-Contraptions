@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.util.Optional;
@@ -41,10 +41,10 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 public final class SheepNaturalSpawns {
     private SheepNaturalSpawns() {}
 
-    public static final Identifier WOOD = ResourcefulSheep.id("wood");
-    public static final Identifier STONE = ResourcefulSheep.id("stone");
-    public static final TagKey<Biome> WOOD_SHEEP_BIOMES = TagKey.create(Registries.BIOME, ResourcefulSheep.id("wood_sheep_spawn_in"));
-    public static final TagKey<Biome> STONE_SHEEP_BIOMES = TagKey.create(Registries.BIOME, ResourcefulSheep.id("stone_sheep_spawn_in"));
+    public static final Identifier WOOD = BarelyFunctionalContraptions.id("wood");
+    public static final Identifier STONE = BarelyFunctionalContraptions.id("stone");
+    public static final TagKey<Biome> WOOD_SHEEP_BIOMES = TagKey.create(Registries.BIOME, BarelyFunctionalContraptions.id("wood_sheep_spawn_in"));
+    public static final TagKey<Biome> STONE_SHEEP_BIOMES = TagKey.create(Registries.BIOME, BarelyFunctionalContraptions.id("stone_sheep_spawn_in"));
     /** How far from the player a cave sheep may appear: out of sight, but close enough to find. */
     public static final int MIN_DISTANCE = 24, MAX_DISTANCE = 48;
     /** How far round a cave spot other Stone sheep count towards {@code caveSheepMaxNearby}. */

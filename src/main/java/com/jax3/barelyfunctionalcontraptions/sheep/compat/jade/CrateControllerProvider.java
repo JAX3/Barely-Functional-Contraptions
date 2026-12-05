@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity;
 import java.util.Locale;
 import net.minecraft.network.chat.Component;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum CrateControllerProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("crate_controller");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("crate_controller");
     private static final int TEXT = 0xF2E6D0, GREY = 0xAAAAAA, GOLD = 0xFFC94A, RED = 0xE35D5D, GREEN = 0x7CFF8A;
 
     @Override

@@ -1,10 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CrateBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -84,12 +85,12 @@ public class CrateBlockEntity extends BlockEntity {
     }
 
     public static int maxBales() {
-        return ModConfigs.getInt(ModConfigs.SERVER.crateMaxBales);
+        return Tuning.CRATE_MAX_BALES;
     }
 
     /** How many stacks it holds: its own, and each bale's. */
     public int stacks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.crateStacks) + bales * ModConfigs.getInt(ModConfigs.SERVER.crateStacksPerBale);
+        return ModConfigs.getInt(ModConfigs.SERVER.crateStacks) + bales * Tuning.CRATE_STACKS_PER_BALE;
     }
 
     /** How many of its item it holds at most (stacks of 64 if it's empty). */
@@ -284,12 +285,12 @@ public class CrateBlockEntity extends BlockEntity {
 
     private void rollBurst(ServerLevel level) {
         if (!ModConfigs.getBool(ModConfigs.SERVER.crateBursting) || getBlockState().getValue(CrateBlock.STRAPPED)) return;
-        if (level.getRandom().nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.crateBurstChance)) burst(level);
+        if (level.getRandom().nextDouble() < Tuning.CRATE_BURST_CHANCE) burst(level);
     }
 
     /** Pops open: a handful of its items fly out, its lock breaks, and the wool lining puffs out. */
     public void burst(ServerLevel level) {
-        int spill = Math.min(count, ModConfigs.getInt(ModConfigs.SERVER.crateBurstItems));
+        int spill = Math.min(count, Tuning.CRATE_BURST_ITEMS);
         ItemStack burstItem = item;
         var random = level.getRandom();
         for (int i = 0; i < spill; i++) {

@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -62,13 +63,13 @@ public final class InfusedSheepKillLootModifier extends com.jax3.barelyfunctiona
 
     /** Resource wool count dropped when an infused sheep is killed. */
     public static int woolCount(SheepResource resource) {
-        return resource.effectiveWoolDropCount() + ModConfigs.getInt(ModConfigs.SERVER.killWoolBonus);
+        return resource.effectiveWoolDropCount() + Tuning.SHEEP_KILL_WOOL_BONUS;
     }
 
     /** Adds the kill drops (resource wool, then the separator's primary output) for one infused sheep. */
     public static void addDrops(SheepResource resource, RandomSource random, Consumer<ItemStack> out) {
         split(ResourceWoolItem.create(resource.id(), 1), woolCount(resource), out);
-        if (ModConfigs.getBool(ModConfigs.SERVER.killDropsResource)) {
+        if (Tuning.SHEEP_KILL_DROPS_RESOURCE) {
             Separation separation = resource.separation();
             ItemStack primary = separation.primary().create();
             split(primary.copyWithCount(1), separation.rollPrimaryCount(random), out);

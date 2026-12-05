@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.AltarRitual;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import java.util.List;
@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * sheep it infuses and the wool it gives. Below: the tier and the power it takes.
  */
 public class AltarCategory extends AbstractRecipeCategory<AltarDisplay> {
-    public static final IRecipeType<AltarDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("infusion_altar"), AltarDisplay.class);
+    public static final IRecipeType<AltarDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("infusion_altar"), AltarDisplay.class);
     public static final int WIDTH = 150, HEIGHT = 86;
     /** Item positions: centre, then north, east, south, west, matching the panel on the JEI sheet. */
     private static final int[][] SLOTS = {{30, 28}, {30, 6}, {52, 28}, {30, 50}, {8, 28}};

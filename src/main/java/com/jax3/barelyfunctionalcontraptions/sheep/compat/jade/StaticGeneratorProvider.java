@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.State;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CopperCombBlock;
@@ -31,7 +31,7 @@ import snownee.jade.api.config.IPluginConfig;
  * block entity ({@link #redirect}).
  */
 public final class StaticGeneratorProvider {
-    public static final Identifier UID = ResourcefulSheep.id("static_generator");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("static_generator");
     private static final int GREY = 0xAAAAAA, SPARK = 0x5FB8FF;
     private static final String[] STAGES = {"fresh", "exposed", "weathered", "oxidized"};
 

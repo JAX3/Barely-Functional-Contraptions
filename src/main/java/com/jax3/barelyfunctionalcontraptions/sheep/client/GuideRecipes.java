@@ -4,7 +4,7 @@ import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
@@ -100,7 +100,7 @@ public final class GuideRecipes {
             }
         }
         add(result, "machines", new ItemStack(ModItems.FUNCTIONAL_MACHINE_BLOCK.get()), machines);
-        add(result, "items", new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()), parts);
+        add(result, "items", new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()), parts);
 
         // Infusion by hand and at the altar.
         List<Recipe> infusion = new ArrayList<>(), altar = new ArrayList<>();

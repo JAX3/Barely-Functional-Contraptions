@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

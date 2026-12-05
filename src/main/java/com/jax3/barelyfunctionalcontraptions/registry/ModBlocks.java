@@ -1,6 +1,6 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.AutomaticShearsBlock;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CreativeGeneratorBlock;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.MechanicalSeparatorBlock;
@@ -9,9 +9,10 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock;
 
 public final class ModBlocks {
-    public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(BarelyFunctionalContraptions.MOD_ID);
 
     /** Iron-tier machine: needs a stone pickaxe or better, hardness 3.5 (like a furnace), blast resistance 6. */
     public static final DeferredBlock<MechanicalSeparatorBlock> MECHANICAL_SEPARATOR = REGISTER.registerBlock("mechanical_separator",
@@ -274,6 +275,18 @@ public final class ModBlocks {
                     .pushReaction(com.jax3.barelyfunctionalcontraptions.compat.Mc.PUSH_BREAKS)
                     .mapColor(MapColor.NONE)
                     .lightLevel(state -> state.getValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepGlowBlock.LEVEL)));
+
+    // ---- Mycelial Generator and wrench
+    // registerBlock supplies Properties with the block's registry id already set (required since 1.21.2).
+    public static final DeferredBlock<MycelialGeneratorBlock> MYCELIAL_GENERATOR = REGISTER.registerBlock("mycelial_generator",
+            MycelialGeneratorBlock::new,
+            properties -> properties
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.5F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.IRON)
+                    .pushReaction(com.jax3.barelyfunctionalcontraptions.compat.Mc.PUSH_IMMOVABLE)
+                    .lightLevel(state -> state.getValue(MycelialGeneratorBlock.LIGHT)));
 
     private ModBlocks() {}
 }

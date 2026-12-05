@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyCubeBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -107,7 +108,7 @@ public class EnergyCubeBlockEntity extends BlockEntity implements net.minecraft.
         be.storage.refreshLimits();
         EnergyCubeGroup group = be.group();
         if (group.leader() != be) return;
-        if (ModConfigs.getBool(ModConfigs.SERVER.energyCubeAutoOutput)) group.push(level);
+        if (Tuning.ENERGY_CUBE_AUTO_OUTPUT) group.push(level);
         if (++be.ticks % 20 == 0) {
             long in = 0, out = 0;
             for (EnergyCubeBlockEntity cube : group.members()) {

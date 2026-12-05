@@ -2,7 +2,7 @@ package com.jax3.barelyfunctionalcontraptions.registry;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.util.List;
@@ -62,55 +62,55 @@ public final class ContraptionsCreativeTab {
 
     /** The main tab's sections, as the Contraptions Manual sorts the machines. */
     public static final List<Section> SECTIONS = List.of(
-            guide("power", 0xFFB8792A, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get()), items(
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.GLOW_PANEL,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_TREADMILL,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLAZE_FURNACE,
-                    com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.MYCELIAL_GENERATOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.STATIC_GENERATOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.COPPER_COMB,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ZERO_POINT_ENERGY_MODULE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.THERMAL_REACTION_CHAMBER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ECHO_CHAMBER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_FIELD_GENERATOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CREATIVE_GENERATOR)),
-            guide("logistics", 0xFF2E86A0, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ITEM_PIPE.get()), items(
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ENERGY_CABLE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ENERGY_METER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLUID_TANK,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLUID_PIPE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ITEM_PIPE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.WOOL_PACKER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CRATE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CRATE_CONTROLLER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CRATE_STRAP)),
-            guide("production", 0xFF468F46, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR.get()), items(
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.INFUSION_ALTAR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CHILLER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.GRASS_SEEDER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLEECE_TRAWLER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.IMPLOSION_CHAMBER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.AUTOMATIC_SHEARS,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FLUID_RESERVOIR,
+            guide("power", 0xFFB8792A, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE.get()), items(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.GLOW_PANEL,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.SHEEP_TREADMILL,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLAZE_FURNACE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.MYCELIAL_GENERATOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.STATIC_GENERATOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.COPPER_COMB,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.ZERO_POINT_ENERGY_MODULE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.THERMAL_REACTION_CHAMBER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.ECHO_CHAMBER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_FIELD_GENERATOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CREATIVE_GENERATOR)),
+            guide("logistics", 0xFF2E86A0, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.ITEM_PIPE.get()), items(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.ENERGY_CABLE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.ENERGY_METER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_TANK,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_PIPE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.ITEM_PIPE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_PACKER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_CONTROLLER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_STRAP)),
+            guide("production", 0xFF468F46, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR.get()), items(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.INFUSION_ALTAR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CHILLER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.GRASS_SEEDER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLEECE_TRAWLER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.IMPLOSION_CHAMBER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.AUTOMATIC_SHEARS,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLUID_RESERVOIR,
                     // Upgrade cards for the processing machines
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.UPGRADE_BASE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.EFFICIENCY_UPGRADE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RANGE_UPGRADE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.YIELD_UPGRADE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MUFFLER_UPGRADE)),
-            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()), withGuideMe(items(
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CONTRAPTIONS_MANUAL,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.BLUE_STEEL_BLOCK,
-                    com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HERD_COUNTER,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_ATTRACTOR,
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.STATUS_PANEL))));
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.UPGRADE_BASE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.EFFICIENCY_UPGRADE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.RANGE_UPGRADE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.YIELD_UPGRADE,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.MUFFLER_UPGRADE)),
+            guide("utility", 0xFF7552AE, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()), withGuideMe(items(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CONTRAPTIONS_MANUAL,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.FUNCTIONAL_MACHINE_BLOCK,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLUE_STEEL,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLUE_STEEL_BLOCK,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.HERD_COUNTER,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.SHEEP_ATTRACTOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.STATUS_PANEL))));
 
     /** The loaded sheep resources, or the built-in ones before a world (and its data packs) is loaded. */
     private static List<net.minecraft.resources.Identifier> resourceIds() {
@@ -138,14 +138,14 @@ public final class ContraptionsCreativeTab {
 
     /** A banner (a section's key, one per column) or blank (an empty key) placeholder. */
     public static ItemStack placeholder(String section, int index) {
-        ItemStack stack = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.TAB_SECTION.get());
-        stack.set(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.TAB_SECTION.get(), new TabSection(section, index));
+        ItemStack stack = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.TAB_SECTION.get());
+        stack.set(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.TAB_SECTION.get(), new TabSection(section, index));
         return stack;
     }
 
     /** The section placeholder on a stack, or null for any other stack. */
     public static @org.jspecify.annotations.Nullable TabSection section(ItemStack stack) {
-        return stack.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.TAB_SECTION.get());
+        return stack.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.TAB_SECTION.get());
     }
 
     /** Built-in sheep resources, used to populate the tab before a world (and therefore the data pack) is loaded. */

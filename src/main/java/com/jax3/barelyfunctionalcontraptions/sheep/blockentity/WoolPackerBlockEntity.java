@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.WoolPackerBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.WoolPackerMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -40,7 +41,7 @@ public class WoolPackerBlockEntity extends com.jax3.barelyfunctionalcontraptions
 
     // Its modules: power in on every side, two upgrade slots, and a slot for resource wool and one for bales.
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new MachineEnergy(
-            () -> ModConfigs.getInt(ModConfigs.SERVER.woolPackerCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.woolPackerMaxInput), this::setChanged))).handler();
+            () -> Tuning.WOOL_PACKER_ENERGY_CAPACITY, () -> Tuning.WOOL_PACKER_MAX_ENERGY_INPUT, this::setChanged))).handler();
     private final com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades(this));
     private final com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory.builder()
             .input("input", WoolPackerBlockEntity::isPackable)

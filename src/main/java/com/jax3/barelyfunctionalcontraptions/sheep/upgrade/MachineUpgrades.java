@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.upgrade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.UpgradeItem;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -60,11 +61,11 @@ public class MachineUpgrades extends SimpleContainer implements com.jax3.barelyf
             level.sendBlockUpdated(owner.getBlockPos(), owner.getBlockState(), owner.getBlockState(), 3);
             // Cards only go in through the window, so whoever put one in is standing by it.
             if (level instanceof net.minecraft.server.level.ServerLevel server && !isEmpty()) {
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(server, owner.getBlockPos(), 8,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.SOME_ASSEMBLY_REQUIRED);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(server, owner.getBlockPos(), 8,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.SOME_ASSEMBLY_REQUIRED);
                 if (cards().stream().filter(c -> c.getItem() instanceof UpgradeItem card && card.type() == UpgradeType.SPEED).count() >= 2) {
-                    com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(server, owner.getBlockPos(), 8,
-                            com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.MAXIMUM_OVERDRIVE);
+                    com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(server, owner.getBlockPos(), 8,
+                            com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.MAXIMUM_OVERDRIVE);
                 }
             }
         }
@@ -82,7 +83,7 @@ public class MachineUpgrades extends SimpleContainer implements com.jax3.barelyf
             if (stack.getItem() instanceof UpgradeItem card) counts.merge(card.type(), 1, Integer::sum);
         }
         if (counts.isEmpty()) return UpgradeEffects.NONE;
-        double second = ModConfigs.getDouble(ModConfigs.SERVER.secondUpgradeStrength);
+        double second = Tuning.UPGRADES_SECOND_CARD_STRENGTH;
         double time = 1, energy = 1, capacity = 1, range = 0, yield = 0;
         boolean muffled = false;
         for (var entry : counts.entrySet()) {
@@ -167,12 +168,12 @@ public class MachineUpgrades extends SimpleContainer implements com.jax3.barelyf
 
     @Override
     public void collectComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
-        if (!isEmpty()) components.set(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_UPGRADES.get(), toComponent());
+        if (!isEmpty()) components.set(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_UPGRADES.get(), toComponent());
     }
 
     @Override
     public void applyComponents(net.minecraft.core.component.DataComponentGetter components) {
-        var cards = components.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_UPGRADES.get());
+        var cards = components.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_UPGRADES.get());
         if (cards != null) fromComponent(cards);
     }
 

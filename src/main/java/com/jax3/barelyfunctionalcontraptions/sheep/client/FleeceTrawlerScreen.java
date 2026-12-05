@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FleeceTrawlerBlockEntity.Status;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.Level;
@@ -25,7 +25,7 @@ import net.minecraft.world.inventory.Slot;
  */
 public class FleeceTrawlerScreen extends MachineScreen<FleeceTrawlerMenu> {
     /** The area button's art, shared with the Snow Sheep Chiller's window. */
-    private static final Identifier BUTTON_TEXTURE = ResourcefulSheep.id("textures/gui/chiller.png");
+    private static final Identifier BUTTON_TEXTURE = BarelyFunctionalContraptions.id("textures/gui/chiller.png");
     private static final int BUTTON_U = 176, BUTTON_V = 146, AREA_X = 154, AREA_Y = 4, BUTTON_SIZE = 16;
     private static final int BG = 0xFF2C2E36, EDGE = 0xFF17181C, PANEL = 0xFF23252C, SLOT = 0xFF3A3D47, SLOT_EDGE = 0xFF111215;
     private static final int TEXT = 0xFFDFE4F5, DIM = 0xFFAEB4C6, SEA = 0xFF5FE0C8, SEA_DARK = 0xFF1E5C57, ROPE = 0xFFC9A46A;

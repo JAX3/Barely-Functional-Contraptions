@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CubeStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.EnergyCubeMenu;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Inventory;
  * lamps at (186,194); see {@code tools/sheep/generate_textures.py}.
  */
 public class EnergyCubeScreen extends AbstractContainerScreen<EnergyCubeMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/hume_energy_cube.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/hume_energy_cube.png");
     private static final int TEX = 256;
     private static final int GAUGE_X = 11, GAUGE_Y = 19, GAUGE_W = 30, GAUGE_H = 64;
     private static final int FILL_U = 176, FILL_V = 0, SHIMMER_V = 66;

@@ -94,7 +94,13 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.31
+## Current release: 1.5.32
+
+**Theme:** tightening up, no new features (rule 10): the config pruned to the options people would change, its four
+files merged into two with the old settings carried over, one entry point and one set of registries, and the old
+ideas list removed.
+
+## Release 1.5.31
 
 **Theme:** tightening up, no new features (rule 10): the mod description, Jade setting names, the duplicate
 advancement title, the example packs' formats, out-of-date pictures, unused screenshots and stale docs.

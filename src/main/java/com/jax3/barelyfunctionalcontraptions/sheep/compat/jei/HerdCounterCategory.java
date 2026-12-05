@@ -1,12 +1,13 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -29,7 +30,7 @@ import net.minecraft.world.item.Items;
  * table of its modes and what each counts. Read from the server's config, so it matches the block.
  */
 public class HerdCounterCategory extends AbstractRecipeCategory<HerdCounterDisplay> {
-    public static final IRecipeType<HerdCounterDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("herd_counter"), HerdCounterDisplay.class);
+    public static final IRecipeType<HerdCounterDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("herd_counter"), HerdCounterDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 112;
     private static final int TABLE_Y = 40;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, LIT = 0xFF7CFF8A, ARROW = 0xFF6A6F80;
@@ -71,8 +72,8 @@ public class HerdCounterCategory extends AbstractRecipeCategory<HerdCounterDispl
                         Component.translatable("jei.barelyfunctionalcontraptions.herd_counter.sheep", size, size).withStyle(ChatFormatting.GRAY)));
         List<ItemStack> filters = new ArrayList<>();
         for (String id : List.of("iron", "gold", "copper")) {
-            filters.add(ResourceWoolItem.create(ResourcefulSheep.id(id), 1));
-            filters.add(ResourceSheepSpawnEggItem.create(ResourcefulSheep.id(id), 1));
+            filters.add(ResourceWoolItem.create(BarelyFunctionalContraptions.id(id), 1));
+            filters.add(ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id(id), 1));
         }
         builder.addSlot(RecipeIngredientRole.INPUT, 30, 14)
                 .setBackground(slot, -1, -1)
@@ -86,7 +87,7 @@ public class HerdCounterCategory extends AbstractRecipeCategory<HerdCounterDispl
                 .setBackground(slot, -1, -1)
                 .add(Items.COMPARATOR)
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.herd_counter.comparator",
-                        ModConfigs.getInt(ModConfigs.SERVER.herdSignalPerSheep)).withStyle(ChatFormatting.GRAY)));
+                        Tuning.HERD_COUNTER_SIGNAL_PER_SHEEP).withStyle(ChatFormatting.GRAY)));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 150, 14)
                 .setBackground(slot, -1, -1)
                 .add(Items.REDSTONE_LAMP);
@@ -95,7 +96,7 @@ public class HerdCounterCategory extends AbstractRecipeCategory<HerdCounterDispl
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, HerdCounterDisplay recipe, IFocusGroup focuses) {
         List<FormattedText> labels = new ArrayList<>(), meanings = new ArrayList<>();
-        int target = ModConfigs.getInt(ModConfigs.SERVER.herdFullTarget);
+        int target = Tuning.HERD_COUNTER_FULL_TARGET;
         for (Mode mode : Mode.values()) {
             labels.add(Component.translatable("screen.barelyfunctionalcontraptions.herd_counter." + mode.key()));
             meanings.add(Component.translatable("jei.barelyfunctionalcontraptions.herd_counter.mode." + mode.key(), target));

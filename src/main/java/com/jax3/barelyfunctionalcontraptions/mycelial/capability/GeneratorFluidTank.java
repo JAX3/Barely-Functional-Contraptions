@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.capability;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.Matchers;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -12,7 +12,7 @@ public class GeneratorFluidTank extends FluidStacksResourceHandler {
     private final Runnable onChanged;
 
     public GeneratorFluidTank(Runnable onChanged) {
-        super(1, ServerConfig.get(ServerConfig.TANK_CAPACITY));
+        super(1, ModConfigs.get(ModConfigs.SERVER.mycelialTankCapacity));
         this.onChanged = onChanged;
     }
 
@@ -28,7 +28,7 @@ public class GeneratorFluidTank extends FluidStacksResourceHandler {
 
     /** Re-reads the capacity from the config, discarding fluid above a reduced capacity. */
     public void syncCapacity() {
-        int configured = ServerConfig.get(ServerConfig.TANK_CAPACITY);
+        int configured = ModConfigs.get(ModConfigs.SERVER.mycelialTankCapacity);
         if (configured != capacity) {
             capacity = configured;
             if (getFluidAmount() > configured) {

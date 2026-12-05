@@ -1,6 +1,6 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.AutomaticShearsMenu;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.MechanicalSeparatorMenu;
 import java.util.function.Supplier;
@@ -8,9 +8,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModMenus {
-    public static final DeferredRegister<MenuType<?>> REGISTER = DeferredRegister.create(Registries.MENU, ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> REGISTER = DeferredRegister.create(Registries.MENU, BarelyFunctionalContraptions.MOD_ID);
 
     public static final Supplier<MenuType<MechanicalSeparatorMenu>> MECHANICAL_SEPARATOR = REGISTER.register("mechanical_separator",
             () -> IMenuTypeExtension.create(MechanicalSeparatorMenu::new));
@@ -73,6 +75,10 @@ public final class ModMenus {
 
     public static final Supplier<MenuType<com.jax3.barelyfunctionalcontraptions.sheep.menu.InfusionAltarMenu>> INFUSION_ALTAR = REGISTER.register("infusion_altar",
             () -> IMenuTypeExtension.create(com.jax3.barelyfunctionalcontraptions.sheep.menu.InfusionAltarMenu::new));
+
+    // ---- Mycelial Generator and wrench
+    public static final DeferredHolder<MenuType<?>, MenuType<MycelialGeneratorMenu>> MYCELIAL_GENERATOR =
+            REGISTER.register("mycelial_generator", () -> IMenuTypeExtension.create(MycelialGeneratorMenu::fromNetwork));
 
     private ModMenus() {}
 }

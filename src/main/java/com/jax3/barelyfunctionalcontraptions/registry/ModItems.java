@@ -1,13 +1,15 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import net.minecraft.world.item.BlockItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchItem;
+import net.minecraft.resources.Identifier;
 
 public final class ModItems {
-    public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister.Items REGISTER = DeferredRegister.createItems(BarelyFunctionalContraptions.MOD_ID);
 
     /**
      * A single item for every kind of infused wool. The {@link ModDataComponents#SHEEP_RESOURCE} component identifies
@@ -94,6 +96,20 @@ public final class ModItems {
      */
     public static final DeferredItem<net.minecraft.world.item.Item> TAB_SECTION = REGISTER.registerItem("tab_section",
             net.minecraft.world.item.Item::new, p -> p.stacksTo(1));
+
+    // ---- Mycelial Generator and wrench
+    public static final DeferredItem<BlockItem> MYCELIAL_GENERATOR = REGISTER.registerSimpleBlockItem(ModBlocks.MYCELIAL_GENERATOR);
+
+    // registerItem supplies Properties with the item's registry id already set (required since 1.21.2).
+    public static final DeferredItem<WrenchItem> WRENCH = REGISTER.registerItem("wrench",
+            WrenchItem::new, properties -> properties.stacksTo(1));
+
+    static {
+        // Until 1.5.29 the wrench was registered as "mycelium_wrench", from when it belonged to the Mycelial
+        // Generator. The alias turns wrenches saved under the old id (inventories, chests, machines) into this one.
+        REGISTER.addAlias(BarelyFunctionalContraptions.id("mycelium_wrench"),
+                BarelyFunctionalContraptions.id("wrench"));
+    }
 
     private ModItems() {}
 }

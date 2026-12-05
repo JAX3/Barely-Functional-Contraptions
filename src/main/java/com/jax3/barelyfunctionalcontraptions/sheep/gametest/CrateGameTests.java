@@ -3,18 +3,17 @@ package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -135,7 +134,7 @@ final class CrateGameTests {
         h.assertFalse(be.addBale(), "but not a fifth");
         h.assertTrue(be.stacks() == 160 && be.capacity() == 160 * 64, "160 stacks: " + be.stacks());
         ItemStack full = new ItemStack(ModItems.CRATE.get());
-        full.set(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.CRATE_CONTENTS.get(),
+        full.set(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.CRATE_CONTENTS.get(),
                 new com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents(new ItemStack(Items.DIRT), 5, false, 0));
         h.assertFalse(be.accepts(full), "a crate of dirt can't go in a crate");
         h.assertTrue(be.accepts(new ItemStack(ModItems.CRATE.get())), "an empty one can");
@@ -362,7 +361,7 @@ final class CrateGameTests {
         var drops = net.minecraft.world.level.block.Block.getDrops(h.getLevel().getBlockState(abs), h.getLevel(), abs, be);
         h.assertTrue(drops.size() == 1 && drops.get(0).is(ModItems.CRATE.get()), "it drops itself: " + drops);
         ItemStack dropped = drops.get(0);
-        var contents = dropped.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.CRATE_CONTENTS.get());
+        var contents = dropped.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.CRATE_CONTENTS.get());
         h.assertTrue(contents != null && contents.count() == 1500 && contents.item().is(Items.REDSTONE) && contents.locked() && contents.bales() == 2,
                 "with its 1,500 redstone, lock and bales: " + contents);
         var blockState = dropped.get(net.minecraft.core.component.DataComponents.BLOCK_STATE);

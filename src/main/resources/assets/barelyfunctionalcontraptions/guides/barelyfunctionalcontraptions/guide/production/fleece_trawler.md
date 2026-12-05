@@ -348,7 +348,7 @@ Right-click it with an empty hand to open its window: its lure, sheep, pool, win
 
 ## Config
 
-Its speed, pool, lures and tangles are in the [fleece_trawler] section of the server config.
+Its speed, lures and tangles are in the [fleece_trawler] section of the server config.
 
 ## Recipes
 

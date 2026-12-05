@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.InputStream;
@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * ({@link #FLUFF}), so it reads as a woolly version of the block.</p>
  */
 public final class BlockWoolTextures {
-    private static final Identifier WOOL_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/infused_wool.png");
+    private static final Identifier WOOL_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/infused_wool.png");
     /** Each resource's fleece texture, or empty if its block has no texture to use. */
     private static final Map<Identifier, Optional<Identifier>> TEXTURES = new HashMap<>();
 
@@ -106,11 +106,11 @@ public final class BlockWoolTextures {
                 }
             }
             wool.close();
-            Identifier id = ResourcefulSheep.id("dynamic/block_wool/" + resource.id().getNamespace() + "/" + resource.id().getPath().toLowerCase(Locale.ROOT));
+            Identifier id = BarelyFunctionalContraptions.id("dynamic/block_wool/" + resource.id().getNamespace() + "/" + resource.id().getPath().toLowerCase(Locale.ROOT));
             mc.getTextureManager().register(id, new DynamicTexture(id::toString, out));
             return id;
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.warn("Couldn't make a block fleece for {}: {}", resource.id(), e.toString());
+            BarelyFunctionalContraptions.LOGGER.warn("Couldn't make a block fleece for {}: {}", resource.id(), e.toString());
             return null;
         }
     }

@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -28,7 +28,7 @@ import net.minecraft.world.item.Items;
  * label under it, and a line on bursting.
  */
 public class CrateCategory extends AbstractRecipeCategory<CrateDisplay> {
-    public static final IRecipeType<CrateDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("wool_lined_crate"), CrateDisplay.class);
+    public static final IRecipeType<CrateDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("wool_lined_crate"), CrateDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 100;
     private static final int TOP_Y = 12, UPGRADES_Y = 53;
     private static final int PANEL = 0xFF3A2C20, EDGE = 0xFF1E160F, ARROW = 0xFF8A6A48, RULE = 0xFF5A4532;
@@ -93,7 +93,7 @@ public class CrateCategory extends AbstractRecipeCategory<CrateDisplay> {
                 .setBackground(slot, -1, -1)
                 .add(com.jax3.barelyfunctionalcontraptions.sheep.items.WoolBaleItem.create(BarelyFunctionalContraptions.id("iron"), 1))
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.crate.bale",
-                        ModConfigs.getInt(ModConfigs.SERVER.crateStacksPerBale), CrateBlockEntity.maxBales()).withStyle(ChatFormatting.GRAY)));
+                        Tuning.CRATE_STACKS_PER_BALE, CrateBlockEntity.maxBales()).withStyle(ChatFormatting.GRAY)));
         builder.addSlot(RecipeIngredientRole.INPUT, UPGRADE_X[2], UPGRADES_Y)
                 .setBackground(slot, -1, -1)
                 .add(ModItems.CRATE_STRAP.get())
@@ -108,7 +108,7 @@ public class CrateCategory extends AbstractRecipeCategory<CrateDisplay> {
                 .setPosition(4, TOP_Y + 25).setColor(JeiTextures.TEXT_DIM).setTextAlignment(HorizontalAlignment.CENTER);
         String[] labels = {"lining_label", "bale_label", "strap_label"};
         for (int i = 0; i < 3; i++) {
-            Component label = i == 1 ? Component.translatable("jei.barelyfunctionalcontraptions.crate." + labels[i], ModConfigs.getInt(ModConfigs.SERVER.crateStacksPerBale))
+            Component label = i == 1 ? Component.translatable("jei.barelyfunctionalcontraptions.crate." + labels[i], Tuning.CRATE_STACKS_PER_BALE)
                     : Component.translatable("jei.barelyfunctionalcontraptions.crate." + labels[i]);
             builder.addText(List.<net.minecraft.network.chat.FormattedText>of(label), 58, 10).setPosition(UPGRADE_X[i] + 8 - 29, UPGRADES_Y + 19).setColor(JeiTextures.TEXT_DIM)
                     .setTextAlignment(HorizontalAlignment.CENTER);

@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointEnergyModuleBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModSounds;
+import com.jax3.barelyfunctionalcontraptions.registry.ModSounds;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;

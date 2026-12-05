@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -38,7 +39,7 @@ public final class SheepAttraction {
     private SheepAttraction() {}
 
     public static boolean enabled() {
-        return ModConfigs.getBool(ModConfigs.SERVER.attractionEnabled) && range() > 0;
+        return Tuning.SHEEP_ATTRACTION_ENABLED && range() > 0;
     }
 
     public static int range() {

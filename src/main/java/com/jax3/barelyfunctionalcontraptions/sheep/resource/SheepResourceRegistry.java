@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.resource;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -72,8 +73,8 @@ public final class SheepResourceRegistry {
 
     /** Built-in sheep that were renamed, old id to new: the Vacuum sheep became the Magnet sheep in 1.5.11. */
     private static final Map<Identifier, Identifier> RENAMED = Map.of(
-            Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "vacuum"),
-            Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "magnet"));
+            BarelyFunctionalContraptions.id("vacuum"),
+            BarelyFunctionalContraptions.id("magnet"));
 
     /** The id a sheep resource goes by now: old ids saved in worlds (sheep, wool, spawn eggs) load as the new one. */
     public static Identifier renamed(Identifier id) {

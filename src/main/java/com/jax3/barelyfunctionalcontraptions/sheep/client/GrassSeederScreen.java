@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GrassSeederBlockEntity.Status;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.GrassSeederMenu;
@@ -24,7 +25,7 @@ import net.minecraft.world.entity.player.Inventory;
  * {@code tools/sheep/generate_textures.py}.
  */
 public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/grass_seeder.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/grass_seeder.png");
     private static final int TEX = 256;
     private static final int ENERGY_X = 9, WATER_X = 27, GAUGE_Y = 19, GAUGE_W = 14, GAUGE_H = 64, ENERGY_U = 176, WATER_U = 192;
     private static final int MAP_X = 47, MAP_Y = 19, MAP_SIZE = 51;
@@ -191,8 +192,7 @@ public class GrassSeederScreen extends MachineScreen<GrassSeederMenu> {
         if (hoveredSlot != null) {
             if (hoveredSlot.index == 0 && !hoveredSlot.hasItem()) {
                 lines.add(Component.translatable(key + "slot"));
-                lines.add(Component.translatable(key + "slot.desc", com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(
-                        com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.seederBoneMealBlocks)).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable(key + "slot.desc", Tuning.GRASS_SEEDER_BONE_MEAL_BLOCKS).withStyle(ChatFormatting.GRAY));
             }
         } else if (isHovering(ENERGY_X - 1, GAUGE_Y - 1, GAUGE_W + 2, GAUGE_H + 2, mouseX, mouseY)) {
             lines.add(Component.translatable(key + "energy", fmt(menu.getEnergy()), fmt(menu.getCapacity())).withColor(ENERGY_TEXT));

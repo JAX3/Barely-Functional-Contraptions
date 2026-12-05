@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.resource;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.network.SyncSheepResourcesPayload;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
@@ -33,7 +33,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * ({@code "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mekanism"}]}).</p>
  */
 public final class SheepResourceManager extends SimplePreparableReloadListener<Map<Identifier, JsonElement>> {
-    public static final Identifier ID = ResourcefulSheep.id("sheep_resources");
+    public static final Identifier ID = BarelyFunctionalContraptions.id("sheep_resources");
     public static final FileToIdConverter LISTER = FileToIdConverter.json("barelyfunctionalcontraptions/sheep_resources");
 
     @Override
@@ -44,7 +44,7 @@ public final class SheepResourceManager extends SimplePreparableReloadListener<M
             try (Reader reader = entry.getValue().openAsReader()) {
                 raw.put(id, StrictJsonParser.parse(reader));
             } catch (IOException | JsonParseException | IllegalArgumentException e) {
-                ResourcefulSheep.LOGGER.error("Sheep resource '{}' is not valid JSON ({}): {}", id, entry.getKey(), e.getMessage());
+                BarelyFunctionalContraptions.LOGGER.error("Sheep resource '{}' is not valid JSON ({}): {}", id, entry.getKey(), e.getMessage());
             }
         }
         return raw;
@@ -62,16 +62,16 @@ public final class SheepResourceManager extends SimplePreparableReloadListener<M
             if (result.error().isPresent()) {
                 String message = result.error().get().message();
                 if (message.contains("Unknown registry key") || message.contains("Unknown element name")) {
-                    ResourcefulSheep.LOGGER.warn("Skipping sheep resource '{}': it references an item that does not exist (is the providing mod installed?). {}", id, message);
+                    BarelyFunctionalContraptions.LOGGER.warn("Skipping sheep resource '{}': it references an item that does not exist (is the providing mod installed?). {}", id, message);
                 } else {
-                    ResourcefulSheep.LOGGER.error("Skipping invalid sheep resource '{}': {}", id, message);
+                    BarelyFunctionalContraptions.LOGGER.error("Skipping invalid sheep resource '{}': {}", id, message);
                 }
                 skipped++;
                 continue;
             }
             Optional<SheepResource.Definition> definition = result.getOrThrow();
             if (definition.isEmpty()) {
-                ResourcefulSheep.LOGGER.debug("Sheep resource '{}' disabled by its load conditions", id);
+                BarelyFunctionalContraptions.LOGGER.debug("Sheep resource '{}' disabled by its load conditions", id);
                 continue;
             }
             SheepResource resource = SheepResource.withId(id, definition.get());
@@ -79,7 +79,7 @@ public final class SheepResourceManager extends SimplePreparableReloadListener<M
             loaded.put(id, resource);
         }
         SheepResourceRegistry.setServer(new SheepResourceRegistry(loaded));
-        ResourcefulSheep.LOGGER.info("Loaded {} sheep resource definitions ({} skipped)", loaded.size(), skipped);
+        BarelyFunctionalContraptions.LOGGER.info("Loaded {} sheep resource definitions ({} skipped)", loaded.size(), skipped);
     }
 
     /** Game-bus listeners: register the reload listener and keep clients in sync. */
@@ -100,7 +100,7 @@ public final class SheepResourceManager extends SimplePreparableReloadListener<M
             var payload = new SyncSheepResourcesPayload(java.util.List.copyOf(SheepResourceRegistry.server().all()));
             event.getRelevantPlayers().forEach(player -> PacketDistributor.sendToPlayer(player, payload));
             // Crafting recipes too, for the Contraptions Manual's Recipes tab, and smelting for the Powered Furnace's slot.
-            event.sendRecipes(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModRecipes.SEPARATING_TYPE.get(),
+            event.sendRecipes(com.jax3.barelyfunctionalcontraptions.registry.ModRecipes.SEPARATING_TYPE.get(),
                     net.minecraft.world.item.crafting.RecipeType.CRAFTING, net.minecraft.world.item.crafting.RecipeType.SMELTING);
         }
 
@@ -109,7 +109,7 @@ public final class SheepResourceManager extends SimplePreparableReloadListener<M
         public static void onTagsUpdated(net.neoforged.neoforge.event.TagsUpdatedEvent.ServerDataLoad event) {
             for (SheepResource resource : SheepResourceRegistry.server().all()) {
                 if (resource.feedingItem().isEmpty()) {
-                    ResourcefulSheep.LOGGER.warn("Sheep resource '{}' has a feeding_item that matches no items (empty tag?); it can never be fed", resource.id());
+                    BarelyFunctionalContraptions.LOGGER.warn("Sheep resource '{}' has a feeding_item that matches no items (empty tag?); it can never be fed", resource.id());
                 }
             }
         }

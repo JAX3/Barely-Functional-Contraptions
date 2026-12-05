@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.net;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -22,7 +22,7 @@ import java.util.Set;
  */
 public record FuelTransferPayload(int containerId, List<Identifier> items, boolean maxTransfer) implements CustomPacketPayload {
     public static final int MAX_ITEMS = 256;
-    public static final Type<FuelTransferPayload> TYPE = new Type<>(MycelialPower.id("fuel_transfer"));
+    public static final Type<FuelTransferPayload> TYPE = new Type<>(BarelyFunctionalContraptions.id("fuel_transfer"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, FuelTransferPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, FuelTransferPayload::containerId,

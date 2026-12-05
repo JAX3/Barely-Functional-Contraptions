@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Status;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Target;
@@ -27,7 +27,7 @@ import net.minecraft.world.item.Items;
  * {@code tools/sheep/generate_textures.py}.
  */
 public class ImplosionChamberScreen extends MachineScreen<ImplosionChamberMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/implosion_chamber.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/implosion_chamber.png");
     private static final int TEX = 256;
     private static final int ENERGY_X = 9, GAUGE_Y = 19, GAUGE_W = 14, GAUGE_H = 64, ENERGY_U = 176;
     private static final int FUSE_X = 50, FUSE_Y = 50, FUSE_W = 92, FUSE_H = 4;

@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -45,20 +46,20 @@ import net.minecraft.util.LightCoordsUtil;
  * data packs, is therefore rendered without needing its own texture.</p>
  */
 public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> {
-    public static final ContextKey<Colors> INFUSED_WOOL = new ContextKey<>(ResourcefulSheep.id("infused_wool"));
-    private static final Identifier WOOL_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/infused_wool.png");
+    public static final ContextKey<Colors> INFUSED_WOOL = new ContextKey<>(BarelyFunctionalContraptions.id("infused_wool"));
+    private static final Identifier WOOL_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/infused_wool.png");
     /** The melon sheep's fleece (see {@link SheepInfusionEvents#isMelonSheep}), drawn untinted. */
-    private static final Identifier MELON_WOOL_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/melon_wool.png");
-    private static final Identifier ACCENT_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/infused_wool_accent.png");
+    private static final Identifier MELON_WOOL_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/melon_wool.png");
+    private static final Identifier ACCENT_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/infused_wool_accent.png");
 
     /** Lambs use vanilla's baby fleece (its own shape and texture), tinted with the resource's wool colour. */
     private static final Identifier BABY_WOOL_TEXTURE = Identifier.withDefaultNamespace("textures/entity/sheep/sheep_wool_baby.png");
 
     /** Extra body parts ({@link SheepExtrasModel}) and the skull face and leg bones of {@link Feature#BONES}. */
-    private static final Identifier EXTRAS_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/sheep_extras.png");
-    private static final Identifier BONES_TEXTURE = ResourcefulSheep.id("textures/entity/sheep/sheep_bones.png");
+    private static final Identifier EXTRAS_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/sheep_extras.png");
+    private static final Identifier BONES_TEXTURE = BarelyFunctionalContraptions.id("textures/entity/sheep/sheep_bones.png");
     /** A copy of the vanilla sheep body, a hair larger so the bones texture sits just over the skin. */
-    public static final ModelLayerLocation BONES_LAYER = new ModelLayerLocation(ResourcefulSheep.id("sheep_bones"), "main");
+    public static final ModelLayerLocation BONES_LAYER = new ModelLayerLocation(BarelyFunctionalContraptions.id("sheep_bones"), "main");
 
     private final EntityModel<SheepRenderState> model;
     private final EntityModel<SheepRenderState> babyModel;
@@ -127,7 +128,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
     /** Top of the fleece in model pixels, sunk slightly into the wool. */
     private static final float BLOCK_FLEECE_TOP = 4.25F + 0.3F;
 
-    static void extract(Sheep sheep, SheepRenderState state) {
+    public static void extract(Sheep sheep, SheepRenderState state) {
         if (state.isSheared) return;
         // The melon sheep: a grown sheep given the melon skin wears melon rind instead of wool, infused or not.
         boolean melon = !state.isBaby && SheepInfusionEvents.isMelonSheep(sheep);
@@ -140,8 +141,8 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             return;
         }
         int wool = ARGB.opaque(resource.get().woolColor());
-        if (ModConfigs.getBool(ModConfigs.SERVER.preserveWoolColour)) {
-            float strength = (float) ModConfigs.getDouble(ModConfigs.CLIENT.dyeTintStrength);
+        if (Tuning.SHEEP_PRESERVE_WOOL_COLOUR) {
+            float strength = (float) Tuning.CLIENT_DYE_TINT_STRENGTH;
             wool = ARGB.srgbLerp(strength, wool, ARGB.opaque(state.getWoolColor()));
         }
         if (state.isBaby) {
@@ -153,7 +154,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
         }
         // A fleece drawn in two colours (the Magnet sheep's poles) is shown as drawn.
         if (resource.get().appearance().secondWoolColor().isPresent() && resource.get().appearance().woolTexture().isPresent()) wool = -1;
-        int accent = ModConfigs.getBool(ModConfigs.CLIENT.showSheepSparkleOverlay) ? ARGB.opaque(resource.get().accentColor()) : 0;
+        int accent = Tuning.CLIENT_SHOW_SHEEP_SPARKLE_OVERLAY ? ARGB.opaque(resource.get().accentColor()) : 0;
         // A Magnet sheep's poles stay solid red and blue: sparkle dots on the red read as a mushroom.
         if (resource.get().appearance().has(Feature.MAGNET)) accent = 0;
 

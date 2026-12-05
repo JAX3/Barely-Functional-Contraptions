@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -76,8 +76,8 @@ import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feat
  * and {@link SheepGameTests}.
  */
 public final class ModGameTests {
-    public static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, ResourcefulSheep.MOD_ID);
-    static final Identifier STRUCTURE = ResourcefulSheep.id("test_platform");
+    public static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.MOD_ID);
+    static final Identifier STRUCTURE = BarelyFunctionalContraptions.id("test_platform");
     static final Map<String, Consumer<GameTestHelper>> TESTS = new java.util.LinkedHashMap<>();
     static final java.util.Map<String, Consumer<GameTestHelper>> RELOAD_TESTS = new java.util.LinkedHashMap<>();
     static final java.util.Map<String, Consumer<GameTestHelper>> SOLO_TESTS = new java.util.LinkedHashMap<>();
@@ -86,7 +86,7 @@ public final class ModGameTests {
      * Chamber, and a Static Generator calling sheep can't lure another test's away), on a bigger empty structure.
      */
     static final java.util.Map<String, Consumer<GameTestHelper>> ECHO_TESTS = new java.util.LinkedHashMap<>();
-    static final Identifier BIG_STRUCTURE = ResourcefulSheep.id("tall_empty");
+    static final Identifier BIG_STRUCTURE = BarelyFunctionalContraptions.id("tall_empty");
 
     /** The one test that needs more than 400 ticks: a whole bale takes 45 seconds. */
     static final String LONG_BALE_TEST = "separator_separates_a_whole_bale";
@@ -162,7 +162,7 @@ public final class ModGameTests {
         TESTS.put("infusion_altar_infuses_a_wither_sheep", MachineGameTests::altarWither);
         TESTS.put("infusion_altar_waits_for_what_it_needs", MachineGameTests::altarWaits);
         TESTS.put("infusion_altar_ritual_fizzles", MachineGameTests::altarFizzles);
-        TESTS.put("old_config_gets_faster_machine_timings", SheepGameTests::timingMigration);
+        TESTS.put("old_config_files_carry_over", SheepGameTests::configMigration);
         TESTS.put("upgrade_cards_change_time_and_power", UpgradeGameTests::upgradeNumbers);
         TESTS.put("speed_upgrade_separates_sooner_for_more_power", UpgradeGameTests::speedUpgradeSeparator);
         TESTS.put("efficiency_upgrade_packs_for_less_power", UpgradeGameTests::efficiencyUpgradePacker);
@@ -317,29 +317,29 @@ public final class ModGameTests {
     private ModGameTests() {}
 
     public static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(ResourcefulSheep.id("sheep_default"), new TestEnvironmentDefinition.AllOf());
+        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(BarelyFunctionalContraptions.id("sheep_default"), new TestEnvironmentDefinition.AllOf());
         for (String name : TESTS.keySet()) {
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, ResourcefulSheep.id(name));
+            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
             int maxTicks = name.equals(LONG_BALE_TEST) ? 1200 : 400; // a whole bale takes 45 seconds
-            event.registerTest(ResourcefulSheep.id(name), new FunctionGameTestInstance(fn, new TestData<>(env, STRUCTURE, maxTicks, 0, true)));
+            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(env, STRUCTURE, maxTicks, 0, true)));
         }
         // Tests that run /bfc generate (which reloads data packs) get their own batch, so the reload
         // never happens in the middle of the other tests.
-        Holder<TestEnvironmentDefinition<?>> reloadEnv = event.registerEnvironment(ResourcefulSheep.id("sheep_reload"), new TestEnvironmentDefinition.AllOf());
+        Holder<TestEnvironmentDefinition<?>> reloadEnv = event.registerEnvironment(BarelyFunctionalContraptions.id("sheep_reload"), new TestEnvironmentDefinition.AllOf());
         for (String name : RELOAD_TESTS.keySet()) {
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, ResourcefulSheep.id(name));
-            event.registerTest(ResourcefulSheep.id(name), new FunctionGameTestInstance(fn, new TestData<>(reloadEnv, STRUCTURE, 1200, 0, true)));
+            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
+            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(reloadEnv, STRUCTURE, 1200, 0, true)));
         }
         // Long tests that explode or freeze the blocks around them each get a batch of their own, away from the others.
         for (String name : SOLO_TESTS.keySet()) {
-            Holder<TestEnvironmentDefinition<?>> soloEnv = event.registerEnvironment(ResourcefulSheep.id("solo_" + name), new TestEnvironmentDefinition.AllOf());
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, ResourcefulSheep.id(name));
-            event.registerTest(ResourcefulSheep.id(name), new FunctionGameTestInstance(fn, new TestData<>(soloEnv, STRUCTURE, 1200, 0, true)));
+            Holder<TestEnvironmentDefinition<?>> soloEnv = event.registerEnvironment(BarelyFunctionalContraptions.id("solo_" + name), new TestEnvironmentDefinition.AllOf());
+            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
+            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(soloEnv, STRUCTURE, 1200, 0, true)));
         }
         for (String name : ECHO_TESTS.keySet()) {
-            Holder<TestEnvironmentDefinition<?>> echoEnv = event.registerEnvironment(ResourcefulSheep.id("solo_" + name), new TestEnvironmentDefinition.AllOf());
-            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, ResourcefulSheep.id(name));
-            event.registerTest(ResourcefulSheep.id(name), new FunctionGameTestInstance(fn, new TestData<>(echoEnv, BIG_STRUCTURE, 400, 0, true)));
+            Holder<TestEnvironmentDefinition<?>> echoEnv = event.registerEnvironment(BarelyFunctionalContraptions.id("solo_" + name), new TestEnvironmentDefinition.AllOf());
+            ResourceKey<Consumer<GameTestHelper>> fn = ResourceKey.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.id(name));
+            event.registerTest(BarelyFunctionalContraptions.id(name), new FunctionGameTestInstance(fn, new TestData<>(echoEnv, BIG_STRUCTURE, 400, 0, true)));
         }
     }
 
@@ -395,7 +395,7 @@ public final class ModGameTests {
 
     // ------------------------------------------------------------------ Magnet sheep
 
-    static final Identifier MAGNET = ResourcefulSheep.id("magnet");
+    static final Identifier MAGNET = BarelyFunctionalContraptions.id("magnet");
 
     static net.minecraft.world.entity.item.ItemEntity looseItem(GameTestHelper h, net.minecraft.world.phys.Vec3 rel, ItemStack stack, int pickupDelay) {
         var at = h.absoluteVec(rel);
@@ -501,7 +501,7 @@ public final class ModGameTests {
         Sheep sheep = Vanilla.SHEEP.create(h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         sheep.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0, 0);
         sheep.setNoAi(true);
-        Identifier id = ResourcefulSheep.id(resource);
+        Identifier id = BarelyFunctionalContraptions.id(resource);
         int uses = SheepResourceRegistry.server().byId(id).orElseThrow().effectiveInfusionUses();
         SheepInfusionEvents.setInfusion(sheep, SheepInfusion.NONE.withResource(id, uses).afterShearing(0, 0));
         h.getLevel().addFreshEntity(sheep);
@@ -572,7 +572,7 @@ public final class ModGameTests {
     }
 
     static ItemStack card(boolean speed) {
-        return new ItemStack(speed ? com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get() : com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.EFFICIENCY_UPGRADE.get());
+        return new ItemStack(speed ? com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get() : com.jax3.barelyfunctionalcontraptions.registry.ModItems.EFFICIENCY_UPGRADE.get());
     }
 
     // ------------------------------------------------------------------ Tide sheep and the Fleece Trawler
@@ -644,8 +644,8 @@ public final class ModGameTests {
                 .setValue(com.jax3.barelyfunctionalcontraptions.sheep.blocks.ThermalReactionChamberBlock.FACING, Direction.NORTH));
         var be = h.getBlockEntity(TRC, com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.class);
         for (int i = 0; i < buckets; i++) be.fillFromBucket();
-        for (int i = 0; i < blaze; i++) sheepAt(h, new BlockPos(4 + i % 2, 1, 1 + i / 2 * 2 + i % 2), ResourcefulSheep.id("blaze"));
-        for (int i = 0; i < snow; i++) sheepAt(h, new BlockPos(2 - i % 2, 1, 1 + i / 2 * 2 + i % 2), ResourcefulSheep.id("snow"));
+        for (int i = 0; i < blaze; i++) sheepAt(h, new BlockPos(4 + i % 2, 1, 1 + i / 2 * 2 + i % 2), BarelyFunctionalContraptions.id("blaze"));
+        for (int i = 0; i < snow; i++) sheepAt(h, new BlockPos(2 - i % 2, 1, 1 + i / 2 * 2 + i % 2), BarelyFunctionalContraptions.id("snow"));
         return be;
     }
 
@@ -739,7 +739,7 @@ public final class ModGameTests {
 
     // ------------------------------------------------------------------ helpers
 
-    static final Identifier IRON = ResourcefulSheep.id("iron");
+    static final Identifier IRON = BarelyFunctionalContraptions.id("iron");
 
     static Sheep sheep(GameTestHelper h) {
         Sheep sheep = h.spawn(Vanilla.SHEEP, new BlockPos(3, 1, 3));
@@ -759,7 +759,7 @@ public final class ModGameTests {
      * this allows hand feeding for tier 1 (as it used to be) for the one interaction; tier 2 still can't be fed by hand.
      */
     static void feed(Player player, Sheep sheep) {
-        var setting = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.handFeedingMaxTier;
+        var setting = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.handFeedingMaxTier;
         int old = setting.get();
         setting.set(Math.max(old, 1));
         try {
@@ -869,7 +869,7 @@ public final class ModGameTests {
 
     /** Separator outputs that are whole items rather than materials (barelyfunctionalcontraptions:whole_items): 1 a wool. */
     static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> WHOLE_ITEMS =
-            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourcefulSheep.id("whole_items"));
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, BarelyFunctionalContraptions.id("whole_items"));
 
     // ------------------------------------------------------------------ Fluid Reservoir
 
@@ -935,8 +935,8 @@ public final class ModGameTests {
     }
 
     static boolean isBaleOf(ItemStack stack, Identifier resource, int count) {
-        return stack.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.WOOL_BALE.get()) && stack.getCount() == count
-                && resource.equals(stack.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get()));
+        return stack.is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_BALE.get()) && stack.getCount() == count
+                && resource.equals(stack.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.SHEEP_RESOURCE.get()));
     }
 
     static com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity cube(GameTestHelper h, BlockPos pos) {

@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.network;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.StatusPanelMenu;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Client to server: give a machine linked to the open Machine Status Panel a name (empty: its own name again). */
 public record RenamePanelLinkPayload(int containerId, int link, String name) implements CustomPacketPayload {
-    public static final Type<RenamePanelLinkPayload> TYPE = new Type<>(ResourcefulSheep.id("rename_panel_link"));
+    public static final Type<RenamePanelLinkPayload> TYPE = new Type<>(BarelyFunctionalContraptions.id("rename_panel_link"));
     public static final StreamCodec<RegistryFriendlyByteBuf, RenamePanelLinkPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, RenamePanelLinkPayload::containerId,
             ByteBufCodecs.VAR_INT, RenamePanelLinkPayload::link,

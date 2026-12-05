@@ -27,7 +27,7 @@ public record ResourceWoolTintSource(Channel channel) implements ItemTintSource 
     public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
         // Resource wool and Wool Bales both carry the resource component.
         return com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry.client()
-                .byId(stack.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get()))
+                .byId(stack.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.SHEEP_RESOURCE.get()))
                 .map(r -> ARGB.opaque(colorOf(r, channel)))
                 .orElse(channel == Channel.ACCENT ? 0xFFFFFFFF : 0xFFE6E6E6);
     }

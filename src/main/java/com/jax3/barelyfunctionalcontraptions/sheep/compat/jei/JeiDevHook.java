@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.runtime.IJeiRuntime;
@@ -32,7 +33,7 @@ public final class JeiDevHook {
     public static @Nullable String separatorReport() {
         IJeiRuntime rt = runtime;
         if (rt == null) return null;
-        var wool = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RESOURCE_WOOL.get();
+        var wool = com.jax3.barelyfunctionalcontraptions.registry.ModItems.RESOURCE_WOOL.get();
         long listed = rt.getIngredientManager().getAllItemStacks().stream().filter(s -> s.is(wool)).count();
         var recipes = rt.getRecipeManager().createRecipeLookup(SeparationCategory.TYPE).get().toList();
         long woolRecipes = recipes.stream().filter(d -> d.inputs().stream().anyMatch(s -> s.is(wool))).count();
@@ -54,7 +55,7 @@ public final class JeiDevHook {
         if (rt == null) return null;
         var recipes = rt.getRecipeManager();
         var focus = rt.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK,
-                new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR.get()));
+                new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR.get()));
         java.util.List<String> ownVisible = new java.util.ArrayList<>(), separatorTags = new java.util.ArrayList<>();
         recipes.createRecipeCategoryLookup().get()
                 .filter(c -> c.getRecipeType().getUid().getPath().startsWith("tag_recipes/"))
@@ -66,7 +67,7 @@ public final class JeiDevHook {
                                     mezz.jei.api.recipe.IFocus<?> focus, java.util.List<String> own, java.util.List<String> forSeparator) {
         recipes.createRecipeLookup(category.getRecipeType()).get().forEach(r -> {
             var id = category.getIdentifier(r);
-            if (id != null && com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep.MOD_ID.equals(id.getNamespace())) own.add(id.toString());
+            if (id != null && BarelyFunctionalContraptions.MOD_ID.equals(id.getNamespace())) own.add(id.toString());
         });
         recipes.createRecipeLookup(category.getRecipeType()).limitFocus(java.util.List.of(focus)).get()
                 .forEach(r -> forSeparator.add(String.valueOf(category.getIdentifier(r))));
@@ -183,7 +184,7 @@ public final class JeiDevHook {
         IJeiRuntime rt = runtime;
         if (rt == null) return false;
         var focus = rt.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK,
-                new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.IMPLOSION_CHAMBER.get()));
+                new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.IMPLOSION_CHAMBER.get()));
         var type = mezz.jei.api.constants.RecipeTypes.CRAFTING;
         var pages = rt.getRecipeManager().createRecipeLookup(type).limitFocus(java.util.List.of(focus)).get().toList();
         rt.getRecipesGui().showRecipes(rt.getRecipeManager().getRecipeCategory(type), pages, java.util.List.of(focus));
@@ -195,7 +196,7 @@ public final class JeiDevHook {
         IJeiRuntime rt = runtime;
         if (rt == null) return false;
         var focus = rt.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK,
-                new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_FIELD_GENERATOR.get()));
+                new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_FIELD_GENERATOR.get()));
         var type = mezz.jei.api.constants.RecipeTypes.CRAFTING;
         var pages = rt.getRecipeManager().createRecipeLookup(type).limitFocus(java.util.List.of(focus)).get().toList();
         rt.getRecipesGui().showRecipes(rt.getRecipeManager().getRecipeCategory(type), pages, java.util.List.of(focus));
@@ -207,7 +208,7 @@ public final class JeiDevHook {
         IJeiRuntime rt = runtime;
         if (rt == null) return false;
         var focus = rt.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK,
-                new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.THERMAL_REACTION_CHAMBER.get()));
+                new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.THERMAL_REACTION_CHAMBER.get()));
         var type = mezz.jei.api.constants.RecipeTypes.INFORMATION;
         var pages = rt.getRecipeManager().createRecipeLookup(type).limitFocus(java.util.List.of(focus)).get().toList();
         rt.getRecipesGui().showRecipes(rt.getRecipeManager().getRecipeCategory(type), pages, java.util.List.of(focus));

@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.GlowPanelBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -97,7 +98,7 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
 
     /** Its power after dust: {@code power} less up to {@code dustLoss} of it. */
     public static int afterDust(int power, int dust) {
-        double loss = ModConfigs.getDouble(ModConfigs.SERVER.glowPanelDustLoss) * Math.clamp(dust, 0, MAX_DUST) / MAX_DUST;
+        double loss = Tuning.GLOW_PANEL_DUST_LOSS * Math.clamp(dust, 0, MAX_DUST) / MAX_DUST;
         return (int) Math.round(power * (1 - loss));
     }
 
@@ -159,7 +160,7 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
     }
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, GlowPanelBlockEntity be) {
-        int capacity = ModConfigs.getInt(ModConfigs.SERVER.glowPanelCapacity);
+        int capacity = Tuning.GLOW_PANEL_CAPACITY;
         be.energy.resize(capacity);
         BlockPos above = pos.above();
         // A solid block on top (stone, a machine...) shades the panel completely, unless it gives off light itself:
@@ -185,7 +186,7 @@ public class GlowPanelBlockEntity extends com.jax3.barelyfunctionalcontraptions.
     }
 
     private void push(ServerLevel level, BlockPos pos) {
-        energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.glowPanelOutput), (dir, target) -> dir == Direction.UP || level.getBlockEntity(target) instanceof GlowPanelBlockEntity); // not up, and panels don't charge each other
+        energy.pushToNeighbours(level, pos, Tuning.GLOW_PANEL_OUTPUT_PER_TICK, (dir, target) -> dir == Direction.UP || level.getBlockEntity(target) instanceof GlowPanelBlockEntity); // not up, and panels don't charge each other
     }
 
     @Override

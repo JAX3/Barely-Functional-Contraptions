@@ -1,11 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparatingRecipe;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.util.ArrayList;
@@ -31,7 +31,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
  */
 @JeiPlugin
 public class ResourcefulSheepJeiPlugin implements IModPlugin {
-    private static final Identifier UID = ResourcefulSheep.id("jei_resourceful_sheep");
+    private static final Identifier UID = BarelyFunctionalContraptions.id("jei_resourceful_sheep");
 
     @Override
     public Identifier getPluginUid() {
@@ -195,7 +195,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
             var recipe = new net.minecraft.world.item.crafting.ShapelessRecipe(new net.minecraft.world.item.crafting.Recipe.CommonInfo(false),
                     new net.minecraft.world.item.crafting.CraftingRecipe.CraftingBookInfo(net.minecraft.world.item.crafting.CraftingBookCategory.MISC, ""),
                     wool, List.of(bale));
-            Identifier id = ResourcefulSheep.id("unpack_wool_bale/" + resource.id().getNamespace() + "/" + resource.id().getPath());
+            Identifier id = BarelyFunctionalContraptions.id("unpack_wool_bale/" + resource.id().getNamespace() + "/" + resource.id().getPath());
             recipes.add(new RecipeHolder<>(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE, id), recipe));
         }
         return recipes;
@@ -207,7 +207,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
         hideOwnTagPages(jeiRuntime.getRecipeManager());
         // The creative tab's invisible section placeholder isn't an item anyone should see.
         jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
-                java.util.List.of(new net.minecraft.world.item.ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.TAB_SECTION.get())));
+                java.util.List.of(new net.minecraft.world.item.ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.TAB_SECTION.get())));
     }
 
     /**
@@ -226,7 +226,7 @@ public class ResourcefulSheepJeiPlugin implements IModPlugin {
         java.util.List<T> own = recipes.createRecipeLookup(category.getRecipeType()).get()
                 .filter(recipe -> {
                     net.minecraft.resources.Identifier id = category.getIdentifier(recipe); // the tag's id
-                    return id != null && ResourcefulSheep.MOD_ID.equals(id.getNamespace());
+                    return id != null && BarelyFunctionalContraptions.MOD_ID.equals(id.getNamespace());
                 })
                 .toList();
         if (!own.isEmpty()) recipes.hideRecipes(category.getRecipeType(), own);

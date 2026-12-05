@@ -3,18 +3,17 @@ package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -142,7 +141,7 @@ final class UpgradeGameTests {
     static void upgradeWindow(GameTestHelper h) {
         var furnace = cardMachine(h, new BlockPos(1, 1, 1), false, ItemStack.EMPTY);
         Player player = h.makeMockPlayer(GameType.SURVIVAL);
-        player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get(), 3));
+        player.getInventory().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get(), 3));
         player.getInventory().setItem(1, new ItemStack(Items.DIRT, 8));
         var menu = (com.jax3.barelyfunctionalcontraptions.sheep.menu.MachineMenu) furnace.createMenu(0, player.getInventory(), player);
         h.assertTrue(menu.hasUpgradeSlots(), "the packer's window has upgrade slots");
@@ -157,10 +156,10 @@ final class UpgradeGameTests {
         menu.quickMoveStack(player, cardsAt);
         h.assertTrue(furnace.upgrades().getItem(1).getCount() == 1 && player.getInventory().getItem(0).getCount() == 1, "another fills the second slot");
         menu.quickMoveStack(player, cardsAt);
-        h.assertTrue(countIn(player.getInventory(), com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get()) == 1
+        h.assertTrue(countIn(player.getInventory(), com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get()) == 1
                 && furnace.upgrades().cards().size() == 2, "with both full, the third stays with the player");
         menu.quickMoveStack(player, dirtAt);
-        h.assertTrue(furnace.upgrades().cards().size() == 2 && furnace.upgrades().cards().stream().allMatch(c -> c.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get())), "no dirt in the upgrade slots");
+        h.assertTrue(furnace.upgrades().cards().size() == 2 && furnace.upgrades().cards().stream().allMatch(c -> c.is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get())), "no dirt in the upgrade slots");
         var upgradeSlot = menu.slots.stream().filter(menu::isUpgradeSlot).findFirst().orElseThrow();
         menu.quickMoveStack(player, upgradeSlot.index);
         h.assertTrue(furnace.upgrades().cards().size() == 1, "shift-clicking a card takes it back out");
@@ -177,16 +176,16 @@ final class UpgradeGameTests {
      * card keep it all when placed again. Capacity goes in powered machines, not the chiller.
      */
     static void capacityUpgrade(GameTestHelper h) {
-        var one = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get())));
-        var two = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get()), new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get())));
+        var one = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get())));
+        var two = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get()), new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get())));
         h.assertTrue(Math.abs(one.capacity() - 4) < 1e-9 && Math.abs(two.capacity() - 10) < 1e-9 && one.time() == 1 && one.energy() == 1,
                 "Capacity: x4, x10 with two (the second at half strength), nothing else: " + one + " " + two);
         MechanicalSeparatorBlockEntity sep = separator(h, new BlockPos(1, 1, 1));
         int baseCapacity = ModConfigs.getInt(ModConfigs.SERVER.energyCapacity), baseInput = ModConfigs.getInt(ModConfigs.SERVER.maxEnergyInput);
-        sep.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get()));
+        sep.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get()));
         var shears = shearsAt(h, new BlockPos(5, 1, 1), Direction.NORTH);
-        shears.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get()));
-        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.accepts(ModBlocks.CHILLER.get().defaultBlockState(), new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.CAPACITY_UPGRADE.get())), "the chiller takes no Capacity card");
+        shears.upgrades().setItem(0, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get()));
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.accepts(ModBlocks.CHILLER.get().defaultBlockState(), new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.CAPACITY_UPGRADE.get())), "the chiller takes no Capacity card");
         h.runAfterDelay(2, () -> {
             h.assertTrue(sep.getEnergy().getCapacityAsInt() == baseCapacity * 4, "the separator holds four times as much, " + sep.getEnergy().getCapacityAsInt());
             h.assertTrue(insertEnergy(sep.getEnergy(), baseCapacity * 3) == baseCapacity * 3, "and fills past its usual buffer");
@@ -215,7 +214,7 @@ final class UpgradeGameTests {
      * goes in those three, not the separator.
      */
     static void rangeUpgrade(GameTestHelper h) {
-        var range = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RANGE_UPGRADE.get());
+        var range = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.RANGE_UPGRADE.get());
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(range)).range() == 1 && com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(range, range.copy())).range() == 2,
                 "one block a card");
         h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.accepts(ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState(), range), "the separator takes no Range card");
@@ -250,7 +249,7 @@ final class UpgradeGameTests {
      * waits instead of overfilling. Only the separator takes it.
      */
     static void yieldUpgrade(GameTestHelper h) {
-        var card = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.YIELD_UPGRADE.get());
+        var card = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.YIELD_UPGRADE.get());
         var one = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(card));
         var two = com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(card, card.copy()));
         h.assertTrue(one.yield() == 1 && one.maxExtra() == 1 && Math.abs(two.yield() - 1.5) < 1e-9 && two.maxExtra() == 2, "+1, and +1.5 with two: " + one + " " + two);
@@ -282,7 +281,7 @@ final class UpgradeGameTests {
      * chiller take it, the shears (whose only sound is the sheep's) don't. The server tells clients it's in.
      */
     static void mufflerUpgrade(GameTestHelper h) {
-        var card = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MUFFLER_UPGRADE.get());
+        var card = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MUFFLER_UPGRADE.get());
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of(card)).muffled() && !com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades.effectsOf(List.of()).muffled(), "it mutes");
         for (var block : List.of(ModBlocks.MECHANICAL_SEPARATOR.get(), ModBlocks.WOOL_PACKER.get(),
                 ModBlocks.INFUSION_ALTAR.get(), ModBlocks.CHILLER.get())) {
@@ -306,12 +305,12 @@ final class UpgradeGameTests {
         furnace.upgrades().setItem(1, card(false));
         var drops = net.minecraft.world.level.block.Block.getDrops(furnace.getBlockState(), h.getLevel(), h.absolutePos(pos), furnace);
         h.assertTrue(drops.size() == 1 && drops.getFirst().is(ModItems.WOOL_PACKER.get()), "it drops itself, got " + drops);
-        var kept = drops.getFirst().get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.MACHINE_UPGRADES.get());
+        var kept = drops.getFirst().get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_UPGRADES.get());
         h.assertTrue(kept != null && kept.nonEmptyItemCopyStream().count() == 2, "with both cards on it, got " + kept);
         h.setBlock(pos, Blocks.AIR);
         var placed = cardMachine(h, pos, false, ItemStack.EMPTY);
         placed.applyComponentsFromItemStack(drops.getFirst());
-        h.assertTrue(placed.upgrades().getItem(0).is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SPEED_UPGRADE.get()) && placed.upgrades().getItem(1).is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.EFFICIENCY_UPGRADE.get()),
+        h.assertTrue(placed.upgrades().getItem(0).is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SPEED_UPGRADE.get()) && placed.upgrades().getItem(1).is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.EFFICIENCY_UPGRADE.get()),
                 "placed again, it has them back: " + placed.upgrades().cards());
         // Saved and loaded with the world.
         var saved = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess());

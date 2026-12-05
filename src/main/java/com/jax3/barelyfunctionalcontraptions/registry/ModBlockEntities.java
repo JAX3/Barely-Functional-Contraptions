@@ -1,6 +1,6 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.AutomaticShearsBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CreativeGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
@@ -8,9 +8,11 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModBlockEntities {
-    public static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> REGISTER = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, BarelyFunctionalContraptions.MOD_ID);
 
     public static final Supplier<BlockEntityType<MechanicalSeparatorBlockEntity>> MECHANICAL_SEPARATOR = REGISTER.register("mechanical_separator",
             () -> new BlockEntityType<>(MechanicalSeparatorBlockEntity::new, ModBlocks.MECHANICAL_SEPARATOR.get()));
@@ -97,6 +99,12 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidTankBlockEntity>> FLUID_TANK = REGISTER.register("fluid_tank",
             () -> new BlockEntityType<>(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidTankBlockEntity::new, ModBlocks.FLUID_TANK.get()));
+
+    // ---- Mycelial Generator and wrench
+    // BlockEntityType.Builder was removed in 1.21.2; NeoForge provides this (factory, blocks...) constructor.
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MycelialGeneratorBlockEntity>> MYCELIAL_GENERATOR =
+            REGISTER.register("mycelial_generator",
+                    () -> new BlockEntityType<>(MycelialGeneratorBlockEntity::new, ModBlocks.MYCELIAL_GENERATOR.get()));
 
     private ModBlockEntities() {}
 }

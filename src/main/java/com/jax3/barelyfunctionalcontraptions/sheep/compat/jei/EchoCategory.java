@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EchoChamberBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -29,7 +30,7 @@ import net.minecraft.world.item.Items;
  * erratic one. Everything is read from the server's config, so it matches the machine.
  */
 public class EchoCategory extends AbstractRecipeCategory<EchoDisplay> {
-    public static final IRecipeType<EchoDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("echo_chamber"), EchoDisplay.class);
+    public static final IRecipeType<EchoDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("echo_chamber"), EchoDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 128;
     private static final int TABLE_Y = 56, LINE = 10;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, SCULK = 0xFFC99BFF, SCULK_DIM = 0xFF5C2AA6;
@@ -60,7 +61,7 @@ public class EchoCategory extends AbstractRecipeCategory<EchoDisplay> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, EchoDisplay recipe, IFocusGroup focuses) {
         int max = EchoChamberBlockEntity.maxSheep();
-        int side = ModConfigs.getInt(ModConfigs.SERVER.echoRadius) * 2 + 1;
+        int side = Tuning.ECHO_CHAMBER_RADIUS * 2 + 1;
         builder.addSlot(RecipeIngredientRole.INPUT, 20, 14)
                 .setBackground(slot, -1, -1)
                 .addItemStacks(ResourceSheepSpawnEggItem.createAll(ModConfigs.SERVER.echoSources.get(), max))
@@ -76,7 +77,7 @@ public class EchoCategory extends AbstractRecipeCategory<EchoDisplay> {
                 .add(Items.NOTE_BLOCK)
                 .addRichTooltipCallback((view, tooltip) -> {
                     tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.echo.noise",
-                            ModConfigs.getInt(ModConfigs.SERVER.echoListenRadius)).withColor(SCULK));
+                            Tuning.ECHO_CHAMBER_LISTEN_RADIUS).withColor(SCULK));
                     tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.echo.noise_desc").withStyle(ChatFormatting.GRAY));
                 });
     }

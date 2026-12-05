@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CopperCombBlock;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.StaticGeneratorBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.StaticGeneratorMenu;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -114,7 +115,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
                 case 12 -> combs.size();
                 case 17 -> state.ordinal();
                 case 18 -> showArea ? 1 : 0;
-                case 19 -> (int) Math.round(ModConfigs.getDouble(ModConfigs.SERVER.staticShockAt) * 1000);
+                case 19 -> (int) Math.round(Tuning.STATIC_GENERATOR_SHOCK_AT * 1000);
                 default -> 0;
             };
         }
@@ -139,12 +140,12 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
     }
 
     public static int domeCapacity() {
-        return ModConfigs.getInt(ModConfigs.SERVER.staticDomeCapacity);
+        return Tuning.STATIC_GENERATOR_DOME_CAPACITY;
     }
 
     /** The pen: (2 radius + 1) square centred on it, at its level and the one above. */
     public static AABB pen(BlockPos pos) {
-        int r = ModConfigs.getInt(ModConfigs.SERVER.staticRadius);
+        int r = Tuning.STATIC_GENERATOR_RADIUS;
         return new AABB(pos.getX() - r, pos.getY(), pos.getZ() - r, pos.getX() + r + 1, pos.getY() + 2, pos.getZ() + r + 1);
     }
 
@@ -152,7 +153,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
     public static double efficiency(BlockState comb) {
         if (!(comb.getBlock() instanceof CopperCombBlock)) return 0;
         double e = STAGE_EFFICIENCY[comb.getValue(CopperCombBlock.AGE)];
-        return comb.getValue(CopperCombBlock.WAXED) ? e * ModConfigs.getDouble(ModConfigs.SERVER.staticWaxedEfficiency) : e;
+        return comb.getValue(CopperCombBlock.WAXED) ? e * Tuning.STATIC_GENERATOR_WAXED_EFFICIENCY : e;
     }
 
     /** FE/t of charge from {@code sheep} against a fresh comb: its resource's entry in sheepPower, or powerPerSheep. */
@@ -184,7 +185,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
 
     /** FE/t from sheep giving {@code charges} each (already times their comb's efficiency): the best in full, then less. */
     public static int power(List<Double> charges) {
-        return BlazeFurnaceBlockEntity.combine(charges, maxSheep(), ModConfigs.getDouble(ModConfigs.SERVER.staticFalloff));
+        return BlazeFurnaceBlockEntity.combine(charges, maxSheep(), Tuning.STATIC_GENERATOR_FALLOFF);
     }
 
     // ------------------------------------------------------------------ ticking
@@ -194,7 +195,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
     }
 
     private void tick(ServerLevel level, BlockPos pos, BlockState blockState) {
-        energy.resize(ModConfigs.getInt(ModConfigs.SERVER.staticCapacity));
+        energy.resize(Tuning.STATIC_GENERATOR_CAPACITY);
         if (--scanCooldown <= 0) {
             scanCooldown = SCAN_INTERVAL;
             scan(level, pos);
@@ -205,7 +206,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
         if (generating > 0) wearCombs(level);
 
         // The dome arcs into the buffer every few seconds.
-        if (++arcTimer >= ModConfigs.getInt(ModConfigs.SERVER.staticArcTicks)) {
+        if (++arcTimer >= Tuning.STATIC_GENERATOR_ARC_TICKS) {
             arcTimer = 0;
             int moved = Math.min(charge, energy.getCapacityAsInt() - energy.getAmountAsInt());
             if (moved > 0) {
@@ -215,7 +216,7 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
             }
         }
 
-        boolean overcharged = charge >= cap * ModConfigs.getDouble(ModConfigs.SERVER.staticShockAt) && charge > 0;
+        boolean overcharged = charge >= cap * Tuning.STATIC_GENERATOR_SHOCK_AT && charge > 0;
         if (overcharged && --shockCooldown <= 0) {
             shockCooldown = SHOCK_INTERVAL;
             shock(level, pos);
@@ -244,17 +245,17 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
      * comb it's next to; it calls back sheep that wander just out of the pen while there's room for more.
      */
     public void scan(ServerLevel level, BlockPos pos) {
-        int r = ModConfigs.getInt(ModConfigs.SERVER.staticRadius);
+        int r = Tuning.STATIC_GENERATOR_RADIUS;
         List<BlockPos> found = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, 0, -r), pos.offset(r, 1, r))) {
             if (level.getBlockState(p).getBlock() instanceof CopperCombBlock) found.add(p.immutable());
         }
         found.sort(Comparator.comparingDouble(p -> p.distSqr(pos)));
-        combs = new ArrayList<>(found.subList(0, Math.min(found.size(), ModConfigs.getInt(ModConfigs.SERVER.staticMaxCombs))));
+        combs = new ArrayList<>(found.subList(0, Math.min(found.size(), Tuning.STATIC_GENERATOR_MAX_COMBS)));
         wear.keySet().retainAll(combs);
 
         AABB pen = pen(pos);
-        double reach = ModConfigs.getDouble(ModConfigs.SERVER.staticCombReach);
+        double reach = Tuning.STATIC_GENERATOR_COMB_REACH;
         List<Sheep> sheep = level.getEntitiesOfClass(Sheep.class, pen, s -> pen.contains(s.position()) && rubbable(s));
         List<Double> charges = new ArrayList<>();
         List<BlockPos> worked = new ArrayList<>();
@@ -332,15 +333,15 @@ public class StaticGeneratorBlockEntity extends com.jax3.barelyfunctionalcontrap
             entity.push(away.x * push, 0.35 * push, away.z * push);
             com.jax3.barelyfunctionalcontraptions.compat.Mc.syncMotion(entity);
             if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.award(player,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.STATIC_SHOCK);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.award(player,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.STATIC_SHOCK);
             }
             charge = Math.max(0, charge - domeCapacity() / 20); // each shock bleeds a little charge off
         }
     }
 
     private void push(ServerLevel level, BlockPos pos) {
-        energy.pushToNeighbours(level, pos, ModConfigs.getInt(ModConfigs.SERVER.staticOutput), (dir, target) -> dir == Direction.UP); // not up into the dome
+        energy.pushToNeighbours(level, pos, Tuning.STATIC_GENERATOR_OUTPUT, (dir, target) -> dir == Direction.UP); // not up into the dome
     }
 
     // ------------------------------------------------------------------ accessors

@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -116,8 +116,8 @@ final class ImplosionChamberGameTests {
         var be = implosionAt(h, at);
         be.insertInput(new ItemStack(Items.COBBLESTONE, 32));
         int full = be.getEnergyHandler().getAmountAsInt();
-        sheepAt(h, at.offset(-2, 0, 0), ResourcefulSheep.id("explosive"));
-        sheepAt(h, at.offset(2, 0, 0), ResourcefulSheep.id("explosive"));
+        sheepAt(h, at.offset(-2, 0, 0), BarelyFunctionalContraptions.id("explosive"));
+        sheepAt(h, at.offset(2, 0, 0), BarelyFunctionalContraptions.id("explosive"));
         h.runAfterDelay(5, () -> h.assertTrue(be.getEnergyHandler().getAmountAsInt() == full - ModConfigs.getInt(ModConfigs.SERVER.implosionSparkEnergy),
                 "a spark costs " + ModConfigs.getInt(ModConfigs.SERVER.implosionSparkEnergy) + " FE"));
         h.succeedWhen(() -> {
@@ -127,7 +127,7 @@ final class ImplosionChamberGameTests {
             h.assertTrue(be.inventory().get(0).getCount() == 16, "16 Cobblestone left, got " + be.inventory().get(0));
             h.assertTrue(be.crackedTotal() == 24, "24 items cracked a step, got " + be.crackedTotal());
             // It caught its sheep's wool rather than leave it on the ground.
-            h.assertTrue(ResourcefulSheep.id("explosive").equals(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.getResourceId(
+            h.assertTrue(BarelyFunctionalContraptions.id("explosive").equals(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.getResourceId(
                     be.inventory().get(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.WOOL))), "it caught the Explosive Wool");
             h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                     new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(4)).isEmpty(), "and none is left lying in its pen");
@@ -141,7 +141,7 @@ final class ImplosionChamberGameTests {
         be.setTarget(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Target.GRAVEL);
         h.assertTrue(be.insertInput(new ItemStack(Items.GRAVEL, 4)) == 0, "it won't take Gravel when it stops at Gravel");
         be.insertInput(new ItemStack(Items.COBBLESTONE, 10));
-        sheepAt(h, at.offset(0, 0, 2), ResourcefulSheep.id("explosive"));
+        sheepAt(h, at.offset(0, 0, 2), BarelyFunctionalContraptions.id("explosive"));
         h.succeedWhen(() -> {
             h.assertTrue(be.inventory().get(2).is(Items.GRAVEL) && be.inventory().get(2).getCount() == 8, "8 Gravel out, got " + be.inventory().get(2));
             h.assertTrue(be.inventory().get(1).isEmpty(), "nothing held back to crack again");
@@ -157,9 +157,9 @@ final class ImplosionChamberGameTests {
         sheepAt(h, a.offset(1, 0, 1), IRON); // an Iron sheep has no fuse
         var noPower = implosionAt(h, b, false);
         noPower.insertInput(new ItemStack(Items.COBBLESTONE, 8));
-        Sheep waiting = sheepAt(h, b.offset(1, 0, 1), ResourcefulSheep.id("explosive"));
+        Sheep waiting = sheepAt(h, b.offset(1, 0, 1), BarelyFunctionalContraptions.id("explosive"));
         var idle = implosionAt(h, c);
-        Sheep spare = sheepAt(h, c.offset(1, 0, 1), ResourcefulSheep.id("explosive"));
+        Sheep spare = sheepAt(h, c.offset(1, 0, 1), BarelyFunctionalContraptions.id("explosive"));
         h.runAfterDelay(10, () -> {
             h.assertTrue(noSheep.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Status.NO_SHEEP, "no Explosive sheep: " + noSheep.status());
             h.assertTrue(noPower.status() == com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Status.NO_POWER, "no power: " + noPower.status());

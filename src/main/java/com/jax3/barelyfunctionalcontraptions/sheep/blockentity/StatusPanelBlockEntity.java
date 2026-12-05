@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.Level;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineReports.Report;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -106,7 +107,7 @@ public class StatusPanelBlockEntity extends BlockEntity implements net.minecraft
     }
 
     public static int maxLinks() {
-        return ModConfigs.getInt(ModConfigs.SERVER.statusPanelRows);
+        return Tuning.STATUS_PANEL_ROWS_PER_PANEL;
     }
 
     public static int range() {
@@ -115,7 +116,7 @@ public class StatusPanelBlockEntity extends BlockEntity implements net.minecraft
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, StatusPanelBlockEntity be) {
         if (--be.cooldown > 0) return;
-        be.cooldown = ModConfigs.getInt(ModConfigs.SERVER.statusPanelRefresh);
+        be.cooldown = Tuning.STATUS_PANEL_REFRESH_TICKS;
         be.refresh(level, pos, state);
     }
 

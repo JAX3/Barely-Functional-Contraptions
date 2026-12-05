@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,7 +31,7 @@ import net.minecraft.world.item.Items;
  * from the server's config, so it matches the machine.
  */
 public class StaticCategory extends AbstractRecipeCategory<StaticDisplay> {
-    public static final IRecipeType<StaticDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("static_generator"), StaticDisplay.class);
+    public static final IRecipeType<StaticDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("static_generator"), StaticDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 134;
     private static final int TABLE_Y = 42, LINE = 10;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, SPARK = 0xFF5FB8FF, COPPER = 0xFFD88A63;
@@ -74,9 +75,9 @@ public class StaticCategory extends AbstractRecipeCategory<StaticDisplay> {
                 });
         builder.addSlot(RecipeIngredientRole.INPUT, 32, 14)
                 .setBackground(slot, -1, -1)
-                .add(new ItemStack(ModItems.COPPER_COMB.get(), ModConfigs.getInt(ModConfigs.SERVER.staticMaxCombs)))
+                .add(new ItemStack(ModItems.COPPER_COMB.get(), Tuning.STATIC_GENERATOR_MAX_COMBS))
                 .addRichTooltipCallback((view, tooltip) -> {
-                    tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.static.combs", ModConfigs.getInt(ModConfigs.SERVER.staticMaxCombs))
+                    tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.static.combs", Tuning.STATIC_GENERATOR_MAX_COMBS)
                             .withColor(COPPER));
                     tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.static.combs_desc",
                             ModConfigs.getInt(ModConfigs.SERVER.staticWearTicks) / 1200).withStyle(ChatFormatting.GRAY));
@@ -93,7 +94,7 @@ public class StaticCategory extends AbstractRecipeCategory<StaticDisplay> {
                 .setBackground(slot, -1, -1)
                 .add(Items.HONEYCOMB)
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.static.honeycomb",
-                        Math.round(ModConfigs.getDouble(ModConfigs.SERVER.staticWaxedEfficiency) * 100)).withStyle(ChatFormatting.GRAY)));
+                        Math.round(Tuning.STATIC_GENERATOR_WAXED_EFFICIENCY * 100)).withStyle(ChatFormatting.GRAY)));
     }
 
     @Override
@@ -117,14 +118,14 @@ public class StaticCategory extends AbstractRecipeCategory<StaticDisplay> {
                 .setTextAlignment(HorizontalAlignment.CENTER);
         builder.addText(copper, 60, height).setPosition(112, TABLE_Y).setLineSpacing(1).setColor(COPPER)
                 .setTextAlignment(HorizontalAlignment.CENTER);
-        int waxed = (int) Math.round(ModConfigs.getDouble(ModConfigs.SERVER.staticWaxedEfficiency) * 100);
+        int waxed = (int) Math.round(Tuning.STATIC_GENERATOR_WAXED_EFFICIENCY * 100);
         builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.static.stages", waxed)), WIDTH - 8, 10)
                 .setPosition(4, HEIGHT - 22).setColor(JeiTextures.TEXT_DIM).setTextAlignment(HorizontalAlignment.CENTER)
                 .setTooltip(Component.translatable("jei.barelyfunctionalcontraptions.static.stages_desc"));
         builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.static.shock")), WIDTH - 8, 10)
                 .setPosition(4, HEIGHT - 12).setColor(0xFFE35D5D).setTextAlignment(HorizontalAlignment.CENTER)
                 .setTooltip(Component.translatable("jei.barelyfunctionalcontraptions.static.shock_desc",
-                        Math.round(ModConfigs.getDouble(ModConfigs.SERVER.staticShockAt) * 100)));
+                        Math.round(Tuning.STATIC_GENERATOR_SHOCK_AT * 100)));
     }
 
     /** FE/t from {@code n} sheep of {@code resource} (null: plain) at fresh combs. */

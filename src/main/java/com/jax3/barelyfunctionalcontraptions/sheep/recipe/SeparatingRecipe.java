@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.recipe;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModRecipes;
+import com.jax3.barelyfunctionalcontraptions.registry.ModRecipes;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.ChanceOutput;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
 import com.mojang.serialization.MapCodec;

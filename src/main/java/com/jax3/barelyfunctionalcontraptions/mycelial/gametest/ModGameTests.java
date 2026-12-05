@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.gametest;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.bus.api.IEventBus;
@@ -15,7 +15,7 @@ import java.util.function.Consumer;
  */
 public final class ModGameTests {
     public static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =
-            DeferredRegister.create(Registries.TEST_FUNCTION, MycelialPower.MOD_ID);
+            DeferredRegister.create(Registries.TEST_FUNCTION, BarelyFunctionalContraptions.MOD_ID);
 
     static {
         FUNCTIONS.register("single_generator_produces_energy", () -> GeneratorGameTests::singleGeneratorProducesEnergy);

@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyCubeBlock;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.FluidTankBlock;
 import java.util.function.ToIntFunction;
@@ -39,9 +39,9 @@ public final class EnergyCubeModel implements DynamicBlockStateModel {
     /** One kind of connected casing: the model type id, its face model folder, its block, and its side fill levels. */
     public record Spec(Identifier type, String folder, Class<? extends Block> block, int levels, ToIntFunction<BlockState> level) {}
 
-    public static final Spec CUBE = new Spec(ResourcefulSheep.id("energy_cube"), "hume_energy_cube", EnergyCubeBlock.class,
+    public static final Spec CUBE = new Spec(BarelyFunctionalContraptions.id("energy_cube"), "hume_energy_cube", EnergyCubeBlock.class,
             EnergyCubeBlock.MAX_CHARGE + 1, state -> state.getBlock() instanceof EnergyCubeBlock ? state.getValue(EnergyCubeBlock.CHARGE) : 0);
-    public static final Spec TANK = new Spec(ResourcefulSheep.id("fluid_tank"), "fluid_tank", FluidTankBlock.class, 1, state -> 0);
+    public static final Spec TANK = new Spec(BarelyFunctionalContraptions.id("fluid_tank"), "fluid_tank", FluidTankBlock.class, 1, state -> 0);
     /** Kept for the cube's registration. */
     public static final Identifier TYPE = CUBE.type();
     private static final Direction[] FACES = Direction.values();
@@ -152,7 +152,7 @@ public final class EnergyCubeModel implements DynamicBlockStateModel {
         }
 
         private Variant model(String name) {
-            return new Variant(ResourcefulSheep.id("block/" + spec.folder() + "/" + name));
+            return new Variant(BarelyFunctionalContraptions.id("block/" + spec.folder() + "/" + name));
         }
 
         private Variant side(int index) {

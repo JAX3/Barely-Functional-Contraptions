@@ -2,7 +2,7 @@ package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.util.PlacementFacing;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

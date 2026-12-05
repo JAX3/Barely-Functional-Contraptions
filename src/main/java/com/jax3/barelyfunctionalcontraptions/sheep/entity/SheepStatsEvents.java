@@ -20,7 +20,7 @@ public final class SheepStatsEvents {
         // Explosive sheep regrow their wool quickly on their own (about every explosiveRegrowSeconds), so they're
         // ready to blast again: the Implosion Chamber runs on their pops.
         if (isExplosive(sheep)) {
-            int seconds = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.explosiveRegrowSeconds);
+            int seconds = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.explosiveRegrowSeconds);
             if (seconds > 0) chance = 1.0 - (1.0 - chance) * (1.0 - 1.0 / seconds);
         }
         if (chance <= 0 || level.getRandom().nextDouble() >= chance) return;
@@ -29,7 +29,7 @@ public final class SheepStatsEvents {
 
     /** Whether it's infused with a resource that has a fuse (sheared, so its looks don't show). */
     static boolean isExplosive(Sheep sheep) {
-        return sheep.hasData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_INFUSION)
+        return sheep.hasData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_INFUSION)
                 && SheepInfusionEvents.getInfusedResource(sheep).map(r -> r.appearance().has(
                         com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature.FUSE)).orElse(false);
     }

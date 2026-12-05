@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import java.util.List;
 import net.minecraft.resources.Identifier;
@@ -18,7 +18,7 @@ public enum SeparatorProgressProvider implements IServerExtensionProvider<Progre
         IClientExtensionProvider<ProgressView.Data, ProgressView> {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("separator_progress");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("separator_progress");
 
     @Override
     public @Nullable List<ViewGroup<ProgressView.Data>> getGroups(Accessor<?> accessor) {

@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.resource;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyShare;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.Optional;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -23,7 +24,7 @@ public record Separation(
 
     /** Processing duration in ticks after the speed multiplier. Always at least 1. */
     public int effectiveTicks() {
-        int base = processingTicks.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultProcessingTicks));
+        int base = processingTicks.orElseGet(() -> Tuning.SEPARATOR_DEFAULT_PROCESSING_TICKS);
         double speed = ModConfigs.getDouble(ModConfigs.SERVER.processingSpeedMultiplier);
         return Math.max(1, Mth.ceil(base / speed));
     }
@@ -31,7 +32,7 @@ public record Separation(
     /** FE consumed per processing tick. */
     /** FE one whole operation takes: the recipe's cost with the multiplier, or the fixed per-tick override over its ticks. */
     public long totalEnergy() {
-        int fixed = ModConfigs.getInt(ModConfigs.SERVER.energyPerTickOverride);
+        int fixed = Tuning.SEPARATOR_ENERGY_PER_TICK_OVERRIDE;
         if (fixed > 0) return (long) fixed * effectiveTicks();
         return (long) Math.ceil(energyCost.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultEnergyCost))
                 * ModConfigs.getDouble(ModConfigs.SERVER.energyCostMultiplier));
@@ -43,7 +44,7 @@ public record Separation(
     }
 
     public int energyPerTick() {
-        int fixed = ModConfigs.getInt(ModConfigs.SERVER.energyPerTickOverride);
+        int fixed = Tuning.SEPARATOR_ENERGY_PER_TICK_OVERRIDE;
         if (fixed > 0) return fixed;
         long total = (long) Math.ceil(energyCost.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultEnergyCost))
                 * ModConfigs.getDouble(ModConfigs.SERVER.energyCostMultiplier));
@@ -73,7 +74,7 @@ public record Separation(
     /** Maximum number of primary items one operation can produce (used for output-space checks). */
     public int maxPrimaryCount() {
         double scaled = Math.max(primaryMin(), primaryMax) * ModConfigs.getDouble(ModConfigs.SERVER.primaryOutputMultiplier);
-        return Mth.ceil(scaled) + (ModConfigs.getDouble(ModConfigs.SERVER.bonusPrimaryChance) > 0 ? 1 : 0);
+        return Mth.ceil(scaled) + (Tuning.SEPARATOR_BONUS_PRIMARY_CHANCE > 0 ? 1 : 0);
     }
 
     /**
@@ -86,7 +87,7 @@ public record Separation(
         double scaled = base * ModConfigs.getDouble(ModConfigs.SERVER.primaryOutputMultiplier);
         int count = Mth.floor(scaled);
         if (random.nextDouble() < scaled - count) count++;
-        if (random.nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.bonusPrimaryChance)) count++;
+        if (random.nextDouble() < Tuning.SEPARATOR_BONUS_PRIMARY_CHANCE) count++;
         return Math.min(count, maxPrimaryCount());
     }
 
@@ -105,16 +106,16 @@ public record Separation(
     public Separation baled() {
         double yield = ModConfigs.getDouble(ModConfigs.SERVER.baleYield);
         double mult = ModConfigs.getDouble(ModConfigs.SERVER.primaryOutputMultiplier);
-        int extra = ModConfigs.getDouble(ModConfigs.SERVER.bonusPrimaryChance) > 0 ? 1 : 0;
+        int extra = Tuning.SEPARATOR_BONUS_PRIMARY_CHANCE > 0 ? 1 : 0;
         int stack = primary.create().getMaxStackSize();
         // maxPrimaryCount() = ceil(max x mult) + extra must stay within a stack.
         int primaryCap = Math.max(1, (int) Math.floor((stack - extra) / Math.max(mult, 1e-9)));
         int min = Math.min(primaryCap, Math.max(1, (int) Math.round(primaryMin() * yield)));
         int max = Math.min(primaryCap, Math.max(min, (int) Math.round(Math.max(primaryMin(), primaryMax) * yield)));
         int energy = (int) Math.min(Integer.MAX_VALUE, Math.round(
-                energyCost.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultEnergyCost)) * ModConfigs.getDouble(ModConfigs.SERVER.baleEnergy)));
+                energyCost.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultEnergyCost)) * Tuning.WOOL_PACKER_BALE_ENERGY));
         int ticks = (int) Math.max(1, Math.min(Integer.MAX_VALUE, Math.round(
-                processingTicks.orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultProcessingTicks)) * ModConfigs.getDouble(ModConfigs.SERVER.baleTime))));
+                processingTicks.orElseGet(() -> Tuning.SEPARATOR_DEFAULT_PROCESSING_TICKS) * Tuning.WOOL_PACKER_BALE_TIME)));
         return new Separation(withCount(primary, min), max,
                 secondary.map(s -> withCount(s, (int) Math.round(s.count() * yield))),
                 bonus.map(b -> new ChanceOutput(withCount(b.item(), (int) Math.round(b.item().count() * yield)), b.chance())),

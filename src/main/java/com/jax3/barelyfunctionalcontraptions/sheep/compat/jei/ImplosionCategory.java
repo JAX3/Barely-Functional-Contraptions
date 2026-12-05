@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.List;
 import java.util.Locale;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
  * into Sand. Its numbers (pen, sparks, power, batch) are read from the server's config, so they match the machine.
  */
 public class ImplosionCategory extends AbstractRecipeCategory<ImplosionDisplay> {
-    public static final IRecipeType<ImplosionDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("implosion_chamber"), ImplosionDisplay.class);
+    public static final IRecipeType<ImplosionDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("implosion_chamber"), ImplosionDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 100;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, EMBER = 0xFFF07A2A, EMBER_DIM = 0xFFA8321A, ARROW = 0xFF6A6F80, TEXT = 0xFFFFD27A;
 
@@ -64,7 +64,7 @@ public class ImplosionCategory extends AbstractRecipeCategory<ImplosionDisplay> 
                         Component.translatable("jei.barelyfunctionalcontraptions.implosion_chamber.batch", batch).withStyle(ChatFormatting.GRAY)));
         builder.addSlot(RecipeIngredientRole.INPUT, 28, 14)
                 .setBackground(slot, -1, -1)
-                .add(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(ResourcefulSheep.id("explosive"), 1))
+                .add(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id("explosive"), 1))
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                         Component.translatable("jei.barelyfunctionalcontraptions.implosion_chamber.sheep").withStyle(ChatFormatting.GRAY)));
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 80, 14)
@@ -75,7 +75,7 @@ public class ImplosionCategory extends AbstractRecipeCategory<ImplosionDisplay> 
                 .add(recipe.output().copyWithCount(batch));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 150, 14)
                 .setBackground(slot, -1, -1)
-                .add(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(ResourcefulSheep.id("explosive"), 1))
+                .add(com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem.create(BarelyFunctionalContraptions.id("explosive"), 1))
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(
                         Component.translatable("jei.barelyfunctionalcontraptions.implosion_chamber.wool").withStyle(ChatFormatting.GRAY)));
     }

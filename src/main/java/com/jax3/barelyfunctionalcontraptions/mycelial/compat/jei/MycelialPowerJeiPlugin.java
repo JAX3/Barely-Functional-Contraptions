@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.mycelial.client.screen.MycelialGeneratorScreen;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -31,7 +32,7 @@ import java.util.List;
  */
 @JeiPlugin
 public class MycelialPowerJeiPlugin implements IModPlugin {
-    private static final Identifier UID = MycelialPower.id("jei_mycelial_power");
+    private static final Identifier UID = BarelyFunctionalContraptions.id("jei_mycelial_power");
 
     @Override
     public Identifier getPluginUid() {
@@ -50,11 +51,11 @@ public class MycelialPowerJeiPlugin implements IModPlugin {
         ItemStack generator = new ItemStack(ModItems.MYCELIAL_GENERATOR.get());
         registration.addIngredientInfo(generator, VanillaTypes.ITEM_STACK,
                 Component.translatable("jei.barelyfunctionalcontraptions.info.generator",
-                        NumberFormatting.decimal(ServerConfig.get(ServerConfig.BASE_GENERATION))),
+                        NumberFormatting.decimal(ModConfigs.get(ModConfigs.SERVER.mycelialBaseGeneration))),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.water",
-                        ServerConfig.get(ServerConfig.WATER_PER_INTERVAL),
-                        NumberFormatting.ticksToTime(ServerConfig.get(ServerConfig.WATER_INTERVAL)),
-                        NumberFormatting.grouped(ServerConfig.get(ServerConfig.TANK_CAPACITY))),
+                        ModConfigs.get(ModConfigs.SERVER.mycelialWaterUse),
+                        NumberFormatting.ticksToTime(Tuning.MYCELIAL_CONSUMPTION_INTERVAL),
+                        NumberFormatting.grouped(ModConfigs.get(ModConfigs.SERVER.mycelialTankCapacity))),
                 myceliumInfo(),
                 hugeMushroomInfo());
         registerWrenchInfo(registration);
@@ -67,30 +68,30 @@ public class MycelialPowerJeiPlugin implements IModPlugin {
     }
 
     private static Component hugeMushroomInfo() {
-        if (!ServerConfig.get(ServerConfig.MYCELIUM_ENABLED) || !ServerConfig.get(ServerConfig.HUGE_MUSHROOM_ENABLED)) {
+        if (!ModConfigs.get(ModConfigs.SERVER.myceliumEnabled) || !Tuning.MYCELIUM_HUGE_MUSHROOM_ENABLED) {
             return Component.empty();
         }
         return Component.translatable("jei.barelyfunctionalcontraptions.info.huge_mushroom",
-                ServerConfig.get(ServerConfig.HUGE_MUSHROOM_MIN_DISTANCE),
-                NumberFormatting.percent(ServerConfig.get(ServerConfig.HUGE_MUSHROOM_CHANCE)));
+                Tuning.MYCELIUM_HUGE_MUSHROOM_MIN_DISTANCE,
+                NumberFormatting.percent(ModConfigs.get(ModConfigs.SERVER.hugeMushroomChance)));
     }
 
     private static Component myceliumInfo() {
-        if (!ServerConfig.get(ServerConfig.MYCELIUM_ENABLED)) {
+        if (!ModConfigs.get(ModConfigs.SERVER.myceliumEnabled)) {
             return Component.translatable("jei.barelyfunctionalcontraptions.info.mycelium_disabled");
         }
-        double initial = ServerConfig.initialChance();
-        double increase = ServerConfig.get(ServerConfig.CHANCE_INCREASE);
-        double max = ServerConfig.maxChance();
+        double initial = Tuning.MYCELIUM_INITIAL_CHANCE;
+        double increase = Tuning.MYCELIUM_CHANCE_INCREASE;
+        double max = Tuning.MYCELIUM_MAX_CHANCE;
         int attemptsToMax = increase > 0 ? (int) Math.ceil(Math.max(0.0D, max - initial) / increase) + 1 : -1;
         return Component.translatable("jei.barelyfunctionalcontraptions.info.mycelium",
-                NumberFormatting.ticksToTime(ServerConfig.get(ServerConfig.ATTEMPT_INTERVAL)),
-                ServerConfig.get(ServerConfig.SEARCH_RADIUS),
+                NumberFormatting.ticksToTime(Tuning.MYCELIUM_ATTEMPT_INTERVAL),
+                ModConfigs.get(ModConfigs.SERVER.myceliumSearchRadius),
                 NumberFormatting.percent(initial),
                 NumberFormatting.percent(increase),
                 NumberFormatting.percent(max),
                 attemptsToMax > 0 ? Integer.toString(attemptsToMax) : "-",
-                Component.translatable(ServerConfig.get(ServerConfig.RESET_ON_SUCCESS)
+                Component.translatable(Tuning.MYCELIUM_RESET_CHANCE_ON_SUCCESS
                         ? "jei.barelyfunctionalcontraptions.info.mycelium_reset" : "jei.barelyfunctionalcontraptions.info.mycelium_keep"));
     }
 

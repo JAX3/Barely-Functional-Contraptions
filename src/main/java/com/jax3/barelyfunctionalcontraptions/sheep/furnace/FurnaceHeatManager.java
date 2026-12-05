@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.furnace;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import java.io.IOException;
@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * files are skipped with an error in the log; files may use NeoForge load conditions.
  */
 public final class FurnaceHeatManager extends SimplePreparableReloadListener<Map<Identifier, JsonElement>> {
-    public static final Identifier ID = ResourcefulSheep.id("furnace_heat");
+    public static final Identifier ID = BarelyFunctionalContraptions.id("furnace_heat");
     public static final FileToIdConverter LISTER = FileToIdConverter.json("barelyfunctionalcontraptions/furnace_heat");
 
     /** Loaded sources, most specific first. Only the server reads them. */
@@ -68,7 +68,7 @@ public final class FurnaceHeatManager extends SimplePreparableReloadListener<Map
             try (Reader reader = entry.getValue().openAsReader()) {
                 raw.put(id, StrictJsonParser.parse(reader));
             } catch (IOException | JsonParseException | IllegalArgumentException e) {
-                ResourcefulSheep.LOGGER.error("Furnace heat source '{}' is not valid JSON ({}): {}", id, entry.getKey(), e.getMessage());
+                BarelyFunctionalContraptions.LOGGER.error("Furnace heat source '{}' is not valid JSON ({}): {}", id, entry.getKey(), e.getMessage());
             }
         }
         return raw;
@@ -82,13 +82,13 @@ public final class FurnaceHeatManager extends SimplePreparableReloadListener<Map
         for (Map.Entry<Identifier, JsonElement> entry : raw.entrySet()) {
             DataResult<Optional<FurnaceHeat>> result = codec.parse(ops, entry.getValue());
             if (result.error().isPresent()) {
-                ResourcefulSheep.LOGGER.error("Skipping invalid furnace heat source '{}': {}", entry.getKey(), result.error().get().message());
+                BarelyFunctionalContraptions.LOGGER.error("Skipping invalid furnace heat source '{}': {}", entry.getKey(), result.error().get().message());
                 continue;
             }
             result.getOrThrow().ifPresent(heat -> loaded.put(entry.getKey(), heat));
         }
         set(loaded);
-        ResourcefulSheep.LOGGER.info("Loaded {} Blaze Sheep Furnace heat sources", loaded.size());
+        BarelyFunctionalContraptions.LOGGER.info("Loaded {} Blaze Sheep Furnace heat sources", loaded.size());
     }
 
     /** Game-bus listeners. */

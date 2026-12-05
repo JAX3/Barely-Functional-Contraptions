@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Status;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ImplosionChamberBlockEntity.Target;
@@ -22,7 +22,7 @@ import snownee.jade.api.config.IPluginConfig;
  * has caught and items it has cracked. Jade's own lines show its slots and FE.
  */
 public final class ImplosionChamberProvider {
-    public static final Identifier UID = ResourcefulSheep.id("implosion_chamber");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("implosion_chamber");
     private static final int GREY = 0xAAAAAA, EMBER = 0xFFD27A;
 
     private ImplosionChamberProvider() {}

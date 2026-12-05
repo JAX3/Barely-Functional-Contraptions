@@ -1,9 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CrateBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;

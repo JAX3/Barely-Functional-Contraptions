@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ZeroPointLink;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.ZeroPointModuleMenu;
@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Inventory;
  * state. Art: {@code textures/gui/zero_point_energy_module.png}; see {@code tools/sheep/generate_textures.py}.
  */
 public class ZeroPointModuleScreen extends AbstractContainerScreen<ZeroPointModuleMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/zero_point_energy_module.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/zero_point_energy_module.png");
     private static final int TEX = 256;
     private static final int GAUGE_X = 11, GAUGE_Y = 19, GAUGE_W = 30, GAUGE_H = 64;
     private static final int FILL_U = 176, FILL_V = 0, SHIMMER_V = 66;

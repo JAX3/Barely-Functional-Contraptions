@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.network;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import java.util.HashMap;
@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server -> client: the full set of sheep resource definitions (sent on join and after {@code /reload}). */
 public record SyncSheepResourcesPayload(List<SheepResource> resources) implements CustomPacketPayload {
-    public static final Type<SyncSheepResourcesPayload> TYPE = new Type<>(ResourcefulSheep.id("sync_sheep_resources"));
+    public static final Type<SyncSheepResourcesPayload> TYPE = new Type<>(BarelyFunctionalContraptions.id("sync_sheep_resources"));
     public static final StreamCodec<RegistryFriendlyByteBuf, SyncSheepResourcesPayload> STREAM_CODEC = StreamCodec.composite(
             SheepResource.STREAM_CODEC.apply(ByteBufCodecs.list()), SyncSheepResourcesPayload::resources,
             SyncSheepResourcesPayload::new);

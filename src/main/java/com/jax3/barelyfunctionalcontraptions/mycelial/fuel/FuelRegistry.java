@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.fuel;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -166,7 +166,7 @@ public final class FuelRegistry {
     }
 
     private static Snapshot build() {
-        List<? extends String> entries = ServerConfig.get(ServerConfig.FUELS);
+        List<? extends String> entries = ModConfigs.get(ModConfigs.SERVER.mycelialFuels);
         Map<Item, FuelDefinition> exact = new IdentityHashMap<>();
         List<Map.Entry<TagKey<Item>, FuelDefinition>> tags = new ArrayList<>();
         List<FuelDefinition> definitions = new ArrayList<>();
@@ -175,7 +175,7 @@ public final class FuelRegistry {
             try {
                 def = FuelEntryParser.parseOrThrow(entry);
             } catch (IllegalArgumentException e) {
-                MycelialPower.LOGGER.warn("Ignoring invalid mushroom fuel entry: {}", e.getMessage());
+                BarelyFunctionalContraptions.LOGGER.warn("Ignoring invalid mushroom fuel entry: {}", e.getMessage());
                 continue;
             }
             Identifier rl = Identifier.tryParse(def.id());
@@ -188,11 +188,11 @@ public final class FuelRegistry {
             } else {
                 Optional<Item> item = BuiltInRegistries.ITEM.getOptional(rl);
                 if (item.isEmpty() || item.get() == Items.AIR) {
-                    MycelialPower.LOGGER.warn("Ignoring mushroom fuel entry for unknown item '{}'", def.id());
+                    BarelyFunctionalContraptions.LOGGER.warn("Ignoring mushroom fuel entry for unknown item '{}'", def.id());
                     continue;
                 }
                 if (exact.putIfAbsent(item.get(), def) != null) {
-                    MycelialPower.LOGGER.warn("Duplicate mushroom fuel entry for '{}'; the first entry is used", def.id());
+                    BarelyFunctionalContraptions.LOGGER.warn("Duplicate mushroom fuel entry for '{}'; the first entry is used", def.id());
                     continue;
                 }
                 definitions.add(def);

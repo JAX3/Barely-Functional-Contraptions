@@ -1,10 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,10 +64,10 @@ public final class GuideBook {
         /** The tab's icon. */
         public ItemStack icon() {
             return new ItemStack(switch (this) {
-                case POWER -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.HUME_ENERGY_CUBE.get();
-                case LOGISTICS -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.ITEM_PIPE.get();
-                case PRODUCTION -> com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.MECHANICAL_SEPARATOR.get();
-                case UTILITY -> com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get();
+                case POWER -> com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE.get();
+                case LOGISTICS -> com.jax3.barelyfunctionalcontraptions.registry.ModItems.ITEM_PIPE.get();
+                case PRODUCTION -> com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR.get();
+                case UTILITY -> com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get();
                 case RECIPES -> Items.CRAFTING_TABLE;
             });
         }
@@ -84,14 +84,14 @@ public final class GuideBook {
 
     public static List<Chapter> load() {
         String language = Minecraft.getInstance().getLanguageManager().getSelected();
-        List<Chapter> chapters = read(ResourcefulSheep.id("guide/" + language + ".json"));
-        if (chapters.isEmpty()) chapters = read(ResourcefulSheep.id("guide/en_us.json"));
+        List<Chapter> chapters = read(BarelyFunctionalContraptions.id("guide/" + language + ".json"));
+        if (chapters.isEmpty()) chapters = read(BarelyFunctionalContraptions.id("guide/en_us.json"));
         // The Recipes tab is built from the game's recipes and resources, after the written chapters.
         List<Chapter> all = new ArrayList<>(chapters);
         try {
             all.addAll(GuideRecipes.chapters());
         } catch (RuntimeException e) {
-            ResourcefulSheep.LOGGER.warn("Couldn't build the guide's Recipes tab", e);
+            BarelyFunctionalContraptions.LOGGER.warn("Couldn't build the guide's Recipes tab", e);
         }
         return all;
     }
@@ -102,7 +102,7 @@ public final class GuideBook {
         try (Reader reader = resource.get().openAsReader()) {
             return parse(JsonParser.parseReader(reader));
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.warn("Couldn't read the guide {}: {}", file, e.toString());
+            BarelyFunctionalContraptions.LOGGER.warn("Couldn't read the guide {}: {}", file, e.toString());
             return List.of();
         }
     }

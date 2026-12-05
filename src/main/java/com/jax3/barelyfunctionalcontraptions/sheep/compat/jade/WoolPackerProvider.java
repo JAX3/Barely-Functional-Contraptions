@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity;
 import java.util.Locale;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Wool Packer: what it is doing and how far the bale being pressed is. Its energy and slots are Jade's own. */
 public final class WoolPackerProvider {
-    public static final Identifier UID = ResourcefulSheep.id("wool_packer");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("wool_packer");
 
     private WoolPackerProvider() {}
 

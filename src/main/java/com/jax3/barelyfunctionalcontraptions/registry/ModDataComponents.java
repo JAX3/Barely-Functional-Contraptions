@@ -1,15 +1,18 @@
-package com.jax3.barelyfunctionalcontraptions.sheep.registry;
+package com.jax3.barelyfunctionalcontraptions.registry;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineContents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.codec.ByteBufCodecs;
 
 public final class ModDataComponents {
-    public static final DeferredRegister.DataComponents REGISTER = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ResourcefulSheep.MOD_ID);
+    public static final DeferredRegister.DataComponents REGISTER = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, BarelyFunctionalContraptions.MOD_ID);
 
     /** Which sheep resource a piece of {@code barelyfunctionalcontraptions:resource_wool} contains. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Identifier>> SHEEP_RESOURCE = REGISTER.registerComponentType(
@@ -38,6 +41,21 @@ public final class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents>> CRATE_CONTENTS = REGISTER.registerComponentType(
             "crate_contents", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.CODEC)
                     .networkSynchronized(com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateContents.STREAM_CODEC));
+
+    // ---- Mycelial Generator and wrench
+    /** The Machine Status Panel a Barely Functional Wrench is linking machines to. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINKING_PANEL =
+            REGISTER.register("linking_panel", () -> DataComponentType.<GlobalPos>builder()
+                    .persistent(GlobalPos.CODEC)
+                    .networkSynchronized(GlobalPos.STREAM_CODEC)
+                    .build());
+
+    /** The Crate Controller a Barely Functional Wrench is linking crates to. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> LINKING_CONTROLLER =
+            REGISTER.register("linking_controller", () -> DataComponentType.<GlobalPos>builder()
+                    .persistent(GlobalPos.CODEC)
+                    .networkSynchronized(GlobalPos.STREAM_CODEC)
+                    .build());
 
     private ModDataComponents() {}
 }

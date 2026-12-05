@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity.State;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.ThermalReactionChamberMenu;
@@ -25,7 +25,7 @@ import net.minecraft.world.entity.player.Inventory;
  * show-pens button. Art: {@code textures/gui/thermal_reaction_chamber.png}, see {@code tools/sheep/generate_textures.py}.
  */
 public class ThermalReactionChamberScreen extends AbstractContainerScreen<ThermalReactionChamberMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/thermal_reaction_chamber.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/thermal_reaction_chamber.png");
     private static final int TEX = 256;
     private static final int GAUGE_W = 30, GAUGE_H = 64, GAUGE_Y = 19;
     private static final int ENERGY_X = 11, ENERGY_U = 176, WATER_X = 136, WATER_U = 206, FILL_V = 0, SHIMMER_V = 66;

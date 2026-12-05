@@ -1,12 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.menu;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry;
 import com.jax3.barelyfunctionalcontraptions.mycelial.net.GeneratorSyncPayload;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModMenus;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -107,7 +107,7 @@ public class MycelialGeneratorMenu extends AbstractContainerMenu {
         if (generator == null || !(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
-        if (lastSent != null && ++syncTimer < ServerConfig.get(ServerConfig.GUI_SYNC_INTERVAL)) {
+        if (lastSent != null && ++syncTimer < Tuning.MYCELIAL_GUI_SYNC_INTERVAL) {
             return;
         }
         syncTimer = 0;

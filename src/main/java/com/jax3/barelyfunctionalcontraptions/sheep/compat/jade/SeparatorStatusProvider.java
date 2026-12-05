@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import java.util.Locale;
@@ -16,7 +16,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum SeparatorStatusProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("separator_status");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("separator_status");
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {

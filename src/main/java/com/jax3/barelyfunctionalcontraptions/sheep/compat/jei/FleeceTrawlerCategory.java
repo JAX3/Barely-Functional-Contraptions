@@ -1,10 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -28,7 +29,7 @@ import net.minecraft.world.item.Items;
  * lure pays out.
  */
 public class FleeceTrawlerCategory extends AbstractRecipeCategory<FleeceTrawlerDisplay> {
-    public static final IRecipeType<FleeceTrawlerDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("fleece_trawler"), FleeceTrawlerDisplay.class);
+    public static final IRecipeType<FleeceTrawlerDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("fleece_trawler"), FleeceTrawlerDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 74;
     private static final int TOP_Y = 14;
     private static final int PANEL = 0xFF23303A, EDGE = 0xFF111A20, ARROW = 0xFF5FA8A0, WAVE = 0xFF2E7DB0;
@@ -62,15 +63,15 @@ public class FleeceTrawlerCategory extends AbstractRecipeCategory<FleeceTrawlerD
     public void setRecipe(IRecipeLayoutBuilder builder, FleeceTrawlerDisplay recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 8, TOP_Y)
                 .setBackground(slot, -1, -1)
-                .add(ResourceSheepSpawnEggItem.create(ResourcefulSheep.id("tide"), 1))
+                .add(ResourceSheepSpawnEggItem.create(BarelyFunctionalContraptions.id("tide"), 1))
                 .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.fleece_trawler.sheep",
-                        ModConfigs.getInt(ModConfigs.SERVER.trawlerMaxSheep)).withStyle(ChatFormatting.GRAY)));
+                        Tuning.FLEECE_TRAWLER_MAX_SHEEP).withStyle(ChatFormatting.GRAY)));
         if (recipe.lure() != null) {
             builder.addSlot(RecipeIngredientRole.INPUT, 30, TOP_Y)
                     .setBackground(slot, -1, -1)
                     .add(ResourceWoolItem.create(recipe.lure().id(), 1))
                     .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("jei.barelyfunctionalcontraptions.fleece_trawler.lure",
-                            ModConfigs.getInt(ModConfigs.SERVER.trawlerLureUses)).withStyle(ChatFormatting.GRAY)));
+                            Tuning.FLEECE_TRAWLER_LURE_USES).withStyle(ChatFormatting.GRAY)));
         }
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 80, TOP_Y)
                 .setBackground(bigSlot, -5, -5)
@@ -101,7 +102,7 @@ public class FleeceTrawlerCategory extends AbstractRecipeCategory<FleeceTrawlerD
         Component line = recipe.lure() == null
                 ? Component.translatable("jei.barelyfunctionalcontraptions.fleece_trawler.hauls", ModConfigs.getInt(ModConfigs.SERVER.trawlerHaulTicks) / 20)
                 : Component.translatable("jei.barelyfunctionalcontraptions.fleece_trawler.lure_chance",
-                        Math.round(ModConfigs.getDouble(ModConfigs.SERVER.trawlerLureChance) * 100), ModConfigs.getInt(ModConfigs.SERVER.trawlerLureUses));
+                        Math.round(ModConfigs.getDouble(ModConfigs.SERVER.trawlerLureChance) * 100), Tuning.FLEECE_TRAWLER_LURE_USES);
         builder.addText(List.<FormattedText>of(line), WIDTH - 8, 10).setPosition(4, TOP_Y + 26).setColor(JeiTextures.TEXT_DIM)
                 .setTextAlignment(HorizontalAlignment.CENTER);
         builder.addText(List.<FormattedText>of(Component.translatable("jei.barelyfunctionalcontraptions.fleece_trawler.pool")), WIDTH - 8, 10)

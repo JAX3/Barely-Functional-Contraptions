@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CrateBlock;
 import java.util.Locale;
@@ -20,7 +20,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum CrateProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("wool_lined_crate");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("wool_lined_crate");
     private static final int TEXT = 0xF2E6D0, GOLD = 0xFFC94A, GREY = 0xAAAAAA, RED = 0xE35D5D;
 
     @Override

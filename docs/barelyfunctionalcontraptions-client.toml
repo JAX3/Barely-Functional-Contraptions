@@ -1,0 +1,12 @@
+#Occasionally emit resource-coloured particles from infused sheep.
+ambientParticles = true
+#Render small blocks of the infused resource growing out of the sheep's fleece (fewer as the infusion is used up).
+showResourceGrowths = true
+#Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour.
+blockTexturedWool = true
+#Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift).
+detailedWoolTooltips = false
+#Show spore particles around running Mycelial Generators.
+generatorParticles = true
+#Play the Mycelial Generator's running sound.
+generatorSounds = true

@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.FluidTankBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,7 +50,7 @@ public final class FluidTankGroup {
      * none), up to {@code maxGroupSize}, and makes them a group.
      */
     static FluidTankGroup build(Level level, FluidTankBlockEntity start) {
-        int limit = Math.max(1, ModConfigs.getInt(ModConfigs.SERVER.tankMaxGroupSize));
+        int limit = Math.max(1, Tuning.FLUID_TANK_MAX_GROUP_SIZE);
         List<FluidTankBlockEntity> found = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
         Deque<FluidTankBlockEntity> queue = new ArrayDeque<>();

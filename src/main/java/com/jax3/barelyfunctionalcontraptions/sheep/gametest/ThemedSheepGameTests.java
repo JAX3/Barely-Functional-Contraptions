@@ -1,20 +1,20 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.gametest;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.compat.McTest;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
 import com.google.gson.JsonParser;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MechanicalSeparatorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SeparatorInventory;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
@@ -89,14 +89,14 @@ final class ThemedSheepGameTests {
         expected.put("energy", List.of(Feature.CHARGED));
         expected.put("magnet", List.of(Feature.MAGNET));
         expected.forEach((name, features) -> {
-            SheepResource resource = registry.byId(ResourcefulSheep.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
+            SheepResource resource = registry.byId(BarelyFunctionalContraptions.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
             for (var feature : features) {
                 h.assertTrue(resource.appearance().has(feature), name + " should have " + feature.getSerializedName() + ", has " + resource.appearance().features());
             }
         });
-        h.assertTrue(registry.byId(ResourcefulSheep.id("hay")).orElseThrow().appearance().woolTexture().isPresent(), "hay sheep use the hay-bale fleece");
+        h.assertTrue(registry.byId(BarelyFunctionalContraptions.id("hay")).orElseThrow().appearance().woolTexture().isPresent(), "hay sheep use the hay-bale fleece");
         h.assertTrue(registry.byFeedingItem(new ItemStack(Items.NETHER_STAR)).map(r -> r.id().getPath()).orElse("").equals("wither"), "nether stars make a Wither sheep");
-        h.assertTrue(registry.byId(ResourcefulSheep.id("wither")).orElseThrow().separation().primary().create().is(Items.NETHER_STAR), "Wither wool separates into nether stars");
+        h.assertTrue(registry.byId(BarelyFunctionalContraptions.id("wither")).orElseThrow().separation().primary().create().is(Items.NETHER_STAR), "Wither wool separates into nether stars");
         // Resources without an appearance block (the original 14) are unchanged.
         h.assertTrue(registry.byId(IRON).orElseThrow().appearance().isEmpty(), "iron has no extra features");
         h.succeed();
@@ -127,7 +127,7 @@ final class ThemedSheepGameTests {
         List<ItemStack> drops = ((net.neoforged.neoforge.common.IShearable) sheep).onSheared(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition());
         int cobble = drops.stream().filter(s -> s.is(Items.COBBLESTONE)).mapToInt(ItemStack::getCount).sum();
         h.assertTrue(cobble == 70, "shearing gives the 70 cobblestone, got " + drops);
-        h.assertTrue(drops.stream().anyMatch(s -> s.is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RESOURCE_WOOL.get())), "and its wool");
+        h.assertTrue(drops.stream().anyMatch(s -> s.is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.RESOURCE_WOOL.get())), "and its wool");
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.bag(sheep).isEmpty(), "its fleece is empty after");
         h.succeed();
     }
@@ -174,16 +174,16 @@ final class ThemedSheepGameTests {
             var sheep = level.getEntitiesOfClass(Sheep.class, new net.minecraft.world.phys.AABB(cave).inflate(1));
             h.assertTrue(sheep.size() == 1, "one sheep in the cave, got " + sheep.size());
             var infusion = SheepInfusionEvents.getInfusion(sheep.get(0));
-            h.assertTrue(infusion.resource().map(ResourcefulSheep.id("stone")::equals).orElse(false), "it's a Stone sheep, got " + infusion.resource());
-            h.assertTrue(infusion.usesRemaining() == SheepInfusionEvents.infusionUses(sheep.get(0), SheepResourceRegistry.server().byId(ResourcefulSheep.id("stone")).orElseThrow()),
+            h.assertTrue(infusion.resource().map(BarelyFunctionalContraptions.id("stone")::equals).orElse(false), "it's a Stone sheep, got " + infusion.resource());
+            h.assertTrue(infusion.usesRemaining() == SheepInfusionEvents.infusionUses(sheep.get(0), SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("stone")).orElseThrow()),
                     "infused for its full shearings, has " + infusion.usesRemaining());
         });
     }
 
     /** Vacuum sheep, wool and spawn eggs saved before the rename load as Magnet ones. */
     static void vacuumLoadsAsMagnet(GameTestHelper h) {
-        var vacuum = ResourcefulSheep.id("vacuum");
-        var magnet = ResourcefulSheep.id("magnet");
+        var vacuum = BarelyFunctionalContraptions.id("vacuum");
+        var magnet = BarelyFunctionalContraptions.id("magnet");
         var ops = h.getLevel().registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
         var saved = com.google.gson.JsonParser.parseString("{\"resource\":\"" + vacuum + "\",\"uses_remaining\":40}");
         var infusion = SheepInfusion.CODEC.codec().parse(ops, saved).getOrThrow();
@@ -195,7 +195,7 @@ final class ThemedSheepGameTests {
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.MagnetSheep.isMagnetSheep(sheep), "a sheep still holding the old id is a Magnet sheep");
         var egg = com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem.create(vacuum, 1);
         var item = ItemStack.CODEC.parse(ops, ItemStack.CODEC.encodeStart(ops, egg).getOrThrow()).getOrThrow();
-        h.assertTrue(magnet.equals(item.get(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get())),
+        h.assertTrue(magnet.equals(item.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.SHEEP_RESOURCE.get())),
                 "a saved Vacuum spawn egg loads as a Magnet one");
         h.succeed();
     }
@@ -231,9 +231,9 @@ final class ThemedSheepGameTests {
 
     static void glowingSheepLight(GameTestHelper h) {
         BlockPos rel = new BlockPos(2, 1, 2);
-        Sheep sheep = sheepAt(h, rel, ResourcefulSheep.id("glow_ink"));
+        Sheep sheep = sheepAt(h, rel, BarelyFunctionalContraptions.id("glow_ink"));
         BlockPos at = h.absolutePos(rel);
-        var glow = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks.SHEEP_GLOW.get();
+        var glow = com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.SHEEP_GLOW.get();
         h.runAfterDelay(com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepFeatureEvents.GLOW_PLACE_TICKS * 2, () -> {
             h.assertTrue(h.getLevel().getBlockState(at).is(glow), "a glowing sheep lights the block it stands in, found " + h.getLevel().getBlockState(at));
             // The light itself is worked out on the light engine's own thread, which can fall behind on a busy test server.
@@ -250,7 +250,7 @@ final class ThemedSheepGameTests {
     }
 
     static void melonSliceSkin(GameTestHelper h) {
-        var skinAttachment = com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_SKIN;
+        var skinAttachment = com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_SKIN;
         java.util.UUID id = SheepInfusionEvents.MELON_SKIN_PLAYER;
         // Anyone else's Melon Slice does nothing and isn't eaten.
         Sheep sheep = sheep(h);
@@ -287,14 +287,14 @@ final class ThemedSheepGameTests {
     static void themedAdvancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
         for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet")) {
-            var adv = server.getAdvancements().get(ResourcefulSheep.id("contraptions/sheep/" + name));
-            h.assertTrue(adv != null && adv.value().parent().map(ResourcefulSheep.id("contraptions/infuse_sheep")::equals).orElse(false),
+            var adv = server.getAdvancements().get(BarelyFunctionalContraptions.id("contraptions/sheep/" + name));
+            h.assertTrue(adv != null && adv.value().parent().map(BarelyFunctionalContraptions.id("contraptions/infuse_sheep")::equals).orElse(false),
                     "themed advancement " + name + " is loaded under Infuse a Sheep");
         }
-        var every = server.getAdvancements().get(ResourcefulSheep.id("contraptions/every_wool"));
+        var every = server.getAdvancements().get(BarelyFunctionalContraptions.id("contraptions/every_wool"));
         h.assertTrue(every != null && every.value().criteria().size() == 29, "the every-wool challenge has one criterion per built-in wool");
         h.assertTrue(every.value().criteria().keySet().containsAll(SheepResourceRegistry.server().all().stream()
-                .filter(r -> r.id().getNamespace().equals(ResourcefulSheep.MOD_ID)).map(r -> r.id().getPath()).toList()), "every built-in resource is in the challenge");
+                .filter(r -> r.id().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)).map(r -> r.id().getPath()).toList()), "every built-in resource is in the challenge");
 
         var player = new net.minecraft.server.level.ServerPlayer(server, h.getLevel(),
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "adv-sheep-test"), net.minecraft.server.level.ClientInformation.createDefault()) {
@@ -302,14 +302,14 @@ final class ThemedSheepGameTests {
             public void sendSystemMessage(net.minecraft.network.chat.Component message, boolean overlay) {}
         };
         player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(new BlockPos(3, 1, 3))));
-        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.onInfused(player, SheepResourceRegistry.server().byId(ResourcefulSheep.id("wither")).orElseThrow());
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player, "contraptions/infuse_sheep"), "infusing grants Wool You Look at That");
-        h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player, "contraptions/sheep/wither"), "a Nether Star grants Three Heads Are Better Than One");
-        h.assertFalse(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.isDone(player, "contraptions/sheep/dragon"), "but not the dragon one");
+        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.onInfused(player, SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("wither")).orElseThrow());
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, "contraptions/infuse_sheep"), "infusing grants Wool You Look at That");
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, "contraptions/sheep/wither"), "a Nether Star grants Three Heads Are Better Than One");
+        h.assertFalse(com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.isDone(player, "contraptions/sheep/dragon"), "but not the dragon one");
         // Each criterion is met by picking up that resource's wool (the trigger checks the item that changed), and only that.
         java.util.function.Function<String, ItemStack> wool = name -> {
-            ItemStack stack = new ItemStack(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.RESOURCE_WOOL.get());
-            stack.set(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents.SHEEP_RESOURCE.get(), ResourcefulSheep.id(name));
+            ItemStack stack = new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.RESOURCE_WOOL.get());
+            stack.set(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.SHEEP_RESOURCE.get(), BarelyFunctionalContraptions.id(name));
             return stack;
         };
         for (var entry : every.value().criteria().entrySet()) {
@@ -322,7 +322,7 @@ final class ThemedSheepGameTests {
     }
 
     static void ghastSheepScale(GameTestHelper h) {
-        Sheep ghast = sheepAt(h, new BlockPos(2, 1, 2), ResourcefulSheep.id("ghast"));
+        Sheep ghast = sheepAt(h, new BlockPos(2, 1, 2), BarelyFunctionalContraptions.id("ghast"));
         float plainWidth = Vanilla.SHEEP.getWidth();
         int wait = com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepFeatureEvents.GLOW_PLACE_TICKS * 2;
         h.runAfterDelay(wait, () -> {
@@ -341,7 +341,7 @@ final class ThemedSheepGameTests {
     }
 
     static void ghastSheepSounds(GameTestHelper h) {
-        Sheep ghast = sheepAt(h, new BlockPos(1, 1, 1), ResourcefulSheep.id("ghast"));
+        Sheep ghast = sheepAt(h, new BlockPos(1, 1, 1), BarelyFunctionalContraptions.id("ghast"));
         Sheep plain = sheepAt(h, new BlockPos(3, 1, 3), null);
         java.util.function.BiFunction<Sheep, net.minecraft.sounds.SoundEvent, Identifier> play = (sheep, sound) -> {
             var event = new net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition(h.getLevel(), sheep.position(),
@@ -368,7 +368,7 @@ final class ThemedSheepGameTests {
     static void tideBreathes(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(6, 4, 4))) h.setBlock(p, Blocks.STONE);
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(1, 2, 1), new BlockPos(5, 4, 3))) h.setBlock(p, Blocks.WATER);
-        Sheep tide = sheepAt(h, new BlockPos(2, 2, 2), ResourcefulSheep.id("tide"));
+        Sheep tide = sheepAt(h, new BlockPos(2, 2, 2), BarelyFunctionalContraptions.id("tide"));
         Sheep plain = sheepAt(h, new BlockPos(4, 2, 2), null);
         h.runAfterDelay(120, () -> {
             h.assertTrue(tide.getAirSupply() > tide.getMaxAirSupply() - 10, "the Tide sheep has its air: " + tide.getAirSupply());
@@ -382,7 +382,7 @@ final class ThemedSheepGameTests {
      * off as Explosive Wool (using up an infusion use, as shearing does), breaks no blocks and doesn't hurt it.
      */
     static void explosiveSheepPops(GameTestHelper h) {
-        var explosive = ResourcefulSheep.id("explosive");
+        var explosive = BarelyFunctionalContraptions.id("explosive");
         h.assertTrue(SheepResourceRegistry.server().byFeedingItem(new ItemStack(Items.TNT)).map(r -> r.id().equals(explosive)).orElse(false), "TNT makes an Explosive sheep");
         h.assertTrue(SheepResourceRegistry.server().byId(explosive).orElseThrow().separation().primary().create().is(Items.GUNPOWDER), "its wool separates into Gunpowder");
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(4, 0, 4))) h.setBlock(p, Blocks.STONE);
@@ -412,7 +412,7 @@ final class ThemedSheepGameTests {
 
     /** Fire lights it, and the pop puts the fire out; a sheared Explosive sheep has no fuse to light. */
     static void explosiveSheepFire(GameTestHelper h) {
-        var explosive = ResourcefulSheep.id("explosive");
+        var explosive = BarelyFunctionalContraptions.id("explosive");
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(4, 0, 4))) h.setBlock(p, Blocks.STONE);
         Sheep burning = sheepAt(h, new BlockPos(1, 1, 1), explosive);
         burning.igniteForSeconds(10);
@@ -436,7 +436,7 @@ final class ThemedSheepGameTests {
         int old = setting.get();
         setting.set(1);
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(6, 1, 6))) h.setBlock(p, Blocks.STONE);
-        Sheep explosive = sheepAt(h, new BlockPos(2, 2, 2), ResourcefulSheep.id("explosive"));
+        Sheep explosive = sheepAt(h, new BlockPos(2, 2, 2), BarelyFunctionalContraptions.id("explosive"));
         Sheep iron = sheepAt(h, new BlockPos(4, 2, 4), IRON);
         explosive.setSheared(true);
         iron.setSheared(true);
@@ -464,7 +464,7 @@ final class ThemedSheepGameTests {
         h.setBlock(new BlockPos(16, 2, 3), ModBlocks.WOOL_PACKER.get());
         var near = h.getBlockEntity(new BlockPos(9, 2, 1), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.class);
         var far = h.getBlockEntity(new BlockPos(16, 2, 3), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.class);
-        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), ResourcefulSheep.id("energy"));
+        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("energy"));
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.isEnergySheep(sheep), "a Hume Energy Cube makes an Energy sheep");
         h.succeedWhen(() -> {
             h.assertTrue(cube.storage().getAmountAsLong() < full, "it drained the cube next to it");
@@ -480,7 +480,7 @@ final class ThemedSheepGameTests {
         int capacity = com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.capacity();
         int[][] cases = {{2, capacity, 15}, {6, capacity / 2, 8}, {10, 0, 0}};
         for (int[] c : cases) {
-            Sheep sheep = sheepAt(h, new BlockPos(c[0], 2, 2), ResourcefulSheep.id("energy"));
+            Sheep sheep = sheepAt(h, new BlockPos(c[0], 2, 2), BarelyFunctionalContraptions.id("energy"));
             com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.setCharge(sheep, c[1]);
         }
         h.succeedWhen(() -> {
@@ -502,8 +502,8 @@ final class ThemedSheepGameTests {
         var cube = h.getBlockEntity(new BlockPos(3, 2, 3), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyCubeBlockEntity.class);
         cube.storage().set((int) cube.storage().getCapacityAsLong());
         long full = cube.storage().getAmountAsLong();
-        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), ResourcefulSheep.id("energy"));
-        Player player = playerHolding(h, new ItemStack(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get()));
+        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("energy"));
+        Player player = playerHolding(h, new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get()));
         player.interactOn(sheep, InteractionHand.MAIN_HAND, sheep.position());
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.isPaused(sheep), "the wrench pauses it");
         h.runAfterDelay(30, () -> {
@@ -523,7 +523,7 @@ final class ThemedSheepGameTests {
         long full = cube.storage().getAmountAsLong();
         h.setBlock(new BlockPos(6, 2, 3), ModBlocks.WOOL_PACKER.get());
         var furnace = h.getBlockEntity(new BlockPos(6, 2, 3), com.jax3.barelyfunctionalcontraptions.sheep.blockentity.WoolPackerBlockEntity.class);
-        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), ResourcefulSheep.id("energy"));
+        Sheep sheep = sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("energy"));
         sheep.setSheared(true);
         com.jax3.barelyfunctionalcontraptions.sheep.entity.EnergySheep.setCharge(sheep, 5_000);
         h.runAfterDelay(40, () -> {
@@ -539,7 +539,7 @@ final class ThemedSheepGameTests {
      * walks while its fleece is on; a sheared one, or a plain sheep, leaves none.
      */
     static void snowSheep(GameTestHelper h) {
-        Identifier snowId = ResourcefulSheep.id("snow");
+        Identifier snowId = BarelyFunctionalContraptions.id("snow");
         var snow = SheepResourceRegistry.server().byId(snowId).orElseThrow();
         h.assertTrue(snow.trailBlock().map(Blocks.SNOW::equals).orElse(false), "the Snow sheep's trail is snow");
         h.assertTrue(snow.feedingItem().test(new ItemStack(Items.SNOW_BLOCK)) && snow.altar().catalysts().size() == 2, "fed Snow Blocks at the altar");
@@ -561,7 +561,7 @@ final class ThemedSheepGameTests {
             for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(8, 1, 6))) {
                 if (h.getBlockState(p).is(Blocks.SNOW)) rows[p.getZ()]++;
             }
-            ResourcefulSheep.LOGGER.info("[snow test] snow per row {} walker at {}", java.util.Arrays.toString(rows), h.relativePos(walker.blockPosition()));
+            BarelyFunctionalContraptions.LOGGER.info("[snow test] snow per row {} walker at {}", java.util.Arrays.toString(rows), h.relativePos(walker.blockPosition()));
             h.assertTrue(rows[0] + rows[1] + rows[2] >= 3, "the Snow sheep leaves a trail of snow, rows " + java.util.Arrays.toString(rows));
             h.assertTrue(rows[3] + rows[4] + rows[5] + rows[6] == 0, "a sheared Snow sheep and a plain sheep leave none, rows " + java.util.Arrays.toString(rows));
             h.succeed();

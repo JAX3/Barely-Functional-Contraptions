@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -91,7 +92,7 @@ class PureLogicTest {
 
     @Test
     void infusionCountsDownAndClears() {
-        Identifier iron = Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "iron");
+        Identifier iron = BarelyFunctionalContraptions.id("iron");
         SheepInfusion infusion = SheepInfusion.NONE.withResource(iron, 2);
         infusion = infusion.afterShearing(100, 0);
         assertEquals(Optional.of(iron), infusion.resource());
@@ -104,7 +105,7 @@ class PureLogicTest {
 
     @Test
     void permanentInfusionNeverRunsOut() {
-        Identifier gold = Identifier.fromNamespaceAndPath("barelyfunctionalcontraptions", "gold");
+        Identifier gold = BarelyFunctionalContraptions.id("gold");
         SheepInfusion infusion = SheepInfusion.NONE.withResource(gold, -1);
         for (int i = 0; i < 100; i++) infusion = infusion.afterShearing(i, 0);
         assertTrue(infusion.isInfused());

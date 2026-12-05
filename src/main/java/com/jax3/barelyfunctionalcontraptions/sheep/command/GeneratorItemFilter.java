@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.command;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -44,7 +45,7 @@ public record GeneratorItemFilter(@Nullable Set<Item> tabItems, List<Identifier>
             if (id != null) tabs.add(id);
         }
         return create(server.registryAccess(), server.getWorldData().enabledFeatures(), tabs,
-                ModConfigs.getBool(ModConfigs.SERVER.generatorRequireStackable));
+                Tuning.GENERATOR_REQUIRE_STACKABLE);
     }
 
     public static GeneratorItemFilter create(HolderLookup.Provider registries, FeatureFlagSet features, List<Identifier> tabs, boolean requireStackable) {
@@ -56,7 +57,7 @@ public record GeneratorItemFilter(@Nullable Set<Item> tabItems, List<Identifier>
         for (Identifier id : tabs) {
             Optional<CreativeModeTab> tab = BuiltInRegistries.CREATIVE_MODE_TAB.getOptional(id);
             if (tab.isEmpty()) {
-                ResourcefulSheep.LOGGER.warn("[generator] allowedCreativeTabs: unknown creative tab '{}' ignored", id);
+                BarelyFunctionalContraptions.LOGGER.warn("[generator] allowedCreativeTabs: unknown creative tab '{}' ignored", id);
                 continue;
             }
             for (ItemStack stack : tab.get().getDisplayItems()) {

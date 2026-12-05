@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.resource;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -121,20 +122,20 @@ public record SheepResource(
 
     /** Items consumed per feeding, after config overrides. */
     public int effectiveFeedingAmount() {
-        int override = ModConfigs.getInt(ModConfigs.SERVER.feedingAmountOverride);
+        int override = Tuning.SHEEP_FEEDING_AMOUNT_OVERRIDE;
         return override >= 0 ? Math.max(1, override) : feedingAmount;
     }
 
     /** Wool dropped per shearing, after config overrides (excluding the random bonus). */
     public int effectiveWoolDropCount() {
-        int override = ModConfigs.getInt(ModConfigs.SERVER.woolDropCountOverride);
+        int override = Tuning.SHEEP_WOOL_DROP_COUNT_OVERRIDE;
         return override >= 0 ? override : woolDropCount;
     }
 
     /** Shearings per feeding after the config multiplier; {@code -1} when infusions are permanent. */
     public int effectiveInfusionUses() {
         if (!ModConfigs.getBool(ModConfigs.SERVER.infusionConsumedByShearing)) return -1;
-        double mult = ModConfigs.getDouble(ModConfigs.SERVER.infusionUsesMultiplier);
+        double mult = Tuning.SHEEP_INFUSION_USES_MULTIPLIER;
         int override = ModConfigs.getInt(ModConfigs.SERVER.infusionUsesOverride);
         int base = override > 0 ? override : infusionUses;
         return Math.max(1, (int) Math.round(base * mult));
@@ -193,7 +194,7 @@ public record SheepResource(
         ItemStackTemplate primary = separator.primaryOutput().orElseGet(() -> feedingItem.items().findFirst()
                 .map(ItemStackTemplate::new).orElse(new ItemStackTemplate(Items.STRING)));
         CountRange primaryCount = separator.primaryCount().orElse(CountRange.exactly(primary.count()));
-        int secondaryCount = separator.secondaryCount().orElseGet(() -> ModConfigs.getInt(ModConfigs.SERVER.defaultStringOutput));
+        int secondaryCount = separator.secondaryCount().orElseGet(() -> Tuning.SEPARATOR_DEFAULT_STRING_OUTPUT);
         return new Separation(primary.withCount(Math.max(1, primaryCount.min())), primaryCount.max(),
                 secondaryCount > 0 ? Optional.of(separator.secondaryOutput().withCount(secondaryCount)) : Optional.empty(),
                 separator.bonusOutput(), separator.energyCost(), separator.processingTicks());

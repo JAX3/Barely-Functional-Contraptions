@@ -137,7 +137,7 @@ public class SheepAttractorBlock extends Block {
      */
     @net.neoforged.bus.api.SubscribeEvent
     public static void onRightClick(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
-        if (!event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems.SHEEP_ATTRACTOR.get())) return;
+        if (!event.getItemStack().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.SHEEP_ATTRACTOR.get())) return;
         if (machineAt(event.getLevel(), event.getPos()) == null) return;
         event.setUseBlock(net.minecraft.util.TriState.FALSE);
     }

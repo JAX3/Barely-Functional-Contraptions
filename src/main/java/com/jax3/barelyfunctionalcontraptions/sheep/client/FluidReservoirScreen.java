@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ReservoirStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.FluidReservoirMenu;
 import java.util.ArrayList;
@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Inventory;
  * shared status lamps at (186,194); see {@code tools/sheep/generate_textures.py}.
  */
 public class FluidReservoirScreen extends AbstractContainerScreen<FluidReservoirMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/fluid_reservoir.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/fluid_reservoir.png");
     private static final int TEX = 256;
     // Water tank (inner fill area, fills bottom-up): one tick mark per bucket.
     private static final int TANK_X = 11, TANK_Y = 19, TANK_W = 30, TANK_H = 64;

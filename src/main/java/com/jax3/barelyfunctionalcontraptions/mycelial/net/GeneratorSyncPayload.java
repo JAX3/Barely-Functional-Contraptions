@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.net;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.GeneratorStatus;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server to client: the latest {@link GeneratorStatus} for an open generator menu. */
 public record GeneratorSyncPayload(int containerId, GeneratorStatus status) implements CustomPacketPayload {
-    public static final Type<GeneratorSyncPayload> TYPE = new Type<>(MycelialPower.id("generator_sync"));
+    public static final Type<GeneratorSyncPayload> TYPE = new Type<>(BarelyFunctionalContraptions.id("generator_sync"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, GeneratorSyncPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, GeneratorSyncPayload::containerId,

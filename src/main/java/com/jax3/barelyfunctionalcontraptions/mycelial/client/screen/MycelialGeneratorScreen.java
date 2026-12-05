@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.client.screen;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.GeneratorStatus;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
@@ -28,7 +28,7 @@ import java.util.List;
  * formats it.
  */
 public class MycelialGeneratorScreen extends AbstractContainerScreen<MycelialGeneratorMenu> {
-    public static final Identifier TEXTURE = MycelialPower.id("textures/gui/mycelial_generator.png");
+    public static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/mycelial_generator.png");
 
     // Layout (relative to leftPos/topPos). Must match textures/gui/mycelial_generator.png.
     public static final int ENERGY_X = 9, ENERGY_Y = 19, BAR_W = 14, BAR_H = 70;

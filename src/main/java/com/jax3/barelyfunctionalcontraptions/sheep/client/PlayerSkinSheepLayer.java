@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepSkin;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.animal.sheep.SheepModel;
@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.PlayerModelType;
  * skin for that UUID (Steve, Alex...) until the real one has downloaded. Lambs keep their own look.
  */
 public class PlayerSkinSheepLayer extends RenderLayer<SheepRenderState, SheepModel> {
-    public static final ContextKey<Skin> SKIN = new ContextKey<>(ResourcefulSheep.id("player_skin"));
+    public static final ContextKey<Skin> SKIN = new ContextKey<>(BarelyFunctionalContraptions.id("player_skin"));
 
     /** The skin texture to draw, and whether it has slim arms. */
     public record Skin(Identifier texture, boolean slim) {}
@@ -36,7 +36,7 @@ public class PlayerSkinSheepLayer extends RenderLayer<SheepRenderState, SheepMod
         this.slim = new PlayerSkinSheepModel(models.bakeLayer(PlayerSkinSheepModel.SLIM));
     }
 
-    static void extract(Sheep sheep, SheepRenderState state) {
+    public static void extract(Sheep sheep, SheepRenderState state) {
         if (state.isBaby || !sheep.hasData(ModAttachments.SHEEP_SKIN)) return;
         SheepSkin skin = sheep.getData(ModAttachments.SHEEP_SKIN);
         if (skin.profile().isEmpty()) return;

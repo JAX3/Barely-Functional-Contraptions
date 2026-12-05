@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import net.minecraft.client.model.animal.sheep.SheepModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -19,7 +19,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
  * are empty but named like {@link SheepModel}'s, so the skull turns and grazes with the sheep.</p>
  */
 public class SheepSkullFaceModel extends SheepModel {
-    public static final ModelLayerLocation LAYER = new ModelLayerLocation(ResourcefulSheep.id("sheep_skull_face"), "main");
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(BarelyFunctionalContraptions.id("sheep_skull_face"), "main");
 
     public SheepSkullFaceModel(ModelPart root) {
         super(root);

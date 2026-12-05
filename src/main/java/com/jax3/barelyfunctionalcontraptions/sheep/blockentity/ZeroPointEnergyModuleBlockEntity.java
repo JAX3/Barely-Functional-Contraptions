@@ -1,9 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.ZeroPointEnergyModuleBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -181,7 +183,7 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
      */
     public static ZeroPointLink.Scan scan(Level level, BlockPos pos, Direction facing) {
         int maxRange = ModConfigs.getInt(ModConfigs.SERVER.zpeMaxRange);
-        int minGap = ModConfigs.getInt(ModConfigs.SERVER.zpeMinGap);
+        int minGap = Tuning.ZPE_MIN_GAP;
         BlockPos.MutableBlockPos cursor = pos.mutable();
         for (int i = 1; i <= maxRange; i++) {
             cursor.move(facing);
@@ -208,7 +210,7 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
     /** The beam's damage type (data/barelyfunctionalcontraptions/damage_type/zero_point_beam.json). */
     public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> BEAM_DAMAGE =
             net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE,
-                    com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep.id("zero_point_beam"));
+                    BarelyFunctionalContraptions.id("zero_point_beam"));
     /** Half the width of the beam's damage area: a little wider than the drawn glow (0.16), so touching it counts. */
     private static final double BEAM_HALF_WIDTH = 0.2;
 
@@ -233,7 +235,7 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
     private void burnEntitiesInBeam(ServerLevel level, BlockPos pos) {
         float damage = (float) ModConfigs.getDouble(ModConfigs.SERVER.zpeBeamDamage);
         if (damage <= 0) return;
-        int burnSeconds = ModConfigs.getInt(ModConfigs.SERVER.zpeBeamBurnSeconds);
+        int burnSeconds = Tuning.ZPE_BEAM_BURN_SECONDS;
         var targets = level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, beamArea(pos, getBlockState().getValue(ZeroPointEnergyModuleBlock.FACING), linkDistance),
                 e -> e.isAlive() && !e.isSpectator() && !isDragonSheep(e));
         if (targets.isEmpty()) return;
@@ -288,7 +290,7 @@ public class ZeroPointEnergyModuleBlockEntity extends com.jax3.barelyfunctionalc
         }
         missingTicks = 0;
         double length = travelLength(facing, linkDistance, sheep);
-        double step = length <= 0.01 ? 0 : ModConfigs.getDouble(ModConfigs.SERVER.zpeShuttleSpeed) / 20.0 / length;
+        double step = length <= 0.01 ? 0 : Tuning.ZPE_SHUTTLE_SPEED / 20.0 / length;
         travel += outward ? step : -step;
         if (travel >= 1 || travel <= 0) {
             travel = Math.max(0, Math.min(1, travel));

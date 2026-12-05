@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.EnergyMeterBlockEntity;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Energy Meter: the FE/t passing through, the total so far and the comparator signal. */
 public final class EnergyMeterProvider {
-    public static final Identifier UID = ResourcefulSheep.id("energy_meter");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("energy_meter");
 
     private EnergyMeterProvider() {}
 

@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance.Feature;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
@@ -44,7 +45,7 @@ public final class SheepFeatureEvents {
     /** The appearance of the sheep's resource, if it is a grown sheep that currently shows it. */
     public static Optional<SheepAppearance> appearance(Entity entity) {
         if (!(entity instanceof Sheep sheep) || sheep.isSheared() || sheep.isBaby()) return Optional.empty();
-        if (!entity.hasData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_INFUSION)) return Optional.empty();
+        if (!entity.hasData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_INFUSION)) return Optional.empty();
         return SheepInfusionEvents.getInfusedResource(entity).map(SheepResource::appearance);
     }
 
@@ -53,7 +54,7 @@ public final class SheepFeatureEvents {
     }
 
     /** The {@code minecraft:scale} modifier an infused resource's {@code scale} adds. */
-    public static final net.minecraft.resources.Identifier SCALE_MODIFIER = com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep.id("resource_scale");
+    public static final net.minecraft.resources.Identifier SCALE_MODIFIER = BarelyFunctionalContraptions.id("resource_scale");
 
     /**
      * Sizes the sheep for its infusion: a resource's {@code scale} is added to the sheep's {@code minecraft:scale}
@@ -80,7 +81,7 @@ public final class SheepFeatureEvents {
     public static void onEntityTick(EntityTickEvent.Post event) {
         Entity entity = event.getEntity();
         if (!(entity instanceof Sheep sheep) || entity.tickCount % GLOW_PLACE_TICKS != 0) return;
-        if (!sheep.level().isClientSide() && sheep.hasData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_INFUSION)) {
+        if (!sheep.level().isClientSide() && sheep.hasData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_INFUSION)) {
             updateScale(sheep);
         } else if (!sheep.level().isClientSide()) {
             // No infusion data at all (it's never been infused, or the data was removed): just clear any leftover size.
@@ -147,7 +148,7 @@ public final class SheepFeatureEvents {
         Vec3 at = event.getPosition();
         for (Sheep sheep : event.getLevel().getEntitiesOfClass(Sheep.class, new AABB(at, at).inflate(0.01),
                 sheep -> sheep.position().distanceToSqr(at) < 1.0E-4)) {
-            if (!sheep.hasData(com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments.SHEEP_INFUSION)) continue;
+            if (!sheep.hasData(com.jax3.barelyfunctionalcontraptions.registry.ModAttachments.SHEEP_INFUSION)) continue;
             Optional<Holder<SoundEvent>> replacement = SheepInfusionEvents.getInfusedResource(sheep)
                     .flatMap(resource -> replacement(resource.appearance(), sound.value()));
             if (replacement.isPresent()) {

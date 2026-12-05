@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * the mask's size; the block is scaled to it, without its frame, mirrored where needed.</p>
  */
 public record BlockWoolSprites(Identifier mask, double fluff, int outline, double outlineShade, Map<Identifier, Identifier> sprites) implements SpriteSource {
-    public static final Identifier TYPE = ResourcefulSheep.id("block_wool");
+    public static final Identifier TYPE = BarelyFunctionalContraptions.id("block_wool");
     /** Default for {@code outline_shade}: how dark a mask's outline is drawn, as a share of the block's average colour. */
     static final double OUTLINE_SHADE = 0.4;
 
@@ -51,13 +51,13 @@ public record BlockWoolSprites(Identifier mask, double fluff, int outline, doubl
     public void run(ResourceManager resourceManager, Output output) {
         Optional<Resource> maskResource = resourceManager.getResource(TEXTURE_ID_CONVERTER.idToFile(mask));
         if (maskResource.isEmpty()) {
-            ResourcefulSheep.LOGGER.warn("Missing block wool mask {}", mask);
+            BarelyFunctionalContraptions.LOGGER.warn("Missing block wool mask {}", mask);
             return;
         }
         sprites.forEach((sprite, block) -> {
             Optional<Resource> blockResource = resourceManager.getResource(TEXTURE_ID_CONVERTER.idToFile(block));
             if (blockResource.isEmpty()) {
-                ResourcefulSheep.LOGGER.warn("Missing block texture {} for {}", block, sprite);
+                BarelyFunctionalContraptions.LOGGER.warn("Missing block texture {} for {}", block, sprite);
                 return;
             }
             output.add(sprite, (DiscardableLoader) loader -> make(sprite, maskResource.get(), blockResource.get()));
@@ -70,7 +70,7 @@ public record BlockWoolSprites(Identifier mask, double fluff, int outline, doubl
             NativeImage out = compose(maskImage, block, fluff, outline, outlineShade);
             return new SpriteContents(sprite, new FrameSize(out.getWidth(), out.getHeight()), out);
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.warn("Couldn't make block wool sprite {}: {}", sprite, e.toString());
+            BarelyFunctionalContraptions.LOGGER.warn("Couldn't make block wool sprite {}: {}", sprite, e.toString());
             return null;
         }
     }

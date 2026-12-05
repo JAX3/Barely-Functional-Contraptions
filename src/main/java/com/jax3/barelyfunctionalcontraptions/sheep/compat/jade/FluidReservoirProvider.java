@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.FluidReservoirBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ReservoirStatus;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
@@ -19,7 +19,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Fluid Reservoir: whether it's filling (or why not) and how much water it holds. */
 public final class FluidReservoirProvider {
-    public static final Identifier UID = ResourcefulSheep.id("fluid_reservoir");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("fluid_reservoir");
 
     private FluidReservoirProvider() {}
 

@@ -1,10 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.MachineStatus;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.RedstoneMode;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.AutomaticShearsMenu;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,7 +29,7 @@ import net.minecraft.world.entity.player.Inventory;
  * sprite positions.
  */
 public class AutomaticShearsScreen extends MachineScreen<AutomaticShearsMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/automatic_shears.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/automatic_shears.png");
     private static final int TEX = 256;
 
     // Vertical energy gauge (inner fill area, fills bottom-up) and its sprite.
@@ -128,13 +129,13 @@ public class AutomaticShearsScreen extends MachineScreen<AutomaticShearsMenu> {
 
     private List<Component> tooltipAt(int mouseX, int mouseY) {
         List<Component> lines = new ArrayList<>();
-        boolean detailed = ModConfigs.getBool(ModConfigs.CLIENT.detailedMachineTooltips);
+        boolean detailed = Tuning.CLIENT_DETAILED_MACHINE_TOOLTIPS;
         if (isHovering(BAR_X - 2, BAR_Y - 2, BAR_W + 4, BAR_H + 4, mouseX, mouseY) || isHovering(34, 54, 58, 22, mouseX, mouseY)) {
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.energy", Numbers.grouped(menu.getEnergy()), Numbers.grouped(menu.getCapacity())));
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.shears.energy_per_shear", Numbers.grouped(menu.getEnergyPerShear())).withStyle(ChatFormatting.GRAY));
             if (detailed) {
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.energy_input",
-                        Numbers.grouped(ModConfigs.getInt(ModConfigs.SERVER.automaticShearsMaxEnergyInput))).withStyle(ChatFormatting.GRAY));
+                        Numbers.grouped(Tuning.AUTOMATIC_SHEARS_MAX_ENERGY_INPUT)).withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.shears.energy_sides").withStyle(ChatFormatting.DARK_GRAY));
             }
         } else if (isHovering(ICON_X - 2, ICON_Y - 2, ICON_SIZE + 4, ICON_SIZE + 4, mouseX, mouseY)
@@ -161,7 +162,7 @@ public class AutomaticShearsScreen extends MachineScreen<AutomaticShearsMenu> {
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.redstone", mode.displayName()));
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.redstone." + mode.name().toLowerCase(Locale.ROOT) + ".desc").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(menu.isPowered() ? "gui.barelyfunctionalcontraptions.redstone.powered" : "gui.barelyfunctionalcontraptions.redstone.unpowered").withStyle(ChatFormatting.DARK_GRAY));
-            if (!ModConfigs.getBool(ModConfigs.SERVER.redstoneControlEnabled)) {
+            if (!Tuning.SEPARATOR_REDSTONE_CONTROL_ENABLED) {
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.redstone.locked").withStyle(ChatFormatting.RED));
             } else {
                 lines.add(Component.translatable("gui.barelyfunctionalcontraptions.redstone.click").withStyle(ChatFormatting.DARK_GRAY));

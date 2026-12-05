@@ -1,15 +1,16 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.HerdCounterBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepStats;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceSheepSpawnEggItem;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -139,7 +140,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
     }
 
     public static int radius() {
-        return ModConfigs.getInt(ModConfigs.SERVER.herdRadius);
+        return Tuning.HERD_COUNTER_RADIUS;
     }
 
     /** The pen it watches: the square {@code radius} out, in front of its screen. */
@@ -154,7 +155,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
         SheepInfusion infusion = SheepInfusionEvents.getInfusion(sheep);
         if (!infusion.isInfused()) return false;
         return SheepInfusionEvents.getInfusedResource(sheep)
-                .map(r -> infusion.usesRemaining() < ModConfigs.getDouble(ModConfigs.SERVER.herdLowInfusion) * SheepInfusionEvents.infusionUses(sheep, r))
+                .map(r -> infusion.usesRemaining() < Tuning.HERD_COUNTER_LOW_INFUSION * SheepInfusionEvents.infusionUses(sheep, r))
                 .orElse(false);
     }
 
@@ -181,7 +182,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
 
     public static void serverTick(ServerLevel level, BlockPos pos, BlockState state, HerdCounterBlockEntity be) {
         if (--be.cooldown > 0) return;
-        be.cooldown = ModConfigs.getInt(ModConfigs.SERVER.herdInterval);
+        be.cooldown = Tuning.HERD_COUNTER_INTERVAL;
         be.count(level, pos, state);
     }
 
@@ -244,7 +245,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
         best = new SheepStats(bestYield, bestGrowth, bestEndurance);
         if (steady) {
             history.addLast(matched);
-            int samples = Math.max(1, ModConfigs.getInt(ModConfigs.SERVER.herdSteadySeconds) * 20 / ModConfigs.getInt(ModConfigs.SERVER.herdInterval));
+            int samples = Math.max(1, Tuning.HERD_COUNTER_STEADY_SECONDS * 20 / Tuning.HERD_COUNTER_INTERVAL);
             while (history.size() > samples) history.removeFirst();
             double sum = 0;
             for (int n : history) sum += n;
@@ -310,7 +311,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
 
     /** How many sheep Full mode waits for. */
     public int target() {
-        return target > 0 ? target : ModConfigs.getInt(ModConfigs.SERVER.herdFullTarget);
+        return target > 0 ? target : Tuning.HERD_COUNTER_FULL_TARGET;
     }
 
     public void setTarget(int target) {
@@ -391,7 +392,7 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
     /** Full: 15 once it counts its target, else 0. Every other mode: {@code signalPerSheep} for each sheep, up to 15. */
     public int comparatorSignal() {
         if (mode == Mode.FULL) return value >= target() ? 15 : 0;
-        return Math.min(15, value * ModConfigs.getInt(ModConfigs.SERVER.herdSignalPerSheep));
+        return Math.min(15, value * Tuning.HERD_COUNTER_SIGNAL_PER_SHEEP);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.GlowPanelBlockEntity;
 import java.util.Locale;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -17,7 +17,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Glow Panel: how much it is making and from which light. Its stored energy is Jade's own energy bar. */
 public final class GlowPanelProvider {
-    public static final Identifier UID = ResourcefulSheep.id("glow_panel");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("glow_panel");
 
     private GlowPanelProvider() {}
 

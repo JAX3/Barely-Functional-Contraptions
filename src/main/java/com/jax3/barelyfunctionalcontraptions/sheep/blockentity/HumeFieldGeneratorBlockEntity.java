@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.HumeFieldGeneratorBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -246,7 +247,7 @@ public class HumeFieldGeneratorBlockEntity extends com.jax3.barelyfunctionalcont
 
     /** The space round the machine where Sculk sheep steady it. */
     public static net.minecraft.world.phys.AABB fieldArea(BlockPos origin) {
-        int r = ModConfigs.getInt(ModConfigs.SERVER.humeFieldSculkRadius);
+        int r = Tuning.HUME_FIELD_SCULK_RADIUS;
         return new net.minecraft.world.phys.AABB(origin.getX(), origin.getY(), origin.getZ(),
                 origin.getX() + 2, origin.getY() + HumeFieldGeneratorBlock.LAYERS, origin.getZ() + 2).inflate(r);
     }

@@ -93,7 +93,7 @@ It rattles when it blasts: now and then (one blast in four) a couple of what it 
 
 ## Config
 
-Its pen, sparks, power and batch size, and how fast Explosive sheep regrow their wool, are in the [implosion_chamber] section of the server config.
+Its sparks, power, batch size and spills, and how fast Explosive sheep regrow their wool, are in the [implosion_chamber] section of the server config.
 
 ## Recipes
 

@@ -1,11 +1,11 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.block;
 
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.MycelialGeneratorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ClientConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
 import com.jax3.barelyfunctionalcontraptions.mycelial.item.WrenchItem;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModSounds;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -125,7 +125,7 @@ public class MycelialGeneratorBlock extends BaseEntityBlock {
         }
         // Hands the generator's own (side-agnostic) tank to FluidUtil; the overload that looks the handler up by
         // position is deprecated for removal in newer NeoForge 26.1.2 builds.
-        if (ServerConfig.get(ServerConfig.ALLOW_BUCKET_INTERACTION)
+        if (Tuning.MYCELIAL_ALLOW_BUCKET_INTERACTION
                 && level.getBlockEntity(pos) instanceof MycelialGeneratorBlockEntity generator
                 && FluidUtil.interactWithFluidHandler(player, hand, pos, generator.getExternalFluidHandler(), null)) {
             return InteractionResult.SUCCESS;
@@ -169,17 +169,17 @@ public class MycelialGeneratorBlock extends BaseEntityBlock {
         double y = pos.getY() + 0.5D;
         double z = pos.getZ() + 0.5D;
 
-        if (ClientConfig.SOUNDS.get() && random.nextInt(20) == 0) {
-            float volume = ClientConfig.SOUND_VOLUME.get().floatValue();
+        if (ModConfigs.CLIENT.generatorSounds.get() && random.nextInt(20) == 0) {
+            float volume = (float) Tuning.MYCELIAL_SOUND_VOLUME;
             if (volume > 0) {
                 level.playLocalSound(x, y, z, ModSounds.GENERATOR_RUNNING.get(), SoundSource.BLOCKS, volume,
                         0.85F + random.nextFloat() * 0.3F, false);
             }
         }
-        if (!ClientConfig.PARTICLES.get()) {
+        if (!ModConfigs.CLIENT.generatorParticles.get()) {
             return;
         }
-        int density = ClientConfig.PARTICLE_DENSITY.get();
+        int density = Tuning.MYCELIAL_PARTICLE_DENSITY;
         for (int i = 0; i < density; i++) {
             level.addParticle(ParticleTypes.MYCELIUM,
                     pos.getX() + random.nextDouble(), pos.getY() + 1.05D + random.nextDouble() * 0.3D, pos.getZ() + random.nextDouble(),

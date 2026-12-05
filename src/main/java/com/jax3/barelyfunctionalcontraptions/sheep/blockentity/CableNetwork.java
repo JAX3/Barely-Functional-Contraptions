@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.CableConnection;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.EnergyCableBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -60,7 +61,7 @@ public final class CableNetwork {
 
     /** Collects the cables connected to {@code start} that are not already in a valid network, up to {@code maxNetworkSize}. */
     static CableNetwork build(Level level, EnergyCableBlockEntity start) {
-        int limit = Math.max(1, ModConfigs.getInt(ModConfigs.SERVER.cableMaxNetworkSize));
+        int limit = Math.max(1, Tuning.ENERGY_CABLE_MAX_NETWORK_SIZE);
         List<EnergyCableBlockEntity> found = new ArrayList<>();
         List<Endpoint> ends = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();

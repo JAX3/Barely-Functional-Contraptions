@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.CrateControllerBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -25,7 +25,7 @@ import net.minecraft.world.item.Items;
  * comparator and a Machine Status Panel out; then, numbered, where items put into it go.
  */
 public class CrateControllerCategory extends AbstractRecipeCategory<CrateControllerDisplay> {
-    public static final IRecipeType<CrateControllerDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("crate_controller"), CrateControllerDisplay.class);
+    public static final IRecipeType<CrateControllerDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("crate_controller"), CrateControllerDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 100;
     private static final int TOP_Y = 10, ORDER_Y = 46;
     private static final int PANEL = 0xFF3A2C20, EDGE = 0xFF1E160F, ARROW = 0xFF8A6A48, RULE = 0xFF5A4532, BRASS = 0xFFC9923A;

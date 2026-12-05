@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StaticGeneratorBlockEntity.State;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.StaticGeneratorMenu;
@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Inventory;
  * {@code textures/gui/static_generator.png}, see {@code tools/sheep/generate_textures.py}.
  */
 public class StaticGeneratorScreen extends AbstractContainerScreen<StaticGeneratorMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/static_generator.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/static_generator.png");
     private static final int TEX = 256;
     private static final int GAUGE_X = 11, GAUGE_Y = 19, GAUGE_W = 30, GAUGE_H = 64, GAUGE_U = 176, SHIMMER_V = 66;
     private static final int CHARGE_X = 51, CHARGE_Y = 43, CHARGE_W = 112, CHARGE_H = 8, CHARGE_V = 200;

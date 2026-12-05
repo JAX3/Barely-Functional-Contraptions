@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.compat.Vanilla;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Mode;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HerdCounterBlockEntity.Row;
@@ -37,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * see {@code tools/sheep/generate_textures.py}.
  */
 public class HerdCounterScreen extends AbstractContainerScreen<HerdCounterMenu> {
-    private static final Identifier TEXTURE = ResourcefulSheep.id("textures/gui/herd_counter.png");
+    private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/herd_counter.png");
     private static final int TEX = 256;
     private static final int SCREEN_X = 8, SCREEN_Y = 17, SCREEN_W = 58, SCREEN_H = 40;
     private static final int PIPS_X = 8, PIPS_Y = 61, PIPS_W = 58;
@@ -217,8 +218,7 @@ public class HerdCounterScreen extends AbstractContainerScreen<HerdCounterMenu> 
             lines.add(Component.translatable(key + "target.desc").withStyle(ChatFormatting.GRAY));
         } else if (isHovering(STEADY_X, AREA_Y, BUTTON_SIZE, BUTTON_SIZE, mouseX, mouseY)) {
             lines.add(Component.translatable(be.steady() ? key + "steady.on" : key + "steady.off"));
-            lines.add(Component.translatable(key + "steady.desc", com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(
-                    com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.herdSteadySeconds)).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(key + "steady.desc", Tuning.HERD_COUNTER_STEADY_SECONDS).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("gui.barelyfunctionalcontraptions.grass_seeder.trim.click").withStyle(ChatFormatting.DARK_GRAY));
         } else if (isHovering(AREA_X, AREA_Y, BUTTON_SIZE, BUTTON_SIZE, mouseX, mouseY)) {
             lines.add(Component.translatable(be.showsArea() ? "gui.barelyfunctionalcontraptions.area.shown" : "gui.barelyfunctionalcontraptions.area.hidden"));

@@ -1,5 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.mycelial.block.MycelialGeneratorBlock;
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.AutomationItemHandler;
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorEnergyStorage;
@@ -7,7 +9,6 @@ import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorFluidT
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.GeneratorItemHandler;
 import com.jax3.barelyfunctionalcontraptions.mycelial.capability.SidedFluidHandler;
 import com.jax3.barelyfunctionalcontraptions.mycelial.config.EnergyRounding;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
 import com.jax3.barelyfunctionalcontraptions.mycelial.energy.EnergyAccumulator;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelDefinition;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry;
@@ -15,7 +16,7 @@ import com.jax3.barelyfunctionalcontraptions.mycelial.menu.GeneratorStatus;
 import com.jax3.barelyfunctionalcontraptions.mycelial.menu.MycelialGeneratorMenu;
 import com.jax3.barelyfunctionalcontraptions.mycelial.mycelium.MyceliumChance;
 import com.jax3.barelyfunctionalcontraptions.mycelial.mycelium.MyceliumSpreadManager;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import com.mojang.serialization.Codec;
@@ -167,10 +168,10 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
         tank.syncCapacity();
         energy.clampToCapacity();
         if (chance < 0) {
-            chance = ServerConfig.initialChance();
+            chance = Tuning.MYCELIUM_INITIAL_CHANCE;
         }
 
-        if (++containerTimer >= ServerConfig.get(ServerConfig.CONTAINER_INTERVAL)) {
+        if (++containerTimer >= Tuning.MYCELIAL_CONTAINER_PROCESS_INTERVAL) {
             containerTimer = 0;
             processFluidContainer();
         }
@@ -181,7 +182,7 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
         FuelDefinition pending = burnRemaining <= 0 ? FuelRegistry.get(inventory.getStackInSlot(GeneratorItemHandler.FUEL_SLOT)) : null;
         double waterMultiplier = pending != null ? pending.waterMultiplier() : fuelWaterMultiplier;
         boolean waterOk = hasWaterFor(nextWaterDrain(waterMultiplier));
-        boolean energyOk = !ServerConfig.get(ServerConfig.PAUSE_WHEN_ENERGY_FULL) || energy.space() > 0;
+        boolean energyOk = !Tuning.MYCELIAL_PAUSE_WHEN_ENERGY_FULL || energy.space() > 0;
 
         if (burnRemaining <= 0 && pending != null && waterOk && energyOk) {
             startNextFuel();
@@ -207,7 +208,7 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
             tickMycelium(level);
         } else {
             lastExactOutput = 0.0D;
-            if (wasActive && ServerConfig.get(ServerConfig.RESET_ON_STOP)) {
+            if (wasActive && Tuning.MYCELIUM_RESET_CHANCE_ON_STOP) {
                 resetChance();
             }
         }
@@ -247,13 +248,13 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
 
     /** Exact FE/t this generator produces burning its current fuel: the base rate times the fuel's multiplier. */
     public double computeOutput() {
-        return Math.max(0.0D, ServerConfig.get(ServerConfig.BASE_GENERATION) * fuelEnergyMultiplier);
+        return Math.max(0.0D, ModConfigs.get(ModConfigs.SERVER.mycelialBaseGeneration) * fuelEnergyMultiplier);
     }
 
     private void runGeneration() {
         double exact = computeOutput();
         lastExactOutput = exact;
-        EnergyRounding rounding = ServerConfig.get(ServerConfig.ROUNDING);
+        EnergyRounding rounding = Tuning.MYCELIAL_ROUNDING;
         int produced = accumulator.produce(exact, rounding);
         energy.receiveInternal(produced);
         // Anything that doesn't fit is discarded (only possible when pauseWhenEnergyFull = false).
@@ -262,15 +263,15 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
     }
 
     private void outputEnergy(ServerLevel level) {
-        int interval = ServerConfig.get(ServerConfig.OUTPUT_INTERVAL);
+        int interval = Tuning.MYCELIAL_ENERGY_OUTPUT_INTERVAL;
         if (++outputTimer < interval) {
             return;
         }
         outputTimer = 0;
-        if (!ServerConfig.get(ServerConfig.AUTO_OUTPUT) || energy.getAmountAsInt() <= 0) {
+        if (!Tuning.MYCELIAL_AUTO_OUTPUT || energy.getAmountAsInt() <= 0) {
             return;
         }
-        long budgetLong = (long) ServerConfig.get(ServerConfig.OUTPUT_TRANSFER_RATE) * interval;
+        long budgetLong = (long) ModConfigs.get(ModConfigs.SERVER.mycelialOutputRate) * interval;
         int budget = (int) Math.min(Integer.MAX_VALUE, budgetLong);
         for (Direction direction : DIRECTIONS) {
             if (budget <= 0 || energy.getAmountAsInt() <= 0) {
@@ -325,7 +326,7 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
     }
 
     private double waterPerInterval(double waterMultiplier) {
-        return Math.min(ServerConfig.get(ServerConfig.WATER_PER_INTERVAL) * waterMultiplier, Integer.MAX_VALUE);
+        return Math.min(ModConfigs.get(ModConfigs.SERVER.mycelialWaterUse) * waterMultiplier, Integer.MAX_VALUE);
     }
 
     private int nextWaterDrain(double waterMultiplier) {
@@ -334,11 +335,11 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
     }
 
     private boolean hasWaterFor(int amount) {
-        return !ServerConfig.get(ServerConfig.REQUIRE_WATER) || amount <= 0 || tank.getFluidAmount() >= amount;
+        return !Tuning.MYCELIAL_REQUIRE_WATER || amount <= 0 || tank.getFluidAmount() >= amount;
     }
 
     private void tickWater() {
-        if (++waterTimer < ServerConfig.get(ServerConfig.WATER_INTERVAL)) {
+        if (++waterTimer < Tuning.MYCELIAL_CONSUMPTION_INTERVAL) {
             return;
         }
         waterTimer = 0;
@@ -384,11 +385,11 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
     // ------------------------------------------------------------------ mycelium
 
     private void tickMycelium(ServerLevel level) {
-        if (!ServerConfig.get(ServerConfig.MYCELIUM_ENABLED)) {
+        if (!ModConfigs.get(ModConfigs.SERVER.myceliumEnabled)) {
             attemptTimer = 0;
             return;
         }
-        if (++attemptTimer < ServerConfig.get(ServerConfig.ATTEMPT_INTERVAL)) {
+        if (++attemptTimer < Tuning.MYCELIUM_ATTEMPT_INTERVAL) {
             return;
         }
         attemptTimer = 0;
@@ -397,32 +398,32 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
             return; // not an eligible attempt: the chance is unchanged
         }
         double current = getOwnChance();
-        double max = ServerConfig.maxChance();
+        double max = Tuning.MYCELIUM_MAX_CHANCE;
         if (MyceliumChance.succeeds(current, level.getRandom().nextDouble())) {
-            int conversions = ServerConfig.get(ServerConfig.MAX_CONVERSIONS);
+            int conversions = Tuning.MYCELIUM_MAX_CONVERSIONS_PER_ATTEMPT;
             MyceliumSpreadManager.ConversionResult outcome = MyceliumSpreadManager.convert(level, worldPosition, targets, conversions, level.getRandom());
             int converted = outcome.converted();
             hugeMushroomsThisSession += outcome.hugeMushrooms();
             if (converted > 0) {
                 convertedThisSession += converted;
-                if (ServerConfig.get(ServerConfig.RESET_ON_SUCCESS)) {
+                if (Tuning.MYCELIUM_RESET_CHANCE_ON_SUCCESS) {
                     resetChance();
                 }
             }
             // If every target was protected nothing changed, so the chance is left as is.
         } else {
-            chance = MyceliumChance.afterFailure(current, ServerConfig.get(ServerConfig.CHANCE_INCREASE), fuelMyceliumBonus, max);
+            chance = MyceliumChance.afterFailure(current, Tuning.MYCELIUM_CHANCE_INCREASE, fuelMyceliumBonus, max);
         }
         setChanged();
     }
 
     private void resetChance() {
-        chance = ServerConfig.initialChance();
+        chance = Tuning.MYCELIUM_INITIAL_CHANCE;
         setChanged();
     }
 
     public double getOwnChance() {
-        return chance < 0 ? ServerConfig.initialChance() : chance;
+        return chance < 0 ? Tuning.MYCELIUM_INITIAL_CHANCE : chance;
     }
 
     public void setOwnChance(double value) {
@@ -442,7 +443,7 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
      */
     private void updateBlockState(ServerLevel level, BlockState blockState) {
         boolean lit = isLit();
-        int light = lit ? ServerConfig.get(ServerConfig.ACTIVE_LIGHT_LEVEL) : 0;
+        int light = lit ? Tuning.MYCELIAL_ACTIVE_LIGHT_LEVEL : 0;
         if (blockState.getValue(MycelialGeneratorBlock.ACTIVE) != lit || blockState.getValue(MycelialGeneratorBlock.LIGHT) != light) {
             level.setBlock(worldPosition, blockState.setValue(MycelialGeneratorBlock.ACTIVE, lit)
                     .setValue(MycelialGeneratorBlock.LIGHT, light), Block.UPDATE_CLIENTS);
@@ -458,16 +459,16 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
 
     /** Builds the snapshot sent to players viewing this generator. */
     public GeneratorStatus createStatus() {
-        double increase = Math.max(0.0D, ServerConfig.get(ServerConfig.CHANCE_INCREASE)) * fuelMyceliumBonus;
+        double increase = Math.max(0.0D, Tuning.MYCELIUM_CHANCE_INCREASE) * fuelMyceliumBonus;
         FluidStack fluid = tank.getFluid();
         String fluidId = fluid.isEmpty() ? "" : BuiltInRegistries.FLUID.getKey(fluid.getFluid()).toString();
         double perTick = active ? lastExactOutput : (burnRemaining > 0 ? computeOutput() : 0.0D);
         return new GeneratorStatus(
                 energy.getAmountAsInt(), energy.getCapacityAsInt(), perTick, active, extractionRate,
-                fluidId, tank.getFluidAmount(), tank.getCapacity(), waterPerInterval(), ServerConfig.get(ServerConfig.WATER_INTERVAL),
+                fluidId, tank.getFluidAmount(), tank.getCapacity(), waterPerInterval(), Tuning.MYCELIAL_CONSUMPTION_INTERVAL,
                 burnRemaining > 0 ? fuelItemId : "", burnRemaining, burnTotal,
-                ServerConfig.get(ServerConfig.MYCELIUM_ENABLED), getOwnChance(), increase, attemptTimer,
-                ServerConfig.get(ServerConfig.ATTEMPT_INTERVAL), convertedThisSession, ServerConfig.get(ServerConfig.TRACK_CONVERSIONS),
+                ModConfigs.get(ModConfigs.SERVER.myceliumEnabled), getOwnChance(), increase, attemptTimer,
+                Tuning.MYCELIUM_ATTEMPT_INTERVAL, convertedThisSession, Tuning.MYCELIUM_TRACK_CONVERSIONS,
                 state.ordinal(), hugeMushroomsThisSession);
     }
 

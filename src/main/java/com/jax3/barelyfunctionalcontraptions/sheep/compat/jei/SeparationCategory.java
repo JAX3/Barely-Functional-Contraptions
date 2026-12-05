@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
 import java.util.List;
 import java.util.Locale;
@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 /** "Mechanical Separation": wool -> resource + string (+ chance bonus), with FE and time. */
 public class SeparationCategory extends AbstractRecipeCategory<SeparationDisplay> {
-    public static final IRecipeType<SeparationDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("mechanical_separation"), SeparationDisplay.class);
+    public static final IRecipeType<SeparationDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("mechanical_separation"), SeparationDisplay.class);
     /**
      * One compact row per recipe (wool, arrow, outputs, energy and time), so JEI stacks many on a page and every wool
      * type can be seen at a glance instead of one per page.

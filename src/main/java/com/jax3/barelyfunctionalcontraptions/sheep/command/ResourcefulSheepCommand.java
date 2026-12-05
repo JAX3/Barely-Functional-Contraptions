@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.command;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.mojang.brigadier.CommandDispatcher;
@@ -106,7 +106,7 @@ public final class ResourcefulSheepCommand {
         try {
             pack = ResourceGenerator.write(server.getWorldPath(LevelResource.DATAPACK_DIR), plan);
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.error("Failed to write generated sheep resources", e);
+            BarelyFunctionalContraptions.LOGGER.error("Failed to write generated sheep resources", e);
             source.sendFailure(Component.translatable("command.barelyfunctionalcontraptions.generate.failed", e.getMessage()));
             return 0;
         }
@@ -167,7 +167,7 @@ public final class ResourcefulSheepCommand {
         try {
             ResourceGenerator.writeOne(server.getWorldPath(LevelResource.DATAPACK_DIR), generated);
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.error("Failed to write generated sheep resource", e);
+            BarelyFunctionalContraptions.LOGGER.error("Failed to write generated sheep resource", e);
             source.sendFailure(Component.translatable("command.barelyfunctionalcontraptions.generate.failed", e.getMessage()));
             return 0;
         }
@@ -209,7 +209,7 @@ public final class ResourcefulSheepCommand {
             removed = ResourceGenerator.delete(server.getWorldPath(LevelResource.DATAPACK_DIR),
                     duplicates.stream().map(ResourceGenerator.Duplicate::resource).toList());
         } catch (Exception e) {
-            ResourcefulSheep.LOGGER.error("Failed to delete duplicate sheep resources", e);
+            BarelyFunctionalContraptions.LOGGER.error("Failed to delete duplicate sheep resources", e);
             source.sendFailure(Component.translatable("command.barelyfunctionalcontraptions.generate.failed", e.getMessage()));
             return 0;
         }
@@ -240,7 +240,7 @@ public final class ResourcefulSheepCommand {
         }
         net.neoforged.neoforge.resource.ResourcePackLoader.reorderNewlyDiscoveredPacks(selected, current, repository);
         server.reloadResources(selected).exceptionally(t -> {
-            ResourcefulSheep.LOGGER.warn("Reload after generating sheep resources failed", t);
+            BarelyFunctionalContraptions.LOGGER.warn("Reload after generating sheep resources failed", t);
             source.sendFailure(Component.translatable("commands.reload.failure"));
             return null;
         });

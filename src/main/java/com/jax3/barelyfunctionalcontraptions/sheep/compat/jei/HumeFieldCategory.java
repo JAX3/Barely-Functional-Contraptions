@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.HumeFieldGeneratorBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import com.jax3.barelyfunctionalcontraptions.util.Numbers;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -24,7 +24,7 @@ import net.minecraft.util.RandomSource;
  * server's config, so it matches the machine.
  */
 public class HumeFieldCategory extends AbstractRecipeCategory<HumeFieldDisplay> {
-    public static final IRecipeType<HumeFieldDisplay> TYPE = IRecipeType.create(ResourcefulSheep.id("hume_field_generator"), HumeFieldDisplay.class);
+    public static final IRecipeType<HumeFieldDisplay> TYPE = IRecipeType.create(BarelyFunctionalContraptions.id("hume_field_generator"), HumeFieldDisplay.class);
     public static final int WIDTH = 176, HEIGHT = 96;
     private static final int PANEL = 0xFF2C2E36, EDGE = 0xFF17181C, PURPLE = 0xFF9A52F0, PURPLE_DIM = 0xFF5C2AA6, FIELD = 0xFFC99BFF;
     private static final int TRACE_X = 18, TRACE_Y = 15, TRACE_W = 50, TRACE_H = 14;
@@ -75,7 +75,7 @@ public class HumeFieldCategory extends AbstractRecipeCategory<HumeFieldDisplay> 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, HumeFieldDisplay recipe, IFocusGroup focuses) {
         // Untuned (no Sculk sheep), then tuned by as many Sculk sheep as count.
-        int sheep = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.humeFieldMaxSculk);
+        int sheep = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.humeFieldMaxSculk);
         int min = HumeFieldGeneratorBlockEntity.steadyMin(0), max = HumeFieldGeneratorBlockEntity.steadyMax(0);
         int tunedMin = HumeFieldGeneratorBlockEntity.steadyMin(sheep), tunedMax = HumeFieldGeneratorBlockEntity.steadyMax(sheep);
         builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.range", Numbers.grouped(min), Numbers.grouped(max))),
@@ -84,7 +84,7 @@ public class HumeFieldCategory extends AbstractRecipeCategory<HumeFieldDisplay> 
         builder.addText(List.of(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.average", sheep, Numbers.grouped(tunedMin), Numbers.grouped(tunedMax))),
                         WIDTH - 8, 10).setPosition(4, 57).setColor(0xFF6FD3D3).setTextAlignment(HorizontalAlignment.CENTER)
                 .setTooltip(Component.translatable("jei.barelyfunctionalcontraptions.hume_field.tuned_desc"));
-        int perRoll = com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.humeFieldTicksPerRoll);
+        int perRoll = com.jax3.barelyfunctionalcontraptions.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.config.ModConfigs.SERVER.humeFieldTicksPerRoll);
         builder.addText(List.of(perRoll % 20 == 0
                                 ? Component.translatable("jei.barelyfunctionalcontraptions.hume_field.roll_seconds", perRoll / 20)
                                 : Component.translatable("jei.barelyfunctionalcontraptions.hume_field.roll_ticks", perRoll)),

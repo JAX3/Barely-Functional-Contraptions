@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.MycelialPower;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.mycelial.blockentity.GeneratorState;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.NumberFormatting;
 import net.minecraft.ChatFormatting;
@@ -17,7 +17,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum GeneratorInfoProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = Identifier.fromNamespaceAndPath(MycelialPower.MOD_ID, "generator_info");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("generator_info");
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {

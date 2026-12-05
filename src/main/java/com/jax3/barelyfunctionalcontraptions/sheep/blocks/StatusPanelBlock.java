@@ -1,7 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blocks;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.StatusPanelBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.util.PlacementFacing;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -79,11 +80,11 @@ public class StatusPanelBlock extends FacingMachineBlock {
     }
 
     public static int maxWidth() {
-        return com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.statusPanelMaxWidth);
+        return Tuning.STATUS_PANEL_MAX_WIDTH;
     }
 
     public static int maxHeight() {
-        return com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.getInt(com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs.SERVER.statusPanelMaxHeight);
+        return Tuning.STATUS_PANEL_MAX_HEIGHT;
     }
 
     /** The top-left panel of the screen {@code pos} is part of (itself, if it's on its own): the one that holds the links. */

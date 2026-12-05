@@ -1,7 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.recipe;
 
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModRecipes;
+import com.jax3.barelyfunctionalcontraptions.registry.ModRecipes;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
 import java.util.Collection;

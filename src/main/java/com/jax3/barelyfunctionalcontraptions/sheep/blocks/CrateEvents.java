@@ -35,7 +35,7 @@ public final class CrateEvents {
         if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
         BlockState state = event.getLevel().getBlockState(event.getPos());
         if (!(state.getBlock() instanceof CrateBlock) || event.getFace() != state.getValue(CrateBlock.FACING)) return;
-        if (event.getEntity().getMainHandItem().is(com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems.WRENCH.get())) return;
+        if (event.getEntity().getMainHandItem().is(com.jax3.barelyfunctionalcontraptions.registry.ModItems.WRENCH.get())) return;
         if (!(event.getLevel().getBlockEntity(event.getPos()) instanceof CrateBlockEntity be) || be.count() <= 0) return;
         event.setCanceled(true);
         if (event.getLevel() instanceof ServerLevel level) be.takeFor(level, event.getEntity(), event.getEntity().isShiftKeyDown());

@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.FleeceTrawlerBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepAppearance;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import java.util.List;
@@ -71,11 +72,11 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
             return switch (index) {
                 case 0 -> status.ordinal();
                 case 1 -> sheep;
-                case 2 -> ModConfigs.getInt(ModConfigs.SERVER.trawlerMaxSheep);
+                case 2 -> Tuning.FLEECE_TRAWLER_MAX_SHEEP;
                 case 3 -> pool;
                 case 4 -> progressPercent();
                 case 5 -> inventory.get(LURE).isEmpty() ? 0 : lureUsesLeft;
-                case 6 -> ModConfigs.getInt(ModConfigs.SERVER.trawlerLureUses);
+                case 6 -> Tuning.FLEECE_TRAWLER_LURE_USES;
                 case 7 -> showArea ? 1 : 0;
                 case 8 -> Math.min(hauls, Short.MAX_VALUE);
                 default -> 0;
@@ -137,16 +138,16 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
     /** The Tide sheep swimming in its pool (up to {@code maxSheep}). */
     public int countSheep(ServerLevel level) {
         List<Sheep> swimming = level.getEntitiesOfClass(Sheep.class, poolBox().expandTowards(0, 2, 0), s -> isTideSheep(s) && s.isInWater());
-        return Math.min(swimming.size(), ModConfigs.getInt(ModConfigs.SERVER.trawlerMaxSheep));
+        return Math.min(swimming.size(), Tuning.FLEECE_TRAWLER_MAX_SHEEP);
     }
 
     /** How fast it hauls now: sheep times pool, times water and rain bonuses (0 with no sheep or too little water). */
     private float speed(ServerLevel level) {
-        if (pool < ModConfigs.getInt(ModConfigs.SERVER.trawlerMinPool) || sheep <= 0) return 0;
+        if (pool < Tuning.FLEECE_TRAWLER_MIN_POOL || sheep <= 0) return 0;
         float s = sheep * (0.5F + 0.5F * Math.min(1F, pool / (float) FULL_POOL));
         var biome = level.getBiome(worldPosition.relative(getBlockState().getValue(FleeceTrawlerBlock.FACING), 2));
-        if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)) s *= (float) ModConfigs.getDouble(ModConfigs.SERVER.trawlerWaterBonus);
-        if (level.isRainingAt(worldPosition.above())) s *= (float) ModConfigs.getDouble(ModConfigs.SERVER.trawlerRainBonus);
+        if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)) s *= (float) Tuning.FLEECE_TRAWLER_WATER_BONUS;
+        if (level.isRainingAt(worldPosition.above())) s *= (float) Tuning.FLEECE_TRAWLER_RAIN_BONUS;
         return s;
     }
 
@@ -183,7 +184,7 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
         sheep = countSheep(level);
         speed = speed(level);
         Status before = status;
-        status = tangled ? Status.TANGLED : pool < ModConfigs.getInt(ModConfigs.SERVER.trawlerMinPool) ? Status.NO_WATER
+        status = tangled ? Status.TANGLED : pool < Tuning.FLEECE_TRAWLER_MIN_POOL ? Status.NO_WATER
                 : sheep <= 0 ? Status.NO_SHEEP : !hasRoom() ? Status.OUTPUT_FULL : Status.HAULING;
         if (status != before) {
             setChanged();
@@ -200,7 +201,7 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
     /** One haul: now and then a tangle (nothing caught) or a stray sheep; then fish, or with a lure, its resource. */
     public void haul(ServerLevel level, RandomSource random) {
         haul(level, random, random.nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.trawlerTangleChance),
-                random.nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.trawlerStraySheepChance),
+                random.nextDouble() < Tuning.FLEECE_TRAWLER_STRAY_SHEEP_CHANCE,
                 random.nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.trawlerLureChance));
     }
 
@@ -240,7 +241,7 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
         if (resource.isEmpty()) return List.of();
         if (lureUsesLeft <= 0) {
             lure.shrink(1);
-            lureUsesLeft = ModConfigs.getInt(ModConfigs.SERVER.trawlerLureUses);
+            lureUsesLeft = Tuning.FLEECE_TRAWLER_LURE_USES;
         }
         lureUsesLeft--;
         ItemStack caught = resource.get().separation().primary().create().copyWithCount(1 + random.nextInt(2));

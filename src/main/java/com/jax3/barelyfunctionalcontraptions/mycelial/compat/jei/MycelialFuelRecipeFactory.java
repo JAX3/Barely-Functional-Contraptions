@@ -1,6 +1,7 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.compat.jei;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelDefinition;
 import com.jax3.barelyfunctionalcontraptions.mycelial.fuel.FuelRegistry;
 import com.jax3.barelyfunctionalcontraptions.mycelial.util.Matchers;
@@ -20,9 +21,9 @@ public final class MycelialFuelRecipeFactory {
 
     public static List<MycelialFuelRecipe> create() {
         List<Fluid> fluids = acceptedFluids();
-        double base = ServerConfig.get(ServerConfig.BASE_GENERATION);
-        int waterAmount = ServerConfig.get(ServerConfig.WATER_PER_INTERVAL);
-        int waterInterval = ServerConfig.get(ServerConfig.WATER_INTERVAL);
+        double base = ModConfigs.get(ModConfigs.SERVER.mycelialBaseGeneration);
+        int waterAmount = ModConfigs.get(ModConfigs.SERVER.mycelialWaterUse);
+        int waterInterval = Tuning.MYCELIAL_CONSUMPTION_INTERVAL;
 
         List<MycelialFuelRecipe> recipes = new ArrayList<>();
         for (FuelDefinition definition : FuelRegistry.definitions()) {
@@ -52,20 +53,6 @@ public final class MycelialFuelRecipeFactory {
 
     /** Source fluids accepted by the generator tank. */
     public static List<Fluid> acceptedFluids() {
-        List<Fluid> result = new ArrayList<>();
-        for (Fluid fluid : BuiltInRegistries.FLUID) {
-            if (fluid == Fluids.EMPTY || !fluid.isSource(fluid.defaultFluidState())) {
-                continue;
-            }
-            @SuppressWarnings("deprecation")
-            Holder<Fluid> holder = fluid.builtInRegistryHolder();
-            if (Matchers.ACCEPTED_FLUIDS.test(holder)) {
-                result.add(fluid);
-            }
-        }
-        if (result.isEmpty()) {
-            result.add(Fluids.WATER);
-        }
-        return result;
+        return List.of(Fluids.WATER);
     }
 }

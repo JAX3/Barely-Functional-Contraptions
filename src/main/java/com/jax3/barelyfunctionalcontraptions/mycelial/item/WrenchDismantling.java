@@ -1,8 +1,8 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.item;
 
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
-import com.jax3.barelyfunctionalcontraptions.mycelial.registry.ModItems;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,7 +40,7 @@ public final class WrenchDismantling {
 
     /** Whether {@code player} holds the wrench and may dismantle {@code state} with it. */
     public static boolean canDismantle(Player player, BlockState state) {
-        if (!ServerConfig.get(ServerConfig.WRENCH_DISMANTLE) || !player.getMainHandItem().is(ModItems.WRENCH.get())) return false;
+        if (!ModConfigs.get(ModConfigs.SERVER.wrenchDismantle) || !player.getMainHandItem().is(ModItems.WRENCH.get())) return false;
         return BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals(BarelyFunctionalContraptions.MOD_ID);
     }
 

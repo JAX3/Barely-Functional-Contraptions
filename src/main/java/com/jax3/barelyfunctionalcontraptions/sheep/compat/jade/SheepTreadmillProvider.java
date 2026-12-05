@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepTreadmillBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepTreadmillBlock;
 import java.util.Locale;
@@ -18,7 +18,7 @@ import snownee.jade.api.config.IPluginConfig;
 
 /** Sheep Treadmill: what its sheep is doing and how much it makes, on either of its two blocks. */
 public final class SheepTreadmillProvider {
-    public static final Identifier UID = ResourcefulSheep.id("sheep_treadmill");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("sheep_treadmill");
 
     private SheepTreadmillProvider() {}
 

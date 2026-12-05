@@ -1,9 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.ThermalReactionChamberBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAttachments;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModAttachments;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -22,7 +22,7 @@ import snownee.jade.api.config.IPluginConfig;
  * needs infusing again. Only shown once the fleece has started to wear. The wear lives on the server, so it is sent.
  */
 public final class ThermalFatigueProvider {
-    public static final Identifier UID = ResourcefulSheep.id("thermal_fatigue");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("thermal_fatigue");
 
     private ThermalFatigueProvider() {}
 

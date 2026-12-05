@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.client;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import net.minecraft.client.model.animal.sheep.SheepModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -25,8 +25,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
  * under it. Every part is a hair larger than the sheep's so the skin covers it.</p>
  */
 public class PlayerSkinSheepModel extends SheepModel {
-    public static final ModelLayerLocation WIDE = new ModelLayerLocation(ResourcefulSheep.id("player_skin_sheep"), "wide");
-    public static final ModelLayerLocation SLIM = new ModelLayerLocation(ResourcefulSheep.id("player_skin_sheep"), "slim");
+    public static final ModelLayerLocation WIDE = new ModelLayerLocation(BarelyFunctionalContraptions.id("player_skin_sheep"), "wide");
+    public static final ModelLayerLocation SLIM = new ModelLayerLocation(BarelyFunctionalContraptions.id("player_skin_sheep"), "slim");
 
     /** Just enough to sit over the sheep's own surfaces without flickering. */
     private static final CubeDeformation OVER = new CubeDeformation(0.06F);

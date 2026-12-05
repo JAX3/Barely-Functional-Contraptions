@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.upgrade.MachineUpgrades;
 import com.jax3.barelyfunctionalcontraptions.sheep.upgrade.UpgradeEffects;
 import com.jax3.barelyfunctionalcontraptions.sheep.upgrade.Upgradeable;
@@ -26,7 +26,7 @@ import snownee.jade.api.config.IPluginConfig;
  * yield, muffled). Clients don't keep a machine's cards, so the server sends their ids.
  */
 public final class UpgradesProvider {
-    public static final Identifier UID = ResourcefulSheep.id("upgrades");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("upgrades");
 
     private UpgradesProvider() {}
 

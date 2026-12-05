@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.compat.jade;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.sheep.blockentity.SheepAttraction;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.SheepAttractorBlock;
 import net.minecraft.ChatFormatting;
@@ -15,7 +15,7 @@ import snownee.jade.api.config.IPluginConfig;
 public enum SheepAttractorProvider implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final Identifier UID = ResourcefulSheep.id("sheep_attractor");
+    public static final Identifier UID = BarelyFunctionalContraptions.id("sheep_attractor");
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {

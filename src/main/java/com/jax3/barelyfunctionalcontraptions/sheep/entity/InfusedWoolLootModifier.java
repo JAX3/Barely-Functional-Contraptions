@@ -1,9 +1,10 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.entity;
 
-import com.jax3.barelyfunctionalcontraptions.sheep.ResourcefulSheep;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.items.ResourceWoolItem;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModTags;
+import com.jax3.barelyfunctionalcontraptions.registry.ModTags;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResource;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.SheepResourceRegistry;
 import com.mojang.serialization.Codec;
@@ -57,14 +58,14 @@ public final class InfusedWoolLootModifier extends com.jax3.barelyfunctionalcont
             // The wool type isn't loaded right now (its data pack was removed or disabled, or its mod is missing).
             // Keep the infusion untouched so the sheep is infused again as soon as the definition comes back;
             // until then it shears like a normal sheep. Feeding it a resource replaces the stale infusion.
-            ResourcefulSheep.LOGGER.debug("Infusion {} on {} is not loaded; shearing normally and keeping it", infusion.resource().get(), entity);
+            BarelyFunctionalContraptions.LOGGER.debug("Infusion {} on {} is not loaded; shearing normally and keeping it", infusion.resource().get(), entity);
             return withYield(loot, stats, context);
         }
 
         loot.removeIf(stack -> stack.is(ModTags.REPLACEABLE_WOOL));
         int count = stats.woolCount(resource.get().effectiveWoolDropCount(), context.getRandom());
-        if (context.getRandom().nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.shearingBonusChance)) {
-            count += ModConfigs.getInt(ModConfigs.SERVER.shearingBonusAmount);
+        if (context.getRandom().nextDouble() < Tuning.SHEEP_SHEARING_BONUS_CHANCE) {
+            count += Tuning.SHEEP_SHEARING_BONUS_AMOUNT;
         }
         while (count > 0) {
             int n = Math.min(count, 64);
@@ -78,7 +79,7 @@ public final class InfusedWoolLootModifier extends com.jax3.barelyfunctionalcont
         }
 
         SheepInfusionEvents.setInfusion(entity, infusion.afterShearing(context.getLevel().getGameTime(),
-                ModConfigs.getInt(ModConfigs.SERVER.infusionCooldownTicks)));
+                Tuning.SHEEP_INFUSION_COOLDOWN_TICKS));
         return loot;
     }
 

@@ -1,6 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.mycelial.capability;
 
-import com.jax3.barelyfunctionalcontraptions.mycelial.config.ServerConfig;
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
@@ -39,6 +39,6 @@ public record SidedFluidHandler(GeneratorFluidTank tank) implements ResourceHand
 
     @Override
     public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-        return ServerConfig.get(ServerConfig.ALLOW_FLUID_EXTRACTION) ? tank.extract(index, resource, amount, transaction) : 0;
+        return Tuning.MYCELIAL_ALLOW_FLUID_EXTRACTION ? tank.extract(index, resource, amount, transaction) : 0;
     }
 }

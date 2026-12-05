@@ -1,8 +1,9 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.GrassSeederBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -86,7 +87,7 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
 
     // Its modules: power and water in on every side, and a Bone Meal slot (in only).
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new MachineEnergy(
-            () -> ModConfigs.getInt(ModConfigs.SERVER.seederCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.seederMaxInput), this::setChanged))).handler();
+            () -> Tuning.GRASS_SEEDER_CAPACITY, () -> Tuning.GRASS_SEEDER_MAX_INPUT, this::setChanged))).handler();
     private final WaterTank tank = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.FluidModule.of(new WaterTank(4_000, this::setChanged))).tank();
     private final com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.MachineInventory.builder()
             .input("bone_meal", stack -> stack.is(Items.BONE_MEAL))
@@ -156,7 +157,7 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
     }
 
     public static int interval() {
-        return ModConfigs.getInt(ModConfigs.SERVER.seederInterval);
+        return Tuning.GRASS_SEEDER_TICK_INTERVAL;
     }
 
     /** FE each block takes when it runs on power. */
@@ -165,7 +166,7 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
     }
 
     public static int waterPerBlock() {
-        return ModConfigs.getInt(ModConfigs.SERVER.seederWaterPerBlock);
+        return Tuning.GRASS_SEEDER_WATER_PER_BLOCK;
     }
 
     /** How far out its ground reaches: {@code radius}, and a block more each side for a Range card. */
@@ -214,7 +215,7 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
 
     private void tick(ServerLevel level, BlockPos pos, BlockState state) {
         energy.refreshLimits();
-        tank.resize(ModConfigs.getInt(ModConfigs.SERVER.seederTankCapacity));
+        tank.resize(Tuning.GRASS_SEEDER_TANK_CAPACITY);
         if (--cooldown <= 0) {
             cooldown = interval();
             work(level, pos);
@@ -267,11 +268,11 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
         } else if (trim && !tall.isEmpty()) {
             job = Job.TRIM;
             targets = tall;
-        } else if (shortGrass < Math.round(ModConfigs.getDouble(ModConfigs.SERVER.seederShortGrass) * grass) && !plantable.isEmpty()) {
+        } else if (shortGrass < Math.round(Tuning.GRASS_SEEDER_SHORT_GRASS * grass) && !plantable.isEmpty()) {
             job = Job.PLANT;
             targets = plantable;
         } else if (!trim && ModConfigs.SERVER.seederOvergrowth.get() && !tufts.isEmpty()
-                && level.getRandom().nextDouble() < ModConfigs.getDouble(ModConfigs.SERVER.seederOvergrowthChance)) {
+                && level.getRandom().nextDouble() < Tuning.GRASS_SEEDER_OVERGROWTH_CHANCE) {
             job = Job.OVERGROW;
             targets = tufts;
         }
@@ -313,9 +314,9 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
             tended++;
             setChanged();
             if (tended >= ADVANCEMENT_BLOCKS) {
-                com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.awardNearby(level, pos,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
-                        com.jax3.barelyfunctionalcontraptions.sheep.registry.ModAdvancements.KEEP_OFF_THE_GRASS);
+                com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.awardNearby(level, pos,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.AUTO_SHEAR_RADIUS,
+                        com.jax3.barelyfunctionalcontraptions.registry.ModAdvancements.KEEP_OFF_THE_GRASS);
             }
         }
         if (status != Status.NO_FUEL && hasFuel()) graze(level, pos);
@@ -420,7 +421,7 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
         ItemStack boneMeal = inventory.get(0);
         if (!boneMeal.isEmpty()) {
             boneMeal.shrink(1);
-            boneCharges = ModConfigs.getInt(ModConfigs.SERVER.seederBoneMealBlocks) - 1;
+            boneCharges = Tuning.GRASS_SEEDER_BONE_MEAL_BLOCKS - 1;
             setChanged();
             return true;
         }

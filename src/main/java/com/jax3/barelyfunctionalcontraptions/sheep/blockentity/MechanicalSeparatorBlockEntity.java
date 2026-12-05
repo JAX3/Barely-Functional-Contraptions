@@ -1,11 +1,12 @@
 package com.jax3.barelyfunctionalcontraptions.sheep.blockentity;
 
+import com.jax3.barelyfunctionalcontraptions.config.Tuning;
 import com.jax3.barelyfunctionalcontraptions.sheep.blocks.MechanicalSeparatorBlock;
-import com.jax3.barelyfunctionalcontraptions.sheep.config.ModConfigs;
+import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
 import com.jax3.barelyfunctionalcontraptions.sheep.menu.MechanicalSeparatorMenu;
 import com.jax3.barelyfunctionalcontraptions.sheep.recipe.SeparationLookup;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModBlockEntities;
-import com.jax3.barelyfunctionalcontraptions.sheep.registry.ModDataComponents;
+import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
+import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import com.jax3.barelyfunctionalcontraptions.sheep.resource.Separation;
 import java.util.Optional;
 import java.util.Set;
@@ -50,7 +51,7 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
     private final SeparatorInventory inventory = install(new SeparatorInventory(this::isProcessable, this::onContentsChanged));
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.sheep.machine.EnergyModule.of(new MachineEnergy(
             () -> ModConfigs.getInt(ModConfigs.SERVER.energyCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.maxEnergyInput), this::setChanged))
-            .onSides((state, side) -> ModConfigs.SERVER.sides(ModConfigs.SERVER.energyInputSides)
+            .onSides((state, side) -> Tuning.SEPARATOR_ENERGY_INPUT_SIDES
                     .contains(RelativeSide.of(state.getValue(MechanicalSeparatorBlock.FACING), side)))).handler();
     private final SidedItemHandler[] sidedHandlers = {
             new SidedItemHandler(inventory, false, false),
@@ -62,7 +63,7 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
     private int maxProgress;
     private int energyPerTick;
     private MachineStatus status = MachineStatus.IDLE;
-    private RedstoneMode redstoneMode = ModConfigs.get(ModConfigs.SERVER.defaultRedstoneMode);
+    private RedstoneMode redstoneMode = Tuning.SEPARATOR_DEFAULT_REDSTONE_MODE;
     private boolean powered;
     private ItemStack lastInput = ItemStack.EMPTY;
     /** The last item it finished separating (one of it), to tell when the wool changes. */
@@ -124,7 +125,7 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
         // What it used last tick (the wool or bale in it now); a Capacity card holds and takes in more.
         energy.refreshLimits(energyPerTick, upgrades.effects().capacity());
         powered = level.hasNeighborSignal(pos);
-        RedstoneMode mode = ModConfigs.getBool(ModConfigs.SERVER.redstoneControlEnabled) ? redstoneMode : ModConfigs.get(ModConfigs.SERVER.defaultRedstoneMode);
+        RedstoneMode mode = Tuning.SEPARATOR_REDSTONE_CONTROL_ENABLED ? redstoneMode : Tuning.SEPARATOR_DEFAULT_REDSTONE_MODE;
 
         ItemStack input = inventory.getStack(SeparatorInventory.INPUT);
         if (!ItemStack.isSameItemSameComponents(input, lastInput)) {
@@ -163,10 +164,10 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
                 newStatus = MachineStatus.OUTPUT_FULL;
             } else if (energy.getEnergy() < thisTick) {
                 newStatus = MachineStatus.NO_ENERGY;
-                if (ModConfigs.getBool(ModConfigs.SERVER.resetProgressWhenUnpowered)) progress = 0;
+                if (Tuning.SEPARATOR_RESET_PROGRESS_WHEN_UNPOWERED) progress = 0;
             } else if (progress == 0 && jams(level, input)) {
                 newStatus = MachineStatus.JAMMED;
-                jamTicks = Math.max(1, ModConfigs.getInt(ModConfigs.SERVER.separatorJamSeconds) * 20);
+                jamTicks = Math.max(1, Tuning.SEPARATOR_JAM_SECONDS * 20);
                 lastSeparated = input.copyWithCount(1); // jammed on it once; it won't jam again on the same wool
                 jamEffects(level, pos, false);
                 setChanged();
@@ -189,8 +190,8 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
             level.setBlock(pos, state.setValue(MechanicalSeparatorBlock.ACTIVE, active), 3);
         }
 
-        if (ModConfigs.getBool(ModConfigs.SERVER.autoPushOutputs)
-                && level.getGameTime() % ModConfigs.getInt(ModConfigs.SERVER.autoPushInterval) == 0) {
+        if (Tuning.SEPARATOR_AUTO_PUSH_OUTPUTS
+                && level.getGameTime() % Tuning.SEPARATOR_AUTO_PUSH_INTERVAL == 0) {
             pushOutputs(level, pos, state);
         }
 
@@ -273,7 +274,7 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
 
     private void pushOutputs(ServerLevel level, BlockPos pos, BlockState state) {
         Direction facing = state.getValue(MechanicalSeparatorBlock.FACING);
-        for (RelativeSide side : ModConfigs.SERVER.sides(ModConfigs.SERVER.itemOutputSides)) {
+        for (RelativeSide side : Tuning.SEPARATOR_ITEM_OUTPUT_SIDES) {
             Direction dir = side.toDirection(facing);
             ResourceHandler<ItemResource> target = level.getCapability(Capabilities.Item.BLOCK, pos.relative(dir), dir.getOpposite());
             if (target == null) continue;
@@ -298,8 +299,8 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
     public @Nullable ResourceHandler<ItemResource> itemsFor(@Nullable Direction side) {
         if (side == null) return sidedHandlers[3];
         RelativeSide rel = RelativeSide.of(getBlockState().getValue(MechanicalSeparatorBlock.FACING), side);
-        Set<RelativeSide> inputs = ModConfigs.SERVER.sides(ModConfigs.SERVER.itemInputSides);
-        Set<RelativeSide> outputs = ModConfigs.SERVER.sides(ModConfigs.SERVER.itemOutputSides);
+        Set<RelativeSide> inputs = Tuning.SEPARATOR_ITEM_INPUT_SIDES;
+        Set<RelativeSide> outputs = Tuning.SEPARATOR_ITEM_OUTPUT_SIDES;
         boolean in = inputs.contains(rel), out = outputs.contains(rel);
         if (!in && !out) return null;
         // Any side pipes can reach may also give up the outputs (a pipe on its top, say), unless that's switched off.
@@ -348,7 +349,7 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
     }
 
     public void cycleRedstoneMode() {
-        if (!ModConfigs.getBool(ModConfigs.SERVER.redstoneControlEnabled)) return;
+        if (!Tuning.SEPARATOR_REDSTONE_CONTROL_ENABLED) return;
         redstoneMode = redstoneMode.next();
         setChanged();
     }
