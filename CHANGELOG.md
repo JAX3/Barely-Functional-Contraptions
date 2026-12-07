@@ -3,6 +3,20 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.38 (7 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no change in game.
+
+- **Four unused translation lines removed** (an old Mycelial Generator line, an old Zero Point pair line and two old
+  pipe messages). Every other line is still used.
+- **The reference guide reads as a guide:** notes like "(since 1.5.20)", "it was a crowbar before" and old config
+  names are gone from `docs/REFERENCE.md` and `docs/CONFIGURATION.md`; that history is in this changelog. Notes on what
+  still loads from old worlds (the old wrench ID, Vacuum sheep, the four old config files) stay.
+
+### For developers
+- **New unit test, `LangKeysTest`:** fails if the code or a data file asks for a translation key, written out in
+  full, that has no line in `en_us.json`. Keys put together while the game runs aren't covered.
+
 ## 1.5.37 (5 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no change in game.

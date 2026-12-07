@@ -2,6 +2,16 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.38
+
+| Check | Command | Result |
+|---|---|---|
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.38-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`, no warnings; 28 unit tests, 0 failed, including the new `LangKeysTest` |
+| `LangKeysTest` catches a missing key | removed `tooltip.barelyfunctionalcontraptions.wool.no_resource` from `en_us.json`, ran the test, put it back | ✅ failed and named the key and the three files that use it |
+| GameTests (26.3) | `./gradlew runGameTestServer -Pmc=26.3` | ✅ All 242 required tests passed |
+
+Not tested: GameTests on 26.2 and 26.1, and the client (only translation lines nothing used and documents changed).
+
 ## Results for 1.5.37
 
 | Check | Command | Result |

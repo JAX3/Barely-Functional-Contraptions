@@ -94,7 +94,12 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.37
+## Current release: 1.5.38
+
+**Theme:** tightening up, no new features (rule 10): unused translation lines removed with a unit test guarding the
+rest, and version history moved out of the reference guide.
+
+## Release 1.5.37
 
 **Theme:** tightening up, no new features (rule 10): one set of packages instead of `sheep/` and `mycelial/`, and the
 screenshot harness split into a class per theme.

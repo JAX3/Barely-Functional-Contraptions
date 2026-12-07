@@ -56,13 +56,13 @@ The integration is covered by GameTests, which run in [`IntegrationGameTests`](.
 2. Put the jar for that version (`barelyfunctionalcontraptions-<version>-mc26.3.jar`, `-mc26.2.jar` or `-mc26.1.jar`) in the `mods/` folder of the client **and** the server.
 3. Optional: install JEI, Jade and/or GuideME for the same Minecraft version. The mod runs normally without them.
 
-**Machine fronts:** the separator and the shears share one look: a purple-rimmed glass window on the front, with a wool block in the separator and a pair of shears in the Automatic Shears, dark while idle and glowing with a pulsing halo and sparkles while running. The Mycelial Generator's front (since 1.5.30) is a glass grow-box in a steel casing: a red mushroom on a mycelium bed, fed by a water pipe through the lid. Idle, the glass is dark and the bed dull; running, the bed greens up, drops of water run down the glass and spores drift up past the mushroom. The separator and shears also give off a little light while running.
+**Machine fronts:** the separator and the shears share one look: a purple-rimmed glass window on the front, with a wool block in the separator and a pair of shears in the Automatic Shears, dark while idle and glowing with a pulsing halo and sparkles while running. The Mycelial Generator's front is a glass grow-box in a steel casing: a red mushroom on a mycelium bed, fed by a water pipe through the lid. Idle, the glass is dark and the bed dull; running, the bed greens up, drops of water run down the glass and spores drift up past the mushroom. The separator and shears also give off a little light while running.
 
 ![Machine fronts, idle and running](screenshots/14_machine_fronts.png)
 
 ![The Mycelial Generator idle and running, beside the Creative Generator](screenshots/125_generator_fronts.png)
 
-*Above (since 1.5.30): a Mycelial Generator idle (left) and running (middle), and the Creative Generator (right).*
+*Above: a Mycelial Generator idle (left) and running (middle), and the Creative Generator (right).*
 
 The main creative tab is split into the Contraptions Manual's sections (Power, Logistics, Production and Utility), each starting on its own row under a coloured banner with the tab's icon and title. The Resource Wool tab is split the same way into *Resource Wool*, *Wool Bales* and *Spawn Eggs*. Clicking a banner folds that section away or opens it again; folded sections stay folded until the game closes. The banner rows and the blanks after each section are an invisible placeholder item (`barelyfunctionalcontraptions:tab_section`) that the tab won't let you take, and that JEI and the search tab leave out.
 
@@ -71,7 +71,7 @@ The main creative tab is split into the Contraptions Manual's sections (Power, L
 | ![Main creative tab, in sections](screenshots/28_creative_tab_main.png) | ![Resource Wool creative tab, in sections](screenshots/27_creative_tab_wool.png) |
 
 ### Contraptions Manual (in-game guide)
-Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its icon (since 1.5.26) is a steel-bound manual with the machine block's purple window on the cover. Its chapters are sorted into five tabs along the top of the left panel:
+Craft a **Contraptions Manual** (a book and a Functional Machine Block) and right-click it to read about everything in the mod in game. Its icon is a steel-bound manual with the machine block's purple window on the cover. Its chapters are sorted into five tabs along the top of the left panel:
 
 - **Power:** the generators, listed in tiers: *Early Game* (Glow Panels, Sheep Treadmill), *Mid Game* (Blaze Sheep Furnace, Mycelial Generator, Static Generator) and *Late Game* (Zero Point Module, Thermal Reaction Chamber, Echo Chamber, Hume Field Generator). A guide chapter's optional `"group"` field sets the heading it is listed under.
 - **Logistics:** cables and the Energy Meter, tanks and pipes, energy storage (the Hume Energy Cube, moved here from Power to make room for the Hume Field Generator), pipe modes and filters, the Wool Packer, and the crates.
@@ -201,21 +201,21 @@ The generator is mined with any pickaxe and drops itself. Its inventory is dropp
 | Brown Mushroom Wool | 1,200 ticks (60 s) | ×1.0 | 200 | 240,000 |
 | Red Mushroom Wool | 1,800 ticks (90 s) | ×1.25 | 250 | 450,000 |
 
-**Mushroom Wool burns** (since 1.5.20): any resource wool whose Mechanical Separator output is itself a fuel burns as three of it (the average a wool separates into: 2-4), with no separator time or power. With the built-in resources that's the two Mushroom Wools. JEI's fuel pages list them.
+**Mushroom Wool burns:** any resource wool whose Mechanical Separator output is itself a fuel burns as three of it (the average a wool separates into: 2-4), with no separator time or power. With the built-in resources that's the two Mushroom Wools. JEI's fuel pages list them.
 
-**Mushroom sheep graze mycelium** (since 1.5.20): a sheared Mushroom sheep standing on mycelium eats it back to dirt now and then (about once a minute, as often as a sheep eats grass) and regrows its wool. So a pen of Mushroom sheep beside a generator keeps its mycelium in check and itself fed. With `mobGriefing` off they still regrow but leave the mycelium, as vanilla sheep leave grass.
+**Mushroom sheep graze mycelium:** a sheared Mushroom sheep standing on mycelium eats it back to dirt now and then (about once a minute, as often as a sheep eats grass) and regrows its wool. So a pen of Mushroom sheep beside a generator keeps its mycelium in check and itself fed. With `mobGriefing` off they still regrow but leave the mycelium, as vanilla sheep leave grass.
 
 A generator stops when it runs out of fuel or water. When its buffer is full it pauses and keeps its fuel progress (configurable).
 
 ### Barely Functional Wrench
 
-A ring spanner in the machines' colours (since 1.5.27; it was a crowbar before): a blue-steel ring holding the Functional Machine Block's purple window, a steel neck, a gold collar and a purple grip. `tools/wrench_texture.py` draws it. Its ID is `barelyfunctionalcontraptions:wrench` (since 1.5.29; it was `mycelium_wrench`, and wrenches saved under that ID still load).
+A ring spanner in the machines' colours: a blue-steel ring holding the Functional Machine Block's purple window, a steel neck, a gold collar and a purple grip. `tools/wrench_texture.py` draws it. Its ID is `barelyfunctionalcontraptions:wrench` (wrenches saved under the old ID `mycelium_wrench` still load).
 
 ![The new wrench in the hotbar between the Contraptions Manual and Blue Steel, and held in first person](screenshots/124_wrench.png)
 
 ![Barely Functional Wrench recipe: an amethyst shard top right, iron ingots beside and below it, redstone in the centre, an iron ingot bottom left](screenshots/recipe_wrench.png)
 
-* **What it does:** links machines to a [Machine Status Panel](#machine-status-panel) and crates to a [Crate Controller](#crate-controller), sets [pipe sides](#pipe-sides-modes-and-filters), turns Energy Meters, pauses an Energy sheep (sneak: shows its reach), and while held shows every nearby machine's working area. It no longer links generators: each Mycelial Generator works on its own (earlier versions joined them into networks whose output grew exponentially; see the changelog).
+* **What it does:** links machines to a [Machine Status Panel](#machine-status-panel) and crates to a [Crate Controller](#crate-controller), sets [pipe sides](#pipe-sides-modes-and-filters), turns Energy Meters, pauses an Energy sheep (sneak: shows its reach), and while held shows every nearby machine's working area.
 * **Dismantling:** hit (left-click) any of the mod's blocks with the wrench and it breaks at once. The block, with anything that spills out of it (a machine's fuel, wool, input or output), goes straight into your inventory; what doesn't fit drops as usual. It works on every block of the mod, needs no pickaxe, doesn't wear the wrench out, and leaves other mods' blocks alone. Blocks that can't be broken in survival (the Creative Generator) still can't be. Turn it off with `dismantle_blocks = false` in `[wrench]`.
 * **Tags:** the wrench is in `#c:tools` and `#c:tools/wrench`, so mods that accept any wrench (for rotating or picking up their machines) treat it as one, and in `#c:storable_item`. Those mods' wrench actions are their own; the linking, pipe sides and dismantling only work on this mod's blocks.
 
@@ -264,9 +264,9 @@ Adding a modded fuel takes one line in `config/barelyfunctionalcontraptions-sync
 ### 1. Infuse a sheep
 Every sheep is infused at a powered **Infusion Altar** (below): the resource in the centre, **2 of its blocks and a rarity item** round it, and an **adult** sheep standing beside it. For example, Iron takes an Iron Ingot, 2 Blocks of Iron and a Golden Carrot.
 
-- Right-clicking a sheep with a resource no longer infuses it; the action bar points you to the altar. A server can bring hand feeding back with `[infusion_altar] handFeedingMaxTier` (1 = tier 1 sheep by hand, as before).
+- Right-clicking a sheep with a resource doesn't infuse it; the action bar points you to the altar. A server can allow hand feeding with `[infusion_altar] handFeedingMaxTier` (1 = tier 1 sheep by hand).
 - You'll see coloured particles and hear a chime when the sheep takes the resource.
-- The sheep's fleece becomes **its resource's block**: a Redstone sheep wears a fleece of Block of Redstone, an Iron sheep Block of Iron, a Wood sheep oak bark, a Lapis sheep Block of Lapis. It's the block that grows out of it (below), shaded by the wool's fluff so it still looks woolly. Since 1.5.21 the block's frame is left off (no stripes from a Block of Iron's border across the sheep), each part of the fleece shows the block's middle with no seams, and (since 1.5.22) the block keeps almost all of its own contrast, with light wool shading over it. The fleece is made on your client from the block's own texture, so data-pack resources, modded blocks and resource packs all work; where a block is see-through, the wool shows through in the resource's colour. The **themed sheep** (the Ghast, Spider, Wither, Dragon, Blaze, Warden, Glow Ink, Skeleton and Wither Skeleton sheep: anything with extra parts, a skull, a glow, flames or sculk) keep their own designs, resources with a hand-drawn fleece (Hay, Snow) keep theirs, and lambs keep a plain fleece in the resource's colour. Turn it off with the client config `blockTexturedWool` for the old plain fleece in the resource's colour with glinting strands. Since 1.5.23 the plain resources' **wool items and Wool Bales** (item and placed block), and since 1.5.24 their **spawn eggs**, are made of their block the same way; they're built into the texture atlas when textures load (the `barelyfunctionalcontraptions:block_wool` sprite source in `assets/minecraft/atlases/items.json` and `blocks.json`), so the config option doesn't change them, and wool from data-pack resources keeps the tinted ball and bale.
+- The sheep's fleece becomes **its resource's block**: a Redstone sheep wears a fleece of Block of Redstone, an Iron sheep Block of Iron, a Wood sheep oak bark, a Lapis sheep Block of Lapis. It's the block that grows out of it (below), shaded by the wool's fluff so it still looks woolly. The block's frame is left off (no stripes from a Block of Iron's border across the sheep), each part of the fleece shows the block's middle with no seams, and the block keeps almost all of its own contrast, with light wool shading over it. The fleece is made on your client from the block's own texture, so data-pack resources, modded blocks and resource packs all work; where a block is see-through, the wool shows through in the resource's colour. The **themed sheep** (the Ghast, Spider, Wither, Dragon, Blaze, Warden, Glow Ink, Skeleton and Wither Skeleton sheep: anything with extra parts, a skull, a glow, flames or sculk) keep their own designs, resources with a hand-drawn fleece (Hay, Snow) keep theirs, and lambs keep a plain fleece in the resource's colour. Turn it off with the client config `blockTexturedWool` for a plain fleece in the resource's colour with glinting strands. The plain resources' **wool items**, **Wool Bales** (item and placed block) and **spawn eggs** are made of their block the same way; they're built into the texture atlas when textures load (the `barelyfunctionalcontraptions:block_wool` sprite source in `assets/minecraft/atlases/items.json` and `blocks.json`), so the config option doesn't change them, and wool from data-pack resources keeps the tinted ball and bale.
 - **Small blocks of the resource grow out of it**: Blocks of Iron on an iron sheep, Blocks of Diamond on a diamond sheep, Red Mushroom Blocks on a red mushroom sheep, Cobblestone on a stone sheep. The cluster shrinks as the infusion is sheared away. The block is the resource's storage block (`<name>_block`, found from the feeding item or the separator output), or the item itself when it is already a block (Oak Log). A data pack can choose another with `growth_item`.
 - With the plain fleece (`blockTexturedWool` off), its dye colour still shows through slightly, so a blue diamond sheep looks different from a white one.
 - **Each infusion lasts 100 shearings by default**, whatever the resource (`infusionUsesOverride` in the config). Set that to `-1` to use each resource's own count instead: iron, gold, copper, redstone, lapis and coal last **9** shearings, and diamond, emerald, netherite scrap, cobblestone, oak log, quartz and the mushrooms last **1** or **3**.
@@ -323,7 +323,7 @@ The **Infusion Altar** is a powered pedestal. Put the feeding item in its **cent
 - **Automation:** an altar fed by hoppers (the resource, its blocks and its rarity item) keeps a pen infused without you. **Redstone pulse:** the moment the centre slot and every catalyst are complete, the altar powers every side for **one redstone tick** (2 game ticks), once each time they become complete, to trigger a dispenser, piston or the next step of a contraption. Hoppers and pipes put feeding items and catalysts in from any side and can't take them out. A comparator reads its progress. Jade shows its status.
 - **Advancements:** the nearest player within 16 blocks gets the infusion advancements, as if they had fed the sheep.
 - **Fizzling:** it's barely functional. A finished ritual fizzles **one time in ten** (`fizzleChance`): one of its catalysts, chosen at random, is used up, the resource and the other catalysts stay, the sheep isn't infused, and progress falls back to **half**. The altar smokes and reads *Fizzled* for **5 seconds** (`fizzleSeconds`, amber on the Machine Status Panel), then carries on.
-- **JEI:** an *Infusion Altar* page shows each altar infusion laid out like the altar's window: the feeding item in the centre, the catalysts round it, the wool it gives, and the tier and power. Looking up the uses of a catalyst (Soul Sand, Sculk...) or of the feeding item finds it. Tier 2 sheep are no longer on the *Resource Infusion* (by hand) page.
+- **JEI:** an *Infusion Altar* page shows each altar infusion laid out like the altar's window: the feeding item in the centre, the catalysts round it, the wool it gives, and the tier and power. Looking up the uses of a catalyst (Soul Sand, Sculk...) or of the feeding item finds it.
 
   ![JEI's Infusion Altar page for the Dragon sheep: Dragon's Breath in the centre with End Stone, Popped Chorus Fruit and Eyes of Ender round it, an arrow to Dragon Wool, and Tier 2 · 200,000 FE](screenshots/98_jei_altar.png)
 - **Recipe:** amethyst blocks either side of an enchanting table, gold ingots either side of a Functional Machine Block, and diamonds and a gold ingot along the bottom. Mine it with a pickaxe.
@@ -461,7 +461,7 @@ The Hume Energy Cube's twin for fluids. It stores **one fluid** (water, lava or 
 ![Fluid Tank recipe: iron ingots in the corners, glass on each side, a Functional Machine Block in the centre and a bucket bottom middle](screenshots/recipe_fluid_tank.png)
 
 ### Zero Point Energy Module
-A generator that comes in pairs. Put one module on the floor and another on the ceiling **directly above it**, or one on each of **two walls facing each other**, with open space between them. The two link with a **blue beam**. Walk a **Dragon sheep** into it and the beam catches it and carries it back and forth between them, and that makes Forge Energy out of the gap: **the farther apart they are, the more power they make**. With no Dragon sheep the pair makes nothing (since 1.5.20).
+A generator that comes in pairs. Put one module on the floor and another on the ceiling **directly above it**, or one on each of **two walls facing each other**, with open space between them. The two link with a **blue beam**. Walk a **Dragon sheep** into it and the beam catches it and carries it back and forth between them, and that makes Forge Energy out of the gap: **the farther apart they are, the more power they make**. With no Dragon sheep the pair makes nothing.
 
 | A linked pair, 5 blocks apart | Jade on the floor module |
 |---|---|
@@ -475,7 +475,7 @@ A generator that comes in pairs. Put one module on the floor and another on the 
   | ![An east-west pair of Zero Point modules on two stone-brick walls, joined by an orange beam through red glass and a yellow pane, with a blue north-south beam crossing above it between two pillars](screenshots/46_zero_point_sideways.png) | ![Zero Point Energy Module GUI for a wall module: linked, +5,000 FE/t, shared pool](screenshots/47_zero_point_sideways_gui.png) |
 - **Linking:** a module links with the **nearest module straight ahead of its emitter** (above it, below it, or across the room) that points back at it. The two must:
   - face each other (two modules pointing the same way never link);
-  - have at least one block of open space between them (`minGap`), and be no more than 16 blocks apart (`maxRange`, 64 before 1.5.20);
+  - have at least one block of open space between them (`minGap`), and be no more than 16 blocks apart (`maxRange`);
   - have nothing solid in the way. The beam passes through air, glass, panes, leaves and anything else see-through, so you can build a glass tube around it. Any solid block breaks the link.
   Modules check for their partner a few times a second, so breaking a block in the way, or one of the modules, switches the beam off almost straight away.
 - **The Dragon sheep:** a Dragon sheep (infused with Dragon's Breath) that touches the beam is **caught**: with a puff of portal sparks and an Enderman's whoosh it floats up into the beam, its own AI stops, and the beam carries it from one module to the other and back, **3 blocks a second** (`shuttleSpeed`), facing the way it's going, with a puff of sparks each time it turns. Along a vertical beam it rises from the floor module to just under the ceiling one; along a beam at floor height it walks on the floor with the beam through its legs. The beam isn't hurt by it and doesn't burn it. A pair holds **one** sheep: other Dragon sheep are left alone (and aren't burned either). Other sheep burn as usual.
@@ -502,7 +502,7 @@ A generator that comes in pairs. Put one module on the floor and another on the 
   | Linked | Beam blocked |
   |---|---|
   | ![Zero Point Energy Module GUI, linked: beam between two lit modules, +5,000 FE/t, shared pool, out 5,000 FE/t](screenshots/31_zero_point_gui.png) | ![Zero Point Energy Module GUI with the beam blocked 3 blocks above by a solid block](screenshots/32_zero_point_gui_blocked.png) |
-- **Comparator** (since 1.5.28): reads the pair's gap in blocks (1 to 15) while its beam holds a Dragon sheep, and 0 while it makes nothing, from either module.
+- **Comparator:** reads the pair's gap in blocks (1 to 15) while its beam holds a Dragon sheep, and 0 while it makes nothing, from either module.
 - **Jade** shows whether a module is linked, the gap to its partner and how much it and the pair make. If it isn't linked, it tells you it needs a module facing it in the same column.
 - The recipe makes **two** modules, one pair. Mine them with a stone pickaxe or better.
 
@@ -515,7 +515,7 @@ A generator that comes in pairs. Put one module on the floor and another on the 
 *From the left: a Glow Panel in the sun, a Glow Ink sheep on a panel, a shaded panel with the Contraptions Manual framed on it, an Energy Meter reading a panel's 60 FE/t, and Item and Fluid Pipes with Pull (orange) and Push (green) sides. Staged with `./gradlew runClient -PscreenshotHarness -PharnessScene=new_blocks`.*
 
 ### Glow Panel
-The **Glow Panel** is a thin, solar-style generator that makes Forge Energy from the **light falling on its top**. A **Glow Ink sheep** standing on it keeps it going at night and underground. (The Glow Lamp that used to do this is gone; see the changelog.)
+The **Glow Panel** is a thin, solar-style generator that makes Forge Energy from the **light falling on its top**. A **Glow Ink sheep** standing on it keeps it going at night and underground.
 
 | By day | At sunset |
 |---|---|
@@ -530,7 +530,7 @@ At midnight the panels under the lamps still run:
 - **Glow Ink sheep:** a Glow Ink sheep with its fleece on standing **on a panel, or on the panels round it** (the 3x3 columns centred on it, up to two blocks above its top) gives it the full **40 FE/t**: its glow soaks into the cells. One sheep fenced in over a row of panels lights all of them it stands near. The panel uses whichever of sun or glow gives more.
 - **Shade:** a solid block on top that doesn't glow (stone, a machine) shades it completely.
 - **Output:** it stores 10,000 FE and pushes up to 1,000 FE/t into blocks **beside and below** it (cables, machines, Hume Energy Cubes, other mods' FE blocks). Cables and machines can also pull from it. Panels don't charge each other, and nothing can be pushed into a panel.
-- **Its cells show how much it is making.** They are dark when it makes nothing, dim when it makes up to a third of its best (60 FE/t by default): at dawn, dusk, in rain or in a little spilt light. They are half lit up to two-thirds (a Glow Ink sheep's 40 FE/t, so at night under a sheep) and fully lit above that (the midday sun). The panel gives off a little light to match (0 to 3). **Right-click** or **Jade** shows how much it makes and from which light. A **comparator** (since 1.5.28) reads what it makes against its best rate, rounded up: 15 in the midday sun, 10 under a Glow Ink sheep, 0 when it makes nothing. Every number is in `[glow_panel]` in the synced config.
+- **Its cells show how much it is making.** They are dark when it makes nothing, dim when it makes up to a third of its best (60 FE/t by default): at dawn, dusk, in rain or in a little spilt light. They are half lit up to two-thirds (a Glow Ink sheep's 40 FE/t, so at night under a sheep) and fully lit above that (the midday sun). The panel gives off a little light to match (0 to 3). **Right-click** or **Jade** shows how much it makes and from which light. A **comparator** reads what it makes against its best rate, rounded up: 15 in the midday sun, 10 under a Glow Ink sheep, 0 when it makes nothing. Every number is in `[glow_panel]` in the synced config.
 - **Dust:** it's barely functional. A panel gathers dust, losing up to **half** its power (`dustLoss`) over **30 minutes** (`dustMinutes`). **Rain** on it washes it clean, and a **Brush** cleans it at once (one use of the brush). Panels under a roof, such as ones lit by Glow Ink sheep underground, need brushing now and then. Right-click and Jade show how dusty it is.
 - **Recipes:**
   - Glow Panel: a row of glass, a daylight detector between two quartz, and iron ingots around redstone.
@@ -652,7 +652,7 @@ A late-game generator, 2x2 and three blocks tall (two and three-quarters with it
 
 - **Power:** every `ticksPerRoll` ticks (20, a second) its field rolls a **random** amount of FE per tick, and makes that much each tick until the next roll. How much depends on its Sculk sheep (below): with none it rolls 0-800 FE/t (`untunedMin`, `untunedMax`), 400 on average, and some seconds nothing.
 - **No buffer:** that tick's power goes straight into whatever touches any of its blocks (Energy Cables, Hume Energy Cubes, machines), offered to a different neighbour first each tick. Whatever they can't take is **lost**, and nothing can pull power out of it. On its own it wastes everything; a Hume Energy Cube against it catches all of it and evens out the swings.
-- **Sculk sheep tune it:** every Sculk sheep (a Warden sheep, infused with an Echo Shard) within **4 blocks** of it (`sculkRadius`), up to **4** (`maxSculkSheep`), raises the low end of its range by **150** FE/t (`minPerSheep`) and the high end by **100** (`maxPerSheep`), so the sheep raise what it makes, not only how steady it is (since 1.5.20; before, they only narrowed the range and the average stayed 700):
+- **Sculk sheep tune it:** every Sculk sheep (a Warden sheep, infused with an Echo Shard) within **4 blocks** of it (`sculkRadius`), up to **4** (`maxSculkSheep`), raises the low end of its range by **150** FE/t (`minPerSheep`) and the high end by **100** (`maxPerSheep`), so the sheep raise what it makes, not only how steady it is:
 
   | Sculk sheep | Range (FE/t) | Average |
   |---|---|---|
@@ -666,10 +666,10 @@ A late-game generator, 2x2 and three blocks tall (two and three-quarters with it
 - **The pulse:** every `pulseInterval` ticks (100, 5 seconds) its field pulses, with a burst of purple sparks and a deep hum. It's just for show; `pulseInterval = 0` stops it.
 - **Window:** a field gauge with what it makes now against its range (shaded) and its average over its last 10 rolls (yellow marks); what it makes, what was taken and what was lost this tick; a trace of its last 27 rolls and the one now (one bar a second at the default), each bar purple where taken and red where lost, with the range's ends dashed across; its average and range; a countdown to the next pulse (flashing in its last second); and a status lamp: *Delivering all it makes* (green), *Wasting power* (amber: some or all of it lost), *Nothing to take it: all lost* (red), *Field quiet* (grey: this second it rolled nothing). Every part has a tooltip. Its core flickers slowly.
 - **Jade:** its status, its output now and range, what was taken and lost, its average, the next pulse and that it has no buffer, whichever of its blocks you look at. **JEI:** a page with its range, average, how often it rolls and the no-buffer rule (read from the config), and an information page.
-- **Comparator** (since 1.5.28): against any of its blocks, it reads what this roll makes against the most a fully tuned field can make (1,200 FE/t by default), rounded up, so it changes every roll: up to 10 untuned, 8 to 15 with four Sculk sheep, 0 when it rolls nothing.
+- **Comparator:** against any of its blocks, it reads what this roll makes against the most a fully tuned field can make (1,200 FE/t by default), rounded up, so it changes every roll: up to 10 untuned, 8 to 15 with four Sculk sheep, 0 when it rolls nothing.
 - **Machine Status Panel:** link it with the wrench from any of its blocks. Its line reads *Delivering* (green), *Wasting power* (amber) or *Not connected* (red, a problem the panel's comparator counts), with its average FE/t over its last 10 rolls.
 - **Recipe:** Block of Blue Steel, Tinted Glass, Block of Blue Steel; Hume Energy Cube, Nether Star, Hume Energy Cube; Block of Blue Steel, Functional Machine Block, Block of Blue Steel. Unlocked by picking up a Nether Star.
-- **Config** `[hume_field_generator]`: `untunedMin` (0), `untunedMax` (800; swapped if below the minimum), `minPerSheep` (150), `maxPerSheep` (100), `ticksPerRoll` (20), `pulseInterval` (100 ticks), `sculkRadius` (4), `maxSculkSheep` (4). `minPerTick`, `maxPerTick` and `sculkSteadyPerSheep` went in 1.5.20; values changed in them aren't carried over.
+- **Config** `[hume_field_generator]`: `untunedMin` (0), `untunedMax` (800; swapped if below the minimum), `minPerSheep` (150), `maxPerSheep` (100), `ticksPerRoll` (20), `pulseInterval` (100 ticks), `sculkRadius` (4), `maxSculkSheep` (4).
 
 | From the front | Close up |
 |---|---|
@@ -688,9 +688,9 @@ A late-game generator, 2x2 and three blocks tall (two and three-quarters with it
 | ![Jade on the Hume Field Generator: Delivering all it makes, its field, taken, average and No buffer](screenshots/hume_field_jade.png) | ![JEI's Hume Field Generator page: a sample trace, the generator, a line to an Energy Cable, 200-1,200 FE/t at random, 700 FE/t on average, and No buffer](screenshots/hume_field_jei.png) |
 
 ### Sheep attraction and the Sheep Attractor
-A **Sheep Attractor** is a half-slab lure, a horseshoe magnet on a riveted steel plate, that clips onto a sheep machine: place it against **any face of any of the machine's blocks** (the top of a Blaze Sheep Furnace, the side of a Static Generator's upper half, anywhere on an Echo Chamber's 27). It fits flat against the face you clicked: right-clicking a machine with an attractor in hand places it, top or side, rather than opening the machine's window (before 1.5.18 that took sneaking). A Hay Bale above Blue Steel between two **Magnet Wool** makes two (the Magnet sheep's wool: it is a magnet, after all); mine it with a pickaxe.
+A **Sheep Attractor** is a half-slab lure, a horseshoe magnet on a riveted steel plate, that clips onto a sheep machine: place it against **any face of any of the machine's blocks** (the top of a Blaze Sheep Furnace, the side of a Static Generator's upper half, anywhere on an Echo Chamber's 27). It fits flat against the face you clicked: right-clicking a machine with an attractor in hand places it, top or side, rather than opening the machine's window. A Hay Bale above Blue Steel between two **Magnet Wool** makes two (the Magnet sheep's wool: it is a magnet, after all); mine it with a pickaxe.
 
-While one is fitted, the Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber keeps the sheep it uses close by. **Without one, the machine leaves its sheep to wander** (before 1.5.8 every one of these did this on its own). One attractor is enough; more do nothing extra. Jade on an attractor says which machine it's calling sheep for, or that it isn't on a sheep machine. Every half second, a sheep of the right kind that has wandered out of the working area, but is still within 4 blocks of it (`range` in `[sheep_attraction]`, one block up or down too), walks back to a spot inside it, the way sheep follow wheat.
+While one is fitted, the Blaze Sheep Furnace, Snow Sheep Chiller, Static Generator, Thermal Reaction Chamber or Echo Chamber keeps the sheep it uses close by. **Without one, the machine leaves its sheep to wander**. One attractor is enough; more do nothing extra. Jade on an attractor says which machine it's calling sheep for, or that it isn't on a sheep machine. Every half second, a sheep of the right kind that has wandered out of the working area, but is still within 4 blocks of it (`range` in `[sheep_attraction]`, one block up or down too), walks back to a spot inside it, the way sheep follow wheat.
 
 - Each machine calls only as many as it still has room for, so it never takes sheep it wouldn't use. The chamber also keeps its herds even (see above).
 - A sheep standing in one of these machines' areas belongs to that machine for a couple of seconds, so two machines side by side don't pull the same sheep back and forth.
@@ -813,7 +813,7 @@ I H I      H = Hopper
 - Mine it with a pickaxe. **Config:** `[fleece_trawler]`: `haulTicks` (600), `maxSheep` (4), `minPool` (18), `lureChance` (0.3), `lureUses` (8), `tangleChance` (0.04), `straySheepChance` (0.005), `waterBonus` and `rainBonus` (1.25).
 
 ### Magnet sheep
-A themed sheep infused with a **Lodestone** (2 Compasses and a Block of Iron round it at the altar). It's built like a bar magnet: its fleece is a **red north pole** at its head end and a **blue south pole** at its rump, split across the middle of its body, with steel-grey legs and little Lodestones on its back. Its wool and spawn egg are red and blue to match, split corner to corner, and Wool Bales made of its wool are red at one end and blue at the other. Red and blue sparks run along its field lines from pole to pole, and the fuller its fleece, the more field lines light up; when it's full every line shows and its poles crackle. Items it's pulling glow with the colour of the nearer pole. (It was the Vacuum sheep until 1.5.11; Vacuum sheep, wool and spawn eggs in old worlds load as Magnet ones.)
+A themed sheep infused with a **Lodestone** (2 Compasses and a Block of Iron round it at the altar). It's built like a bar magnet: its fleece is a **red north pole** at its head end and a **blue south pole** at its rump, split across the middle of its body, with steel-grey legs and little Lodestones on its back. Its wool and spawn egg are red and blue to match, split corner to corner, and Wool Bales made of its wool are red at one end and blue at the other. Red and blue sparks run along its field lines from pole to pole, and the fuller its fleece, the more field lines light up; when it's full every line shows and its poles crackle. Items it's pulling glow with the colour of the nearer pole. (Vacuum sheep, wool and spawn eggs from old worlds load as Magnet ones.)
 
 - **Pulls:** every half second it draws the loose items within **4 blocks** of it (`radius`) towards it, and takes the ones that reach it into its fleece, which holds **9 stacks** (`bagStacks`). The fleece puffs up as it fills. It leaves items that can't be picked up yet (just dropped or thrown), never takes items out of containers or pipes, and with `pullsPlayerDrops` off leaves anything a player threw. It handles at most 16 items a pull.
 - Only a grown sheep with its fleece on pulls.
@@ -1007,7 +1007,7 @@ Cards that go in a processing machine: to trade time for power or power for time
 | ![The Wool Packer's window with two Speed Upgrades in its panel: 188 FE/t, 0.5s a bale](screenshots/116_upgrades_packer.png) | ![The test world's upgrade cell: three separators in a row, labelled No cards, Speed Upgrade and Efficiency Upgrade, each under a hopper and chest of Iron Wool](screenshots/116_upgrades_world.png) |
 
 ### Energy Cable
-Cables carry Forge Energy from the **power generators** (Mycelial Generator, Zero Point Energy Module, Creative Generator) and the **Hume Energy Cube** to the machines that use it, so a machine no longer has to touch its power source.
+Cables carry Forge Energy from the **power generators** (Mycelial Generator, Zero Point Energy Module, Creative Generator) and the **Hume Energy Cube** to the machines that use it, so a machine doesn't have to touch its power source.
 
 ![A Mycelial Generator feeding a run of Energy Cables: one branch goes on into a Hume Energy Cube, one turns off to a Mechanical Separator and one rises up into Automatic Shears](screenshots/37_energy_cables.png)
 
@@ -1235,7 +1235,7 @@ G C I      C = Comparator, I = Blue Steel
 - Mine it with a pickaxe. **Config:** `[status_panel]`: `rowsPerPanel` (4), `range` (200), `refreshTicks` (20), `maxWidth` and `maxHeight` (3).
 
 ### Creative Generator (testing)
-An endless power source for creative mode, for testing builds without setting up mushroom farms. It's a purple block with a gold infinity sign on every side, a glint running round the sign (since 1.5.30; before, a magenta core much like the Mycelial Generator's window), and it glows in the dark.
+An endless power source for creative mode, for testing builds without setting up mushroom farms. It's a purple block with a gold infinity sign on every side, a glint running round the sign, and it glows in the dark.
 
 ![Creative Generator powering a separator, Automatic Shears and two energy cubes](screenshots/26_creative_generator.png)
 
@@ -1528,7 +1528,7 @@ your `saves` folder. Every scene stands on one square platform, in a grid of cel
 | `config/barelyfunctionalcontraptions-synced.toml` | Gameplay and balance: sheep infusion, every machine, energy and pipes, the Mycelial Generator, mycelium spread, the wrench and the `generate` command. Synced to clients; on 26.3 a copy in `<world>/syncedconfig/` overrides it per world (on 26.1 and 26.2 it lives in `<world>/serverconfig/`). |
 | `config/barelyfunctionalcontraptions-client.toml` | Particles, fleece looks, tooltips and the generator's sound. |
 
-Until 1.5.31 these were four files (`-sheep-synced`, `-mycelial-synced`, `-sheep-client`, `-mycelial-client`); the first load of 1.5.32 or later copies their settings into the two new files and renames the old ones to `.migrated`. Every option is listed in [docs/CONFIGURATION.md](CONFIGURATION.md).
+Settings in the four config files older versions used (`-sheep-synced`, `-mycelial-synced`, `-sheep-client`, `-mycelial-client`) are copied into these two on first load, and the old files are renamed to `.migrated`. Every option is listed in [docs/CONFIGURATION.md](CONFIGURATION.md).
 
 Both can be edited in-game from *Mods → Barely Functional Contraptions → Config*. The screen gives every section and option a plain English name, with its unit in brackets (for example *FE/t per Block of Gap* or *Network Rate (mB/t)*). Hover over an option for the full explanation. [CONFIGURATION.md](CONFIGURATION.md) gives both names.
 
@@ -1538,7 +1538,7 @@ Both can be edited in-game from *Mods → Barely Functional Contraptions → Con
 
 ## Commands
 
-`/bfc preview | generate | list` (operator level 2). This is the Resourceful Sheep resource generator described above, which used to be `/resourcefulsheep`.
+`/bfc preview | generate | list` (operator level 2). This is the Resourceful Sheep resource generator described above.
 
 ---
 
@@ -1614,8 +1614,7 @@ src/main/resources/
 ```
 
 Everything is registered from the one entry point: one set of registries, one pair of config files and one packet
-registration (`network/ModNetwork`). Every GameTest is listed in `gametest/ModGameTests`. Until 1.5.36 the code was split
-into `sheep/` and `mycelial/` packages, from when it was two mods.
+registration (`network/ModNetwork`). Every GameTest is listed in `gametest/ModGameTests`.
 
 ## License
 

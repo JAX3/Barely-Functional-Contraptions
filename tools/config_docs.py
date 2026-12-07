@@ -139,10 +139,10 @@ def main():
           "from when you joined: rejoin to refresh it). Out-of-range values are put back to the default, with a warning in the "
           "log. Copies with every option at its default: [synced](barelyfunctionalcontraptions-synced.toml), "
           "[client](barelyfunctionalcontraptions-client.toml).", "",
-          "**Until 1.5.31 there were four files** (`-sheep-synced`, `-mycelial-synced`, `-sheep-client` and `-mycelial-client`). "
-          "The first time 1.5.32 or later loads, it copies every setting the new files still have out of the old ones beside "
-          "them and renames the old files to `<name>.migrated`. 1.5.32 also made 171 rarely changed options fixed values; "
-          "they keep their old defaults and are listed in `config/Tuning.java`.", ""]
+          "**Older config files** (`-sheep-synced`, `-mycelial-synced`, `-sheep-client` and `-mycelial-client`) are read once: "
+          "every setting the two files above still have is copied out of them, and the old files are renamed to "
+          "`<name>.migrated`. Rarely changed numbers are fixed values rather than options; they're listed in "
+          "`config/Tuning.java`.", ""]
     for name, kind, sections in files:
         md += [f"## `{name}`", ""]
         toml = []
