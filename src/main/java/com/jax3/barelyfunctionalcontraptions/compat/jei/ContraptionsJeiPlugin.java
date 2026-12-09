@@ -51,7 +51,7 @@ public class ContraptionsJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var gui = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new InfusionCategory(gui), new AltarCategory(gui), new SeparationCategory(gui), new ThermalCategory(gui));
-        registration.addRecipeCategories(new EchoCategory(gui), new StaticCategory(gui), new GrassSeederCategory(gui), new HerdCounterCategory(gui), new StatusPanelCategory(gui), new CrateCategory(gui), new CrateControllerCategory(gui), new FleeceTrawlerCategory(gui), new ImplosionCategory(gui));
+        registration.addRecipeCategories(new EchoCategory(gui), new StaticCategory(gui), new GrassSeederCategory(gui), new HerdCounterCategory(gui), new StatusPanelCategory(gui), new CrateCategory(gui), new CrateControllerCategory(gui), new FleeceTrawlerCategory(gui), new TidalBasinCategory(gui), new ImplosionCategory(gui));
         registration.addRecipeCategories(new HumeFieldCategory(gui));
         com.jax3.barelyfunctionalcontraptions.compat.jei.MycelialJei.registerCategories(registration);
     }
@@ -118,6 +118,10 @@ public class ContraptionsJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModItems.FLEECE_TRAWLER.get()),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.fleece_trawler.1"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.fleece_trawler.2"));
+        registration.addRecipes(TidalBasinCategory.TYPE, List.of(new TidalBasinDisplay()));
+        registration.addItemStackInfo(new ItemStack(ModItems.TIDAL_BASIN.get()),
+                Component.translatable("jei.barelyfunctionalcontraptions.info.tidal_basin.1"),
+                Component.translatable("jei.barelyfunctionalcontraptions.info.tidal_basin.2"));
         registration.addItemStackInfo(new ItemStack(ModItems.CRATE_CONTROLLER.get()),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.crate_controller.1"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.crate_controller.2"));
@@ -271,6 +275,7 @@ public class ContraptionsJeiPlugin implements IModPlugin {
         registration.addCraftingStation(CrateCategory.TYPE, ModItems.CRATE.get());
         registration.addCraftingStation(CrateControllerCategory.TYPE, ModItems.CRATE_CONTROLLER.get());
         registration.addCraftingStation(FleeceTrawlerCategory.TYPE, ModItems.FLEECE_TRAWLER.get());
+        registration.addCraftingStation(TidalBasinCategory.TYPE, ModItems.TIDAL_BASIN.get());
         com.jax3.barelyfunctionalcontraptions.compat.jei.MycelialJei.registerRecipeCatalysts(registration);
     }
 

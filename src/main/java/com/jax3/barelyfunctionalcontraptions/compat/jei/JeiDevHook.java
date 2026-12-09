@@ -139,6 +139,14 @@ public final class JeiDevHook {
         return true;
     }
 
+    /** Opens the Tidal Basin page. */
+    public static boolean showTidalBasin() {
+        IJeiRuntime rt = runtime;
+        if (rt == null) return false;
+        rt.getRecipesGui().showTypes(java.util.List.of(TidalBasinCategory.TYPE));
+        return true;
+    }
+
     /** Opens the Herd Counter page. */
     public static boolean showHerdCounter() {
         IJeiRuntime rt = runtime;

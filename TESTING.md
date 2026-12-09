@@ -2,6 +2,19 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.39
+
+| Check | Command | Result |
+|---|---|---|
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.39-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`, no warnings; 28 unit tests, 0 failed (`LangKeysTest` finds every Tidal Basin key) |
+| GameTests | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ All 246 required tests passed on each, including the 4 new ones: the tide, moon and pool maths (4 sheep in a full pool: 1,000 / 2,500 / 4,000 FE/t at a quarter moon, 250–4,750 at full moon, 1,750–3,250 at new moon); No water, No sheep with a plain sheep, then Flowing with a Tide sheep; more at high tide than low, the comparator 15 and 1, the full moon widening the swing and the new moon narrowing it; full at dusk *Buffer full*, full at noon *Overflowing*, a spill landing on the open rim |
+| Window, Jade and JEI (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=tidal_basin` | ✅ Four Tide sheep in a full pool at noon on a full moon: 4,750 FE/t, pool 196, comparator 15. Its window draws the tide wave with the marker at noon, ×1.5 moon, 4 / 4 sheep, Flowing ([`128_tidal_basin_gui.png`](docs/screenshots/128_tidal_basin_gui.png)); the chart's tooltip; Jade reads *High tide: on the turn*; JEI's page fits its lines (a first run cut two off; shortened) |
+| Test world (26.3) | `extend_world -PharnessExtendOnly="tidal basin"` on *BFC Test World* | ✅ Cell (0, 3): the basin at 17 35 108 on a full pool with four Tide sheep, an Energy Meter and two cubes; linked to the Machine Status Panel (*LINKED*); the world saved and zipped |
+| Manual and config docs | `python3 tools/guideme/build_guide.py --check`, `python3 tools/config_docs.py` | ✅ 45 pages, 32 diagrams, up to date; `[tidal_basin]` in CONFIGURATION.md |
+
+Not tested: the overflow on its 30-second timer in game (the GameTest calls the spill directly, as quirks are off in
+GameTests), a tour of the test world after the change, and the client on 26.2 or 26.1 (built and GameTested only).
+
 ## Results for 1.5.38
 
 | Check | Command | Result |

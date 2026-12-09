@@ -3,7 +3,7 @@ navigation:
   title: Zero Point Module
   parent: power/index.md
   icon: barelyfunctionalcontraptions:zero_point_energy_module
-  position: 6
+  position: 7
 item_ids:
   - barelyfunctionalcontraptions:zero_point_energy_module
 ---

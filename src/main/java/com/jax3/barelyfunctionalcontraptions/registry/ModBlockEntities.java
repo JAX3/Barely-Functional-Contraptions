@@ -37,6 +37,9 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<com.jax3.barelyfunctionalcontraptions.blockentity.CrateBlockEntity>> CRATE =
             REGISTER.register("wool_lined_crate",
                     () -> new BlockEntityType<>(com.jax3.barelyfunctionalcontraptions.blockentity.CrateBlockEntity::new, ModBlocks.CRATE.get()));
+    public static final Supplier<BlockEntityType<com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity>> TIDAL_BASIN =
+            REGISTER.register("tidal_basin",
+                    () -> new BlockEntityType<>(com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity::new, ModBlocks.TIDAL_BASIN.get()));
     public static final Supplier<BlockEntityType<com.jax3.barelyfunctionalcontraptions.blockentity.FleeceTrawlerBlockEntity>> FLEECE_TRAWLER =
             REGISTER.register("fleece_trawler",
                     () -> new BlockEntityType<>(com.jax3.barelyfunctionalcontraptions.blockentity.FleeceTrawlerBlockEntity::new, ModBlocks.FLEECE_TRAWLER.get()));

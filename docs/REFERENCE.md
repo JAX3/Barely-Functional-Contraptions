@@ -567,6 +567,33 @@ I I I      Copper Comb: I = Copper Wool
 | ![Its crafting recipe in JEI: a Lightning Rod, two Copper Blocks, Redstone, two wool and a Functional Machine Block](screenshots/107_static_generator_jei_recipe.png) | ![Thrown back out of an overcharged pen in survival: Shocking!](screenshots/107_static_generator_shock.png) |
 | ![The test world's Static Generator: six sheep at four fresh combs in a fenced pen, an Energy Meter and a bank of Hume Energy Cubes behind it, with a row of machines in the next cell and the rest of the platform beyond](screenshots/107_static_generator_world.png) | |
 
+### Tidal Basin
+A generator for the step between the mid and late tiers. It is a sluice on the bank of a pool, in prismarine tones: a gate over rippling water on its front, a tide gauge on its sides and a round basin with a swirling current on top. **Tide sheep** swimming in the pool in front of it work it, and its output **rises and falls with the tide**.
+
+```
+P S P      P = Prismarine Bricks, S = Heart of the Sea
+W M W      W = Tide wool, M = Functional Machine Block
+P H P      H = Hume Energy Cube
+```
+
+- **Pool:** the water source blocks in the 7x7 in front of it, from its own level down to 4 deep (the same box as the Fleece Trawler's); place it on the bank looking out over the water. It needs at least 18 (a 3x3 two deep). A small pool makes half; it rises to all of it with a full 196. Sneak-right-click it, or the window's button, to outline the pool.
+- **Sheep:** each Tide sheep swimming in the pool makes 625 FE/t on average (`meanPerSheep`), up to 4.
+- **Tide:** two highs a day, at noon and midnight, and two lows, at dawn and dusk. The tide adds up to 375 FE/t a sheep at high tide and takes as much off at low tide (`swingPerSheep`). Four sheep in a full pool make 1,000 to 4,000 FE/t, 2,500 on average. Where there's no day and night it makes the average.
+- **Moon:** the swing is 1.5 times as big at full moon (250 to 4,750 for four sheep) and half as big at new moon (1,750 to 3,250); the quarters are as above. The average doesn't change.
+- **Power:** it stores 200,000 FE and pushes up to 10,000 FE/t out of every face but the one facing its pool.
+- **Overflowing:** with its buffer full while the tide is high (above three quarters), it's *Overflowing*: every 30 seconds (`overflowSeconds`, 0 = never) it spills a water source onto an empty block, with something solid under it, round the rim of its pool. Full at other times it just waits (*Buffer full*).
+- **Window:** the day's tide drawn as a wave, its height set by the moon, with the time now marked; what it makes; the moon and its ×factor; a pip for each Tide sheep; the pool, with the least it needs marked; its buffer; and the status. Every part has a tooltip.
+- **Comparator:** reads the tide, 1 at low tide to 15 at high tide, or 0 while it makes nothing.
+- **JEI:** a *Tidal Basin* page (a Tide sheep into the basin, the day's tide, and what each sheep makes), an information page and its recipe. **Jade:** its status, output, the tide and whether it's coming in or going out, the moon, its sheep and pool, and its stored energy.
+- **Advancement:** *Making Waves*, for building one.
+- Mine it with a pickaxe. **Config:** `[tidal_basin]`: `meanPerSheep` (625), `swingPerSheep` (375), `overflowSeconds` (30).
+
+| On its pool: four Tide sheep, a full moon at noon | Its window |
+|---|---|
+| ![A Tidal Basin on a stone dock at the edge of a full 7x7 pool edged with prismarine bricks, four Tide sheep swimming in it and a Hume Energy Cube beside it](screenshots/128_tidal_basin.png) | ![Its window: the day's tide as a blue wave, high at noon and midnight, the time marked at noon; 4,750 FE/t; a full moon ×1.5; 4 / 4 sheep; a pool of 196; Flowing](screenshots/128_tidal_basin_gui.png) |
+| ![Jade on the Tidal Basin: Flowing, 4,750 FE/t, Tide: 100% (High tide: on the turn), Full moon, 4 / 4 Tide sheep, Pool: 196 water and its energy](screenshots/128_tidal_basin_jade.png) | ![The tide chart's tooltip: two high tides a day, at noon and midnight, and two lows, at dawn and dusk](screenshots/128_tidal_basin_gui_tide.png) |
+| ![JEI's Tidal Basin page: a Tide sheep into the basin, the day's tide, each sheep 625 ± 375 FE/t, the swing ×1.5 at full moon and ×0.5 at new moon, and the pool](screenshots/128_tidal_basin_jei.png) | |
+
 ### Thermal Reaction Chamber
 A late-game generator that makes power from the **difference between hot and cold**. Blaze sheep stand in a pen against its hot side, Snow sheep in a pen against its cold side, and water runs through the middle. It is the machines' blue-steel casing split down the middle: red-hot vent slats and fins on the hot side, frosted ones on the cold side, a gauge panel at the front (two thermometers and a balance dial), water and power ports at the back, and a window on top where flame and snow chase each other while it reacts. Crafted from a Magma Block, a Nether Star, Blue Ice, a Blaze Sheep Furnace, a Hume Energy Cube, a Snow Sheep Chiller, two Copper Blocks and a Fluid Tank, hot things on the left and cold on the right:
 

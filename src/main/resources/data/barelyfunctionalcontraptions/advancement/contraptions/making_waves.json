@@ -1,0 +1,32 @@
+{
+  "parent": "barelyfunctionalcontraptions:contraptions/root",
+  "display": {
+    "icon": {
+      "id": "barelyfunctionalcontraptions:tidal_basin"
+    },
+    "title": {
+      "translate": "advancements.barelyfunctionalcontraptions.making_waves.title"
+    },
+    "description": {
+      "translate": "advancements.barelyfunctionalcontraptions.making_waves.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_basin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "barelyfunctionalcontraptions:tidal_basin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_basin"
+    ]
+  ]
+}

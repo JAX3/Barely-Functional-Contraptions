@@ -367,6 +367,21 @@
 	# Range: 0.0 ~ 1.0
 	tangleChance = 0.04
 
+#Tidal Basin (makes FE from a tide that Tide sheep swimming in the pool in front of it raise; high at noon and midnight)
+[tidal_basin]
+	#Average FE/t for each Tide sheep swimming in a full-size pool (up to 4 count). A smaller pool makes less, down to half at the least it needs.
+	# Default: 625
+	# Range: 0 ~ 1000000
+	meanPerSheep = 625
+	#FE/t the tide swings either side of the average, for each sheep: added at high tide, taken off at low tide. A full moon makes the swing 1.5 times this, a new moon half.
+	# Default: 375
+	# Range: 0 ~ 1000000
+	swingPerSheep = 375
+	#Seconds between the water sources it spills round its pool while it overflows (near high tide with its buffer full). 0 = it never overflows.
+	# Default: 30
+	# Range: 0 ~ 3600
+	overflowSeconds = 30
+
 #Implosion Chamber (cracks cobblestone into gravel and gravel into sand with the blasts of Explosive sheep in its pen)
 [implosion_chamber]
 	#Ticks between the sparks it lights an Explosive sheep's fuse with (100 = 5 seconds).

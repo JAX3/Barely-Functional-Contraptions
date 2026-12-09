@@ -3,6 +3,32 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.39 (9 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+- **New generator: the Tidal Basin**, between the mid and late tiers. Put it on the bank of a pool (the 7x7 in front of
+  it, down to 4 deep) with Tide sheep swimming in it.
+  - Each sheep makes 625 FE/t on average, up to 4. A smaller pool makes less, down to half.
+  - Its output follows the tide: high at noon and midnight (+375 FE/t a sheep), low at dawn and dusk (−375). Four
+    sheep in a full pool make 1,000 to 4,000 FE/t, 2,500 on average.
+  - The moon sets the swing: half as big again at full moon (250 to 4,750), half as big at new moon (1,750 to 3,250).
+  - It stores 200,000 FE and pushes up to 10,000 FE/t out of every face but its pool's.
+  - **Quirk:** if its buffer is full near high tide it overflows, spilling a water source onto an empty block round its
+    pool every 30 seconds.
+  - A window with the day's tide drawn as a wave and the time marked, the moon, its sheep, pool and buffer; Jade, JEI,
+    the Machine Status Panel (*Flowing*, *Overflowing*), and a comparator that reads the tide.
+  - Crafted from Prismarine Bricks, a Heart of the Sea, Tide wool, a Functional Machine Block and a Hume Energy Cube.
+    Building one gets you *Making Waves*.
+  - Config: `[tidal_basin]` (`meanPerSheep`, `swingPerSheep`, `overflowSeconds`).
+- **Contraptions Manual:** a Tidal Basin chapter in the Power tab, with a 3D diagram in the GuideME version.
+- **Test world:** cell (0, 3), where the Wool Burners were, has a Tidal Basin on a full pool with four Tide sheep, an
+  Energy Meter and two cubes; the Machine Status Panel shows it.
+
+### For developers
+- 4 new GameTests (the tide, moon and pool maths; it needs water and Tide sheep; it follows the tide and the moon; it
+  overflows when full at high tide) and a `tidal_basin` harness scene.
+
 ## 1.5.38 (7 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Tightening up: no change in game.

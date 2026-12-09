@@ -3,7 +3,7 @@ navigation:
   title: Hume Field Generator
   parent: power/index.md
   icon: barelyfunctionalcontraptions:hume_field_generator
-  position: 9
+  position: 10
 item_ids:
   - barelyfunctionalcontraptions:hume_field_generator
 ---

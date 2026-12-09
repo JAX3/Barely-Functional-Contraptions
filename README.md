@@ -44,6 +44,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Blaze Sheep Furnace:** 80–260 FE/t from the heat of Blaze sheep standing round it; *their sparks can set wood and wool alight*.
 - **Mycelial Generator:** burns mushrooms or Mushroom Wool and water for 200–250 FE/t; *it spreads mycelium, which sheared Mushroom sheep graze*.
 - **Static Generator:** sheep rubbing Copper Combs make 100 FE/t each, up to 600; *the combs oxidise, and a full dome shocks things nearby*.
+- **Tidal Basin:** Tide sheep swimming in its pool make 625 FE/t each on average, rising and falling with the tide and the moon (1,000–4,000 for four); *full at high tide, it overflows round its pool*.
 - **Zero Point Module:** two facing modules shuttle a Dragon sheep along their beam for 1,000 FE/t per block of gap; *the beam burns anything else*.
 - **Thermal Reaction Chamber:** Blaze and Snow sheep in balance make up to about 10,100 FE/t; *uneven herds melt it down or freeze it*.
 - **Echo Chamber:** Warden sheep turn steady noise into up to 20,000 FE/t; *too quiet and they sleep, too loud and it shrieks*.

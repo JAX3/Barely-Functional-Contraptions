@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "WMW",
+    "PHP"
+  ],
+  "key": {
+    "P": "minecraft:prismarine_bricks",
+    "S": "minecraft:heart_of_the_sea",
+    "W": {
+      "neoforge:ingredient_type": "barelyfunctionalcontraptions:wool_bale",
+      "resource": "barelyfunctionalcontraptions:tide"
+    },
+    "M": "barelyfunctionalcontraptions:functional_machine_block",
+    "H": "barelyfunctionalcontraptions:hume_energy_cube"
+  },
+  "result": {
+    "id": "barelyfunctionalcontraptions:tidal_basin",
+    "count": 1
+  }
+}

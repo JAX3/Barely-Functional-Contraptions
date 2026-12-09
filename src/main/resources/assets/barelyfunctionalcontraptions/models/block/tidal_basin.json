@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "barelyfunctionalcontraptions:block/tidal_basin/front",
+    "side": "barelyfunctionalcontraptions:block/tidal_basin/side",
+    "top": "barelyfunctionalcontraptions:block/tidal_basin/top",
+    "bottom": "barelyfunctionalcontraptions:block/tidal_basin/bottom",
+    "particle": "barelyfunctionalcontraptions:block/tidal_basin/side"
+  }
+}

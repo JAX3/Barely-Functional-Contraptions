@@ -94,7 +94,15 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.38
+## Current release: 1.5.39
+
+**Theme:** one new generator, the bridge from the mid tier to the late tier (rule 1: it needs sheep). The Tidal Basin
+makes 1,000–4,000 FE/t from four Tide sheep, between the Static Generator's 900 and the Thermal Reaction Chamber's
+10,000. It works with Tide sheep and the Fleece Trawler (the same sheep and the same kind of pool), with Hume Energy
+Cubes (they take its swings) and with the Machine Status Panel (rule 2). Its quirk: full at high tide, it overflows,
+spilling water round its pool (rule 3). The Power tab now has ten chapters, the most rule 9 allows.
+
+## Release 1.5.38
 
 **Theme:** tightening up, no new features (rule 10): unused translation lines removed with a unit test guarding the
 rest, and version history moved out of the reference guide.

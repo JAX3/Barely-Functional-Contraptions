@@ -101,6 +101,8 @@ public final class BarelyFunctionalContraptionsClient {
                     com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities.CRATE_CONTROLLER.get(), context -> new CrateControllerRenderer());
             event.registerBlockEntityRenderer(
                     com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities.FLEECE_TRAWLER.get(), context -> new AreaOutlineRenderer<>());
+            event.registerBlockEntityRenderer(
+                    com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities.TIDAL_BASIN.get(), context -> new AreaOutlineRenderer<>());
         });
 
         NeoForge.EVENT_BUS.addListener(BarelyFunctionalContraptionsClient::onRecipesReceived);
@@ -130,6 +132,7 @@ public final class BarelyFunctionalContraptionsClient {
         event.register(ModMenus.BLAZE_FURNACE.get(), BlazeFurnaceScreen::new);
         event.register(ModMenus.CHILLER.get(), ChillerScreen::new);
         event.register(ModMenus.FLEECE_TRAWLER.get(), FleeceTrawlerScreen::new);
+        event.register(ModMenus.TIDAL_BASIN.get(), TidalBasinScreen::new);
         event.register(ModMenus.SHEEP_TREADMILL.get(), SheepTreadmillScreen::new);
         event.register(ModMenus.THERMAL_REACTION_CHAMBER.get(), ThermalReactionChamberScreen::new);
         event.register(ModMenus.ECHO_CHAMBER.get(), EchoChamberScreen::new);
@@ -234,6 +237,7 @@ public final class BarelyFunctionalContraptionsClient {
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.BLUE_STEEL_BLOCK,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_CONTROLLER,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLEECE_TRAWLER,
+                com.jax3.barelyfunctionalcontraptions.registry.ModItems.TIDAL_BASIN,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_STRAP,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.UPGRADE_BASE)) {
             if (event.getItemStack().is(tipped.get())) {

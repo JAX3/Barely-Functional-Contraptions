@@ -121,6 +121,24 @@ public final class Tuning {
     /** Speed in ocean or river biomes. (was fleece_trawler.waterBonus) */
     public static final double FLEECE_TRAWLER_WATER_BONUS = 1.25;
 
+    /** FE its buffer holds. */
+    public static final int TIDAL_BASIN_CAPACITY = 200_000;
+
+    /** Most FE a tick it pushes into the blocks beside it. */
+    public static final int TIDAL_BASIN_OUTPUT_PER_TICK = 10_000;
+
+    /** Most Tide sheep that count. */
+    public static final int TIDAL_BASIN_MAX_SHEEP = 4;
+
+    /** Fewest water source blocks its pool needs (18 = 3x3, 2 deep). */
+    public static final int TIDAL_BASIN_MIN_POOL = 18;
+
+    /** How much a full moon swells the tide (a new moon shrinks it by as much: 1.5 here, 0.5 then). */
+    public static final double TIDAL_BASIN_FULL_MOON = 1.5;
+
+    /** How high the tide must be (-1 lowest to 1 highest) for a full buffer to overflow. */
+    public static final double TIDAL_BASIN_HIGH_WATER = 0.75;
+
     /** Most pipes in one network. Longer runs split into separate networks, which only pass fluid along through the blocks plugged into both. (was fluid_pipe.maxNetworkSize) */
     public static final int FLUID_PIPE_MAX_NETWORK_SIZE = 4096;
 

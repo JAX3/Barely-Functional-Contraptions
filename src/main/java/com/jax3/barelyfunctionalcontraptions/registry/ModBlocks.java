@@ -208,6 +208,12 @@ public final class ModBlocks {
                     com.jax3.barelyfunctionalcontraptions.block.FleeceTrawlerBlock::new,
                     p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.IRON));
 
+    /** Makes power from a tide Tide sheep raise in the pool in front of it, twice a day. */
+    public static final DeferredBlock<com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock> TIDAL_BASIN =
+            REGISTER.registerBlock("tidal_basin",
+                    com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock::new,
+                    p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.IRON));
+
     /** Links Wool-Lined Crates into one store, for pipes, hoppers and a Machine Status Panel. */
     public static final DeferredBlock<com.jax3.barelyfunctionalcontraptions.block.CrateControllerBlock> CRATE_CONTROLLER =
             REGISTER.registerBlock("crate_controller",

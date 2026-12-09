@@ -44,10 +44,10 @@ public final class MachineReports {
     /** Status names that mean a problem someone should look at. */
     private static final Set<String> PROBLEMS = Set.of("no_energy", "output_full", "invalid_input", "missing_catalysts", "no_sheep_altar",
             "not_enough_items", "no_source", "no_water", "overheated", "frozen", "too_loud", "shrieked", "needs_combs", "overcharged", "hungry",
-            "no_fuel", "no_ground", "overgrown", "missing", "crate_full", "crate_missing", "could_burst", "no_sheep", "tangled", "nothing_connected");
+            "no_fuel", "no_ground", "overgrown", "missing", "crate_full", "crate_missing", "could_burst", "no_sheep", "tangled", "nothing_connected", "overflowing");
     /** ... that mean it's working. */
     private static final Set<String> RUNNING = Set.of("processing", "infusing", "reacting", "listening", "charging", "walking", "tending",
-            "filling", "burning", "boosted", "running", "counting", "hauling", "delivering", "cracking");
+            "filling", "burning", "boosted", "running", "counting", "hauling", "delivering", "cracking", "flowing");
     /** ... that mean it's fine but waiting on something. */
     private static final Set<String> WAITING = Set.of("full", "energy_full", "redstone_disabled", "too_quiet", "asleep", "waking", "resting",
             "all_green", "running_hot", "running_cold", "not_infinite", "cold", "nearly_full", "no_empty_crates", "no_crates", "wasting", "regrowing", "jammed", "frosted", "fizzled");
@@ -112,6 +112,7 @@ public final class MachineReports {
         if (be instanceof HumeFieldGeneratorBlockEntity b) return of(b.status(), Numbers.rate(b.average()) + " FE/t");
         if (be instanceof StaticGeneratorBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
         if (be instanceof SheepTreadmillBlockEntity b) return of(b.state(), Numbers.rate(b.generating()) + " FE/t");
+        if (be instanceof TidalBasinBlockEntity b) return of(b.statusKey(), Numbers.rate(b.generating()) + " FE/t");
         if (be instanceof GlowPanelBlockEntity b) return of(b.generating() > 0 ? "running" : "idle", Numbers.rate(b.generating()) + " FE/t");
         if (be instanceof com.jax3.barelyfunctionalcontraptions.blockentity.MycelialGeneratorBlockEntity b) {
             var energy = b.getEnergyStorage();

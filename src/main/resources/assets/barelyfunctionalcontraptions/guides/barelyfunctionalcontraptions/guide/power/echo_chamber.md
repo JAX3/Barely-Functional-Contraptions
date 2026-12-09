@@ -3,7 +3,7 @@ navigation:
   title: Echo Chamber
   parent: power/index.md
   icon: barelyfunctionalcontraptions:echo_chamber
-  position: 8
+  position: 9
 item_ids:
   - barelyfunctionalcontraptions:echo_chamber
 ---

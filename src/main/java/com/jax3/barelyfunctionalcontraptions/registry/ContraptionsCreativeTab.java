@@ -73,6 +73,7 @@ public final class ContraptionsCreativeTab {
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.THERMAL_REACTION_CHAMBER,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.ECHO_CHAMBER,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_FIELD_GENERATOR,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.TIDAL_BASIN,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.HUME_ENERGY_CUBE,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.CREATIVE_GENERATOR)),
             guide("logistics", 0xFF2E86A0, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.ITEM_PIPE.get()), items(

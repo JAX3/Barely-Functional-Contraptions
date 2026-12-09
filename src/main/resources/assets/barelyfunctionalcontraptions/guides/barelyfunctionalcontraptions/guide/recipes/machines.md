@@ -14,6 +14,7 @@ navigation:
   <RecipesFor id="barelyfunctionalcontraptions:blaze_furnace" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:mycelial_generator" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:static_generator" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:tidal_basin" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:zero_point_energy_module" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:thermal_reaction_chamber" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:echo_chamber" fallbackText="" />

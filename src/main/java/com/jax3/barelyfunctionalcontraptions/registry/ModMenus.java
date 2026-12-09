@@ -38,6 +38,8 @@ public final class ModMenus {
     public static final Supplier<MenuType<com.jax3.barelyfunctionalcontraptions.menu.BlazeFurnaceMenu>> BLAZE_FURNACE = REGISTER.register("blaze_furnace",
             () -> IMenuTypeExtension.create(com.jax3.barelyfunctionalcontraptions.menu.BlazeFurnaceMenu::new));
 
+    public static final Supplier<MenuType<com.jax3.barelyfunctionalcontraptions.menu.TidalBasinMenu>> TIDAL_BASIN = REGISTER.register("tidal_basin",
+            () -> IMenuTypeExtension.create(com.jax3.barelyfunctionalcontraptions.menu.TidalBasinMenu::new));
     public static final Supplier<MenuType<com.jax3.barelyfunctionalcontraptions.menu.FleeceTrawlerMenu>> FLEECE_TRAWLER = REGISTER.register("fleece_trawler",
             () -> IMenuTypeExtension.create(com.jax3.barelyfunctionalcontraptions.menu.FleeceTrawlerMenu::new));
 

@@ -84,6 +84,7 @@ public class ContraptionsJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(StatusPanelProvider.Client.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.StatusPanelBlock.class);
         registration.registerBlockComponent(CrateProvider.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.CrateBlock.class);
         registration.registerBlockComponent(FleeceTrawlerProvider.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.FleeceTrawlerBlock.class);
+        registration.registerBlockComponent(TidalBasinProvider.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock.class);
         registration.registerBlockComponent(CrateControllerProvider.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.CrateControllerBlock.class);
         registration.registerBlockComponent(HerdCounterProvider.Client.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.HerdCounterBlock.class);
         registration.registerBlockComponent(GrassSeederProvider.Client.INSTANCE, com.jax3.barelyfunctionalcontraptions.block.GrassSeederBlock.class);

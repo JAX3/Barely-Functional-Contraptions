@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "barelyfunctionalcontraptions:block/tidal_basin"
+    },
+    "facing=east": {
+      "model": "barelyfunctionalcontraptions:block/tidal_basin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "barelyfunctionalcontraptions:block/tidal_basin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "barelyfunctionalcontraptions:block/tidal_basin",
+      "y": 270
+    }
+  }
+}

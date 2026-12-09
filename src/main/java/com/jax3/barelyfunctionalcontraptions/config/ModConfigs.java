@@ -138,6 +138,9 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue trawlerHaulTicks;
         public final ModConfigSpec.DoubleValue trawlerLureChance;
         public final ModConfigSpec.DoubleValue trawlerTangleChance;
+        public final ModConfigSpec.IntValue tidalMeanPerSheep;
+        public final ModConfigSpec.IntValue tidalSwingPerSheep;
+        public final ModConfigSpec.IntValue tidalOverflowSeconds;
         public final ModConfigSpec.IntValue implosionSparkInterval;
         public final ModConfigSpec.IntValue implosionSparkEnergy;
         public final ModConfigSpec.IntValue implosionBatch;
@@ -439,6 +442,15 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.lureChance").defineInRange("lureChance", 0.3, 0.0, 1.0);
             trawlerTangleChance = b.comment("Chance a haul tangles its net (it stops until it's cut free with shears).")
                     .translation("barelyfunctionalcontraptions.configuration.fleece_trawler.tangleChance").defineInRange("tangleChance", 0.04, 0.0, 1.0);
+            b.pop();
+
+            b.comment("Tidal Basin (makes FE from a tide that Tide sheep swimming in the pool in front of it raise; high at noon and midnight)").translation("barelyfunctionalcontraptions.configuration.tidal_basin").push("tidal_basin");
+            tidalMeanPerSheep = b.comment("Average FE/t for each Tide sheep swimming in a full-size pool (up to 4 count). A smaller pool makes less, down to half at the least it needs.")
+                    .translation("barelyfunctionalcontraptions.configuration.tidal_basin.meanPerSheep").defineInRange("meanPerSheep", 625, 0, 1_000_000);
+            tidalSwingPerSheep = b.comment("FE/t the tide swings either side of the average, for each sheep: added at high tide, taken off at low tide. A full moon makes the swing 1.5 times this, a new moon half.")
+                    .translation("barelyfunctionalcontraptions.configuration.tidal_basin.swingPerSheep").defineInRange("swingPerSheep", 375, 0, 1_000_000);
+            tidalOverflowSeconds = b.comment("Seconds between the water sources it spills round its pool while it overflows (near high tide with its buffer full). 0 = it never overflows.")
+                    .translation("barelyfunctionalcontraptions.configuration.tidal_basin.overflowSeconds").defineInRange("overflowSeconds", 30, 0, 3_600);
             b.pop();
 
             b.comment("Implosion Chamber (cracks cobblestone into gravel and gravel into sand with the blasts of Explosive sheep in its pen)").translation("barelyfunctionalcontraptions.configuration.implosion_chamber").push("implosion_chamber");

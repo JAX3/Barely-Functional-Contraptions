@@ -225,6 +225,16 @@ Fleece Trawler (fishes the pool in front of it, powered by Tide sheep swimming i
 | `lureChance` | Lure Catch Chance (0-1) | `0.3` | Chance a haul with resource wool in its lure slot brings up that resource instead of fish. Range 0.0 to 1.0. |
 | `tangleChance` | Net Tangle Chance (0-1) | `0.04` | Chance a haul tangles its net (it stops until it's cut free with shears). Range 0.0 to 1.0. |
 
+### Tidal Basin (`[tidal_basin]`)
+
+Tidal Basin (makes FE from a tide that Tide sheep swimming in the pool in front of it raise; high at noon and midnight)
+
+| Option | In game | Default | What it does |
+|---|---|---|---|
+| `meanPerSheep` | Average per Sheep (FE/t) | `625` | Average FE/t for each Tide sheep swimming in a full-size pool (up to 4 count). A smaller pool makes less, down to half at the least it needs. Range 0 to 1000000. |
+| `swingPerSheep` | Tide Swing per Sheep (FE/t) | `375` | FE/t the tide swings either side of the average, for each sheep: added at high tide, taken off at low tide. A full moon makes the swing 1.5 times this, a new moon half. Range 0 to 1000000. |
+| `overflowSeconds` | Overflow Every (s, 0 = never) | `30` | Seconds between the water sources it spills round its pool while it overflows (near high tide with its buffer full). 0 = it never overflows. Range 0 to 3600. |
+
 ### Implosion Chamber (`[implosion_chamber]`)
 
 Implosion Chamber (cracks cobblestone into gravel and gravel into sand with the blasts of Explosive sheep in its pen)

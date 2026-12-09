@@ -3,7 +3,7 @@ navigation:
   title: Thermal Reaction Chamber
   parent: power/index.md
   icon: barelyfunctionalcontraptions:thermal_reaction_chamber
-  position: 7
+  position: 8
 item_ids:
   - barelyfunctionalcontraptions:thermal_reaction_chamber
 ---

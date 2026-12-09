@@ -1499,6 +1499,76 @@ final class MachineScenes {
         }
     }
 
+    /**
+     * A Tidal Basin on a stone dock at the edge of a full 7x7 pool, four Tide sheep swimming in it, a Hume Energy Cube
+     * beside it; at noon on a full moon (high tide, the biggest swing). Then Jade on it, its window (and its tide
+     * chart's tooltip) and JEI's page: {@code -PharnessScene=tidal_basin}.
+     */
+    static void tidalBasinTick(Minecraft mc, MinecraftServer server) {
+        BlockPos dock = origin == null ? null : origin.offset(0, 0, -3);
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set 6000", "weather clear", "gamerule send_command_feedback false", "gamemode spectator @a", "gamerule advance_time false"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                BlockPos o = origin, d = o.offset(0, 0, -3);
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-6, -5, -13), o.offset(6, 5, 3))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(o.offset(-6, -5, -13), o.offset(6, 0, 3))) level.setBlock(p, Blocks.SAND.defaultBlockState(), 2);
+                // The pool: 7 wide, 7 out, 4 deep, its surface level with the basin, edged with prismarine bricks.
+                for (BlockPos p : BlockPos.betweenClosed(d.offset(-4, 0, -8), d.offset(4, 0, 0))) level.setBlock(p, Blocks.PRISMARINE_BRICKS.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(d.offset(-3, -3, -7), d.offset(3, 0, -1))) level.setBlock(p, Blocks.WATER.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(d.offset(-4, 0, 1), d.offset(4, 0, 2))) level.setBlock(p, Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                level.setBlock(d, ModBlocks.TIDAL_BASIN.get().defaultBlockState()
+                        .setValue(com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock.FACING, Direction.NORTH), 3);
+                level.setBlock(d.east(), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
+                for (int i = 0; i < 4; i++) {
+                    Sheep sh = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
+                    sh.snapTo(d.getX() - 1.5 + (i % 2) * 3, d.getY() - 0.4, d.getZ() - 2.5 - (i / 2) * 3, 90 * i, 0);
+                    SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("tide")), 9, 0));
+                    sh.setNoAi(true);
+                    level.addFreshEntity(sh);
+                }
+            });
+            case 70 -> setHudHidden(mc, true);
+            case 80 -> command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.1f %.2f 200 32", dock.getX() + 3.0, dock.getY() + 4.0, dock.getZ() + 4.0));
+            case 140 -> shot(mc, "128_tidal_basin");
+            case 142 -> server.execute(() -> {
+                ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
+                if (level.getBlockEntity(dock) instanceof com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity b) {
+                    BarelyFunctionalContraptions.LOGGER.warn("BASIN {}: pool {}, sheep {}, tide {}, moon {}, {} FE/t, buffer {}%, comparator {}", b.status(), b.pool(),
+                            b.sheepCount(), b.tide(), b.moon(), b.generating(), b.bufferPercent(), b.comparatorSignal());
+                }
+            });
+            case 144 -> {
+                command(server, "gamemode creative @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %d %.2f 180 40", dock.getX() + 0.5, dock.getY() + 1, dock.getZ() + 2.2));
+            }
+            case 148 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
+            case 168 -> shot(mc, "128_tidal_basin_jade");
+            case 170 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                if (player.level().getBlockEntity(dock) instanceof com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity b) {
+                    player.openMenu(b, dock);
+                }
+            });
+            case 178 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
+            case 186 -> shot(mc, "128_tidal_basin_gui");
+            case 188 -> HarnessActions.hover(mc, 176, 134, 60, 40);
+            case 196 -> shot(mc, "128_tidal_basin_gui_tide");
+            case 198 -> {
+                McClient.setScreen(mc, null);
+                if (net.neoforged.fml.ModList.get().isLoaded("jei")) com.jax3.barelyfunctionalcontraptions.compat.jei.JeiDevHook.showTidalBasin();
+            }
+            case 206 -> McClient.mouseMove(mc, mc.getWindow().handle(), 4, 4);
+            case 216 -> shot(mc, "128_tidal_basin_jei");
+            case 222 -> mc.stop();
+            default -> {}
+        }
+    }
+
     static void fleeceTrawlerTick(Minecraft mc, MinecraftServer server) {
         BlockPos dock = origin == null ? null : origin.offset(0, 0, -3);
         switch (tick) {

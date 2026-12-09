@@ -382,6 +382,17 @@ def d_fleece_trawler():
     return scene(lines, zoom=2, caption="A Fleece Trawler on the bank, with three Tide sheep swimming in its pool.")
 
 
+def d_tidal_basin():
+    lines = floor(-4, 4, -2, 0, id="minecraft:sand")
+    lines += [block("minecraft:sand", x, y, z) for x in range(-4, 5) for z in range(1, 9) for y in (-3, -2, -1, 0)
+              if not (-3 <= x <= 3 and 1 <= z <= 7 and y >= -1)]
+    lines += [block("minecraft:water", x, y, z) for x in range(-3, 4) for z in range(1, 8) for y in (-1, 0)]
+    lines += [block("tidal_basin", 0, 1, 0, facing="south"), block("hume_energy_cube", 1, 1, 0)]
+    lines += [sheep("tide", x, z, y=0.6) for x, z in [(-2, 2), (2, 3), (-1, 5), (1, 6)]]
+    lines += [area(-3, -1, 1, 3, 0, 7, "#ff3fa6e0", "Its pool: the water in the 7x7 in front of it, down to 4 deep.")]
+    return scene(lines, zoom=2, caption="A Tidal Basin on the bank, four Tide sheep in its pool and a Hume Energy Cube taking its power.")
+
+
 def d_implosion_chamber():
     lines = floor(-3, 3, -3, 3, id="minecraft:stone")
     lines += [block("implosion_chamber", 0, 1, 0, facing="south", blasting="true"),
@@ -469,6 +480,7 @@ DIAGRAMS = {
     "blaze_furnace": d_blaze_furnace,
     "mycelial_generator": d_mycelial_generator,
     "static_generator": d_static_generator,
+    "tidal_basin": d_tidal_basin,
     "zero_point_module": d_zero_point_module,
     "thermal_reaction_chamber": d_thermal_reaction_chamber,
     "echo_chamber": d_echo_chamber,
@@ -504,6 +516,7 @@ CHAPTER_ITEMS = {
     "blaze_furnace": ["blaze_furnace"],
     "mycelial_generator": ["mycelial_generator"],
     "static_generator": ["static_generator", "copper_comb"],
+    "tidal_basin": ["tidal_basin"],
     "zero_point_module": ["zero_point_energy_module"],
     "thermal_reaction_chamber": ["thermal_reaction_chamber"],
     "echo_chamber": ["echo_chamber"],
@@ -611,7 +624,7 @@ def recipe_pages():
     for f in sorted(glob.glob(os.path.join(RESOURCES, "*.json"))):
         resources.append((os.path.basename(f)[:-5], json.load(open(f))))
 
-    machines = ["glow_panel", "sheep_treadmill", "blaze_furnace", "mycelial_generator", "static_generator",
+    machines = ["glow_panel", "sheep_treadmill", "blaze_furnace", "mycelial_generator", "static_generator", "tidal_basin",
                 "zero_point_energy_module", "thermal_reaction_chamber", "echo_chamber", "hume_field_generator",
                 "hume_energy_cube", "wool_packer", "wool_lined_crate", "crate_controller", "infusion_altar", "chiller",
                 "fleece_trawler", "implosion_chamber", "mechanical_separator", "automatic_shears", "fluid_reservoir",

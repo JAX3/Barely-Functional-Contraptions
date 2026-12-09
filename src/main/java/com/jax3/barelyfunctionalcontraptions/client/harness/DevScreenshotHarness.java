@@ -103,6 +103,7 @@ public final class DevScreenshotHarness {
             Map.entry("cover", (mc, server) -> coverTick(mc, server, false)),
             Map.entry("cover_sheep", (mc, server) -> coverTick(mc, server, true)),
             Map.entry("fleece_trawler", (mc, server) -> fleeceTrawlerTick(mc, server)),
+            Map.entry("tidal_basin", (mc, server) -> tidalBasinTick(mc, server)),
             Map.entry("blue_steel", (mc, server) -> blueSteelTick(mc, server)),
             Map.entry("block_wool", (mc, server) -> blockWoolTick(mc, server)),
             Map.entry("guideme", (mc, server) -> guideMeTick(mc, server)),

@@ -92,6 +92,9 @@ final class WorldScenes {
             // sweep up the wool they pop off (run on its own with -PharnessExtendOnly="magnet sheep").
             {"magnet sheep", 4, 6},
             // Then the Woollen Boots were cut (and the Muffled effect with them): the armour stands' cell was cleared.
+            // Then the Tidal Basin went into (0, 3), the Wool Burners' old cell (run on its own with
+            // -PharnessExtendOnly="tidal basin").
+            {"tidal basin", 0, 3},
     };
 
     /**
@@ -214,6 +217,60 @@ final class WorldScenes {
         }
         BarelyFunctionalContraptions.LOGGER.info("EXTEND crates built round {}", g);
     }
+    /**
+     * The Tidal Basin's cell (0, 3): a full pool (7 by 7, 4 deep, its surface level with the platform) sunk through the
+     * platform in a prismarine-brick basin, fenced so its four Tide sheep stay in; the basin on the pool's south rim
+     * facing it, an Energy Meter beside it into two Hume Energy Cubes. The Machine Status Panel (cell 4, 5) is linked to it.
+     */
+    static void tidalBasinWorldScene(MinecraftServer server) {
+        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+        ServerLevel level = player.level();
+        origin = player.blockPosition();
+        for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false"}) {
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+        }
+        BlockPos g = origin.offset(0, 0, -3); // the basin
+        for (var e : level.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(g).inflate(10, 8, 10),
+                e -> e instanceof net.minecraft.world.entity.Display.TextDisplay || e instanceof net.minecraft.world.entity.item.ItemEntity || e instanceof Sheep)) e.discard();
+        for (BlockPos p : BlockPos.betweenClosed(g.offset(-8, 0, -10), g.offset(8, 6, 4))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+        for (BlockPos p : BlockPos.betweenClosed(g.offset(-8, -1, -10), g.offset(8, -1, 4))) level.setBlock(p, Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+        for (BlockPos p : BlockPos.betweenClosed(g.offset(-4, -4, -8), g.offset(4, 0, 0))) {
+            boolean inside = p.getX() > g.getX() - 4 && p.getX() < g.getX() + 4 && p.getZ() > g.getZ() - 8 && p.getZ() < g.getZ() && p.getY() > g.getY() - 4;
+            level.setBlock(p, (inside ? Blocks.WATER : Blocks.PRISMARINE_BRICKS).defaultBlockState(), 2);
+        }
+        level.setBlock(g, ModBlocks.TIDAL_BASIN.get().defaultBlockState()
+                .setValue(com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock.FACING, Direction.NORTH), 3);
+        // Beside it, on the platform: an Energy Meter from its east face into two cubes.
+        level.setBlock(g.east(), ModBlocks.ENERGY_METER.get().defaultBlockState()
+                .setValue(com.jax3.barelyfunctionalcontraptions.block.EnergyMeterBlock.SCREEN, Direction.SOUTH), 3);
+        level.setBlock(g.east(2), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
+        level.setBlock(g.east(3), ModBlocks.HUME_ENERGY_CUBE.get().defaultBlockState(), 3);
+        // A fence round the rim (not over the basin and its meter), so the sheep can't climb out.
+        for (BlockPos p : BlockPos.betweenClosed(g.offset(-4, 1, -8), g.offset(4, 1, -1))) {
+            if (p.getX() == g.getX() - 4 || p.getX() == g.getX() + 4 || p.getZ() == g.getZ() - 8 || p.getZ() == g.getZ() - 1) {
+                level.setBlock(p, Blocks.PRISMARINE_WALL.defaultBlockState(), 2);
+            }
+        }
+        for (BlockPos p : BlockPos.betweenClosed(g.offset(-4, 1, -8), g.offset(4, 1, -1))) {
+            net.minecraft.world.level.block.state.BlockState wall = level.getBlockState(p);
+            if (wall.is(Blocks.PRISMARINE_WALL)) level.setBlock(p, net.minecraft.world.level.block.Block.updateFromNeighbourShapes(wall, level, p), 2);
+        }
+        for (int i = 0; i < 4; i++) {
+            Sheep sh = Vanilla.SHEEP.create(level, EntitySpawnReason.COMMAND);
+            sh.snapTo(g.getX() - 1.5 + (i % 2) * 3, g.getY() - 1.5, g.getZ() - 2.5 - (i / 2) * 3, 90, 0);
+            SheepInfusionEvents.setInfusion(sh, new SheepInfusion(Optional.of(BarelyFunctionalContraptions.id("tide")), 9, 0));
+            sh.setPersistenceRequired();
+            level.addFreshEntity(sh);
+        }
+        label(server, g.above(4).relative(Direction.NORTH, 4), "Tidal Basin and four Tide sheep", "aqua");
+        BlockPos panelMaster = new BlockPos(128, 37, 152);
+        if (level.getBlockEntity(panelMaster) instanceof com.jax3.barelyfunctionalcontraptions.blockentity.StatusPanelBlockEntity panel) {
+            var result = panel.links().contains(g) ? null : panel.toggleLink(level, g);
+            BarelyFunctionalContraptions.LOGGER.info("EXTEND tidal basin: linked to the status panel: {}", result);
+        }
+        BarelyFunctionalContraptions.LOGGER.info("EXTEND tidal basin built at {}", g);
+    }
+
     /**
      * The Fleece Trawler's cell (1, 6): a full pool (7 by 7, 4 deep, its surface level with the platform) sunk through
      * the platform in a dark prismarine basin, fenced so its three Tide sheep stay in; the trawler on the basin's south
@@ -1380,6 +1437,7 @@ final class WorldScenes {
                         case "hume field sculk" -> humeFieldSculkScene(server);
                         case "fit sheep attractors" -> fitSheepAttractors(server);
                         case "magnet sheep" -> magnetSheepWorldScene(server);
+                        case "tidal basin" -> tidalBasinWorldScene(server);
                         default -> throw new IllegalStateException("no builder for " + scenes[i][0]);
                     }
                     BarelyFunctionalContraptions.LOGGER.info("EXTEND scene '{}' built at origin {}", scenes[i][0], origin);

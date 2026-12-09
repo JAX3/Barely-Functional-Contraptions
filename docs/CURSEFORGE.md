@@ -31,6 +31,7 @@ Everything runs on Forge Energy (FE).
 | Mid | **Blaze Sheep Furnace** | Heat from Blaze sheep standing round it, up to 260 FE/t |
 | Mid | **Mycelial Generator** | Burns mushrooms and water for 200–250 FE/t, and spreads mycelium so you grow more |
 | Mid | **Static Generator** | Sheep rub against Copper Combs, up to 900 FE/t; it shocks its pen if nothing takes the power |
+| Mid–Late | **Tidal Basin** | Tide sheep swimming in its pool, 2,500 FE/t on average for four, swinging 1,000–4,000 with the tide (more at full moon); it overflows if nothing takes the power at high tide |
 | Late | **Zero Point Module** | A beam carries a Dragon sheep between two modules, 1,000 FE/t for every block of gap |
 | Late | **Thermal Reaction Chamber** | Blaze sheep on the hot side, Snow sheep on the cold side, up to about 10,000 FE/t; keep them even or it melts down or freezes |
 | Late | **Echo Chamber** | Warden sheep listen to steady noise, up to 20,000 FE/t; too quiet and they sleep, too loud and the room shrieks |

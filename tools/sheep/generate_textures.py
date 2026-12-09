@@ -4717,6 +4717,76 @@ def generate_fleece_trawler():
     bottom = casing()
     bottom.save(out(base + "bottom.png"))
 
+def generate_tidal_basin():
+    """Tidal Basin: the machines' casing in prismarine tones. Its front a sluice gate over rippling water; its sides a
+    tide gauge, marked in steps, water up to half; its top a round basin of water with a spiral current."""
+    rnd = random.Random(611)
+    base = "block/tidal_basin/"
+    O, H, S, B = (CARTOON[k] for k in ("O", "H", "S", "B"))
+    M = hexc("#4f8f8a")
+    sea_l, sea, sea_d, deep = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#2a78b0"), hexc("#16405c")
+    brass, brass_d = hexc("#d9b45a"), hexc("#8a6a2c")
+
+    def casing():
+        img = Image.new("RGBA", (16, 16), CLEAR)
+        for y in range(16):
+            for x in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    c = O
+                elif x == 1 or y == 1:
+                    c = shade(M, 1.25)
+                elif x == 14 or y == 14:
+                    c = shade(M, 0.7)
+                else:
+                    c = shade(M, rnd.uniform(0.94, 1.06))
+                img.putpixel((x, y), c)
+        for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+            img.putpixel((x, y), B)
+        return img
+
+    front = casing()
+    for y in range(3, 13):                      # a dark opening, water in its lower half, a gate raised above it
+        for x in range(3, 13):
+            if y < 5:
+                c = H if y == 3 else S          # the sluice gate's edge
+            elif y < 8:
+                c = deep
+            else:
+                wave = (x + (y % 2) * 2) % 4 == 0
+                c = sea_l if (y == 8 and wave) else sea if y < 10 else sea_d
+            front.putpixel((x, y), c)
+    for y in range(3, 13):                      # the gate's runners
+        front.putpixel((3, y), S)
+        front.putpixel((12, y), S)
+    front.save(out(base + "front.png"))
+
+    side = casing()
+    for y in range(3, 13):                      # a tide gauge: a glass tube, marks every two, water to half
+        for x in (7, 8):
+            side.putpixel((x, y), sea if y >= 8 else deep)
+        side.putpixel((6, y), O)
+        side.putpixel((9, y), O)
+    side.putpixel((7, 8), sea_l)
+    for y in range(4, 13, 2):
+        side.putpixel((10, y), brass if y % 4 == 0 else brass_d)
+        side.putpixel((11, y), brass if y % 4 == 0 else brass_d)
+    side.save(out(base + "side.png"))
+
+    top = casing()
+    for y in range(3, 13):                      # a round basin with a current swirling in it
+        for x in range(3, 13):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d <= 4.4:
+                a = math.atan2(y - 7.5, x - 7.5)
+                swirl = (a / math.pi * 2 + d / 1.6) % 2 < 0.55
+                top.putpixel((x, y), sea_l if swirl else sea if d < 3 else sea_d)
+            elif d <= 5.3:
+                top.putpixel((x, y), brass if y < 8 else brass_d)
+    top.save(out(base + "top.png"))
+
+    bottom = casing()
+    bottom.save(out(base + "bottom.png"))
+
 def generate_static_generator_gui():
     """Static Generator window: energy gauge, then a panel with the herd and output, the dome's charge bar (the shock
     line marked) and four comb chips; the status lamp below."""
@@ -4810,6 +4880,7 @@ def main():
     generate_crate()
     generate_blue_steel()
     generate_fleece_trawler()
+    generate_tidal_basin()
     generate_infusion_altar_gui()
     generate_advancement_background()
     generate_jei()
