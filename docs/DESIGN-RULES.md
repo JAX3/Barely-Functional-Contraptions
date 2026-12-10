@@ -94,7 +94,13 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.39
+## Current release: 1.5.40
+
+**Theme:** a follow-up to the Tidal Basin, one small item (rule 10). Its recipe needed a Heart of the Sea, one per
+buried treasure, so a player could be stuck without one. A crafted Tide Core takes its place, made from Tide wool
+(rule 1) and things the sea gives up; the Heart of the Sea stays uncraftable, so Conduits aren't made cheap.
+
+## Release 1.5.39
 
 **Theme:** one new generator, the bridge from the mid tier to the late tier (rule 1: it needs sheep). The Tidal Basin
 makes 1,000–4,000 FE/t from four Tide sheep, between the Static Generator's 900 and the Thermal Reaction Chamber's

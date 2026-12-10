@@ -255,6 +255,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("tidal_basin_needs_water_and_tide_sheep", TidalBasinGameTests::needs);
         ECHO_TESTS.put("tidal_basin_follows_the_tide_and_the_moon", TidalBasinGameTests::tides);
         ECHO_TESTS.put("tidal_basin_overflows_when_full_at_high_tide", TidalBasinGameTests::overflows);
+        ECHO_TESTS.put("tidal_basin_and_tide_core_recipes", TidalBasinGameTests::recipes);
         ECHO_TESTS.put("crate_controller_takes_in_the_crates_touching_it", CrateGameTests::controllerJoins);
         ECHO_TESTS.put("crate_controller_puts_items_where_they_belong", CrateGameTests::controllerRoutes);
         ECHO_TESTS.put("crate_controller_links_far_crates_with_their_neighbours", CrateGameTests::controllerLinks);

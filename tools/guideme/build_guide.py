@@ -516,7 +516,7 @@ CHAPTER_ITEMS = {
     "blaze_furnace": ["blaze_furnace"],
     "mycelial_generator": ["mycelial_generator"],
     "static_generator": ["static_generator", "copper_comb"],
-    "tidal_basin": ["tidal_basin"],
+    "tidal_basin": ["tidal_basin", "tide_core"],
     "zero_point_module": ["zero_point_energy_module"],
     "thermal_reaction_chamber": ["thermal_reaction_chamber"],
     "echo_chamber": ["echo_chamber"],
@@ -630,7 +630,7 @@ def recipe_pages():
                 "fleece_trawler", "implosion_chamber", "mechanical_separator", "automatic_shears", "fluid_reservoir",
                 "grass_seeder", "status_panel", "herd_counter", "energy_meter"]
     parts = ["functional_machine_block", "blue_steel", "blue_steel_block", "wrench", "contraptions_manual",
-             "energy_cable", "fluid_tank", "fluid_pipe", "item_pipe", "copper_comb", "sheep_attractor", "crate_strap",
+             "energy_cable", "fluid_tank", "fluid_pipe", "item_pipe", "copper_comb", "tide_core", "sheep_attractor", "crate_strap",
              "upgrade_base", "speed_upgrade", "efficiency_upgrade", "capacity_upgrade", "range_upgrade", "yield_upgrade",
              "muffler_upgrade"]
 

@@ -571,10 +571,16 @@ I I I      Copper Comb: I = Copper Wool
 A generator for the step between the mid and late tiers. It is a sluice on the bank of a pool, in prismarine tones: a gate over rippling water on its front, a tide gauge on its sides and a round basin with a swirling current on top. **Tide sheep** swimming in the pool in front of it work it, and its output **rises and falls with the tide**.
 
 ```
-P S P      P = Prismarine Bricks, S = Heart of the Sea
+P T P      P = Prismarine Bricks, T = Tide Core
 W M W      W = Tide wool, M = Functional Machine Block
 P H P      H = Hume Energy Cube
+
+C N C      Tide Core: C = Prismarine Crystals, N = Nautilus Shell
+N B N      B = Tide Wool Bale
+C N C
 ```
+
+The **Tide Core** is the basin's heart, crafted so you don't need a Heart of the Sea from buried treasure. Nautilus Shells come from fishing in open water, Drowned and Wandering Traders. (A Fleece Trawler's hauls never include them: they're fishing treasure, which needs an open-water hook.)
 
 - **Pool:** the water source blocks in the 7x7 in front of it, from its own level down to 4 deep (the same box as the Fleece Trawler's); place it on the bank looking out over the water. It needs at least 18 (a 3x3 two deep). A small pool makes half; it rises to all of it with a full 196. Sneak-right-click it, or the window's button, to outline the pool.
 - **Sheep:** each Tide sheep swimming in the pool makes 625 FE/t on average (`meanPerSheep`), up to 4.
@@ -584,7 +590,7 @@ P H P      H = Hume Energy Cube
 - **Overflowing:** with its buffer full while the tide is high (above three quarters), it's *Overflowing*: every 30 seconds (`overflowSeconds`, 0 = never) it spills a water source onto an empty block, with something solid under it, round the rim of its pool. Full at other times it just waits (*Buffer full*).
 - **Window:** the day's tide drawn as a wave, its height set by the moon, with the time now marked; what it makes; the moon and its ×factor; a pip for each Tide sheep; the pool, with the least it needs marked; its buffer; and the status. Every part has a tooltip.
 - **Comparator:** reads the tide, 1 at low tide to 15 at high tide, or 0 while it makes nothing.
-- **JEI:** a *Tidal Basin* page (a Tide sheep into the basin, the day's tide, and what each sheep makes), an information page and its recipe. **Jade:** its status, output, the tide and whether it's coming in or going out, the moon, its sheep and pool, and its stored energy.
+- **JEI:** a *Tidal Basin* page (a Tide sheep into the basin, the day's tide, and what each sheep makes), information pages for the basin and the Tide Core, and both recipes. **Jade:** its status, output, the tide and whether it's coming in or going out, the moon, its sheep and pool, and its stored energy.
 - **Advancement:** *Making Waves*, for building one.
 - Mine it with a pickaxe. **Config:** `[tidal_basin]`: `meanPerSheep` (625), `swingPerSheep` (375), `overflowSeconds` (30).
 

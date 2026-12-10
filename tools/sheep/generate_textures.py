@@ -4787,6 +4787,38 @@ def generate_tidal_basin():
     bottom = casing()
     bottom.save(out(base + "bottom.png"))
 
+def generate_tide_core():
+    """Tide Core (item): a glowing ball of swirling sea water held in a prismarine shell, open at the front, with a
+    tuft of Tide wool bound round its middle."""
+    O = CARTOON["O"]
+    shell_l, shell, shell_d = hexc("#9fe3d2"), hexc("#5fb3a3"), hexc("#2f6f66")
+    sea_l, sea, sea_d, glow = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#2a78b0"), hexc("#e6fbff")
+    wool, wool_d = hexc("#cfeee6"), hexc("#8cc9bd")
+    img = Image.new("RGBA", (16, 16), CLEAR)
+    cx, cy = 7.5, 7.5
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - cx, y - cy)
+            if d > 7.2:
+                continue
+            if d > 6.3:
+                img.putpixel((x, y), O)
+            elif d > 4.6:                      # the shell, lit from the top left
+                lit = (cx - x) + (cy - y)
+                img.putpixel((x, y), shell_l if lit > 4 else shell if lit > -3 else shell_d)
+            else:                               # the water inside, swirling
+                a = math.atan2(y - cy, x - cx)
+                swirl = (a / math.pi * 1.5 + d / 1.4) % 1.5 < 0.5
+                img.putpixel((x, y), sea_l if swirl else sea if d < 3.2 else sea_d)
+    for x, y in ((6, 5), (7, 5), (6, 6)):      # a highlight
+        img.putpixel((x, y), glow)
+    for x in range(2, 14):                      # the band of Tide wool round its middle
+        if math.hypot(x - cx, 0) <= 6.3:
+            img.putpixel((x, 11), wool if x % 3 else wool_d)
+    img.putpixel((1, 11), O)
+    img.putpixel((14, 11), O)
+    img.save(out("item/tide_core.png"))
+
 def generate_static_generator_gui():
     """Static Generator window: energy gauge, then a panel with the herd and output, the dome's charge bar (the shock
     line marked) and four comb chips; the status lamp below."""
@@ -4881,6 +4913,7 @@ def main():
     generate_blue_steel()
     generate_fleece_trawler()
     generate_tidal_basin()
+    generate_tide_core()
     generate_infusion_altar_gui()
     generate_advancement_background()
     generate_jei()

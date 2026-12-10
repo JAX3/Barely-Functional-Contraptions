@@ -73,6 +73,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CRATE_CONTROLLER = REGISTER.registerSimpleBlockItem(ModBlocks.CRATE_CONTROLLER);
     public static final DeferredItem<BlockItem> FLEECE_TRAWLER = REGISTER.registerSimpleBlockItem(ModBlocks.FLEECE_TRAWLER);
     public static final DeferredItem<BlockItem> TIDAL_BASIN = REGISTER.registerSimpleBlockItem(ModBlocks.TIDAL_BASIN);
+    /** The heart of a Tidal Basin: Nautilus Shells and Prismarine Crystals round a Tide Wool Bale. */
+    public static final DeferredItem<net.minecraft.world.item.Item> TIDE_CORE = REGISTER.registerSimpleItem("tide_core");
     /** Straps a Wool-Lined Crate shut so it never bursts. */
     public static final DeferredItem<net.minecraft.world.item.Item> CRATE_STRAP = REGISTER.registerSimpleItem("crate_strap");
     public static final DeferredItem<BlockItem> SHEEP_TREADMILL = REGISTER.registerSimpleBlockItem(ModBlocks.SHEEP_TREADMILL);

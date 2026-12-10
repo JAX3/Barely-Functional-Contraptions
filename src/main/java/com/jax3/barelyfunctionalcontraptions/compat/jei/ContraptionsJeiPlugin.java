@@ -122,6 +122,7 @@ public class ContraptionsJeiPlugin implements IModPlugin {
         registration.addItemStackInfo(new ItemStack(ModItems.TIDAL_BASIN.get()),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.tidal_basin.1"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.tidal_basin.2"));
+        registration.addItemStackInfo(new ItemStack(ModItems.TIDE_CORE.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.tide_core"));
         registration.addItemStackInfo(new ItemStack(ModItems.CRATE_CONTROLLER.get()),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.crate_controller.1"),
                 Component.translatable("jei.barelyfunctionalcontraptions.info.crate_controller.2"));

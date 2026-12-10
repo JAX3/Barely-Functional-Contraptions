@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CNC",
+    "NWN",
+    "CNC"
+  ],
+  "key": {
+    "C": "minecraft:prismarine_crystals",
+    "N": "minecraft:nautilus_shell",
+    "W": {
+      "neoforge:ingredient_type": "barelyfunctionalcontraptions:wool_bale",
+      "resource": "barelyfunctionalcontraptions:tide"
+    }
+  },
+  "result": {
+    "id": "barelyfunctionalcontraptions:tide_core",
+    "count": 1
+  }
+}

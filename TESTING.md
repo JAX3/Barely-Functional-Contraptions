@@ -2,6 +2,17 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.40
+
+| Check | Command | Result |
+|---|---|---|
+| Builds and unit tests | `./gradlew build -Pmc=26.3` / `26.2` / `26.1` | ✅ `barelyfunctionalcontraptions-1.5.40-mc26.3.jar`, `-mc26.2.jar` and `-mc26.1.jar`, no warnings; 28 unit tests, 0 failed (`LangKeysTest` finds the Tide Core's keys) |
+| GameTests | `./gradlew runGameTestServer -Pmc=26.3` / `26.2` / `26.1` | ✅ All 247 required tests passed on each, including the new `tidal_basin_and_tide_core_recipes`: four Nautilus Shells and four Prismarine Crystals round a Tide Wool Bale make one Tide Core, an Iron Wool Bale doesn't, the basin crafts from the core, and a Heart of the Sea no longer makes one |
+| Manual | `python3 tools/guideme/build_guide.py --check` | ✅ 45 pages up to date; the Tide Core is on the Tidal Basin page and in Parts and Tools |
+
+Not tested: the client (the Tide Core's texture was checked as an image, not in game), and the item in JEI or the
+creative tab.
+
 ## Results for 1.5.39
 
 | Check | Command | Result |

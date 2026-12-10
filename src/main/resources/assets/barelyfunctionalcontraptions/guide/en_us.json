@@ -166,7 +166,8 @@
         "- If its buffer is full near high tide, it overflows: every 30 seconds it spills a water source onto an empty block round the edge of its pool. Keep its power flowing, or build the bank up.",
         "- A comparator reads the tide (1 at low tide, 15 at high tide), or 0 when it makes nothing.",
         "## Making it",
-        "- Prismarine Bricks, a Heart of the Sea and Prismarine Bricks on top; Tide wool, a Functional Machine Block and Tide wool in the middle; Prismarine Bricks, a Hume Energy Cube and Prismarine Bricks at the bottom.",
+        "- Tidal Basin: Prismarine Bricks, a Tide Core and Prismarine Bricks on top; Tide wool, a Functional Machine Block and Tide wool in the middle; Prismarine Bricks, a Hume Energy Cube and Prismarine Bricks at the bottom.",
+        "- Tide Core: four Nautilus Shells and four Prismarine Crystals round a Tide Wool Bale, crystals in the corners. Nautilus Shells come from fishing in open water, Drowned and Wandering Traders.",
         "## Config",
         "Its output and how often it overflows are in the [tidal_basin] section of the server config."
       ]

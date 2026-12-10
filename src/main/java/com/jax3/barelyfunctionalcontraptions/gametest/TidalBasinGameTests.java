@@ -1,5 +1,6 @@
 package com.jax3.barelyfunctionalcontraptions.gametest;
 
+import static com.jax3.barelyfunctionalcontraptions.gametest.ModGameTests.craft;
 import static com.jax3.barelyfunctionalcontraptions.gametest.ModGameTests.sheepAt;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
@@ -7,7 +8,12 @@ import com.jax3.barelyfunctionalcontraptions.block.TidalBasinBlock;
 import com.jax3.barelyfunctionalcontraptions.blockentity.MachineReports;
 import com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity;
 import com.jax3.barelyfunctionalcontraptions.blockentity.TidalBasinBlockEntity.Status;
+import com.jax3.barelyfunctionalcontraptions.item.WoolBaleItem;
 import com.jax3.barelyfunctionalcontraptions.registry.ModBlocks;
+import com.jax3.barelyfunctionalcontraptions.registry.ModItems;
+import java.util.List;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -137,5 +143,24 @@ final class TidalBasinGameTests {
                 h.succeed();
             });
         });
+    }
+    /**
+     * A Tide Core crafts from four Nautilus Shells and four Prismarine Crystals round a Tide Wool Bale (not another
+     * bale), and the basin takes the core where it used to take a Heart of the Sea.
+     */
+    static void recipes(GameTestHelper h) {
+        ItemStack c = new ItemStack(Items.PRISMARINE_CRYSTALS), n = new ItemStack(Items.NAUTILUS_SHELL);
+        ItemStack tide = WoolBaleItem.create(BarelyFunctionalContraptions.id("tide"), 1);
+        ItemStack iron = WoolBaleItem.create(BarelyFunctionalContraptions.id("iron"), 1);
+        ItemStack core = craft(h, 3, 3, List.of(c, n, c, n, tide, n, c, n, c));
+        h.assertTrue(core.is(ModItems.TIDE_CORE.get()) && core.getCount() == 1, "a Tide Core: " + core);
+        h.assertTrue(craft(h, 3, 3, List.of(c, n, c, n, iron, n, c, n, c)).isEmpty(), "an Iron Wool Bale won't do");
+        ItemStack p = new ItemStack(Items.PRISMARINE_BRICKS), m = new ItemStack(ModItems.FUNCTIONAL_MACHINE_BLOCK.get());
+        ItemStack cube = new ItemStack(ModItems.HUME_ENERGY_CUBE.get());
+        ItemStack basin = craft(h, 3, 3, List.of(p, core, p, tide, m, tide, p, cube, p));
+        h.assertTrue(basin.is(ModItems.TIDAL_BASIN.get()), "the basin from a Tide Core: " + basin);
+        h.assertTrue(craft(h, 3, 3, List.of(p, new ItemStack(Items.HEART_OF_THE_SEA), p, tide, m, tide, p, cube, p)).isEmpty(),
+                "a Heart of the Sea no longer does");
+        h.succeed();
     }
 }

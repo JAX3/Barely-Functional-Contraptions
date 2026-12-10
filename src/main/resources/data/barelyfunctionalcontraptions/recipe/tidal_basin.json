@@ -8,7 +8,7 @@
   ],
   "key": {
     "P": "minecraft:prismarine_bricks",
-    "S": "minecraft:heart_of_the_sea",
+    "S": "barelyfunctionalcontraptions:tide_core",
     "W": {
       "neoforge:ingredient_type": "barelyfunctionalcontraptions:wool_bale",
       "resource": "barelyfunctionalcontraptions:tide"

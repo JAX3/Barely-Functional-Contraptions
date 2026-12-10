@@ -6,6 +6,7 @@ navigation:
   position: 6
 item_ids:
   - barelyfunctionalcontraptions:tidal_basin
+  - barelyfunctionalcontraptions:tide_core
 ---
 
 # Tidal Basin
@@ -362,7 +363,8 @@ A sluice that makes power from Tide sheep swimming in the pool in front of it. I
 
 ## Making it
 
-- Prismarine Bricks, a Heart of the Sea and Prismarine Bricks on top; Tide wool, a Functional Machine Block and Tide wool in the middle; Prismarine Bricks, a Hume Energy Cube and Prismarine Bricks at the bottom.
+- Tidal Basin: Prismarine Bricks, a Tide Core and Prismarine Bricks on top; Tide wool, a Functional Machine Block and Tide wool in the middle; Prismarine Bricks, a Hume Energy Cube and Prismarine Bricks at the bottom.
+- Tide Core: four Nautilus Shells and four Prismarine Crystals round a Tide Wool Bale, crystals in the corners. Nautilus Shells come from fishing in open water, Drowned and Wandering Traders.
 
 ## Config
 
@@ -372,4 +374,5 @@ Its output and how often it overflows are in the [tidal_basin] section of the se
 
 <Row>
   <RecipesFor id="barelyfunctionalcontraptions:tidal_basin" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:tide_core" fallbackText="" />
 </Row>

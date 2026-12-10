@@ -3,6 +3,19 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.40 (10 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+- **New item: the Tide Core**, the heart of a Tidal Basin. Craft it from four Nautilus Shells and four Prismarine
+  Crystals round a Tide Wool Bale. The Tidal Basin's recipe takes it where it took a Heart of the Sea, so you no
+  longer need buried treasure to build one. The Heart of the Sea itself still can't be crafted, so Conduits stay as
+  rare as before. Basins already built aren't affected.
+
+### For developers
+- A new GameTest crafts the Tide Core (not from another wool's bale) and the basin from it, and checks a Heart of the
+  Sea no longer makes one.
+
 ## 1.5.39 (9 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
@@ -18,7 +31,7 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
     pool every 30 seconds.
   - A window with the day's tide drawn as a wave and the time marked, the moon, its sheep, pool and buffer; Jade, JEI,
     the Machine Status Panel (*Flowing*, *Overflowing*), and a comparator that reads the tide.
-  - Crafted from Prismarine Bricks, a Heart of the Sea, Tide wool, a Functional Machine Block and a Hume Energy Cube.
+  - Crafted from Prismarine Bricks, a Heart of the Sea (a Tide Core since 1.5.40), Tide wool, a Functional Machine Block and a Hume Energy Cube.
     Building one gets you *Making Waves*.
   - Config: `[tidal_basin]` (`meanPerSheep`, `swingPerSheep`, `overflowSeconds`).
 - **Contraptions Manual:** a Tidal Basin chapter in the Power tab, with a 3D diagram in the GuideME version.

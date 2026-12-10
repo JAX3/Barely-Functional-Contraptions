@@ -19,6 +19,7 @@ navigation:
   <RecipesFor id="barelyfunctionalcontraptions:fluid_pipe" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:item_pipe" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:copper_comb" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:tide_core" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:sheep_attractor" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:crate_strap" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:upgrade_base" fallbackText="" />

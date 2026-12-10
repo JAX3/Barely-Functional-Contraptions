@@ -238,6 +238,7 @@ public final class BarelyFunctionalContraptionsClient {
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_CONTROLLER,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.FLEECE_TRAWLER,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.TIDAL_BASIN,
+                com.jax3.barelyfunctionalcontraptions.registry.ModItems.TIDE_CORE,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_STRAP,
                 com.jax3.barelyfunctionalcontraptions.registry.ModItems.UPGRADE_BASE)) {
             if (event.getItemStack().is(tipped.get())) {
