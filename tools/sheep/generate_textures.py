@@ -4788,36 +4788,57 @@ def generate_tidal_basin():
     bottom.save(out(base + "bottom.png"))
 
 def generate_tide_core():
-    """Tide Core (item): a glowing ball of swirling sea water held in a prismarine shell, open at the front, with a
-    tuft of Tide wool bound round its middle."""
-    O = CARTOON["O"]
-    shell_l, shell, shell_d = hexc("#9fe3d2"), hexc("#5fb3a3"), hexc("#2f6f66")
-    sea_l, sea, sea_d, glow = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#2a78b0"), hexc("#e6fbff")
-    wool, wool_d = hexc("#cfeee6"), hexc("#8cc9bd")
+    """Tide Core (item): a sealed tide cell, a glass capsule lying corner to corner with brass end caps, sea water
+    sloshing in its lower chamber and bubbles in the glass above, bound round its middle with a band of Tide wool."""
+    O = hexc("#1b2230")                                     # outline
+    brass_l, brass, brass_d = hexc("#f2d27a"), hexc("#d9a93f"), hexc("#8a6424")
+    glass_l, glass, glass_d = hexc("#d8f4f0"), hexc("#7cc7c0"), hexc("#3f7f88")
+    sea_l, sea, sea_d, foam = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#21608f"), hexc("#f2fdff")
+    wool_l, wool, wool_d = hexc("#8ff2e0"), hexc("#2e9c8f"), hexc("#1d6b62")
     img = Image.new("RGBA", (16, 16), CLEAR)
-    cx, cy = 7.5, 7.5
+    ax, ay, bx, by = 3.4, 12.6, 12.6, 3.4                   # the capsule's axis, bottom left to top right
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    R = 3.7
+    cells = {}
     for y in range(16):
         for x in range(16):
-            d = math.hypot(x - cx, y - cy)
-            if d > 7.2:
-                continue
-            if d > 6.3:
-                img.putpixel((x, y), O)
-            elif d > 4.6:                      # the shell, lit from the top left
-                lit = (cx - x) + (cy - y)
-                img.putpixel((x, y), shell_l if lit > 4 else shell if lit > -3 else shell_d)
-            else:                               # the water inside, swirling
-                a = math.atan2(y - cy, x - cx)
-                swirl = (a / math.pi * 1.5 + d / 1.4) % 1.5 < 0.5
-                img.putpixel((x, y), sea_l if swirl else sea if d < 3.2 else sea_d)
-    for x, y in ((6, 5), (7, 5), (6, 6)):      # a highlight
-        img.putpixel((x, y), glow)
-    for x in range(2, 14):                      # the band of Tide wool round its middle
-        if math.hypot(x - cx, 0) <= 6.3:
-            img.putpixel((x, 11), wool if x % 3 else wool_d)
-    img.putpixel((1, 11), O)
-    img.putpixel((14, 11), O)
+            px, py = x + 0.5, y + 0.5
+            t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
+            cx, cy = ax + t * dx, ay + t * dy
+            # signed side: + towards the top left (the lit side)
+            side = ((px - cx) * dy - (py - cy) * dx) / math.sqrt(L2)
+            d = math.hypot(px - cx, py - cy)
+            if d <= R:
+                cells[(x, y)] = (t, side, d)
+    for (x, y), (t, side, d) in cells.items():
+        edge = d > R - 0.9
+        if t < 0.16 or t > 0.84:                             # brass end caps
+            c = brass_l if side > 1.0 else brass_d if side < -1.0 else brass
+            if t < 0.05 or t > 0.95: c = brass_d
+            if abs(side) < 0.6 and (0.08 < t < 0.12 or 0.88 < t < 0.92): c = O
+        elif 0.38 <= t <= 0.62:                              # the Tide wool band
+            rim = t < 0.43 or t > 0.57
+            c = wool_d if rim or side < -1.6 else wool_l if side > 1.4 or (x + y) % 3 == 0 else wool
+        else:
+            level = 8.2                                      # the water line (screen space)
+            if y + 0.5 > level + 0.6:
+                c = sea_d if side < -1.3 else sea_l if (x + 2 * y) % 5 == 0 else sea
+            elif y + 0.5 > level - 0.4:
+                c = foam
+            else:
+                c = glass_l if side > 1.6 else hexc("#a9e2dc") if side > 0.4 else glass if side > -1.3 else glass_d
+        if edge: c = O
+        img.putpixel((x, y), c)
+    for x, y in ((9, 6), (10, 4)):                           # bubbles rising in the glass
+        if img.getpixel((x, y)) != O: img.putpixel((x, y), foam)
+    for x, y in ((8, 4), (9, 3)):                            # glint on the glass
+        if (x, y) in cells and img.getpixel((x, y)) not in (O,):
+            img.putpixel((x, y), hexc("#ffffff"))
+    for x, y in ((14, 9), (2, 5), (3, 4)):                 # sparkles
+        img.putpixel((x, y), glass_l)
     img.save(out("item/tide_core.png"))
+
 
 def generate_static_generator_gui():
     """Static Generator window: energy gauge, then a panel with the herd and output, the dome's charge bar (the shock

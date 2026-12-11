@@ -3,6 +3,13 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.41 (11 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A new look, no change in game.
+
+- **The Tide Core has a new look:** a sealed tide cell, a glass capsule with brass end caps, sea water in its lower
+  chamber and a band of Tide wool round its middle. The old round blue orb looked too much like a Heart of the Sea.
+
 ## 1.5.40 (10 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

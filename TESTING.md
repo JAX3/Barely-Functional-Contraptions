@@ -2,6 +2,15 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.41
+
+| Check | Command | Result |
+|---|---|---|
+| Tide Core texture | `generate_tide_core()` in `tools/sheep/generate_textures.py` | ✅ writes the same 16x16 image as the approved draft; checked at 1x, 2x and in a slot ([`129_tide_core.png`](docs/screenshots/129_tide_core.png)) |
+
+Not tested: builds, GameTests and the client. Only the texture, its generator and documents changed; the item model and
+every other file are as in 1.5.40, which passed all three builds and 247 GameTests on each version.
+
 ## Results for 1.5.40
 
 | Check | Command | Result |
