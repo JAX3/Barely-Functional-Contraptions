@@ -365,6 +365,34 @@ final class FarmMachineGameTests {
         h.succeed();
     }
 
+    /**
+     * Range and Yield in the trawler: a Range card widens its pool a block each side and reaches a block further out,
+     * and water past the 7x7 hauls faster; a Yield card brings up one more of each catch (8 lured hauls: 16 to 24 iron).
+     */
+    static void trawlerRangeAndYield(GameTestHelper h) {
+        var be = trawler(h, true);
+        var plain = be.poolBox();
+        be.upgrades().setItem(0, new ItemStack(ModItems.RANGE_UPGRADE.get()));
+        var wide = be.poolBox();
+        h.assertTrue(wide.getXsize() * wide.getZsize() == (plain.getXsize() + 2) * (plain.getZsize() + 1)
+                        || wide.getXsize() * wide.getZsize() == (plain.getXsize() + 1) * (plain.getZsize() + 2),
+                "a Range card: 7x7 -> 9x8, got " + plain + " -> " + wide);
+        h.assertTrue(wide.getYsize() == plain.getYsize(), "no deeper");
+        int full = com.jax3.barelyfunctionalcontraptions.blockentity.FleeceTrawlerBlockEntity.FULL_POOL;
+        h.assertTrue(com.jax3.barelyfunctionalcontraptions.blockentity.FleeceTrawlerBlockEntity.poolFactor(full) == 1F
+                && com.jax3.barelyfunctionalcontraptions.blockentity.FleeceTrawlerBlockEntity.poolFactor(9 * 8 * 4) > 1.2F, "water past the 7x7 hauls faster");
+        be.upgrades().setItem(0, new ItemStack(ModItems.YIELD_UPGRADE.get()));
+        sheepAt(h, new BlockPos(4, 2, 3), BarelyFunctionalContraptions.id("tide"));
+        be.look(h.getLevel());
+        be.addLure(ResourceWoolItem.create(IRON, 2));
+        var random = net.minecraft.util.RandomSource.create(7);
+        for (int i = 0; i < 8; i++) be.haul(h.getLevel(), random, false, false, true);
+        int iron = 0;
+        for (int i = 1; i < be.getContainerSize(); i++) if (be.getItem(i).is(Items.RAW_IRON)) iron += be.getItem(i).getCount();
+        h.assertTrue(iron >= 16 && iron <= 24, "a Yield card: one more Raw Iron a haul, 8 hauls: " + iron);
+        h.succeed();
+    }
+
     /** A tangled net stops it; shears cut it free (and give back string). */
     static void trawlerTangles(GameTestHelper h) {
         var be = trawler(h, true);

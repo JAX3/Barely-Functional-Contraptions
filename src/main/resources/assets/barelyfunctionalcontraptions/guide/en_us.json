@@ -478,6 +478,7 @@
         "- Each Tide sheep swimming in the pool adds speed, up to 4. A haul takes 30 seconds with one sheep in a full pool; ocean or river water and rain make it quicker.",
         "- Hauls are fish (and now and then junk). Right-click it with resource wool for a lure: each haul then has a 30% chance of bringing up that resource instead, Raw Iron on Iron Wool, Diamonds on Diamond Wool. One wool lasts 8 resource hauls.",
         "- Now and then its net tangles and it stops: cut it free with shears. Very rarely it drags up a confused sheep.",
+        "- Its two upgrade slots take Speed (hauls sooner), Range (its pool reaches a block further each side and out, 9 wide and 8 out, and the extra water hauls faster still) and Yield (one more of each catch that stacks).",
         "Right-click it with an empty hand to open its window: its lure, sheep, pool, winch and catch. Sneak-right-click it to show its pool. Take the catch from the window, or with a hopper or pipe. A comparator reads how full it is.",
         "## Config",
         "Its speed, lures and tangles are in the [fleece_trawler] section of the server config."
@@ -587,8 +588,8 @@
         "- Block of Redstone, Sugar and Red Wool: Speed. Jobs take 60% of the time, for 150% of the power. The Fleece Trawler hauls and the Implosion Chamber sparks sooner.",
         "- Block of Copper and Lime Wool: Efficiency. Jobs cost 75% of the power, taking 115% of the time.",
         "- Wool Bale and Light Blue Wool: Capacity. It holds and takes in four times the power.",
-        "- Ender Pearl and Purple Wool: Range. One more block of working area on every side (shears, altar, chiller, Grass Seeder, Implosion Chamber). Its outline wobbles, and a chiller's sheep wander a bit more.",
-        "- Diamond and Yellow Wool: Yield. Each separation gives one more resource and string (separator only).",
+        "- Ender Pearl and Purple Wool: Range. One more block of working area on every side (shears, altar, chiller, Grass Seeder, Implosion Chamber, and the Fleece Trawler's pool, which hauls faster for the extra water). Its outline wobbles, and a chiller's sheep wander a bit more.",
+        "- Diamond and Yellow Wool: Yield. Each separation gives one more resource and string; each Fleece Trawler haul one more of each catch that stacks.",
         "- Two of any wool and Black Wool: Muffler. The machine goes quiet (in the Implosion Chamber, its sheep's pops too).",
         "A second card of the same kind does half as much. Different kinds add up: Speed and Efficiency together make jobs 69% as long for 112.5% of the power.",
         "Cards stay with a machine when you break it or pick it up with the wrench. Hoppers and pipes never touch them.",

@@ -250,6 +250,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("tide_sheep_breathe_underwater", ThemedSheepGameTests::tideBreathes);
         ECHO_TESTS.put("fleece_trawler_needs_water_and_tide_sheep", FarmMachineGameTests::trawlerNeeds);
         ECHO_TESTS.put("fleece_trawler_hauls_fish_and_lured_resources", FarmMachineGameTests::trawlerLures);
+        ECHO_TESTS.put("fleece_trawler_range_and_yield_cards", FarmMachineGameTests::trawlerRangeAndYield);
         ECHO_TESTS.put("fleece_trawler_tangles_until_cut_free", FarmMachineGameTests::trawlerTangles);
         ECHO_TESTS.put("fleece_trawler_hauls_on_its_own_with_four_sheep", FarmMachineGameTests::trawlerRuns);
         ECHO_TESTS.put("tidal_basin_tide_moon_and_pool_maths", TidalBasinGameTests::maths);

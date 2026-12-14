@@ -47,7 +47,8 @@ import net.minecraft.world.phys.Vec3;
  * or, with resource wool in its lure slot, now and then that resource. Now and then its net tangles and it stops until
  * it's cut free with shears; very rarely it drags up a confused sheep.
  *
- * <p>Its pool: the water source blocks in the 7x7 in front of it, from its own level to four blocks down. Its slots:
+ * <p>Its pool: the water source blocks in the 7x7 in front of it, from its own level to four blocks down (a Range card
+ * widens it a block each side and reaches a block further out, and water past the 7x7 hauls faster still). Its slots:
  * the lure (0) and nine for the catch (1 to 9); hoppers and pipes put lures in and take the catch out.</p>
  */
 public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontraptions.machine.MachineFrame
@@ -95,7 +96,7 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
     // Its one module: an inventory of a lure slot (resource wool in, never out) and nine catch slots (hoppers take from
     // them; nothing goes in). Saved as an item list.
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(trawlerSlots(this));
-    /** Its two upgrade cards: a Speed card hauls sooner. */
+    /** Its two upgrade cards: Speed hauls sooner, Range fishes a bigger pool, Yield brings up more of each catch. */
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
     private Status status = Status.NO_WATER;
     private boolean tangled;
@@ -110,12 +111,13 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
 
     // ------------------------------------------------------------------ its pool and its sheep
 
-    /** The box its pool is looked for in. */
+    /** The box its pool is looked for in: 7 wide and 7 out, and with a Range card a block more each side and further out. */
     public AABB poolBox() {
         Direction facing = getBlockState().getValue(FleeceTrawlerBlock.FACING);
         Direction side = facing.getClockWise();
-        BlockPos near = worldPosition.relative(facing).relative(side, -POOL_HALF_WIDTH).below(POOL_DEPTH - 1);
-        BlockPos far = worldPosition.relative(facing, POOL_LENGTH).relative(side, POOL_HALF_WIDTH);
+        int half = POOL_HALF_WIDTH + rangeBonus(), length = POOL_LENGTH + rangeBonus();
+        BlockPos near = worldPosition.relative(facing).relative(side, -half).below(POOL_DEPTH - 1);
+        BlockPos far = worldPosition.relative(facing, length).relative(side, half);
         return AABB.encapsulatingFullBlocks(near, far);
     }
 
@@ -141,14 +143,23 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
         return Math.min(swimming.size(), Tuning.FLEECE_TRAWLER_MAX_SHEEP);
     }
 
-    /** How fast it hauls now: sheep times pool, times water and rain bonuses (0 with no sheep or too little water). */
+    /**
+     * How fast it hauls now: sheep times pool, times water and rain bonuses (0 with no sheep or too little water). The
+     * pool counts half at the least and fully at {@link #FULL_POOL}; only a Range card's bigger box can hold more, and
+     * the water past it keeps adding.
+     */
     private float speed(ServerLevel level) {
         if (pool < Tuning.FLEECE_TRAWLER_MIN_POOL || sheep <= 0) return 0;
-        float s = sheep * (0.5F + 0.5F * Math.min(1F, pool / (float) FULL_POOL));
+        float s = sheep * poolFactor(pool);
         var biome = level.getBiome(worldPosition.relative(getBlockState().getValue(FleeceTrawlerBlock.FACING), 2));
         if (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER)) s *= (float) Tuning.FLEECE_TRAWLER_WATER_BONUS;
         if (level.isRainingAt(worldPosition.above())) s *= (float) Tuning.FLEECE_TRAWLER_RAIN_BONUS;
         return s;
+    }
+
+    /** What a pool of {@code pool} water multiplies its speed by: 0.5 to 1 up to {@link #FULL_POOL}, more past it. */
+    public static float poolFactor(int pool) {
+        return 0.5F + 0.5F * pool / (float) FULL_POOL;
     }
 
     // ------------------------------------------------------------------ hauling
@@ -214,7 +225,11 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
         if (stray) straySheep(level);
         List<ItemStack> catches = onLure ? lureCatch(level, random) : List.of();
         if (catches.isEmpty()) catches = fish(level);
-        for (ItemStack stack : catches) store(level, stack);
+        for (ItemStack stack : catches) {
+            // A Yield card: one more of each catch that stacks (not a second enchanted rod or book).
+            if (stack.isStackable()) stack.setCount(Math.min(stack.getMaxStackSize(), stack.getCount() + upgradeEffects().extra(random)));
+            store(level, stack);
+        }
         hauls++;
         level.playSound(null, worldPosition, SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.BLOCKS, 0.8F, 0.9F + random.nextFloat() * 0.2F);
         setChanged();

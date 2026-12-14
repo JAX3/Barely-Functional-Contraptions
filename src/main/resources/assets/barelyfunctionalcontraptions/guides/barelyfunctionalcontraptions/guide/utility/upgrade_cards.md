@@ -23,8 +23,8 @@ Craft an Upgrade Base (two at a time) from Blue Steel, Redstone and wool, then a
 - Block of Redstone, Sugar and Red Wool: Speed. Jobs take 60% of the time, for 150% of the power. The Fleece Trawler hauls and the Implosion Chamber sparks sooner.
 - Block of Copper and Lime Wool: Efficiency. Jobs cost 75% of the power, taking 115% of the time.
 - Wool Bale and Light Blue Wool: Capacity. It holds and takes in four times the power.
-- Ender Pearl and Purple Wool: Range. One more block of working area on every side (shears, altar, chiller, Grass Seeder, Implosion Chamber). Its outline wobbles, and a chiller's sheep wander a bit more.
-- Diamond and Yellow Wool: Yield. Each separation gives one more resource and string (separator only).
+- Ender Pearl and Purple Wool: Range. One more block of working area on every side (shears, altar, chiller, Grass Seeder, Implosion Chamber, and the Fleece Trawler's pool, which hauls faster for the extra water). Its outline wobbles, and a chiller's sheep wander a bit more.
+- Diamond and Yellow Wool: Yield. Each separation gives one more resource and string; each Fleece Trawler haul one more of each catch that stacks.
 - Two of any wool and Black Wool: Muffler. The machine goes quiet (in the Implosion Chamber, its sheep's pops too).
 
 A second card of the same kind does half as much. Different kinds add up: Speed and Efficiency together make jobs 69% as long for 112.5% of the power.

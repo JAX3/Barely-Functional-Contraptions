@@ -3,6 +3,17 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.44 (14 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+- **The Fleece Trawler takes Range and Yield cards,** as well as Speed:
+  - **Range:** its pool reaches a block further each side and a block further out, 9 wide and 8 out (still 4 deep).
+    Water past the old 7x7 keeps adding speed: a full 9x8 pool hauls about 23% faster than a full 7x7.
+  - **Yield:** each haul brings up one more of each catch that stacks: fish, junk or the lure's resource. An
+    enchanted rod or book is still one.
+- The Yield card's tooltip now reads "Outputs: +1 of each", since it's no longer only the separator's.
+
 ## 1.5.43 (14 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Fixes to the upgrade cards; no change to what they do.

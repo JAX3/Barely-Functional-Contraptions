@@ -340,7 +340,7 @@ final class UpgradeGameTests {
 
     /**
      * Every machine that takes a card (read from the cards' tags) keeps its cards on its item when broken, and each
-     * card's "Goes in" line names exactly the machines its tag lists: the trawler is on the Speed card's, not the Range's.
+     * card's "Goes in" line names exactly the machines its tag lists: the trawler is on the Speed and Range cards', not the Efficiency card's.
      */
     static void everyCardMachineKeepsItsCards(GameTestHelper h) {
         var machines = new java.util.LinkedHashSet<net.minecraft.world.level.block.Block>();
@@ -362,8 +362,10 @@ final class UpgradeGameTests {
         }
         String speed = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.SPEED.goesIn().getString();
         String range = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.RANGE.goesIn().getString();
+        String efficiency = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.EFFICIENCY.goesIn().getString();
         String trawler = ModBlocks.FLEECE_TRAWLER.get().getName().getString();
-        h.assertTrue(speed.contains(trawler) && !range.contains(trawler), "Speed lists the trawler, Range doesn't: " + speed + " / " + range);
+        h.assertTrue(speed.contains(trawler) && range.contains(trawler) && !efficiency.contains(trawler),
+                "Speed and Range list the trawler, Efficiency (no power) doesn't: " + speed + " / " + range + " / " + efficiency);
         h.assertFalse(speed.contains("Furnace") || range.contains("Furnace"), "no machines that are gone");
         h.succeed();
     }

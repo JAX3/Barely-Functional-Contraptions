@@ -94,7 +94,13 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.43
+## Current release: 1.5.44
+
+**Theme:** one machine, two more cards (rule 10): the Fleece Trawler takes Range (a bigger pool, which hauls faster)
+and Yield (one more of each catch that stacks). No new items, blocks or recipes; the trawler's quirk (its net tangles)
+is unchanged.
+
+## Release 1.5.43
 
 **Theme:** fixes only (rule 10): the upgrade cards' "Goes in" lines and JEI pages are built from the `accepts_upgrade`
 tags rather than written by hand, and the three machines that lost their cards when broken keep them. No card does

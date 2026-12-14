@@ -2,6 +2,15 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.44
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 249 of 249 on each, with the new `fleece_trawler_range_and_yield_cards`: a Range card makes its pool 9x8 (no deeper), a 9x8x4 pool hauls more than 1.2 times as fast as a full 7x7, and with a Yield card 8 lured hauls bring up 16 to 24 Raw Iron. `every_card_machine_keeps_its_cards_when_broken` now checks the Range card's "Goes in" line names the trawler and the Efficiency card's doesn't |
+
+Not tested: the client. The trawler's window, its wider outline and the tooltips weren't looked at in game.
+
 ## Results for 1.5.43
 
 | Check | Command | Result |
