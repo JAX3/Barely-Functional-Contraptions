@@ -78,11 +78,21 @@ public class ContraptionsJeiPlugin implements IModPlugin {
         // Upgrade cards: what each does and where it goes; and the machines that take them.
         for (var card : List.of(ModItems.UPGRADE_BASE, ModItems.SPEED_UPGRADE, ModItems.EFFICIENCY_UPGRADE, ModItems.CAPACITY_UPGRADE,
                 ModItems.RANGE_UPGRADE, ModItems.YIELD_UPGRADE, ModItems.MUFFLER_UPGRADE)) {
-            registration.addItemStackInfo(new ItemStack(card.get()), Component.translatable("jei.barelyfunctionalcontraptions.info." + card.getId().getPath()));
+            Component info = Component.translatable("jei.barelyfunctionalcontraptions.info." + card.getId().getPath());
+            if (card.get() instanceof com.jax3.barelyfunctionalcontraptions.item.UpgradeItem upgrade) {
+                registration.addItemStackInfo(new ItemStack(card.get()), info, upgrade.type().goesIn());
+            } else {
+                registration.addItemStackInfo(new ItemStack(card.get()), info);
+            }
         }
-        for (var machine : List.of(ModItems.MECHANICAL_SEPARATOR, ModItems.WOOL_PACKER, ModItems.INFUSION_ALTAR,
-                ModItems.AUTOMATIC_SHEARS, ModItems.CHILLER)) {
-            registration.addItemStackInfo(new ItemStack(machine.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.upgrade_slots." + machine.getId().getPath()));
+        // Every machine that takes cards, read from the cards' tags.
+        var machines = new java.util.LinkedHashSet<net.minecraft.world.level.block.Block>();
+        for (var type : com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.values()) machines.addAll(type.machineBlocks());
+        for (var machine : machines) {
+            var cards = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.takenBy(machine).stream()
+                    .map(type -> (Component) Component.translatable("item.barelyfunctionalcontraptions." + type.id() + "_upgrade")).toList();
+            registration.addItemStackInfo(new ItemStack(machine), Component.translatable("jei.barelyfunctionalcontraptions.info.upgrade_slots",
+                    com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.joined(cards)));
         }
         registration.addItemStackInfo(new ItemStack(ModItems.MECHANICAL_SEPARATOR.get()), Component.translatable("jei.barelyfunctionalcontraptions.info.separator"));
         // Machines with no recipe page of their own: what they do, their sheep and their quirk.

@@ -337,4 +337,34 @@ final class UpgradeGameTests {
         h.assertTrue(trawler.haulTicks() < haul, "a Speed card hauls sooner: " + haul + " -> " + trawler.haulTicks());
         h.succeed();
     }
+
+    /**
+     * Every machine that takes a card (read from the cards' tags) keeps its cards on its item when broken, and each
+     * card's "Goes in" line names exactly the machines its tag lists: the trawler is on the Speed card's, not the Range's.
+     */
+    static void everyCardMachineKeepsItsCards(GameTestHelper h) {
+        var machines = new java.util.LinkedHashSet<net.minecraft.world.level.block.Block>();
+        for (var type : com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.values()) machines.addAll(type.machineBlocks());
+        h.assertTrue(machines.size() >= 8, "the tags list the card machines, got " + machines);
+        BlockPos pos = new BlockPos(2, 2, 2);
+        for (var block : machines) {
+            h.setBlock(pos, block);
+            var be = h.getLevel().getBlockEntity(h.absolutePos(pos));
+            h.assertTrue(be instanceof com.jax3.barelyfunctionalcontraptions.upgrade.Upgradeable, block + " has upgrade slots");
+            var type = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.takenBy(block).getFirst();
+            var card = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions.id(type.id() + "_upgrade"));
+            ((com.jax3.barelyfunctionalcontraptions.upgrade.Upgradeable) be).upgrades().setItem(0, new ItemStack(card));
+            var drops = net.minecraft.world.level.block.Block.getDrops(be.getBlockState(), h.getLevel(), h.absolutePos(pos), be);
+            var kept = drops.stream().map(d -> d.get(com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents.MACHINE_UPGRADES.get()))
+                    .filter(java.util.Objects::nonNull).findFirst();
+            h.assertTrue(kept.isPresent() && kept.get().nonEmptyItemCopyStream().anyMatch(c -> c.is(card)), block + " keeps its " + type.id() + " card when broken, got " + drops);
+            h.setBlock(pos, Blocks.AIR);
+        }
+        String speed = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.SPEED.goesIn().getString();
+        String range = com.jax3.barelyfunctionalcontraptions.upgrade.UpgradeType.RANGE.goesIn().getString();
+        String trawler = ModBlocks.FLEECE_TRAWLER.get().getName().getString();
+        h.assertTrue(speed.contains(trawler) && !range.contains(trawler), "Speed lists the trawler, Range doesn't: " + speed + " / " + range);
+        h.assertFalse(speed.contains("Furnace") || range.contains("Furnace"), "no machines that are gone");
+        h.succeed();
+    }
 }

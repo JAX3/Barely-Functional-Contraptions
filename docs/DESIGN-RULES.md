@@ -94,7 +94,13 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.42
+## Current release: 1.5.43
+
+**Theme:** fixes only (rule 10): the upgrade cards' "Goes in" lines and JEI pages are built from the `accepts_upgrade`
+tags rather than written by hand, and the three machines that lost their cards when broken keep them. No card does
+anything new; which machines take which cards is unchanged.
+
+## Release 1.5.42
 
 **Theme:** polish only (rule 10): the Tide Core redrawn in the house style, from the shared machine palette: the upgrade
 cards' plate and pins, the machines' riveted steel, the basin's brass ring and the machine block's recessed core.

@@ -3,6 +3,19 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.43 (14 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. Fixes to the upgrade cards; no change to what they do.
+
+- **Each card's "Goes in" line is read from the machines that take it,** so it can't go out of date. The old lines
+  were written by hand: they named the Powered Furnace, which is gone, and left out the Fleece Trawler, Implosion
+  Chamber and Grass Seeder. The Range card said nothing about the Grass Seeder or Implosion Chamber, and the Speed card
+  nothing about the trawler, which takes only Speed (a quicker haul).
+- **JEI shows which cards every card-taking machine takes,** also read from the same lists. It had pages for only
+  five of the eight.
+- **The Fleece Trawler, Implosion Chamber and Grass Seeder keep their cards when broken,** like the other five. Before,
+  cards in them were lost.
+
 ## 1.5.42 (14 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A new look, no change in game.

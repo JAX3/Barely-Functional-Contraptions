@@ -2,6 +2,16 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.43
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 248 of 248 on each, with the new `every_card_machine_keeps_its_cards_when_broken`: all eight machines in the card tags keep a card on their item when broken, and the Speed card's "Goes in" line names the Fleece Trawler while the Range card's doesn't, with no Powered Furnace in either |
+
+Not tested: the client. The tooltip and JEI pages weren't looked at in game; the tooltip text is checked by the
+GameTest above, and the JEI pages are built from the same lists.
+
 ## Results for 1.5.42
 
 | Check | Command | Result |

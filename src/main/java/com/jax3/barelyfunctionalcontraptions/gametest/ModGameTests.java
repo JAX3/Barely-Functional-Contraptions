@@ -200,6 +200,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("implosion_chamber_on_the_status_panel", ImplosionChamberGameTests::implosionReport);
         ECHO_TESTS.put("implosion_chamber_takes_speed_range_and_muffler_cards", ImplosionChamberGameTests::implosionCards);
         TESTS.put("grass_seeder_range_card_and_trawler_speed_card", UpgradeGameTests::seederAndTrawlerCards);
+        TESTS.put("every_card_machine_keeps_its_cards_when_broken", UpgradeGameTests::everyCardMachineKeepsItsCards);
         ECHO_TESTS.put("explosive_sheep_regrow_their_wool_quickly", ThemedSheepGameTests::explosiveRegrows);
         ECHO_TESTS.put("energy_sheep_drains_cubes_and_charges_machines", ThemedSheepGameTests::energySheepCharges);
         ECHO_TESTS.put("energy_sheep_does_nothing_sheared", ThemedSheepGameTests::energySheepSheared);

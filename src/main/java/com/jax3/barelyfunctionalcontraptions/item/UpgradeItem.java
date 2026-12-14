@@ -39,12 +39,7 @@ public class UpgradeItem extends Item {
             case MUFFLER -> tooltip.accept(Component.translatable(tip + "muffler").withStyle(ChatFormatting.GREEN));
         }
         tooltip.accept(Component.translatable(key + "desc").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(Component.translatable(tip + switch (type) {
-            case RANGE -> "machines_range";
-            case YIELD -> "machines_yield";
-            case MUFFLER -> "machines_muffler";
-            default -> "machines";
-        }).withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.accept(type.goesIn().copy().withStyle(ChatFormatting.DARK_GRAY));
         if (type != UpgradeType.MUFFLER) tooltip.accept(Component.translatable(tip + "second").withStyle(ChatFormatting.DARK_GRAY));
     }
 
