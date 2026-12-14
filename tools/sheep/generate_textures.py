@@ -4788,55 +4788,46 @@ def generate_tidal_basin():
     bottom.save(out(base + "bottom.png"))
 
 def generate_tide_core():
-    """Tide Core (item): a sealed tide cell, a glass capsule lying corner to corner with brass end caps, sea water
-    sloshing in its lower chamber and bubbles in the glass above, bound round its middle with a band of Tide wool."""
-    O = hexc("#1b2230")                                     # outline
-    brass_l, brass, brass_d = hexc("#f2d27a"), hexc("#d9a93f"), hexc("#8a6424")
-    glass_l, glass, glass_d = hexc("#d8f4f0"), hexc("#7cc7c0"), hexc("#3f7f88")
-    sea_l, sea, sea_d, foam = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#21608f"), hexc("#f2fdff")
-    wool_l, wool, wool_d = hexc("#8ff2e0"), hexc("#2e9c8f"), hexc("#1d6b62")
+    """Tide Core (item): a machine part in the house style. The upgrade cards' plate and gold pins (it plugs into the
+    basin), the machines' riveted blue steel, and the Tidal Basin's brass ring round a glowing core of Tide water,
+    recessed like the Functional Machine Block's."""
+    K = CARTOON
+    O, H, M, S, B, b, C, c, Y = (K[k] for k in "OHMSBbCcY")
+    sea_l, sea, sea_d = hexc("#8fd3ff"), hexc("#3fa6e0"), hexc("#1f5a86")
+    tide_l, tide = hexc("#8ff2e0"), hexc("#2e9c8f")
+    foam = hexc("#f2fdff")
     img = Image.new("RGBA", (16, 16), CLEAR)
-    ax, ay, bx, by = 3.4, 12.6, 12.6, 3.4                   # the capsule's axis, bottom left to top right
-    dx, dy = bx - ax, by - ay
-    L2 = dx * dx + dy * dy
-    R = 3.7
-    cells = {}
-    for y in range(16):
-        for x in range(16):
+    # The plate: the machines' blue steel, lit from the top left, a rivet in each corner.
+    for y in range(1, 13):
+        for x in range(1, 15):
+            if x in (1, 14) or y in (1, 12): c_ = O
+            elif y == 2 or x == 2: c_ = H
+            elif y == 11 or x == 13: c_ = S
+            else: c_ = M
+            img.putpixel((x, y), c_)
+    for x, y in ((3, 3), (12, 3), (3, 10), (12, 10)):
+        img.putpixel((x, y), B)
+        if img.getpixel((x + 1, y + 1)) == M: img.putpixel((x + 1, y + 1), b)
+    # The porthole: a brass ring, as on the Tidal Basin's top, round swirling Tide water.
+    cx, cy = 8.0, 7.0                                       # the middle of the plate, between pixels
+    for y in range(2, 12):
+        for x in range(2, 14):
             px, py = x + 0.5, y + 0.5
-            t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
-            cx, cy = ax + t * dx, ay + t * dy
-            # signed side: + towards the top left (the lit side)
-            side = ((px - cx) * dy - (py - cy) * dx) / math.sqrt(L2)
             d = math.hypot(px - cx, py - cy)
-            if d <= R:
-                cells[(x, y)] = (t, side, d)
-    for (x, y), (t, side, d) in cells.items():
-        edge = d > R - 0.9
-        if t < 0.16 or t > 0.84:                             # brass end caps
-            c = brass_l if side > 1.0 else brass_d if side < -1.0 else brass
-            if t < 0.05 or t > 0.95: c = brass_d
-            if abs(side) < 0.6 and (0.08 < t < 0.12 or 0.88 < t < 0.92): c = O
-        elif 0.38 <= t <= 0.62:                              # the Tide wool band
-            rim = t < 0.43 or t > 0.57
-            c = wool_d if rim or side < -1.6 else wool_l if side > 1.4 or (x + y) % 3 == 0 else wool
-        else:
-            level = 8.2                                      # the water line (screen space)
-            if y + 0.5 > level + 0.6:
-                c = sea_d if side < -1.3 else sea_l if (x + 2 * y) % 5 == 0 else sea
-            elif y + 0.5 > level - 0.4:
-                c = foam
-            else:
-                c = glass_l if side > 1.6 else hexc("#a9e2dc") if side > 0.4 else glass if side > -1.3 else glass_d
-        if edge: c = O
-        img.putpixel((x, y), c)
-    for x, y in ((9, 6), (10, 4)):                           # bubbles rising in the glass
-        if img.getpixel((x, y)) != O: img.putpixel((x, y), foam)
-    for x, y in ((8, 4), (9, 3)):                            # glint on the glass
-        if (x, y) in cells and img.getpixel((x, y)) not in (O,):
-            img.putpixel((x, y), hexc("#ffffff"))
-    for x, y in ((14, 9), (2, 5), (3, 4)):                 # sparkles
-        img.putpixel((x, y), glass_l)
+            if d > 4.45: continue
+            if d > 3.8: img.putpixel((x, y), O); continue
+            if d > 2.9:
+                lit = (cx - px) + (cy - py)
+                img.putpixel((x, y), Y if lit > 2.5 else C if lit > -1.5 else c); continue
+            # A glowing core, built like the Functional Machine Block's: a dark recess, then Tide water brightening
+            # to a pale centre.
+            col = K["k"] if d > 2.45 else sea_d if d > 1.9 else sea if d > 1.25 else tide_l if d > 0.6 else foam
+            img.putpixel((x, y), col)
+    img.putpixel((6, 5), hexc("#d8f6ff"))                   # a glint on the glass
+    # Its pins underneath, gold like an upgrade card's: it plugs into the basin.
+    for x in range(3, 13):
+        img.putpixel((x, 13), C if x % 2 else O)
+        if x % 2: img.putpixel((x, 14), c)
     img.save(out("item/tide_core.png"))
 
 

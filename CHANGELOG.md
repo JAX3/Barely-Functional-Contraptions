@@ -3,6 +3,14 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.42 (14 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A new look, no change in game.
+
+- **The Tide Core looks like one of the mod's parts:** a riveted blue-steel plate with gold pins underneath, like the
+  upgrade cards, and in the middle the Tidal Basin's brass ring round a glowing core of Tide water, recessed like the
+  Functional Machine Block's. The glass capsule from 1.5.41 didn't match anything else in the mod.
+
 ## 1.5.41 (11 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge. A new look, no change in game.

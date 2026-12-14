@@ -94,7 +94,12 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.41
+## Current release: 1.5.42
+
+**Theme:** polish only (rule 10): the Tide Core redrawn in the house style, from the shared machine palette: the upgrade
+cards' plate and pins, the machines' riveted steel, the basin's brass ring and the machine block's recessed core.
+
+## Release 1.5.41
 
 **Theme:** polish only (rule 10): a new texture for the Tide Core, which looked too much like the Heart of the Sea it
 replaced. It now looks like one of the mod's parts: brass, glass, sea water and Tide wool.
