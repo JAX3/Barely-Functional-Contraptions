@@ -1602,9 +1602,9 @@ final class MachineScenes {
             case 78 -> McClient.clearChat(mc);
             case 80 -> HarnessActions.openAt(server, at);
             case 84 -> com.jax3.barelyfunctionalcontraptions.client.MachineScreen.setIoOpen(true);
-            case 90 -> HarnessActions.hover(mc, 176, 193, -31, 37);
+            case 90 -> HarnessActions.hover(mc, 176, 193, -34, 38);
             case 100 -> shot(mc, "131_io_panel");
-            case 104 -> clickGui(mc, -49, 55);
+            case 104 -> clickGui(mc, -54, 58);
             case 114 -> server.execute(() -> {
                 if (server.getPlayerList().getPlayers().getFirst().level().getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame) {
                     BarelyFunctionalContraptions.LOGGER.warn("IO PANEL after a click on the left face: left {}, top {}, right {}, bottom {}, pipes on the right see {}",
@@ -1615,12 +1615,64 @@ final class MachineScenes {
                             frame.itemsFor(Direction.WEST));
                 }
             });
-            case 116 -> HarnessActions.hover(mc, 176, 193, -49, 55);
+            case 116 -> HarnessActions.hover(mc, 176, 193, -54, 58);
             case 126 -> shot(mc, "131_io_panel_clicked");
             case 128 -> com.jax3.barelyfunctionalcontraptions.client.MachineScreen.setIoOpen(false);
             case 130 -> HarnessActions.hover(mc, 176, 193, -11, 14);
             case 140 -> shot(mc, "131_io_tab");
             case 150 -> mc.stop();
+            default -> {}
+        }
+    }
+
+    /**
+     * The I/O panel on two generators: a Blaze Sheep Furnace (the machine window's panel) with a hopper on top, and a
+     * Mycelial Generator (its own window) with a chest on top and a real click on its top face.
+     */
+    static void ioPanelGeneratorsTick(Minecraft mc, MinecraftServer server) {
+        BlockPos furnace = origin == null ? null : origin.offset(-2, 0, -3), mycelial = origin == null ? null : origin.offset(2, 0, -3);
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamemode creative @a"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                BlockPos f = origin.offset(-2, 0, -3), m = origin.offset(2, 0, -3);
+                for (BlockPos p : BlockPos.betweenClosed(origin.offset(-5, 0, -6), origin.offset(5, 4, 0))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(f, ModBlocks.BLAZE_FURNACE.get().defaultBlockState(), 3);
+                level.setBlock(f.above(), Blocks.HOPPER.defaultBlockState(), 3);
+                level.setBlock(m, ModBlocks.MYCELIAL_GENERATOR.get().defaultBlockState(), 3);
+                level.setBlock(m.above(), Blocks.CHEST.defaultBlockState(), 3);
+                if (level.getBlockEntity(f) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame) {
+                    frame.sideConfig().set(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.TOP, com.jax3.barelyfunctionalcontraptions.machine.IoMode.INPUT);
+                    frame.sideConfig().set(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.BOTTOM, com.jax3.barelyfunctionalcontraptions.machine.IoMode.OFF);
+                }
+            });
+            case 78 -> McClient.clearChat(mc);
+            case 80 -> HarnessActions.openAt(server, furnace);
+            case 84 -> com.jax3.barelyfunctionalcontraptions.client.IoPanel.setOpen(true);
+            case 90 -> HarnessActions.hover(mc, 176, 193, -34, 38);
+            case 100 -> shot(mc, "132_io_panel_blaze_furnace");
+            case 102 -> McClient.setScreen(mc, null);
+            case 106 -> HarnessActions.openAt(server, mycelial);
+            case 114 -> {
+                // A real click on its top face.
+                HarnessActions.hover(mc, 256, 232, -34, 38);
+                long handle = mc.getWindow().handle();
+                McClient.mouseButton(mc, handle, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+                McClient.mouseButton(mc, handle, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
+            }
+            case 124 -> server.execute(() -> {
+                if (server.getPlayerList().getPlayers().getFirst().level().getBlockEntity(mycelial) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame) {
+                    BarelyFunctionalContraptions.LOGGER.warn("IO PANEL mycelial after a click on its top face: top {}, pipes on top see {}",
+                            frame.sideConfig().get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.TOP), frame.itemsFor(Direction.UP));
+                }
+            });
+            case 126 -> HarnessActions.hover(mc, 256, 232, -34, 38);
+            case 136 -> shot(mc, "132_io_panel_mycelial_generator");
+            case 146 -> mc.stop();
             default -> {}
         }
     }

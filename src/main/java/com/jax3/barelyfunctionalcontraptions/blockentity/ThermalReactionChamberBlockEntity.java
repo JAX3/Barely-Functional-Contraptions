@@ -101,6 +101,8 @@ public class ThermalReactionChamberBlockEntity extends com.jax3.barelyfunctional
     // Its modules: water in and power out on every side, and the two boost slots (in only).
     private final WaterTank tank = install(com.jax3.barelyfunctionalcontraptions.machine.FluidModule.of(new WaterTank(16_000, this::setChanged))).tank();
     private final GeneratorEnergy energy = install(com.jax3.barelyfunctionalcontraptions.machine.EnergyModule.of(new GeneratorEnergy(2_000_000, this::setChanged))).handler();
+    /** Its I/O panel: what hoppers and pipes may do with its items on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.machine.MachineInventory.builder()
             .input("hot_boost", stack -> stack.is(Items.BLAZE_ROD)) // Blaze Rods in the hot slot
             .input("cold_boost", stack -> stack.is(Items.BLUE_ICE)) // Blue Ice in the cold one

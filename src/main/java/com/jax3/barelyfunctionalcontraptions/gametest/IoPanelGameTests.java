@@ -151,4 +151,64 @@ final class IoPanelGameTests {
             h.assertTrue(iron == 3, "pushed into the chest behind it, got " + iron);
         });
     }
+
+    /**
+     * The four generators that hold items have the panel too: Off on a face hides their items from pipes there, and
+     * each one's update tag, read as that generator reads one on a client, carries the panel.
+     */
+    static void generatorsHaveThePanel(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 2, 2), other = new BlockPos(5, 2, 2);
+        for (Block block : java.util.List.of(com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.BLAZE_FURNACE.get(),
+                com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.SHEEP_TREADMILL.get(),
+                com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.THERMAL_REACTION_CHAMBER.get(),
+                com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get())) {
+            boolean treadmill = block == com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.SHEEP_TREADMILL.get();
+            MachineFrame frame = treadmill ? treadmill(h, pos, false, 0) : place(h, pos, block);
+            var sides = frame.sideConfig();
+            h.assertTrue(sides != null && sides.isDefault(), block + " has an I/O panel, every face Input/Output");
+            h.assertTrue(h.getLevel().getCapability(Capabilities.Item.BLOCK, h.absolutePos(pos), Direction.UP) != null, block + ": pipes see its items on top");
+            sides.set(RelativeSide.TOP, IoMode.OFF);
+            h.assertTrue(h.getLevel().getCapability(Capabilities.Item.BLOCK, h.absolutePos(pos), Direction.UP) == null, block + ": Off on top, they don't");
+            sides.set(RelativeSide.TOP, IoMode.INPUT);
+            var update = frame.getUpdateTag(h.getLevel().registryAccess());
+            MachineFrame copy = treadmill ? treadmill(h, other, false, 0) : place(h, other, block);
+            copy.handleUpdateTag(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess(), update));
+            h.assertTrue(copy.sideConfig().get(RelativeSide.TOP) == IoMode.INPUT, block + ": its update tag carries its panel to clients, got " + copy.sideConfig().get(RelativeSide.TOP));
+            for (BlockPos p : new BlockPos[] {pos, other, pos.north(), other.north()}) h.setBlock(p, Blocks.AIR);
+        }
+        h.succeed();
+    }
+
+    /**
+     * The Mycelial Generator's pipes all see one view of its slots (mushrooms and full containers in, empties out); its
+     * panel narrows it per face: Input takes mushrooms but gives up no bucket, Output the other way round.
+     */
+    static void mycelialGeneratorModes(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 2, 2);
+        var generator = (com.jax3.barelyfunctionalcontraptions.blockentity.MycelialGeneratorBlockEntity) place(h, pos,
+                com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.MYCELIAL_GENERATOR.get());
+        generator.getInventory().setStackInSlot(com.jax3.barelyfunctionalcontraptions.capability.GeneratorItemHandler.CONTAINER_OUT_SLOT, new ItemStack(Items.BUCKET));
+        ItemResource mushroom = ItemResource.of(Items.BROWN_MUSHROOM), bucket = ItemResource.of(Items.BUCKET);
+        int out = com.jax3.barelyfunctionalcontraptions.capability.GeneratorItemHandler.CONTAINER_OUT_SLOT;
+        for (IoMode mode : IoMode.values()) {
+            generator.sideConfig().set(RelativeSide.TOP, mode);
+            var handler = generator.itemsFor(Direction.UP);
+            if (mode == IoMode.OFF) {
+                h.assertTrue(handler == null, "Off: nothing");
+                continue;
+            }
+            try (Transaction tx = Transaction.openRoot()) {
+                int in = handler.insert(mushroom, 1, tx);
+                int taken = handler.extract(out, bucket, 1, tx);
+                h.assertTrue((in > 0) == mode.canInsert(), mode + ": a mushroom goes in " + mode.canInsert() + ", got " + in);
+                h.assertTrue((taken > 0) == mode.canExtract(), mode + ": the empty bucket comes out " + mode.canExtract() + ", got " + taken);
+            }
+        }
+        h.succeed();
+    }
+
+    private static MachineFrame place(GameTestHelper h, BlockPos pos, Block block) {
+        h.setBlock(pos, block);
+        return (MachineFrame) h.getLevel().getBlockEntity(h.absolutePos(pos));
+    }
 }

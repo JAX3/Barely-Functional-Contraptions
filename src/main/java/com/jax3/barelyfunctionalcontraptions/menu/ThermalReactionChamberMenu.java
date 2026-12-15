@@ -49,6 +49,7 @@ public class ThermalReactionChamberMenu extends MachineMenu {
     private ThermalReactionChamberMenu(int containerId, Inventory playerInventory, BlockPos pos, @Nullable ThermalReactionChamberBlockEntity be,
                                        Container boosts, ContainerData data) {
         super(ModMenus.THERMAL_REACTION_CHAMBER.get(), containerId);
+        trackMachine(playerInventory.player.level(), pos); // for its I/O panel
         checkContainerSize(boosts, 2);
         checkContainerDataCount(data, ThermalReactionChamberBlockEntity.DATA_COUNT);
         this.access = ContainerLevelAccess.create(playerInventory.player.level(), pos);
@@ -79,6 +80,7 @@ public class ThermalReactionChamberMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         return clickAreaButton(player, id, BUTTON_AREA, blockEntity);
     }
 

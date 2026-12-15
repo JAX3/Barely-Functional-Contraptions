@@ -69,12 +69,32 @@ public class MycelialGeneratorScreen extends AbstractContainerScreen<MycelialGen
                 }
             }
         }
+        com.jax3.barelyfunctionalcontraptions.client.IoPanel.tooltip(graphics, font, menu, leftPos, topPos, mouseX, mouseY);
+    }
+
+    /** Its I/O panel in screen coordinates (for JEI to keep its lists clear of it), or null. */
+    public net.minecraft.client.renderer.@org.jspecify.annotations.Nullable Rect2i ioPanelArea() {
+        return com.jax3.barelyfunctionalcontraptions.client.IoPanel.area(menu, leftPos, topPos);
+    }
+
+    @Override
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        if (minecraft != null && com.jax3.barelyfunctionalcontraptions.client.IoPanel.click(minecraft, menu, leftPos, topPos, event)) return true;
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top) {
+        if (com.jax3.barelyfunctionalcontraptions.client.IoPanel.contains(menu, leftPos, topPos, mouseX, mouseY)) return false;
+        return super.hasClickedOutside(mouseX, mouseY, left, top);
     }
 
     /** Replaces the old renderBg (removed in 26.1): super draws the dimmed world, then our panel. */
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
+        // Its I/O panel's tab, left of the window and behind its edge.
+        com.jax3.barelyfunctionalcontraptions.client.IoPanel.extract(graphics, font, menu, leftPos, topPos, mouseX, mouseY);
         int x = leftPos;
         int y = topPos;
         graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);

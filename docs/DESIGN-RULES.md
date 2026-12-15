@@ -94,7 +94,14 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.45
+## Current release: 1.5.46
+
+**Theme:** the I/O panel on the four generators that hold items (rule 10): an extension of 1.5.45's one feature, not a
+new one. It uses the same frame module and window code; the Mycelial Generator, which has its own window and one
+shared pipe view, calls the same panel code and wraps that view per face. Items only, as asked: no energy or fluid
+sides.
+
+## Release 1.5.45
 
 **Theme:** one feature, the I/O panel (rule 10), asked for by a player: an Input/Output, Input, Output or Off setting
 for each side of the eight processing machines, set from a tab on their window.

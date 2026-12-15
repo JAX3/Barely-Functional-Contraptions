@@ -72,6 +72,8 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
     private final GeneratorFluidTank tank = new GeneratorFluidTank(this::setChanged);
     private final SidedFluidHandler externalFluid = new SidedFluidHandler(tank);
     private final GeneratorEnergyStorage energy = new GeneratorEnergyStorage(this::setChanged);
+    /** Its I/O panel: what pipes may do with its items on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     {
         install(new com.jax3.barelyfunctionalcontraptions.machine.MachineModule() { // the inventory
             @Override
@@ -532,7 +534,19 @@ public class MycelialGeneratorBlockEntity extends com.jax3.barelyfunctionalcontr
 
     @Override
     public @Nullable ResourceHandler<ItemResource> itemsFor(@Nullable Direction side) {
-        return automationItems;
+        return com.jax3.barelyfunctionalcontraptions.machine.IoFilteredHandler.of(automationItems, ioMode(side));
+    }
+
+    // Clients get only what its modules sync (its I/O panel): its window's slots are this block entity's own on the
+    // client, so loading the whole update tag over them would empty them.
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, ValueInput input) {
+        readModuleSync(input);
+    }
+
+    @Override
+    public void handleUpdateTag(ValueInput input) {
+        readModuleSync(input);
     }
 
     // ------------------------------------------------------------------ menu

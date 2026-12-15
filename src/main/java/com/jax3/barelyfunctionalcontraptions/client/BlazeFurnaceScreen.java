@@ -26,7 +26,7 @@ import net.minecraft.world.entity.player.Inventory;
  * status lamp and line, and the boost slot. Top right: the show-area button. Art: {@code textures/gui/blaze_furnace.png},
  * see {@code tools/sheep/generate_textures.py}.
  */
-public class BlazeFurnaceScreen extends AbstractContainerScreen<BlazeFurnaceMenu> {
+public class BlazeFurnaceScreen extends MachineScreen<BlazeFurnaceMenu> {
     private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/blaze_furnace.png");
     private static final int TEX = 256;
     private static final int GAUGE_X = 11, GAUGE_Y = 19, GAUGE_W = 30, GAUGE_H = 64;

@@ -54,6 +54,8 @@ public class BlazeFurnaceBlockEntity extends com.jax3.barelyfunctionalcontraptio
 
     // Its modules: a power buffer (out on every side) and the boost slot (in only: hoppers and pipes can't take it back).
     private final GeneratorEnergy energy = install(com.jax3.barelyfunctionalcontraptions.machine.EnergyModule.of(new GeneratorEnergy(20_000, this::setChanged))).handler();
+    /** Its I/O panel: what hoppers and pipes may do with its items on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.machine.MachineInventory.builder()
             .input("boost_items", this::acceptsBoost).build());
     private int boostTicks;

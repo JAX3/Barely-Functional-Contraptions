@@ -2,6 +2,18 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.46
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 255 of 255 on 26.3 and 26.2. ⚠️ then ✅ on 26.1: one run had `explosive_sheep_pops_its_fleece_off` fail again (as on 26.3 in 1.5.45), the rerun passed all 255; still flaky, not fixed here. New: `io_panel_on_the_generators_that_hold_items` (all four have the panel, at Input/Output; Off on top hides their items from pipes; each one's update tag, read as that generator reads one on a client, carries it) and `io_panel_mycelial_generator_modes` (each mode on its top: Input takes a mushroom but gives up no empty bucket, Output the other way round, Off nothing) |
+| Windows (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=io_panel_generators` | ✅ The Blaze Sheep Furnace's panel: hopper on top at Input, sand below at Off ([`132_io_panel_blaze_furnace.png`](docs/screenshots/132_io_panel_blaze_furnace.png)). The Mycelial Generator's own window draws the same panel, and a real click on its top face turned it to Input on the server (log: *top INPUT, pipes on top see IoFilteredHandler*) and in the panel ([`132_io_panel_mycelial_generator.png`](docs/screenshots/132_io_panel_mycelial_generator.png)). A first run showed a full block (sand) hiding its cell's colour; the cells grew from 18 to 20 px so a 2 px border shows |
+| Processing machines' panel after the change (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=io_panel` | ✅ as in 1.5.45, with the bigger cells: a real click on the Separator's left face still turns it to Input ([`131_io_panel.png`](docs/screenshots/131_io_panel.png)) |
+
+Not tested in the client: the Sheep Treadmill's and Thermal Reaction Chamber's windows (they share the Blaze Sheep
+Furnace's window code), and 26.2 and 26.1.
+
 ## Results for 1.5.45
 
 | Check | Command | Result |

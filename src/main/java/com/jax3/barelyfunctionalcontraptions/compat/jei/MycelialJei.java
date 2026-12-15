@@ -92,6 +92,13 @@ public final class MycelialJei {
         // A plain addRecipeClickArea would draw JEI's own "Show Recipes" tooltip on top of the screen's burn
         // tooltip. This click area has no tooltip; the screen adds a "click to show fuels" hint instead.
         registration.addGuiContainerHandler(MycelialGeneratorScreen.class, new IGuiContainerHandler<>() {
+            /** Keeps JEI's lists clear of its I/O panel. */
+            @Override
+            public List<Rect2i> getGuiExtraAreas(MycelialGeneratorScreen screen) {
+                Rect2i area = screen.ioPanelArea();
+                return area == null ? List.of() : List.of(area);
+            }
+
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(MycelialGeneratorScreen screen, double guiMouseX, double guiMouseY) {
                 return List.of(new IGuiClickableArea() {

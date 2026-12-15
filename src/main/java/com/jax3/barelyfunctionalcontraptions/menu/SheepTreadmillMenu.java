@@ -38,6 +38,7 @@ public class SheepTreadmillMenu extends MachineMenu {
 
     private SheepTreadmillMenu(int containerId, Inventory playerInventory, BlockPos pos, Container food, ContainerData data) {
         super(ModMenus.SHEEP_TREADMILL.get(), containerId);
+        trackMachine(playerInventory.player.level(), pos); // for its I/O panel
         checkContainerSize(food, 1);
         checkContainerDataCount(data, SheepTreadmillBlockEntity.DATA_COUNT);
         this.access = ContainerLevelAccess.create(playerInventory.player.level(), pos);

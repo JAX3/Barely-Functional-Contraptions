@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Inventory;
  * Blaze Rod and Blue Ice boost slots with their burn bars. Bottom: the status lamp and line. Top right: the
  * show-pens button. Art: {@code textures/gui/thermal_reaction_chamber.png}, see {@code tools/sheep/generate_textures.py}.
  */
-public class ThermalReactionChamberScreen extends AbstractContainerScreen<ThermalReactionChamberMenu> {
+public class ThermalReactionChamberScreen extends MachineScreen<ThermalReactionChamberMenu> {
     private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/thermal_reaction_chamber.png");
     private static final int TEX = 256;
     private static final int GAUGE_W = 30, GAUGE_H = 64, GAUGE_Y = 19;

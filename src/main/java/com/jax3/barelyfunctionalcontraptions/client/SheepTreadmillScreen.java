@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
  * the sheep's stamina or rest. Bottom: a status lamp and line. Art: {@code textures/gui/sheep_treadmill.png}, see
  * {@code tools/sheep/generate_textures.py}.
  */
-public class SheepTreadmillScreen extends AbstractContainerScreen<SheepTreadmillMenu> {
+public class SheepTreadmillScreen extends MachineScreen<SheepTreadmillMenu> {
     private static final Identifier TEXTURE = BarelyFunctionalContraptions.id("textures/gui/sheep_treadmill.png");
     private static final int TEX = 256;
     private static final int GAUGE_X = 11, GAUGE_Y = 19, GAUGE_W = 30, GAUGE_H = 64;

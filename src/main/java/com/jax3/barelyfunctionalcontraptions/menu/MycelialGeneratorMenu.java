@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
  * 27 main inventory slots and 9 hotbar slots of the player. Display values arrive from the server via
  * {@link GeneratorSyncPayload}.
  */
-public class MycelialGeneratorMenu extends AbstractContainerMenu {
+public class MycelialGeneratorMenu extends AbstractContainerMenu implements IoPanelMenu {
     public static final int MACHINE_SLOTS = GeneratorItemHandler.SLOTS;
     public static final int PLAYER_INVENTORY_START = MACHINE_SLOTS;
     public static final int PLAYER_INVENTORY_SLOTS = 36;
@@ -204,5 +204,27 @@ public class MycelialGeneratorMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, stack);
         return original;
+    }
+
+    // ------------------------------------------------------------------ its I/O panel
+
+    @Override
+    public com.jax3.barelyfunctionalcontraptions.machine.@org.jspecify.annotations.Nullable SideConfig sideConfig() {
+        return generator == null ? null : generator.sideConfig();
+    }
+
+    @Override
+    public net.minecraft.core.Direction machineFacing() {
+        return generator == null ? net.minecraft.core.Direction.NORTH : generator.ioFront();
+    }
+
+    @Override
+    public @org.jspecify.annotations.Nullable BlockPos machinePos() {
+        return generator == null ? null : generator.getBlockPos();
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        return IoPanelMenu.clickSideButton(this, player, id);
     }
 }

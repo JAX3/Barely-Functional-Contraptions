@@ -205,6 +205,8 @@ public final class ModGameTests {
         TESTS.put("io_panel_modes_limit_hoppers_and_pipes", IoPanelGameTests::modesLimitHoppersAndPipes);
         TESTS.put("io_panel_buttons_and_kept_on_item", IoPanelGameTests::panelButtonsAndKeptOnItem);
         TESTS.put("io_panel_separator_starts_from_config_and_pushes_to_outputs", IoPanelGameTests::separatorStartsFromConfigAndPushesToOutputs);
+        TESTS.put("io_panel_on_the_generators_that_hold_items", IoPanelGameTests::generatorsHaveThePanel);
+        TESTS.put("io_panel_mycelial_generator_modes", IoPanelGameTests::mycelialGeneratorModes);
         ECHO_TESTS.put("explosive_sheep_regrow_their_wool_quickly", ThemedSheepGameTests::explosiveRegrows);
         ECHO_TESTS.put("energy_sheep_drains_cubes_and_charges_machines", ThemedSheepGameTests::energySheepCharges);
         ECHO_TESTS.put("energy_sheep_does_nothing_sheared", ThemedSheepGameTests::energySheepSheared);

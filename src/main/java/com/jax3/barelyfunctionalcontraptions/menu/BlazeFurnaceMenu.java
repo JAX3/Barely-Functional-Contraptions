@@ -46,6 +46,7 @@ public class BlazeFurnaceMenu extends MachineMenu {
     private BlazeFurnaceMenu(int containerId, Inventory playerInventory, BlockPos pos, @Nullable BlazeFurnaceBlockEntity be,
                              Container boost, ContainerData data) {
         super(ModMenus.BLAZE_FURNACE.get(), containerId);
+        trackMachine(playerInventory.player.level(), pos); // for its I/O panel
         checkContainerSize(boost, 1);
         checkContainerDataCount(data, BlazeFurnaceBlockEntity.DATA_COUNT);
         this.access = ContainerLevelAccess.create(playerInventory.player.level(), pos);
@@ -75,6 +76,7 @@ public class BlazeFurnaceMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         return clickAreaButton(player, id, BUTTON_AREA, blockEntity);
     }
 

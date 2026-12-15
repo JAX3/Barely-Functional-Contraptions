@@ -21,7 +21,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "barelyfunctionalcontraptions:sheep_treadmill"
+          "name": "barelyfunctionalcontraptions:sheep_treadmill",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "barelyfunctionalcontraptions:io_sides"
+            ]
+          }
         }
       ]
     }

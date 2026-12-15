@@ -3,6 +3,17 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.46 (15 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+- **The I/O panel is on the generators that hold items too:** the Blaze Sheep Furnace (its boost), Sheep Treadmill
+  (its food), Thermal Reaction Chamber (its hot and cold boosts) and Mycelial Generator (its mushrooms and containers).
+  It works as on the processing machines, and covers items only: power and fluids go through every side as before.
+  Generators without items (Glow Panels, the Static, Echo, Hume Field and Zero Point generators, the Tidal Basin)
+  have no panel.
+- The panel's cells are a little bigger, so a full block beside a side no longer hides that side's colour.
+
 ## 1.5.45 (15 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

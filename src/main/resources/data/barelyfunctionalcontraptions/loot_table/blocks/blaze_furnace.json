@@ -9,7 +9,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "barelyfunctionalcontraptions:blaze_furnace"
+          "name": "barelyfunctionalcontraptions:blaze_furnace",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "barelyfunctionalcontraptions:io_sides"
+            ]
+          }
         }
       ]
     }

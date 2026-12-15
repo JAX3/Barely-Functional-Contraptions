@@ -91,7 +91,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Herd Counter:** counts the sheep in a pen onto a comparator; *now and then it miscounts*.
 - **Machine Status Panel:** a wall screen showing up to 36 linked machines' status, with a comparator for problems.
 - **Upgrade cards:** Speed, Efficiency, Capacity, Range, Yield and Muffler, two to a machine.
-- **I/O panel:** a tab on every processing machine's window sets each side to Input/Output, Input, Output or Off for hoppers and pipes.
+- **I/O panel:** a tab on every processing machine's and item-holding generator's window sets each side to Input/Output, Input, Output or Off for hoppers and pipes.
 - **Barely Functional Wrench:** links machines and crates, sets pipe sides, and picks up any contraption with its contents.
 
 ---

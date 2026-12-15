@@ -1040,7 +1040,7 @@ Cards that go in a processing machine: to trade time for power or power for time
 | ![The Wool Packer's window with two Speed Upgrades in its panel: 188 FE/t, 0.5s a bale](screenshots/116_upgrades_packer.png) | ![The test world's upgrade cell: three separators in a row, labelled No cards, Speed Upgrade and Efficiency Upgrade, each under a hopper and chest of Iron Wool](screenshots/116_upgrades_world.png) |
 
 ### I/O panel
-Every processing machine (the **Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears, Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber**) has a hopper tab on the left of its window. Open, it shows the machine's six sides as seen from its front (top; left, front, right; back, bottom), each in its mode's colour with the block beside that side drawn on it. A click moves a side to the next mode, a right-click back one:
+Every processing machine (the **Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears, Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber**) and every generator that holds items (the **Blaze Sheep Furnace, Sheep Treadmill, Thermal Reaction Chamber and Mycelial Generator**: fuel, boosts and food) has a hopper tab on the left of its window. Open, it shows the machine's six sides as seen from its front (top; left, front, right; back, bottom), each in its mode's colour with the block beside that side drawn on it. A click moves a side to the next mode, a right-click back one:
 
 | Mode | Colour | Hoppers and pipes |
 |---|---|---|
@@ -1049,11 +1049,15 @@ Every processing machine (the **Mechanical Separator, Wool Packer, Infusion Alta
 | Output | orange | take items out only; the Mechanical Separator also pushes its outputs into these sides |
 | Off | grey | don't see the machine's items there |
 
-A side only narrows the machine's own slot rules: an input slot never gives items up, whatever its side says. The **Mechanical Separator** starts with the sides it always had: Input/Output on the top, back, left and right (Input only when `pipesTakeOutputsFromAnySide` is off), Output on the bottom and Off on the front; a side changed in the panel keeps its setting. The Infusion Altar and Grass Seeder face no way, so north counts as their front. The settings are saved with the machine and kept on its item when it's broken or picked up with the wrench.
+A side only narrows the machine's own slot rules: an input slot never gives items up, whatever its side says. The **Mechanical Separator** starts with the sides it always had: Input/Output on the top, back, left and right (Input only when `pipesTakeOutputsFromAnySide` is off), Output on the bottom and Off on the front; a side changed in the panel keeps its setting. The Infusion Altar and Grass Seeder face no way, so north counts as their front. Generators that hold no items (Glow Panels, Static, Echo, Hume Field and Zero Point generators, the Tidal Basin) have no panel. The Mycelial Generator's pipes all see one view of its slots (mushrooms and full containers in, empties out); its panel narrows that view per face. The panel covers items only: power and fluids go through every face they did before. The settings are saved with the machine and kept on its item when it's broken or picked up with the wrench.
 
 | The panel open | Closed to its tab |
 |---|---|
 | ![The Mechanical Separator's window with its I/O panel open on the left: a chest on top (Input, blue), a hopper on its left and the back (Input/Output, green), the front Off (grey) and a barrel underneath (Output, orange); the tooltip reads Top: Input, Items go in here; nothing comes out, Next to: Chest](screenshots/131_io_panel.png) | ![The same window with the panel closed to a hopper tab on its left, the tooltip reading I/O Configuration, Click to set what hoppers and pipes may do on each side](screenshots/131_io_tab.png) |
+
+| On the Blaze Sheep Furnace | On the Mycelial Generator |
+|---|---|
+| ![The Blaze Sheep Furnace's window with its I/O panel open: a hopper on top (Input, blue), sand underneath (Off, grey) and the other sides Input/Output (green); the tooltip reads Top: Input, Next to: Hopper](screenshots/132_io_panel_blaze_furnace.png) | ![The Mycelial Generator's window with its I/O panel open: a chest on top set to Input with a click, sand underneath, the other sides Input/Output; the tooltip reads Top: Input, Next to: Chest](screenshots/132_io_panel_mycelial_generator.png) |
 
 ### Energy Cable
 Cables carry Forge Energy from the **power generators** (Mycelial Generator, Zero Point Energy Module, Creative Generator) and the **Hume Energy Cube** to the machines that use it, so a machine doesn't have to touch its power source.

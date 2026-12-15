@@ -602,7 +602,7 @@
       "icon": "minecraft:hopper",
       "tab": "utility",
       "text": [
-        "Every processing machine (the Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears, Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber) has a hopper tab on the left of its window. Click it to open the I/O panel: the machine's six sides as seen from its front, each showing the block beside it.",
+        "Every processing machine (the Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears, Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber) and every generator that holds items (the Blaze Sheep Furnace, Sheep Treadmill, Thermal Reaction Chamber and Mycelial Generator) has a hopper tab on the left of its window. Click it to open the I/O panel: the machine's six sides as seen from its front, each showing the block beside it.",
         "Click a side to change what hoppers and pipes may do there; right-click to go back one:",
         "- Green, Input/Output: items go in and come out. Every side starts like this.",
         "- Blue, Input: items go in; nothing comes out.",
