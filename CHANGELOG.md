@@ -3,6 +3,23 @@
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
 
+## 1.5.45 (15 December 2026)
+
+For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
+
+- **I/O panel on every processing machine:** the Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears,
+  Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber have a hopper tab on the left of their
+  window. Open, it shows the machine's six sides as seen from its front, each with the block beside it, in its mode's
+  colour.
+  - Click a side to change what hoppers and pipes may do there; right-click goes back one. The modes are
+    Input/Output (green), Input (blue), Output (orange) and Off (grey).
+  - Every side starts as Input/Output, so nothing changes until you set one. The Mechanical Separator starts with the
+    sides it always had: in through the top, back, left and right, out through the bottom, nothing through the front.
+    It pushes its outputs into any side set to Output, not only the bottom.
+  - A side only narrows what the machine allows: an input slot never gives up items, whatever its side says.
+  - The settings stay with the machine when it's broken or picked up with the wrench.
+- The separator config's `pipesTakeOutputsFromAnySide` now sets how its input sides start in the panel.
+
 ## 1.5.44 (14 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.

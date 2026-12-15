@@ -72,6 +72,7 @@ public class InfusionAltarMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         if (id != BUTTON_AREA) return false;
         access.execute((level, pos) -> {
             if (level.getBlockEntity(pos) instanceof InfusionAltarBlockEntity be) be.toggleArea(player);

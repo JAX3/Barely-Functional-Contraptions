@@ -68,6 +68,7 @@ public class GrassSeederMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         if (clickAreaButton(player, id, BUTTON_AREA, blockEntity)) return true;
         if (id == BUTTON_TRIM && blockEntity != null) {
             blockEntity.setTrim(!blockEntity.trims());

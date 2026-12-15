@@ -33,6 +33,7 @@ calls `super` first so the frame handles the modules.
 | `FluidModule.of(tank)` | A fluid tank (any `FluidStacksResourceHandler`: `WaterTank`, `ReservoirTank`…), with `.onSides` as for energy. | `tank` |
 | `MachineUpgrades` | The two upgrade-card slots and what the cards do. Kept on the item as `machine_upgrades`; syncs the Range and Muffler cards to clients. | `upgrades` |
 | `MachineInventory.builder()…build()` | Internal item slots, each with its own rule: `.input(name, accepts)` (things go in, hoppers and pipes don't take them out), `.output(name)` (only the machine fills it, hoppers and pipes take from it), `.slot(name, accepts, extractable)`. `.savedAsList()` saves them as a vanilla item list; `.onReplaced(…)` hears when a slot's stack is swapped. A machine using it implements `InventoryHolder`, so hoppers see it as a container. | each slot by name, or `Items` |
+| `SideConfig` | The I/O panel: an `IoMode` (Input/Output, Input, Output, Off) for each face relative to its front (north for a machine that faces no way). `InventoryHolder`'s face methods and `itemsFor` honour it, so a machine that installs it needs nothing more; `MachineScreen` draws the panel for any window with upgrade slots whose machine has one. Defaults can come from a function (the Separator's from its config) and are worked out each time for a face nobody has set. Kept on the item as `io_sides` when a face is set. | `io_sides` |
 | `NameModule` | The name an anvil gave the machine: its window's title, kept when it's broken. | `CustomName` |
 
 Each module saves under the key the machine always used, so worlds from before the frame load unchanged.
@@ -44,8 +45,8 @@ can install a module of its own. Two do:
 - the Mechanical Separator's `SeparatorInventory`, whose sides come from the config;
 - the Mycelial Generator's modules, which keep its own save format (`Inventory`, `Tank`, `Energy`).
 
-A machine whose sides work differently overrides `energyFor`, `fluidFor` or `itemsFor`. The Separator does this for
-its configured item sides, the Zero Point Module for its pair's pooled buffer, and the Mycelial Generator for its sided
+A machine whose sides work differently overrides `energyFor`, `fluidFor` or `itemsFor`. The Separator does this to
+map its I/O panel onto its own sided handlers, the Zero Point Module for its pair's pooled buffer, and the Mycelial Generator for its sided
 views.
 
 ## A new machine
@@ -87,21 +88,22 @@ entity's `energyFor` / `itemsFor`.
 
 ## Which machine has which modules
 
-| Machine | Energy | Fluid | Upgrades | Inventory | Name |
-|---|---|---|---|---|---|
-| Mechanical Separator | ✓ (configured sides) | | ✓ | ✓ (its own, configured sides) | |
-| Automatic Shears | ✓ (not the front) | | ✓ | ✓ (9 outputs) | ✓ |
-| Wool Packer | ✓ | | ✓ | ✓ | |
-| Infusion Altar | ✓ | | ✓ | ✓ (resource + 4 catalysts) | |
-| Snow Sheep Chiller | | ✓ | ✓ | ✓ | |
-| Grass Seeder | ✓ | ✓ | | ✓ (bone meal) | |
-| Fleece Trawler | | | | ✓ (lure + 9 outputs) | |
-| Fluid Reservoir | | ✓ | | ✓ (buckets) | ✓ |
-| Glow Panel, Static Generator, Echo Chamber, Zero Point Module | ✓ | | | | |
-| Blaze Furnace, Sheep Treadmill | ✓ | | | ✓ (fuel / boost / food) | |
-| Thermal Reaction Chamber | ✓ | ✓ | | ✓ (hot and cold boosts) | |
-| Mycelial Generator | ✓ | ✓ | | ✓ | |
-| Hume Field Generator | | | | | |
+| Machine | Energy | Fluid | Upgrades | Inventory | I/O panel | Name |
+|---|---|---|---|---|---|---|
+| Mechanical Separator | ✓ (configured sides) | | ✓ | ✓ (its own, configured sides) | ✓ (from its config) | |
+| Automatic Shears | ✓ (not the front) | | ✓ | ✓ (9 outputs) | ✓ | ✓ |
+| Wool Packer | ✓ | | ✓ | ✓ | ✓ | |
+| Infusion Altar | ✓ | | ✓ | ✓ (resource + 4 catalysts) | ✓ | |
+| Snow Sheep Chiller | | ✓ | ✓ | ✓ | ✓ | |
+| Grass Seeder | ✓ | ✓ | ✓ | ✓ (bone meal) | ✓ | |
+| Fleece Trawler | | | ✓ | ✓ (lure + 9 outputs) | ✓ | |
+| Implosion Chamber | ✓ | | ✓ | ✓ (sand or gravel in, its output and wool out) | ✓ | |
+| Fluid Reservoir | | ✓ | | ✓ (buckets) | | ✓ |
+| Glow Panel, Static Generator, Echo Chamber, Zero Point Module | ✓ | | | | | |
+| Blaze Furnace, Sheep Treadmill | ✓ | | | ✓ (fuel / boost / food) | | |
+| Thermal Reaction Chamber | ✓ | ✓ | | ✓ (hot and cold boosts) | | |
+| Mycelial Generator | ✓ | ✓ | | ✓ | | |
+| Hume Field Generator | | | | | | |
 
 The Hume Field Generator switches on no modules at all: it has no buffer, so it pushes each tick's power straight
 into its neighbours from its own tick and offers nothing to cables.

@@ -171,7 +171,7 @@ final class MachineGameTests {
                 && level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, chiller, Direction.UP) == null,
                 "the chiller offers water and items, no power");
         var modules = h.getBlockEntity(new BlockPos(4, 1, 1), com.jax3.barelyfunctionalcontraptions.machine.MachineFrame.class).modules();
-        h.assertTrue(modules.size() == 3, "the chiller has three modules switched on (fluid, upgrades, inventory): " + modules);
+        h.assertTrue(modules.size() == 4, "the chiller has four modules switched on (fluid, upgrades, I/O panel, inventory): " + modules);
         // The shears take power on every side but their front (an energy module limited to some sides).
         h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
         h.setBlock(new BlockPos(1, 1, 1), ModBlocks.AUTOMATIC_SHEARS.get());

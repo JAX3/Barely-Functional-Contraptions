@@ -66,6 +66,7 @@ public class ChillerMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         return clickAreaButton(player, id, BUTTON_AREA, blockEntity);
     }
 

@@ -2,6 +2,19 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Results for 1.5.45
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 253 of 253 on 26.2 and 26.1. ⚠️ then ✅ on 26.3: one run had `explosive_sheep_pops_its_fleece_off` fail ("it popped its fleece off"). Nothing in this release touches sheep, and the two 26.3 runs before it and the one after passed all 253, so it looks like a rare flaky test (not fixed here). The four new tests: `io_panel_on_every_processing_machine` (all eight have it; Off hides a side from pipes; each machine's update tag, read as that machine reads one on a client, carries the panel), `io_panel_modes_limit_hoppers_and_pipes` (each mode on the trawler's top, through pipes and hoppers alike), `io_panel_buttons_and_kept_on_item` (the window's buttons, right-click back, saved as `.XO...`, kept on the item, nothing kept at the defaults) and `io_panel_separator_starts_from_config_and_pushes_to_outputs` (front Off, bottom Output; pushes into a chest behind it once the back is set to Output) |
+| Update-tag check catches the bug it was written for | the Separator put back to reading only its cards from update packets | ✅ `io_panel_on_every_processing_machine` fails ("its update tag carries its panel to clients, got BOTH"); the fix restored, it passes |
+| Window (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=io_panel` | ✅ The Separator's panel shows its sides with the chest, hopper and barrel beside them, in their modes' colours, with the face tooltip ([`131_io_panel.png`](docs/screenshots/131_io_panel.png)). A real click on its left face turned it from Input/Output to Input on the server (log: *left INPUT, top INPUT, right OFF, bottom OUTPUT, pipes on the right see null*) and in the panel. Closed, it's a hopper tab ([`131_io_tab.png`](docs/screenshots/131_io_tab.png)). The first run showed the panel out of step with the server: the Separator and Infusion Altar read only their cards from update packets. Fixed, and the GameTest above now checks it |
+
+Not tested: the panel on the other seven machines' windows in the client (the same code draws it on all eight), and
+on 26.2 and 26.1 in the client. The client ran on software Vulkan (Mesa lavapipe), installed into this container for
+the run, with the dev run's early loading window turned off (Xvfb offers no GLX visual).
+
 ## Results for 1.5.44
 
 | Check | Command | Result |

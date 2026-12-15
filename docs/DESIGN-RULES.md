@@ -94,7 +94,19 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.44
+## Current release: 1.5.45
+
+**Theme:** one feature, the I/O panel (rule 10), asked for by a player: an Input/Output, Input, Output or Off setting
+for each side of the eight processing machines, set from a tab on their window.
+- **Rule 2:** it makes every processing machine and every hopper and Item Pipe line easier to set up. Two machines
+  side by side no longer feed each other through faces they shouldn't.
+- **Rule 6:** it's not a new system. It's one module on the machine frame, which the eight machines already share; the
+  frame's face methods honour it, so no machine needs its own code for it.
+- **Rule 7:** no carve-outs. The Separator's fixed item sides, the one machine that had its own, became the panel's
+  starting sides.
+- **Rule 8:** cut on purpose: the Separator's hard-wired sides and its "push only into the bottom".
+
+## Release 1.5.44
 
 **Theme:** one machine, two more cards (rule 10): the Fleece Trawler takes Range (a bigger pool, which hauls faster)
 and Yield (one more of each catch that stacks). No new items, blocks or recipes; the trawler's quirk (its net tangles)

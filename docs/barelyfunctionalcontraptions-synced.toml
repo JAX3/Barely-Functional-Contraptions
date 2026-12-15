@@ -75,8 +75,8 @@
 	# Default: 0.1
 	# Range: 0.0 ~ 1.0
 	jamChance = 0.1
-	#Whether pipes (and other mods' item handlers) may take outputs from every side that has one, input sides
-	#included, like the Automatic Shears. Off: only from itemOutputSides. Automatic pushing always uses itemOutputSides.
+	#Whether pipes (and other mods' item handlers) may take outputs from its input sides too, like the Automatic
+	#Shears: how those sides start in its I/O panel (Input/Output, or Input when off). A side set in the panel keeps its setting.
 	pipesTakeOutputsFromAnySide = true
 
 #Creative Generator (creative-only infinite FE source for testing)

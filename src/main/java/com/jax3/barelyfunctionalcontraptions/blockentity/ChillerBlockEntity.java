@@ -50,6 +50,8 @@ public class ChillerBlockEntity extends com.jax3.barelyfunctionalcontraptions.ma
     // Its modules: water in on every side, two upgrade slots (Range, Muffler), and the Ice it makes (hoppers take it out).
     private final WaterTank tank = install(com.jax3.barelyfunctionalcontraptions.machine.FluidModule.of(new WaterTank(8_000, this::setChanged))).tank();
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.machine.MachineInventory.builder()
             .output("output")
             .build());

@@ -98,6 +98,8 @@ public class FleeceTrawlerBlockEntity extends com.jax3.barelyfunctionalcontrapti
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(trawlerSlots(this));
     /** Its two upgrade cards: Speed hauls sooner, Range fishes a bigger pool, Yield brings up more of each catch. */
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private Status status = Status.NO_WATER;
     private boolean tangled;
     private float progress;

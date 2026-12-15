@@ -260,8 +260,8 @@ public final class ModConfigs {
                             "the old wool clogs it. 0 = it never jams.")
                     .translation("barelyfunctionalcontraptions.configuration.separator.jamChance").defineInRange("jamChance", 0.1, 0.0, 1.0);
             String sideHelp = "Valid values: FRONT, BACK, LEFT, RIGHT, TOP, BOTTOM (relative to the machine's front face).";
-            extractFromAnySide = b.comment("Whether pipes (and other mods' item handlers) may take outputs from every side that has one, input sides",
-                            "included, like the Automatic Shears. Off: only from itemOutputSides. Automatic pushing always uses itemOutputSides.")
+            extractFromAnySide = b.comment("Whether pipes (and other mods' item handlers) may take outputs from its input sides too, like the Automatic",
+                            "Shears: how those sides start in its I/O panel (Input/Output, or Input when off). A side set in the panel keeps its setting.")
                     .translation("barelyfunctionalcontraptions.configuration.separator.pipesTakeOutputsFromAnySide").define("pipesTakeOutputsFromAnySide", true);
             b.pop();
 

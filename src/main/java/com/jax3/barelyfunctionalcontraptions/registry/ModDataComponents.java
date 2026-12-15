@@ -28,6 +28,11 @@ public final class ModDataComponents {
             "machine_contents", b -> b.persistent(MachineContents.CODEC).networkSynchronized(MachineContents.STREAM_CODEC));
 
     /** The upgrade cards kept on a broken or picked-up machine's item. */
+    /** A machine's I/O panel settings, six letters (see {@code SideConfig}), kept on its item when not its defaults. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> IO_SIDES = REGISTER.registerComponentType(
+            "io_sides", b -> b.persistent(com.mojang.serialization.Codec.STRING)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> MACHINE_UPGRADES = REGISTER.registerComponentType(
             "machine_upgrades", b -> b.persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
                     .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC));

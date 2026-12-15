@@ -255,15 +255,17 @@ public class ContraptionsJeiPlugin implements IModPlugin {
         JeiDevHook.runtime = null;
     }
 
-    /** Keeps JEI's item list clear of the machines' upgrade panels. */
+    /** Keeps JEI's lists clear of the machines' upgrade and I/O panels. */
     @Override
     public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
         registration.addGenericGuiContainerHandler(com.jax3.barelyfunctionalcontraptions.client.MachineScreen.class,
                 new mezz.jei.api.gui.handlers.IGuiContainerHandler<com.jax3.barelyfunctionalcontraptions.client.MachineScreen<?>>() {
                     @Override
                     public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(com.jax3.barelyfunctionalcontraptions.client.MachineScreen<?> screen) {
-                        var area = screen.upgradePanelArea();
-                        return area == null ? List.of() : List.of(area);
+                        var areas = new java.util.ArrayList<net.minecraft.client.renderer.Rect2i>();
+                        if (screen.upgradePanelArea() != null) areas.add(screen.upgradePanelArea());
+                        if (screen.ioPanelArea() != null) areas.add(screen.ioPanelArea());
+                        return areas;
                     }
                 });
         com.jax3.barelyfunctionalcontraptions.compat.jei.MycelialJei.registerGuiHandlers(registration);

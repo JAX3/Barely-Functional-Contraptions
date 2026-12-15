@@ -33,18 +33,23 @@ public interface InventoryHolder extends MachineContainer, WorldlyContainer {
         return inventory().accepts(slot, stack);
     }
 
+    /** What its I/O panel lets hoppers and pipes do on {@code side} (null: from inside, everything). */
+    default IoMode ioMode(@Nullable Direction side) {
+        return this instanceof MachineFrame frame ? frame.ioMode(side) : IoMode.BOTH;
+    }
+
     @Override
     default int[] getSlotsForFace(Direction side) {
-        return inventory().allSlots();
+        return ioMode(side) == IoMode.OFF ? new int[0] : inventory().allSlots();
     }
 
     @Override
     default boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
-        return canPlaceItem(slot, stack);
+        return ioMode(side).canInsert() && canPlaceItem(slot, stack);
     }
 
     @Override
     default boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return inventory().extractable(slot);
+        return ioMode(side).canExtract() && inventory().extractable(slot);
     }
 }

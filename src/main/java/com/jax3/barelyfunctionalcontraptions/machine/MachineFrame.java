@@ -43,6 +43,7 @@ public abstract class MachineFrame extends BlockEntity {
     private @Nullable EnergyModule<?> energyModule;
     private @Nullable FluidModule<?> fluidModule;
     private @Nullable MachineInventory inventoryModule;
+    private @Nullable SideConfig sideConfig;
 
     protected MachineFrame(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -54,12 +55,32 @@ public abstract class MachineFrame extends BlockEntity {
         if (module instanceof EnergyModule<?> energy) energyModule = energy;
         if (module instanceof FluidModule<?> fluid) fluidModule = fluid;
         if (module instanceof MachineInventory inventory) inventoryModule = inventory;
+        if (module instanceof SideConfig sides) sideConfig = sides;
         return module;
     }
 
     /** Its modules, in the order installed. */
     public final List<MachineModule> modules() {
         return List.copyOf(modules);
+    }
+
+    // ------------------------------------------------------------------ its faces (the I/O panel)
+
+    /** Its I/O panel's settings, or null for a machine without the panel. */
+    public @Nullable SideConfig sideConfig() {
+        return sideConfig;
+    }
+
+    /** The way its front faces: its {@code facing}, or north for a machine that doesn't face a way. */
+    public net.minecraft.core.Direction ioFront() {
+        return getBlockState().getOptionalValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+                .orElse(net.minecraft.core.Direction.NORTH);
+    }
+
+    /** What its I/O panel lets hoppers and pipes do on {@code side}: {@link IoMode#BOTH} without a panel, or from inside (null). */
+    public IoMode ioMode(@Nullable Direction side) {
+        return side == null || sideConfig == null ? IoMode.BOTH
+                : sideConfig.get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.of(ioFront(), side));
     }
 
     // ------------------------------------------------------------------ cables, pipes and hoppers
@@ -76,7 +97,7 @@ public abstract class MachineFrame extends BlockEntity {
 
     /** What an item pipe or hopper on {@code side} sees: its inventory and slot rules, or null without one. */
     public @Nullable ResourceHandler<ItemResource> itemsFor(@Nullable Direction side) {
-        return inventoryModule != null && this instanceof WorldlyContainer container
+        return inventoryModule != null && this instanceof WorldlyContainer container && ioMode(side) != IoMode.OFF
                 ? new net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper(container, side) : null;
     }
 
@@ -137,6 +158,14 @@ public abstract class MachineFrame extends BlockEntity {
         for (MachineModule module : modules) module.writeSync(tag);
         writeClientData(tag);
         return tag;
+    }
+
+    /**
+     * Reads every module's part of an update tag, on a client. For a machine that handles its own update packets
+     * ({@code onDataPacket}, {@code handleUpdateTag}) to read only what clients need rather than load it all.
+     */
+    protected void readModuleSync(ValueInput input) {
+        for (MachineModule module : modules) module.readSync(input);
     }
 
     /** The machine's own part of its update tag (its area setting, the sheep it uses...), read back in its loadAdditional. */

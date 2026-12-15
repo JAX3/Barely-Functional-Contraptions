@@ -94,6 +94,8 @@ public class GrassSeederBlockEntity extends com.jax3.barelyfunctionalcontraption
             .build());
     /** Its two upgrade cards: a Range card widens the ground it tends by a block each side. */
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     /** Blocks left from the Bone Meal it last opened. */
     private int boneCharges;
     private int cooldown;

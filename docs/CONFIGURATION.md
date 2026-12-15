@@ -61,7 +61,7 @@ Mechanical Separator machine
 | `energyCostMultiplier` | Energy Cost Multiplier | `1.0` | Efficiency multiplier on total energy cost. 0.5 = half the FE per operation. Range 0.0 to 100.0. |
 | `processingSpeedMultiplier` | Speed Multiplier | `2.0` | Speed multiplier. 2.0 = operations take half as many ticks as each wool's processing_ticks (total energy is unchanged). Range 0.01 to 100.0. |
 | `jamChance` | Jam Chance (0-1) | `0.1` | Chance (0-1) that the separator jams when it starts on a different wool from the last one: lint from the old wool clogs it. 0 = it never jams. Range 0.0 to 1.0. |
-| `pipesTakeOutputsFromAnySide` | Pipes Pull From Any Side | `true` | Whether pipes (and other mods' item handlers) may take outputs from every side that has one, input sides included, like the Automatic Shears. Off: only from itemOutputSides. Automatic pushing always uses itemOutputSides. |
+| `pipesTakeOutputsFromAnySide` | Pipes Pull From Any Side | `true` | Whether pipes (and other mods' item handlers) may take outputs from its input sides too, like the Automatic Shears: how those sides start in its I/O panel (Input/Output, or Input when off). A side set in the panel keeps its setting. |
 
 ### Creative Generator (`[creative_generator]`)
 

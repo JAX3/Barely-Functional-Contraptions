@@ -76,6 +76,7 @@ public class MechanicalSeparatorMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         if (id == BUTTON_REDSTONE && blockEntity != null) {
             blockEntity.cycleRedstoneMode();
             return true;

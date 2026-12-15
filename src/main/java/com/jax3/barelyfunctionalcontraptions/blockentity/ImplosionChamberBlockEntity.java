@@ -115,6 +115,8 @@ public class ImplosionChamberBlockEntity extends com.jax3.barelyfunctionalcontra
             .build());
     /** Its two upgrade cards: Speed (sparks sooner), Range (a wider pen) and Muffler (quiet blasts). */
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
 
     private Target target = Target.SAND;
     private Status status = Status.IDLE;

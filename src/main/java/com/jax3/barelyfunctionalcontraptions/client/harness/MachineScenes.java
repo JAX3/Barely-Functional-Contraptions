@@ -1569,6 +1569,62 @@ final class MachineScenes {
         }
     }
 
+    /**
+     * The I/O panel on a Mechanical Separator facing north, with a chest on top, a hopper on its left, a furnace on its
+     * right and a barrel under it: its window with the panel open (a face's tooltip showing), a real click on its left
+     * face, then the panel closed to its tab.
+     */
+    static void ioPanelTick(Minecraft mc, MinecraftServer server) {
+        BlockPos at = origin == null ? null : origin.offset(0, 0, -3);
+        switch (tick) {
+            case 60 -> server.execute(() -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+                ServerLevel level = player.level();
+                origin = player.blockPosition();
+                for (String c : new String[]{"time set noon", "weather clear", "gamerule send_command_feedback false", "gamemode creative @a"}) {
+                    server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), c);
+                }
+                BlockPos d = origin.offset(0, 0, -3);
+                for (BlockPos p : BlockPos.betweenClosed(d.offset(-3, 0, -3), d.offset(3, 4, 3))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                for (BlockPos p : BlockPos.betweenClosed(d.offset(-3, -2, -3), d.offset(3, -2, 3))) level.setBlock(p, Blocks.STONE_BRICKS.defaultBlockState(), 2);
+                level.setBlock(d, ModBlocks.MECHANICAL_SEPARATOR.get().defaultBlockState()
+                        .setValue(com.jax3.barelyfunctionalcontraptions.block.MechanicalSeparatorBlock.FACING, Direction.NORTH), 3);
+                level.setBlock(d.above(), Blocks.CHEST.defaultBlockState(), 3);
+                level.setBlock(d.east(), Blocks.HOPPER.defaultBlockState(), 3);
+                level.setBlock(d.west(), Blocks.FURNACE.defaultBlockState(), 3);
+                level.setBlock(d.below(), Blocks.BARREL.defaultBlockState(), 3);
+                if (level.getBlockEntity(d) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame && frame.sideConfig() != null) {
+                    var sides = frame.sideConfig();
+                    sides.set(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.TOP, com.jax3.barelyfunctionalcontraptions.machine.IoMode.INPUT);
+                    sides.set(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.RIGHT, com.jax3.barelyfunctionalcontraptions.machine.IoMode.OFF);
+                }
+            });
+            case 78 -> McClient.clearChat(mc);
+            case 80 -> HarnessActions.openAt(server, at);
+            case 84 -> com.jax3.barelyfunctionalcontraptions.client.MachineScreen.setIoOpen(true);
+            case 90 -> HarnessActions.hover(mc, 176, 193, -31, 37);
+            case 100 -> shot(mc, "131_io_panel");
+            case 104 -> clickGui(mc, -49, 55);
+            case 114 -> server.execute(() -> {
+                if (server.getPlayerList().getPlayers().getFirst().level().getBlockEntity(at) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame) {
+                    BarelyFunctionalContraptions.LOGGER.warn("IO PANEL after a click on the left face: left {}, top {}, right {}, bottom {}, pipes on the right see {}",
+                            frame.sideConfig().get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.LEFT),
+                            frame.sideConfig().get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.TOP),
+                            frame.sideConfig().get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.RIGHT),
+                            frame.sideConfig().get(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.BOTTOM),
+                            frame.itemsFor(Direction.WEST));
+                }
+            });
+            case 116 -> HarnessActions.hover(mc, 176, 193, -49, 55);
+            case 126 -> shot(mc, "131_io_panel_clicked");
+            case 128 -> com.jax3.barelyfunctionalcontraptions.client.MachineScreen.setIoOpen(false);
+            case 130 -> HarnessActions.hover(mc, 176, 193, -11, 14);
+            case 140 -> shot(mc, "131_io_tab");
+            case 150 -> mc.stop();
+            default -> {}
+        }
+    }
+
     static void fleeceTrawlerTick(Minecraft mc, MinecraftServer server) {
         BlockPos dock = origin == null ? null : origin.offset(0, 0, -3);
         switch (tick) {

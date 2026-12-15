@@ -22,6 +22,11 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     public static final int UPGRADE_X = 184, UPGRADE_Y = 12, UPGRADE_SPACING = 20;
     /** Index of the first upgrade slot, after the player's; -1 for a window without them. */
     private int upgradeStart = -1;
+    /** The machine's level and position, for its I/O panel (set with its upgrade slots); null for other windows. */
+    private net.minecraft.world.level.@Nullable Level machineLevel;
+    private net.minecraft.core.@Nullable BlockPos machinePos;
+    /** The I/O panel's buttons: {@code SIDE_BUTTONS + face * 2}, plus one to go back a mode (a right-click). */
+    public static final int SIDE_BUTTONS = 200;
 
     protected MachineMenu(@Nullable MenuType<?> type, int containerId) {
         super(type, containerId);
@@ -98,6 +103,8 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         net.minecraft.world.Container upgrades = owner instanceof com.jax3.barelyfunctionalcontraptions.upgrade.Upgradeable u
                 ? u.upgrades() : new net.minecraft.world.SimpleContainer(com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades.SIZE);
         upgradeStart = slots.size();
+        machineLevel = level;
+        machinePos = pos;
         for (int i = 0; i < com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades.SIZE; i++) {
             addSlot(new Slot(upgrades, i, UPGRADE_X, UPGRADE_Y + i * UPGRADE_SPACING) {
                 @Override
@@ -111,6 +118,45 @@ public abstract class MachineMenu extends AbstractContainerMenu {
                 }
             });
         }
+    }
+
+    /** The machine's I/O panel settings (synced to clients), or null for a window or machine without one. */
+    public com.jax3.barelyfunctionalcontraptions.machine.@Nullable SideConfig sideConfig() {
+        return machineLevel != null && machinePos != null
+                && machineLevel.getBlockEntity(machinePos) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame
+                ? frame.sideConfig() : null;
+    }
+
+    /** The machine's front, for naming its faces' neighbours in the panel. */
+    public net.minecraft.core.Direction machineFacing() {
+        return machineLevel != null && machinePos != null
+                && machineLevel.getBlockEntity(machinePos) instanceof com.jax3.barelyfunctionalcontraptions.machine.MachineFrame frame
+                ? frame.ioFront() : net.minecraft.core.Direction.NORTH;
+    }
+
+    public net.minecraft.core.@Nullable BlockPos machinePos() {
+        return machinePos;
+    }
+
+    /** The button id that changes {@code side}'s mode in the I/O panel ({@code back}: to the mode before). */
+    public static int sideButton(com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide side, boolean back) {
+        return SIDE_BUTTONS + side.ordinal() * 2 + (back ? 1 : 0);
+    }
+
+    /** An I/O panel button: changes that face's mode. False for any other button. */
+    protected boolean clickSideButton(Player player, int id) {
+        int index = id - SIDE_BUTTONS;
+        var all = com.jax3.barelyfunctionalcontraptions.blockentity.RelativeSide.values();
+        if (index < 0 || index >= all.length * 2) return false;
+        var sides = sideConfig();
+        if (sides == null || player.isSpectator()) return false;
+        sides.cycle(all[index / 2], index % 2 == 1);
+        return true;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        return clickSideButton(player, id);
     }
 
     /** Whether this window has upgrade slots. */

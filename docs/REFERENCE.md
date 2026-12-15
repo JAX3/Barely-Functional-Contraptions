@@ -1039,6 +1039,22 @@ Cards that go in a processing machine: to trade time for power or power for time
 | ![Jade on a separator with a Speed card: Upgrades: Speed Upgrade, Time 60%, Power 150%, using 1,000 FE/t](screenshots/116_upgrades_jade.png) | ![JEI's information page for the Speed Upgrade](screenshots/116_upgrades_jei.png) |
 | ![The Wool Packer's window with two Speed Upgrades in its panel: 188 FE/t, 0.5s a bale](screenshots/116_upgrades_packer.png) | ![The test world's upgrade cell: three separators in a row, labelled No cards, Speed Upgrade and Efficiency Upgrade, each under a hopper and chest of Iron Wool](screenshots/116_upgrades_world.png) |
 
+### I/O panel
+Every processing machine (the **Mechanical Separator, Wool Packer, Infusion Altar, Automatic Shears, Snow Sheep Chiller, Grass Seeder, Fleece Trawler and Implosion Chamber**) has a hopper tab on the left of its window. Open, it shows the machine's six sides as seen from its front (top; left, front, right; back, bottom), each in its mode's colour with the block beside that side drawn on it. A click moves a side to the next mode, a right-click back one:
+
+| Mode | Colour | Hoppers and pipes |
+|---|---|---|
+| Input/Output | green | put items in and take them out (every side starts this way) |
+| Input | blue | put items in only |
+| Output | orange | take items out only; the Mechanical Separator also pushes its outputs into these sides |
+| Off | grey | don't see the machine's items there |
+
+A side only narrows the machine's own slot rules: an input slot never gives items up, whatever its side says. The **Mechanical Separator** starts with the sides it always had: Input/Output on the top, back, left and right (Input only when `pipesTakeOutputsFromAnySide` is off), Output on the bottom and Off on the front; a side changed in the panel keeps its setting. The Infusion Altar and Grass Seeder face no way, so north counts as their front. The settings are saved with the machine and kept on its item when it's broken or picked up with the wrench.
+
+| The panel open | Closed to its tab |
+|---|---|
+| ![The Mechanical Separator's window with its I/O panel open on the left: a chest on top (Input, blue), a hopper on its left and the back (Input/Output, green), the front Off (grey) and a barrel underneath (Output, orange); the tooltip reads Top: Input, Items go in here; nothing comes out, Next to: Chest](screenshots/131_io_panel.png) | ![The same window with the panel closed to a hopper tab on its left, the tooltip reading I/O Configuration, Click to set what hoppers and pipes may do on each side](screenshots/131_io_tab.png) |
+
 ### Energy Cable
 Cables carry Forge Energy from the **power generators** (Mycelial Generator, Zero Point Energy Module, Creative Generator) and the **Hume Energy Cube** to the machines that use it, so a machine doesn't have to touch its power source.
 
@@ -1343,7 +1359,7 @@ With JEI installed, click the Mechanical Separator in JEI (or press **U** over i
 - **Slots:** wool input, resource output, string output and bonus output.
 
 ### Automation
-- **Items:** by default, hoppers and pipes insert wool through the top, back, left and right faces. Hoppers take outputs from the bottom, and pipes can take them from any of those faces too (a pipe on the top, say), like the Automatic Shears (`pipesTakeOutputsFromAnySide`). Outputs are also auto-pushed into any inventory below the machine. Only items the machine can process are accepted.
+- **Items:** set per side in its I/O panel. By default, hoppers and pipes insert wool through the top, back, left and right faces. Hoppers take outputs from the bottom, and pipes can take them from any of those faces too (a pipe on the top, say), like the Automatic Shears (`pipesTakeOutputsFromAnySide`). Outputs are also auto-pushed into any inventory on a side set to Output: by default, below the machine. Only items the machine can process are accepted.
 - **Energy:** FE is accepted on every face except the front, through NeoForge's `EnergyHandler` capability (`Capabilities.Energy.BLOCK`). Any FE cable or generator works with it.
 - **No voiding:** the machine never starts or finishes an operation unless all outputs are guaranteed to fit.
 - **No power:** when energy runs out, progress pauses and resumes later.

@@ -9,7 +9,6 @@ import com.jax3.barelyfunctionalcontraptions.registry.ModBlockEntities;
 import com.jax3.barelyfunctionalcontraptions.registry.ModDataComponents;
 import com.jax3.barelyfunctionalcontraptions.resource.Separation;
 import java.util.Optional;
-import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -48,6 +47,16 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
 
     // Its modules: two upgrade slots, its four item slots (with sides from the config) and power in on the configured sides.
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /**
+     * Its I/O panel. Its faces start as the config's item sides: input sides in (and out too, when pipes may take outputs
+     * from any side), output sides out, and those in neither shut. It pushes its outputs into faces set to Output only.
+     */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this, side -> {
+        boolean in = Tuning.SEPARATOR_ITEM_INPUT_SIDES.contains(side), out = Tuning.SEPARATOR_ITEM_OUTPUT_SIDES.contains(side);
+        if (in && !out && ModConfigs.getBool(ModConfigs.SERVER.extractFromAnySide)) out = true;
+        return in && out ? com.jax3.barelyfunctionalcontraptions.machine.IoMode.BOTH : in ? com.jax3.barelyfunctionalcontraptions.machine.IoMode.INPUT
+                : out ? com.jax3.barelyfunctionalcontraptions.machine.IoMode.OUTPUT : com.jax3.barelyfunctionalcontraptions.machine.IoMode.OFF;
+    }));
     private final SeparatorInventory inventory = install(new SeparatorInventory(this::isProcessable, this::onContentsChanged));
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.machine.EnergyModule.of(new MachineEnergy(
             () -> ModConfigs.getInt(ModConfigs.SERVER.energyCapacity), () -> ModConfigs.getInt(ModConfigs.SERVER.maxEnergyInput), this::setChanged))
@@ -274,7 +283,8 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
 
     private void pushOutputs(ServerLevel level, BlockPos pos, BlockState state) {
         Direction facing = state.getValue(MechanicalSeparatorBlock.FACING);
-        for (RelativeSide side : Tuning.SEPARATOR_ITEM_OUTPUT_SIDES) {
+        for (RelativeSide side : RelativeSide.values()) {
+            if (sides.get(side) != com.jax3.barelyfunctionalcontraptions.machine.IoMode.OUTPUT) continue;
             Direction dir = side.toDirection(facing);
             ResourceHandler<ItemResource> target = level.getCapability(Capabilities.Item.BLOCK, pos.relative(dir), dir.getOpposite());
             if (target == null) continue;
@@ -294,18 +304,15 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
 
     // ------------------------------------------------------------------ capabilities
 
-    /** Item handler for a side, honouring the configured input/output sides. {@code null} side = full access. */
+    /** Item handler for a side, as its I/O panel sets that face. {@code null} side = full access. */
     @Override
     public @Nullable ResourceHandler<ItemResource> itemsFor(@Nullable Direction side) {
-        if (side == null) return sidedHandlers[3];
-        RelativeSide rel = RelativeSide.of(getBlockState().getValue(MechanicalSeparatorBlock.FACING), side);
-        Set<RelativeSide> inputs = Tuning.SEPARATOR_ITEM_INPUT_SIDES;
-        Set<RelativeSide> outputs = Tuning.SEPARATOR_ITEM_OUTPUT_SIDES;
-        boolean in = inputs.contains(rel), out = outputs.contains(rel);
-        if (!in && !out) return null;
-        // Any side pipes can reach may also give up the outputs (a pipe on its top, say), unless that's switched off.
-        if (ModConfigs.getBool(ModConfigs.SERVER.extractFromAnySide)) out = true;
-        return sidedHandlers[(in ? 1 : 0) + (out ? 2 : 0)];
+        return switch (ioMode(side)) {
+            case OFF -> null;
+            case INPUT -> sidedHandlers[1];
+            case OUTPUT -> sidedHandlers[2];
+            case BOTH -> sidedHandlers[3];
+        };
     }
 
     public @Nullable ResourceHandler<ItemResource> getItemHandler(@Nullable Direction side) {
@@ -435,15 +442,15 @@ public class MechanicalSeparatorBlockEntity extends com.jax3.barelyfunctionalcon
 
     // ------------------------------------------------------------------ client sync (its upgrade cards: Muffler)
 
-    // Its update tag is the frame's: just what its upgrade cards do to it there (a Muffler silences it).
+    // Its update tag is the frame's: what its upgrade cards do to it (a Muffler silences it) and its I/O panel.
 
     @Override
     public void onDataPacket(net.minecraft.network.Connection net, ValueInput input) {
-        upgrades.readSync(input);
+        readModuleSync(input); // its cards (a Muffler silences it) and its I/O panel
     }
 
     @Override
     public void handleUpdateTag(ValueInput input) {
-        upgrades.readSync(input);
+        readModuleSync(input); // its cards (a Muffler silences it) and its I/O panel
     }
 }

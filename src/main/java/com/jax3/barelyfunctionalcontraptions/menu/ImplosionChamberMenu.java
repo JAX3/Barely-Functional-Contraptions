@@ -93,6 +93,7 @@ public class ImplosionChamberMenu extends MachineMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        if (clickSideButton(player, id)) return true;
         if (clickAreaButton(player, id, BUTTON_AREA, blockEntity)) return true;
         if (id == BUTTON_TARGET && blockEntity != null) {
             blockEntity.setTarget(blockEntity.target() == Target.SAND ? Target.GRAVEL : Target.SAND);

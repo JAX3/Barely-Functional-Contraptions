@@ -62,6 +62,8 @@ public class AutomaticShearsBlockEntity extends com.jax3.barelyfunctionalcontrap
             () -> Tuning.AUTOMATIC_SHEARS_ENERGY_CAPACITY, () -> Tuning.AUTOMATIC_SHEARS_MAX_ENERGY_INPUT, this::setChanged))
             .onSides((state, side) -> side != state.getValue(AutomaticShearsBlock.FACING))).handler();
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(outputSlots());
     private final com.jax3.barelyfunctionalcontraptions.machine.NameModule name = install(new com.jax3.barelyfunctionalcontraptions.machine.NameModule(Component.translatable("block.barelyfunctionalcontraptions.automatic_shears")));
     private int cooldown;

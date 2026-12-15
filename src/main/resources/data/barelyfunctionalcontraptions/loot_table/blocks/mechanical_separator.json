@@ -16,7 +16,8 @@
             "include": [
               "minecraft:custom_name",
               "barelyfunctionalcontraptions:machine_contents",
-              "barelyfunctionalcontraptions:machine_upgrades"
+              "barelyfunctionalcontraptions:machine_upgrades",
+              "barelyfunctionalcontraptions:io_sides"
             ]
           }
         }

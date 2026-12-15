@@ -64,6 +64,8 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.machine.EnergyModule.of(new MachineEnergy(
             () -> Tuning.INFUSION_ALTAR_ENERGY_CAPACITY, () -> Tuning.INFUSION_ALTAR_MAX_ENERGY_INPUT, this::setChanged))).handler();
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(altarSlots(this));
     private int progress;
     private int maxProgress;
@@ -441,13 +443,13 @@ public class InfusionAltarBlockEntity extends com.jax3.barelyfunctionalcontrapti
     @Override
     public void onDataPacket(net.minecraft.network.Connection net, ValueInput input) {
         showArea = input.getBooleanOr("show_area", false);
-        upgrades.readSync(input);
+        readModuleSync(input); // its cards (a Muffler silences it) and its I/O panel
     }
 
     @Override
     public void handleUpdateTag(ValueInput input) {
         showArea = input.getBooleanOr("show_area", false);
-        upgrades.readSync(input);
+        readModuleSync(input); // its cards (a Muffler silences it) and its I/O panel
     }
 
     @Override

@@ -43,6 +43,8 @@ public class WoolPackerBlockEntity extends com.jax3.barelyfunctionalcontraptions
     private final MachineEnergy energy = install(com.jax3.barelyfunctionalcontraptions.machine.EnergyModule.of(new MachineEnergy(
             () -> Tuning.WOOL_PACKER_ENERGY_CAPACITY, () -> Tuning.WOOL_PACKER_MAX_ENERGY_INPUT, this::setChanged))).handler();
     private final com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades upgrades = install(new com.jax3.barelyfunctionalcontraptions.upgrade.MachineUpgrades(this));
+    /** Its I/O panel: what hoppers and pipes may do on each face (every face both ways at first). */
+    private final com.jax3.barelyfunctionalcontraptions.machine.SideConfig sides = install(new com.jax3.barelyfunctionalcontraptions.machine.SideConfig(this));
     private final com.jax3.barelyfunctionalcontraptions.machine.MachineInventory inventory = install(com.jax3.barelyfunctionalcontraptions.machine.MachineInventory.builder()
             .input("input", WoolPackerBlockEntity::isPackable)
             .output("output")
