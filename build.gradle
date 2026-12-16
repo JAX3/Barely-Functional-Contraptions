@@ -198,6 +198,9 @@ dependencies {
     compileOnly "maven.modrinth:guideme:${guideme_version}"
     localRuntime "maven.modrinth:guideme:${guideme_version}"
 
+    // Mouse Tweaks: inventory drag and wheel tweaks in the dev client; no code depends on it, never bundled or published.
+    localRuntime "maven.modrinth:mouse-tweaks:${mousetweaks_version}"
+
     testImplementation platform('org.junit:junit-bom:5.13.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

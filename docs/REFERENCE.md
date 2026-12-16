@@ -1603,7 +1603,7 @@ Requires **JDK 25**. Gradle 9 is downloaded by the wrapper.
 ./gradlew build                          # compiles, runs unit tests, outputs build/libs/barelyfunctionalcontraptions-<version>-mc26.3.jar
 ./gradlew build -Pmc=26.2                # the same for Minecraft 26.2: build/mc26.2/libs/barelyfunctionalcontraptions-<version>-mc26.2.jar
 ./gradlew build -Pmc=26.1                # the same for Minecraft 26.1.2: build/mc26.1/libs/barelyfunctionalcontraptions-<version>-mc26.1.jar
-./gradlew runClient                      # dev client (with JEI and Jade)
+./gradlew runClient                      # dev client (with JEI, Jade, GuideME and Mouse Tweaks)
 ./gradlew runServer                      # dev dedicated server
 ./gradlew runGameTestServer              # runs every GameTest headlessly, then exits
 ./gradlew test                           # unit tests

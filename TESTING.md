@@ -2,6 +2,21 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Dev setup: Mouse Tweaks in the dev runs (after 1.5.46, no release)
+
+Mouse Tweaks 2.31 (`26.x-2.31-neoforge` from the Modrinth maven, one per Minecraft version in `versions/<mc>.properties`)
+is now on the dev runs' classpath as `localRuntime`, like Jade and GuideME. No code uses it and the released jar is
+unchanged, so the version stays 1.5.46.
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three; each resolves its own Mouse Tweaks build |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 255 of 255 on each, with Mouse Tweaks loaded on the server |
+| Dev client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=io_panel` | ✅ Mouse Tweaks 2.31 loads (its mixins apply), the Separator's window opens and a real click on its I/O panel still turns the left face to Input |
+
+Not tested: Mouse Tweaks' drag and scroll-wheel moves in BFC's windows (the harness clicks, it doesn't drag or scroll),
+and the 26.2 and 26.1 clients.
+
 ## Results for 1.5.46
 
 | Check | Command | Result |
