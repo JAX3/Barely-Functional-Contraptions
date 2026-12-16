@@ -22,6 +22,24 @@ public final class McClient {
         invoke(mc, "onMove", new Class<?>[]{long.class, double.class, double.class}, handle, x, y);
     }
 
+    /**
+     * Holds or lets go of left Shift for code that asks the keyboard state (dev harness). 26.2 reads GLFW's key state,
+     * which only real key events set, so this presses Shift on the X display with {@code xdotool} (it must be
+     * installed; the dev client runs on Xvfb). GLFW sees it when the game next polls its events, so this returns
+     * whether Shift read as held just before that (usually the old state).
+     */
+    public static boolean holdShift(Minecraft mc, boolean down) {
+        try {
+            new ProcessBuilder("xdotool", down ? "keydown" : "keyup", "Shift_L").inheritIO().start().waitFor();
+        } catch (java.io.IOException e) {
+            return false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(mc.getWindow(), com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT);
+    }
+
     /** Presses (1) or releases (0) a mouse button, as the window would (dev harness). */
     public static void mouseButton(Minecraft mc, long handle, MouseButtonInfo button, int action) {
         invoke(mc, "onButton", new Class<?>[]{long.class, net.minecraft.client.input.MouseButtonInfo.class, int.class}, handle, button, action);

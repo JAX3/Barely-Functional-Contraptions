@@ -22,6 +22,17 @@ public final class McClient {
         mc.mouseHandler.onMove(handle, x, y, 0, 0);
     }
 
+    /**
+     * Holds or lets go of left Shift for code that asks the keyboard state (dev harness). 26.3 reads SDL's key-state
+     * array, which this writes (scancode 225). Returns whether Shift reads as held
+     * (at once on 26.3; on 26.2 and 26.1 only from the next event poll).
+     */
+    public static boolean holdShift(Minecraft mc, boolean down) {
+        var state = org.lwjgl.sdl.SDLKeyboard.SDL_GetKeyboardState();
+        if (state != null) state.put(225, (byte) (down ? 1 : 0));
+        return com.mojang.blaze3d.platform.InputConstants.isKeyDown(225);
+    }
+
     /** Presses (1) or releases (0) a mouse button, as the window would (dev harness). */
     public static void mouseButton(Minecraft mc, long handle, MouseButtonInfo button, int action) {
         mc.mouseHandler.onButton(handle, button, action);

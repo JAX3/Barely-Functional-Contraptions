@@ -105,6 +105,7 @@ public final class DevScreenshotHarness {
             Map.entry("fleece_trawler", (mc, server) -> fleeceTrawlerTick(mc, server)),
             Map.entry("io_panel", (mc, server) -> MachineScenes.ioPanelTick(mc, server)),
             Map.entry("io_panel_generators", (mc, server) -> MachineScenes.ioPanelGeneratorsTick(mc, server)),
+            Map.entry("mouse_tweaks", (mc, server) -> MouseTweaksScene.tick(mc, server)),
             Map.entry("tidal_basin", (mc, server) -> tidalBasinTick(mc, server)),
             Map.entry("blue_steel", (mc, server) -> blueSteelTick(mc, server)),
             Map.entry("block_wool", (mc, server) -> blockWoolTick(mc, server)),
@@ -163,6 +164,17 @@ public final class DevScreenshotHarness {
     private static void onTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         MinecraftServer server = mc.getSingleplayerServer();
+        // A mod's loading warnings (not errors) open a screen that waits for "Proceed to main menu": Mouse Tweaks'
+        // 26.2 build raises one. Press it, so the harness reaches the title screen.
+        if (mc.player == null && McClient.screen(mc) != null && McClient.screen(mc).getClass().getSimpleName().equals("LoadingErrorScreen")) {
+            for (var child : McClient.screen(mc).children()) {
+                if (child instanceof net.minecraft.client.gui.components.Button button && button.getMessage().getString().equals("Proceed to main menu")) {
+                    BarelyFunctionalContraptions.LOGGER.warn("Harness: past the mod loading warnings");
+                    button.onPress(new net.minecraft.client.input.KeyEvent(257, 0, 0));
+                    break;
+                }
+            }
+        }
         // Opening an existing test world (superflat test dimensions) first asks to confirm its experimental settings.
         if (mc.player == null && McClient.screen(mc) != null && System.getProperty("barelyfunctionalcontraptions.screenshotHarness.world") != null
                 && !confirmedExperimental) {

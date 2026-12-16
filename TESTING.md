@@ -14,8 +14,17 @@ unchanged, so the version stays 1.5.46.
 | GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 255 of 255 on each, with Mouse Tweaks loaded on the server |
 | Dev client (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=io_panel` | ✅ Mouse Tweaks 2.31 loads (its mixins apply), the Separator's window opens and a real click on its I/O panel still turns the left face to Input |
 
-Not tested: Mouse Tweaks' drag and scroll-wheel moves in BFC's windows (the harness clicks, it doesn't drag or scroll),
-and the 26.2 and 26.1 clients.
+| Mouse Tweaks' drags in a machine window, 26.3 / 26.2 / 26.1 | `./gradlew runClient -Pmc=<v> -PscreenshotHarness -PharnessScene=mouse_tweaks` | ✅ the same on all three, with the real mouse in a Wool Packer's window (unpowered, survival), as the server saw it after each drag. **Right-button drag** holding 6 gold wool over the input, the output, a card slot and two empty slots: 1 into the input and each empty slot, none into the output or the card slot, 3 left held ([`133_mouse_tweaks_right_drag.png`](docs/screenshots/133_mouse_tweaks_right_drag.png)). **Left-button drag** from a press that picks the 3 up, on over those three slots: all 6 back on the cursor, the input included. **Shift and left-button drag** along 32 and 40 iron wool, cobblestone and Speed, Efficiency and Range cards: the input filled to 64 (8 left over to the hotbar), the Speed and Efficiency cards in the card slots, the cobblestone and the Range card (the packer doesn't take it) to the hotbar; then Shift and a click on the output: the 8 bales to the hotbar ([`133_mouse_tweaks_shift_drag.png`](docs/screenshots/133_mouse_tweaks_shift_drag.png)) |
+| The dev client on 26.2 and 26.1 | as above | ✅ both start, which the harness hadn't done on those versions before. On 26.2, Mouse Tweaks' build raises a NeoForge loading warning (its `logoFile` property is deprecated), which stops at a "Proceed to main menu" screen; the harness now presses it, and a person running `runClient -Pmc=26.2` has to click it once each launch. 26.1 and 26.3 raise none |
+
+Notes on the harness: Mouse Tweaks reads Shift from the keyboard, not from the click, so the scene holds it in SDL's key
+state on 26.3 and with `xdotool` on the Xvfb display on 26.2 and 26.1 (installed into this container for the run).
+The drag's moves are 8 ticks apart: closer together, software rendering's slow frames merged them and slots were
+skipped. A first run pressed the left button while already holding wool, which is vanilla's even split, not Mouse
+Tweaks' pick-up (that starts from a press that picks a stack up).
+
+Not tested: the scroll wheel, the other machines' windows (they share the packer's window code; the Mycelial
+Generator's own window is a vanilla container window too, but wasn't tried), and the I/O panel open during a drag.
 
 ## Results for 1.5.46
 
