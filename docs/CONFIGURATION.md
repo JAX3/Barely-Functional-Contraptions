@@ -266,6 +266,15 @@ Magnet sheep (infused with a Lodestone: pulls loose items round it into its flee
 | `flipChance` | Pole Flip Chance (0-1) | `0.05` | Chance (0-1) its poles flip anyway, throwing out what it holds, each time it pulls something in. 0 = only when full. Range 0.0 to 1.0. |
 | `pullsPlayerDrops` | Pulls Items Players Threw | `true` | Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers. |
 
+### Quantum Sheep (`[quantum_sheep]`)
+
+Quantum sheep (infused with an Ender Pearl: blinks out and back in somewhere near, its fleece settling on the wool of a resource sheep round it)
+
+| Option | In game | Default | What it does |
+|---|---|---|---|
+| `jumpRadius` | Jump Range (blocks) | `8` | How far from where it vanished it can come back, in blocks. Fences and walls don't stop it. Range 1 to 16. |
+| `countersObserve` | Herd Counters Observe It | `true` | Whether a Herd Counter observes the sheep in its area: an observed Quantum sheep doesn't blink, and its fleece stays as it is. |
+
 ### Crate Controller (`[crate_controller]`)
 
 Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)

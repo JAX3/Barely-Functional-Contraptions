@@ -88,6 +88,7 @@ public final class BarelyFunctionalContraptions {
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.EnergySheep.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.MagnetSheep.class);
+        NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.command.BfcCommand.class);
         NeoForge.EVENT_BUS.register(com.jax3.barelyfunctionalcontraptions.item.WrenchDismantling.class);
 

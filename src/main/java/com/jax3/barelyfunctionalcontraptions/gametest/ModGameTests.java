@@ -217,6 +217,12 @@ public final class ModGameTests {
         ECHO_TESTS.put("magnet_sheep_flips_when_full", ThemedSheepGameTests::magnetSheepFlips);
         ECHO_TESTS.put("magnet_sheep_drops_its_fleece_when_it_dies", ThemedSheepGameTests::magnetSheepDies);
         ECHO_TESTS.put("vacuum_sheep_load_as_magnet_sheep", ThemedSheepGameTests::vacuumLoadsAsMagnet);
+        ECHO_TESTS.put("quantum_sheep_blinks_out_and_back", QuantumSheepGameTests::blinksOutAndBack);
+        ECHO_TESTS.put("quantum_sheep_comes_back_only_on_safe_ground", QuantumSheepGameTests::comesBackOnlyOnSafeGround);
+        ECHO_TESTS.put("quantum_sheep_settles_on_nearby_resource_sheep", QuantumSheepGameTests::settlesOnNearbyResourceSheep);
+        ECHO_TESTS.put("quantum_sheep_held_by_a_herd_counter", QuantumSheepGameTests::herdCounterObservesIt);
+        ECHO_TESTS.put("quantum_sheep_saved_while_gone", QuantumSheepGameTests::savedWhileGone);
+        ECHO_TESTS.put("quantum_sheep_not_infused_any_more_comes_back", QuantumSheepGameTests::notQuantumAnyMore);
         ECHO_TESTS.put("wood_sheep_spawn_in_forests", ThemedSheepGameTests::woodSheepInForests);
         ECHO_TESTS.put("stone_sheep_spawn_in_caves", ThemedSheepGameTests::stoneSheepInCaves);
         ECHO_TESTS.put("echo_chamber_power_follows_the_noise", EchoChamberGameTests::echoPower);

@@ -94,7 +94,20 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
-## Current release: 1.5.46
+## Current release: 1.5.47
+
+**Theme:** one sheep, the Quantum sheep (rule 10), from Parked ideas (parked 2026-11-27, so past the two weeks of
+rule 9). Infused with an Ender Pearl, it blinks out and back within 8 blocks, and its fleece settles on the wool of a
+plain resource sheep near it; shearing gives half of that wool.
+- **Rule 1:** it's a sheep, and it only works among other sheep: its wool is a copy of theirs.
+- **Rule 2:** it gives the Herd Counter a second use: counting it observes it, so it stops blinking and its fleece
+  stays fixed. A counted pen can hold one without losing it over the fence.
+- **Rule 3:** its quirk is the one thing it does: it escapes pens. Shearing half yield is the price of copying.
+- **Rule 7:** no carve-outs: it never copies themed or legendary sheep, so it can't duplicate a Dragon or Wither fleece.
+- **Rule 8:** cut on purpose: the parked "drops random resource wool" (the wool now follows what's near, not chance)
+  and decoherence (no fleece decay while observed).
+
+## Release 1.5.46
 
 **Theme:** the I/O panel on the four generators that hold items (rule 10): an extension of 1.5.45's one feature, not a
 new one. It uses the same frame module and window code; the Mycelial Generator, which has its own window and one
@@ -300,7 +313,6 @@ had a sheep-shaped reason to exist.
 | Fluid sheep | 2026-11-27 | Buckets of lava, water or honey for the Fluid Tank. |
 | Lightning Array | 2026-11-27 | A copper mast that catches lightning into Hume Energy Cubes; oxidises. Needs a sheep to pass rule 1. |
 | Fleece Fusion | 2026-11-27 | Fuses two resource wools into power; clear the lint with shears. |
-| Quantum Sheep | 2026-11-27 | Blinks in and out, changes wool type, drops random resource wool. |
 | Backpack Sheep | 2026-11-27 | No design yet. |
 | Sheep transport | 2026-11-27 | A Sheep Crate or net that keeps a sheep's infusion, skin and stats. |
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |

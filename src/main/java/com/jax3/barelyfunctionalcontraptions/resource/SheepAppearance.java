@@ -131,7 +131,12 @@ public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> fe
          * fleece, which puffs up as it fills; shearing empties it, and when it is full its poles flip and it throws
          * everything back out (see MagnetSheep).
          */
-        MAGNET;
+        MAGNET,
+        /**
+         * It blinks out and back in somewhere near, and each time it comes back its fleece settles on the wool of one
+         * of the infused sheep round it. A Herd Counter watching it pins it down (see QuantumSheep).
+         */
+        QUANTUM;
 
         public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
 

@@ -241,6 +241,18 @@ public final class Tuning {
     /** Seconds it pulls nothing after its poles flip, so it doesn't pull the same items straight back in. (was magnet_sheep.restSeconds) */
     public static final int MAGNET_SHEEP_REST_SECONDS = 30;
 
+    /** Shortest and longest time a Quantum sheep stays before it blinks out, in seconds. */
+    public static final int QUANTUM_SHEEP_VISIBLE_MIN_SECONDS = 30, QUANTUM_SHEEP_VISIBLE_MAX_SECONDS = 90;
+
+    /** Shortest and longest time a Quantum sheep is gone, in seconds. */
+    public static final int QUANTUM_SHEEP_GONE_MIN_SECONDS = 5, QUANTUM_SHEEP_GONE_MAX_SECONDS = 20;
+
+    /** How far round a Quantum sheep the infused sheep it can settle on may be, in blocks. */
+    public static final int QUANTUM_SHEEP_ENTANGLE_RADIUS = 8;
+
+    /** The share of a sheep's wool a Quantum sheep settled on it gives when sheared (rounded up, at least 1). */
+    public static final double QUANTUM_SHEEP_YIELD_FACTOR = 0.5;
+
     /** Light level emitted by a running generator (0 disables light). (was general.activeLightLevel) */
     public static final int MYCELIAL_ACTIVE_LIGHT_LEVEL = 10;
 

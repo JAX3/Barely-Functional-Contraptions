@@ -66,6 +66,37 @@ public enum SheepInfusionProvider implements IEntityComponentProvider {
                     String.format(java.util.Locale.ROOT, "%,d", com.jax3.barelyfunctionalcontraptions.entity.MagnetSheep.itemCount(entity)),
                     bag.size(), com.jax3.barelyfunctionalcontraptions.entity.MagnetSheep.bagStacks())).withColor(0xE8302C));
         }
+        // A Quantum sheep: what its fleece settled on, what it could settle on next, and whether a counter holds it.
+        if (resource.map(r -> r.appearance().has(com.jax3.barelyfunctionalcontraptions.resource.SheepAppearance.Feature.QUANTUM)).orElse(false)
+                && entity instanceof net.minecraft.world.entity.animal.sheep.Sheep sheep) {
+            var settled = com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.settled(sheep);
+            tooltip.add(settled.map(r -> Component.translatable("jade.barelyfunctionalcontraptions.quantum_settled",
+                            r.name().copy().withColor(r.woolColor())))
+                    .orElse(Component.translatable("jade.barelyfunctionalcontraptions.quantum_own")).withColor(0x7A4FE0));
+            var shares = com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.shares(sheep);
+            if (shares.isEmpty()) {
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.quantum_nothing").withStyle(ChatFormatting.GRAY));
+            } else {
+                int total = shares.values().stream().mapToInt(Integer::intValue).sum();
+                net.minecraft.network.chat.MutableComponent line = Component.empty();
+                int shown = 0;
+                for (var e : shares.entrySet()) {
+                    if (shown == 3) {
+                        line.append(Component.translatable("jade.barelyfunctionalcontraptions.quantum_more", shares.size() - 3));
+                        break;
+                    }
+                    if (shown > 0) line.append(", ");
+                    var r = com.jax3.barelyfunctionalcontraptions.resource.SheepResourceRegistry.get(entity.level()).byId(e.getKey());
+                    Component rName = r.map(x -> (Component) x.name().copy().withColor(x.woolColor())).orElse(Component.literal(e.getKey().getPath()));
+                    line.append(Component.translatable("jade.barelyfunctionalcontraptions.quantum_share", rName, Math.round(100F * e.getValue() / total)));
+                    shown++;
+                }
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.quantum_could", line).withStyle(ChatFormatting.GRAY));
+            }
+            if (com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.inCounterArea(sheep)) {
+                tooltip.add(Component.translatable("jade.barelyfunctionalcontraptions.quantum_observed").withColor(0x5EF2E0));
+            }
+        }
     }
 
     @Override

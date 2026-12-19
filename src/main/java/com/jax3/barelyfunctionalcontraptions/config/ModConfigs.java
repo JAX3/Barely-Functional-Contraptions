@@ -151,6 +151,8 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue magnetSheepRadius;
         public final ModConfigSpec.DoubleValue magnetSheepFlipChance;
         public final ModConfigSpec.BooleanValue magnetSheepPullsPlayerDrops;
+        public final ModConfigSpec.IntValue quantumSheepJumpRadius;
+        public final ModConfigSpec.BooleanValue quantumSheepCountersObserve;
         public final ModConfigSpec.IntValue crateControllerRange;
         public final ModConfigSpec.IntValue crateControllerMaxCrates;
         public final ModConfigSpec.DoubleValue speedUpgradeTime;
@@ -481,6 +483,13 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.flipChance").defineInRange("flipChance", 0.05, 0.0, 1.0);
             magnetSheepPullsPlayerDrops = b.comment("Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers.")
                     .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.pullsPlayerDrops").define("pullsPlayerDrops", true);
+            b.pop();
+
+            b.comment("Quantum sheep (infused with an Ender Pearl: blinks out and back in somewhere near, its fleece settling on the wool of a resource sheep round it)").translation("barelyfunctionalcontraptions.configuration.quantum_sheep").push("quantum_sheep");
+            quantumSheepJumpRadius = b.comment("How far from where it vanished it can come back, in blocks. Fences and walls don't stop it.")
+                    .translation("barelyfunctionalcontraptions.configuration.quantum_sheep.jumpRadius").defineInRange("jumpRadius", 8, 1, 16);
+            quantumSheepCountersObserve = b.comment("Whether a Herd Counter observes the sheep in its area: an observed Quantum sheep doesn't blink, and its fleece stays as it is.")
+                    .translation("barelyfunctionalcontraptions.configuration.quantum_sheep.countersObserve").define("countersObserve", true);
             b.pop();
 
             b.comment("Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)").translation("barelyfunctionalcontraptions.configuration.crate_controller").push("crate_controller");

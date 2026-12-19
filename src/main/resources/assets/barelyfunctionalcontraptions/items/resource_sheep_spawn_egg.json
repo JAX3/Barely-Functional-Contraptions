@@ -5,6 +5,13 @@
     "component": "barelyfunctionalcontraptions:sheep_resource",
     "cases": [
       {
+        "when": "barelyfunctionalcontraptions:quantum",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/quantum_sheep_spawn_egg"
+        }
+      },
+      {
         "when": "barelyfunctionalcontraptions:magnet",
         "model": {
           "type": "minecraft:model",

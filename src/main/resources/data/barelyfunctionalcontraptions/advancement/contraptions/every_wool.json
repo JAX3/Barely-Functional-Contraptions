@@ -392,6 +392,19 @@
           }
         ]
       }
+    },
+    "quantum": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "barelyfunctionalcontraptions:resource_wool",
+            "components": {
+              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:quantum"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -481,6 +494,9 @@
     ],
     [
       "magnet"
+    ],
+    [
+      "quantum"
     ]
   ],
   "rewards": {

@@ -88,6 +88,7 @@ final class ThemedSheepGameTests {
         expected.put("explosive", List.of(Feature.FUSE));
         expected.put("energy", List.of(Feature.CHARGED));
         expected.put("magnet", List.of(Feature.MAGNET));
+        expected.put("quantum", List.of(Feature.QUANTUM));
         expected.forEach((name, features) -> {
             SheepResource resource = registry.byId(BarelyFunctionalContraptions.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
             for (var feature : features) {
@@ -286,13 +287,13 @@ final class ThemedSheepGameTests {
 
     static void themedAdvancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet")) {
+        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet", "quantum")) {
             var adv = server.getAdvancements().get(BarelyFunctionalContraptions.id("contraptions/sheep/" + name));
             h.assertTrue(adv != null && adv.value().parent().map(BarelyFunctionalContraptions.id("contraptions/infuse_sheep")::equals).orElse(false),
                     "themed advancement " + name + " is loaded under Infuse a Sheep");
         }
         var every = server.getAdvancements().get(BarelyFunctionalContraptions.id("contraptions/every_wool"));
-        h.assertTrue(every != null && every.value().criteria().size() == 29, "the every-wool challenge has one criterion per built-in wool");
+        h.assertTrue(every != null && every.value().criteria().size() == 30, "the every-wool challenge has one criterion per built-in wool");
         h.assertTrue(every.value().criteria().keySet().containsAll(SheepResourceRegistry.server().all().stream()
                 .filter(r -> r.id().getNamespace().equals(BarelyFunctionalContraptions.MOD_ID)).map(r -> r.id().getPath()).toList()), "every built-in resource is in the challenge");
 

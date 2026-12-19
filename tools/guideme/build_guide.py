@@ -33,7 +33,7 @@ TABS = [("power", "Power", "hume_energy_cube"), ("logistics", "Logistics", "flui
 
 
 def slug(title):
-    return re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")
+    return re.sub(r"[^a-z0-9]+", "_", title.lower().replace("i/o", "io")).strip("_")
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -338,13 +338,14 @@ def d_infusing_sheep():
 
 def d_themed_sheep():
     themed = ["hay", "snow", "glow_ink", "blaze", "ghast", "spider", "skeleton", "wither_skeleton", "tide", "explosive",
-              "energy", "magnet", "warden", "wither", "dragon"]
+              "energy", "magnet", "quantum", "warden", "wither", "dragon"]
     lines = floor(-1, 15, -1, 4)
     for i, r in enumerate(themed):
         x, z = (i % 8) * 2, (i // 8) * 3
         lines.append(sheep(r, x, z, rot=-30))
     return scene(lines, zoom=2, caption="The themed sheep: Hay, Snow, Glow Ink, Blaze, Ghast, Spider, Skeleton, "
-                                       "Wither Skeleton, Tide, Explosive, Energy, Magnet, Warden, Wither and Dragon.")
+                                       "Wither Skeleton, Tide, Explosive, Energy, Magnet, Quantum, Warden, Wither "
+                                       "and Dragon.")
 
 
 def d_infusion_altar():

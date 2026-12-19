@@ -2278,6 +2278,71 @@ def generate_magnet_items():
     recolour("item/resource_sheep_spawn_egg_base.png", "item/magnet_sheep_spawn_egg_base.png")
 
 
+def generate_quantum_items():
+    """The Quantum sheep's wool and spawn egg: the greyscale ball and egg recoloured violet, crossed by cyan bands like
+    interference fringes."""
+    violet, cyan = hexc("#7A4FE0"), hexc("#5EF2E0")
+
+    def recolour(src, dst, outline_below=70):
+        img = Image.open(out(src)).convert("RGBA")
+        for y in range(16):
+            for x in range(16):
+                r, g, b, a = img.getpixel((x, y))
+                if a == 0 or g < outline_below:
+                    continue  # transparent, or the dark outline
+                band = (x + 2 * y) % 7 == 0
+                base = cyan if band else violet
+                f = min(1.25, g / 205.0)
+                img.putpixel((x, y), (min(255, int(base[0] * f)), min(255, int(base[1] * f)), min(255, int(base[2] * f)), a))
+        img.save(out(dst))
+
+    recolour("item/resource_wool_base.png", "item/quantum_wool.png")
+    recolour("item/resource_sheep_spawn_egg_base.png", "item/quantum_sheep_spawn_egg_base.png")
+
+
+def generate_quantum_wool():
+    """Quantum fleece in the vanilla sheep wool layout: violet wool crossed by thin cyan fringes (an interference
+    pattern), with a few bright specks, and dark violet legs."""
+    rnd = random.Random(1935)
+    img = Image.new("RGBA", (64, 32), CLEAR)
+    violet = [hexc("#7A4FE0"), hexc("#6A41CC"), hexc("#5B35B4"), hexc("#8C63EE")]
+    cyan = [hexc("#5EF2E0"), hexc("#46D8CA"), hexc("#8AF8EC"), hexc("#5EF2E0")]
+    dark = [hexc("#4A2E96"), hexc("#3E2680"), hexc("#55369F"), hexc("#4A2E96")]
+
+    def wool(pal, x, y):
+        c = pal[min(3, int(rnd.random() * 2.2) + ((x * 3 + y * 5) % 11 == 0))]
+        if (x + 2 * y) % 5 == 0:
+            c = shade(c, 0.88)  # curls
+        return c
+
+    def fringe(x, y):
+        return violet if (x + 2 * y) % 9 not in (0, 1) else cyan
+
+    def fill(rect, pal_at, mask=None):
+        x0, y0, x1, y1 = rect
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                if mask and not mask(x - x0, y - y0, x1 - x0, y1 - y0):
+                    continue
+                c = wool(pal_at(x, y), x, y)
+                if rnd.random() < 0.025:
+                    c = hexc("#E8FFFC")  # a bright speck
+                img.putpixel((x, y), c)
+
+    head = box_faces(0, 0, 6, 6, 6)
+    for face in ("top", "east", "west", "south"):
+        fill(head[face], fringe)
+    fill(head["north"], fringe, lambda x, y, w, h: y < 2 or (y < 3 and x in (0, w - 1)))
+    body = box_faces(28, 8, 8, 16, 6)
+    for face in ("east", "west", "north", "south", "top", "bottom"):
+        fill(body[face], fringe)
+    legs = box_faces(0, 16, 4, 6, 4)
+    fill(legs["top"], lambda x, y: dark)
+    for face in ("east", "north", "west", "south"):
+        fill(legs[face], lambda x, y: dark, lambda x, y, w, h: y < 4)
+    img.save(out("entity/sheep/quantum_wool.png"))
+
+
 def generate_magnet_wool():
     """Magnet fleece in the vanilla sheep wool layout: a red north pole at the head end and a blue south pole at the
     rump, split across the middle of the body like a bar magnet, with steel legs."""
@@ -4875,6 +4940,8 @@ def main():
     generate_melon_wool()
     generate_magnet_wool()
     generate_magnet_items()
+    generate_quantum_wool()
+    generate_quantum_items()
     generate_sheep_bones()
     generate_sheep_extras()
     generate_block()

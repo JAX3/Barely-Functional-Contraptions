@@ -140,6 +140,11 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             }
             return;
         }
+        // A Quantum sheep wears the fleece it settled on when it last came back (its shimmer tells it apart).
+        if (resource.get().appearance().has(Feature.QUANTUM)) {
+            Optional<SheepResource> settled = com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.settled(sheep);
+            if (settled.isPresent()) resource = settled;
+        }
         int wool = ARGB.opaque(resource.get().woolColor());
         if (Tuning.SHEEP_PRESERVE_WOOL_COLOUR) {
             float strength = (float) Tuning.CLIENT_DYE_TINT_STRENGTH;

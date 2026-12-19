@@ -108,6 +108,13 @@
           "type": "minecraft:model",
           "model": "barelyfunctionalcontraptions:item/brown_mushroom_wool"
         }
+      },
+      {
+        "when": "barelyfunctionalcontraptions:quantum",
+        "model": {
+          "type": "minecraft:model",
+          "model": "barelyfunctionalcontraptions:item/quantum_wool"
+        }
       }
     ],
     "fallback": {

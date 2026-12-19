@@ -1,0 +1,42 @@
+{
+  "feeding_item": "minecraft:ender_pearl",
+  "feeding_amount": 1,
+  "wool_color": "#7A4FE0",
+  "accent_color": "#5EF2E0",
+  "category": "material",
+  "wool_drop_count": 1,
+  "infusion_uses": 1,
+  "separator": {
+    "primary_output": "minecraft:ender_pearl",
+    "primary_count": 1,
+    "secondary_output": "minecraft:amethyst_shard",
+    "secondary_count": 1,
+    "bonus_output": {
+      "item": "minecraft:chorus_fruit",
+      "chance": 0.1
+    },
+    "energy_cost": 40000,
+    "processing_ticks": 160
+  },
+  "growth_item": "minecraft:ender_pearl",
+  "appearance": {
+    "wool_texture": "barelyfunctionalcontraptions:textures/entity/sheep/quantum_wool.png",
+    "features": [
+      "quantum"
+    ],
+    "feature_color": "#5EF2E0"
+  },
+  "altar": {
+    "tier": 1,
+    "catalysts": [
+      {
+        "ingredient": "minecraft:popped_chorus_fruit",
+        "count": 2
+      },
+      {
+        "ingredient": "minecraft:amethyst_shard",
+        "count": 1
+      }
+    ]
+  }
+}

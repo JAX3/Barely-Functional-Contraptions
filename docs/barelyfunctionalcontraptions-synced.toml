@@ -430,6 +430,15 @@
 	#Whether it pulls in items a player threw (once they can be picked up). False keeps it off players' drops on servers.
 	pullsPlayerDrops = true
 
+#Quantum sheep (infused with an Ender Pearl: blinks out and back in somewhere near, its fleece settling on the wool of a resource sheep round it)
+[quantum_sheep]
+	#How far from where it vanished it can come back, in blocks. Fences and walls don't stop it.
+	# Default: 8
+	# Range: 1 ~ 16
+	jumpRadius = 8
+	#Whether a Herd Counter observes the sheep in its area: an observed Quantum sheep doesn't blink, and its fleece stays as it is.
+	countersObserve = true
+
 #Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)
 [crate_controller]
 	#How far from the controller a crate linked with the wrench can be, in blocks.
