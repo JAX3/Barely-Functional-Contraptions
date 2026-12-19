@@ -381,6 +381,11 @@ final class ThemedSheepGameTests {
     /**
      * Flint and steel lights an Explosive sheep's fuse: it hisses for FUSE_TICKS, then pops. The pop blows its fleece
      * off as Explosive Wool (using up an infusion use, as shearing does), breaks no blocks and doesn't hurt it.
+     *
+     * <p>Everything is checked on the tick it pops, not a few ticks later: a popped Explosive sheep regrows its wool
+     * on its own (a 1 in explosiveRegrowSeconds chance once a second), so a check even 5 ticks after the pop found it
+     * woolly again about once in 80 runs. The fuse burns down by game time and the pop happens in the level tick,
+     * before the test ticks, so on tick FUSE_TICKS it has just popped and no sheep tick has run since.</p>
      */
     static void explosiveSheepPops(GameTestHelper h) {
         var explosive = BarelyFunctionalContraptions.id("explosive");
@@ -397,8 +402,13 @@ final class ThemedSheepGameTests {
         h.assertTrue(com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.isLit(sheep), "flint and steel lights it");
         h.assertTrue(player.getMainHandItem().getDamageValue() == 1, "and wears the flint and steel");
         h.assertTrue(!sheep.isSheared(), "it doesn't go off at once");
-        h.runAfterDelay(com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.FUSE_TICKS + 5, () -> {
-            h.assertTrue(sheep.isSheared(), "it popped its fleece off");
+        int fuse = com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.FUSE_TICKS;
+        h.runAfterDelay(fuse - 1, () -> {
+            h.assertTrue(com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.isLit(sheep) && !sheep.isSheared(),
+                    "it is still hissing on tick " + (fuse - 1));
+        });
+        h.runAfterDelay(fuse, () -> {
+            h.assertTrue(sheep.isSheared(), "it popped its fleece off on tick " + fuse);
             h.assertTrue(!com.jax3.barelyfunctionalcontraptions.entity.ExplosiveSheep.isLit(sheep), "its fuse is spent");
             var wool = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(2, 1, 2))).inflate(4),
                     e -> e.getItem().is(ModItems.RESOURCE_WOOL.get()));

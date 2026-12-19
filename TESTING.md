@@ -2,6 +2,31 @@
 
 Environment for the results below: Minecraft 26.3, NeoForge 26.3.0.101, JEI 31.17.0.109, Jade 26.3.5, OpenJDK 25 on Linux (and, for the 26.2 rows, Minecraft 26.2, NeoForge 26.2.0.95, JEI 30.48.0.244, Jade 26.2.10; for the 26.1 rows, Minecraft 26.1.2, NeoForge 26.1.2.127, JEI 29.54.0.116, Jade 26.1.12). The client ran on Xvfb with Mesa lavapipe (software Vulkan).
 
+## Flaky test fixed: `explosive_sheep_pops_its_fleece_off` (after 1.5.47, no release)
+
+The test that failed once on 26.3 in 1.5.45 and once on 26.1 in 1.5.46 ("it popped its fleece off", on tick 35) is
+now deterministic. Only the GameTest changed (GameTests aren't in the released jar), so the version stays 1.5.47.
+
+**Cause:** the sheep did pop, and then grew its wool back before the check. A popped Explosive sheep regrows its wool
+on its own: once a second (when `(tickCount + entity id) % 20 == 0`) it has a 1 in `explosiveRegrowSeconds` (default
+20) chance. The test checked 5 ticks after the pop, so about 1 run in 4 had a regrow roll in that window and 1 in 20 of
+those won it: about 1 run in 80. The fuse itself has no randomness (exactly `FUSE_TICKS` = 30 ticks of game time).
+
+**Fix:** the checks run on the tick it pops instead of 5 ticks later. The fuse burns down by game time and the pop
+happens in the level tick, before the GameTests tick, so on test tick 30 it has just popped and no sheep tick (and no
+regrow roll) has run since. It now also checks that on tick 29 it is still lit and woolly, so the fuse length is
+checked exactly where before it only had to pop by tick 35. The other checks (sheared, fuse spent, Explosive Wool
+dropped, one infusion use spent, glass unbroken, unhurt) are unchanged.
+
+| Check | Command | Result |
+|---|---|---|
+| Reproduce the failure | the old test registered 300 extra times (temporary, not committed), `./gradlew runGameTestServer -Pmc=26.3` | ❌ 4 of the 301 copies failed "it popped its fleece off" on tick 35; each had its fuse spent, was alive, had used one infusion use and had dropped its wool, i.e. it had popped and regrown (the expected ~1 in 80) |
+| The fixed test under the same load | the fixed test registered 300 extra times, `./gradlew runGameTestServer -Pmc=26.3`, run twice | ✅ 561 of 561 each run (602 copies of the test, none failed) |
+| GameTests, 26.3 | `./gradlew runGameTestServer -Pmc=26.3`, run five times | ✅ 261 of 261 on all five runs |
+| GameTests, 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 261 of 261 on each |
+
+Not tested: a deliberately broken pop (e.g. one that doesn't shear) to see the new test catch it.
+
 ## Dev setup: Mouse Tweaks in the dev runs (after 1.5.46, no release)
 
 Mouse Tweaks 2.31 (`26.x-2.31-neoforge` from the Modrinth maven, one per Minecraft version in `versions/<mc>.properties`)
