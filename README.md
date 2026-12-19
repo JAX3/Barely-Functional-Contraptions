@@ -71,7 +71,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Wild sheep:** Wood sheep turn up among forest sheep, and Stone sheep wander cave floors, already infused.
 - **Themed sheep:** sixteen resources make little mob sheep, from Dragon wings to the Explosive sheep's TNT fleece.
 - **Magnet Sheep:** a red and blue magnet that pulls loose items into its fleece for shears to collect; *when full its poles flip and it throws them all back out*.
-- **Quantum Sheep:** blinks out and back, and its fleece settles on the wool of a sheep near it; *a Herd Counter that counts it pins it in place*.
+- **Glitch Sheep:** jumps about, flashes missing textures and blinks out and back, its fleece settling on the wool of a sheep near it; *a Herd Counter that counts it pins it in place*.
 - **Breeding:** lambs inherit Yield, Growth and Endurance, so breeding your best sheep raises a line toward 10.
 - **Mechanical Separator:** turns resource wool back into 2–4 of its resource (1 of a whole item, like a Compass) and string; *it jams when you switch wools*.
 - **Automatic Shears:** shear every sheep in front of them for 2,000 FE each; *now and then they nick a sheep*.

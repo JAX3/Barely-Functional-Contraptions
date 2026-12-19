@@ -140,9 +140,9 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             }
             return;
         }
-        // A Quantum sheep wears the fleece it settled on when it last came back (its shimmer tells it apart).
-        if (resource.get().appearance().has(Feature.QUANTUM)) {
-            Optional<SheepResource> settled = com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.settled(sheep);
+        // A Glitch sheep wears the fleece it settled on when it last came back (its shimmer tells it apart).
+        if (resource.get().appearance().has(Feature.GLITCH)) {
+            Optional<SheepResource> settled = com.jax3.barelyfunctionalcontraptions.entity.GlitchSheep.settled(sheep);
             if (settled.isPresent()) resource = settled;
         }
         int wool = ARGB.opaque(resource.get().woolColor());
@@ -212,9 +212,9 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, SheepRenderState state, float yRot, float xRot) {
         Colors colors = state.getRenderData(INFUSED_WOOL);
-        // A glitching Quantum sheep (QuantumGlitch): missing-texture patches on its skin, lit as if they glowed.
-        Integer glitch = state.getRenderData(QuantumGlitch.PATCHES);
-        if (glitch != null) coloredCutoutModelCopyLayerRender(bones, QuantumGlitch.SKIN[glitch], poseStack, collector, LightCoordsUtil.FULL_BRIGHT, state, -1, 3);
+        // A glitching Glitch sheep (GlitchSheepLook): missing-texture patches on its skin, lit as if they glowed.
+        Integer glitch = state.getRenderData(GlitchSheepLook.PATCHES);
+        if (glitch != null) coloredCutoutModelCopyLayerRender(bones, GlitchSheepLook.SKIN[glitch], poseStack, collector, LightCoordsUtil.FULL_BRIGHT, state, -1, 3);
         if (colors == null) return;
         if (state.isBaby) {
             coloredCutoutModelCopyLayerRender(babyModel, BABY_WOOL_TEXTURE, poseStack, collector, lightCoords, state, colors.wool(), 1);
@@ -243,7 +243,7 @@ public class InfusedWoolLayer extends RenderLayer<SheepRenderState, SheepModel> 
             coloredCutoutModelCopyLayerRender(model, ACCENT_TEXTURE, poseStack, collector, accentLight, state, colors.accent(), 2);
         }
         // ...and in its fleece.
-        if (glitch != null) coloredCutoutModelCopyLayerRender(model, QuantumGlitch.WOOL[glitch], poseStack, collector, LightCoordsUtil.FULL_BRIGHT, state, -1, 3);
+        if (glitch != null) coloredCutoutModelCopyLayerRender(model, GlitchSheepLook.WOOL[glitch], poseStack, collector, LightCoordsUtil.FULL_BRIGHT, state, -1, 3);
         if (puffed) poseStack.popPose();
         submitFeatures(poseStack, collector, lightCoords, state, colors);
         if (state.isInvisible || colors.growthCount() <= 0 || colors.growth().isEmpty()) return;

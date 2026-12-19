@@ -2,8 +2,8 @@ package com.jax3.barelyfunctionalcontraptions.client;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.config.ModConfigs;
-import com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep;
-import com.jax3.barelyfunctionalcontraptions.entity.QuantumState;
+import com.jax3.barelyfunctionalcontraptions.entity.GlitchSheep;
+import com.jax3.barelyfunctionalcontraptions.entity.GlitchState;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -11,20 +11,20 @@ import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 
 /**
- * The Quantum sheep's look: it glitches, like a sheep the game can't quite pin down. Every tenth of a second, at
+ * The Glitch sheep's look: it glitches, like a sheep the game can't quite pin down. Every tenth of a second, at
  * random, it jumps a few pixels sideways, its head snaps round, its legs jerk into another stride, its body twists, it
  * pops bigger or smaller or drops out of the frame altogether, and magenta-and-black missing-texture patches flash in
  * its fleece and on its skin. It gets much worse in the three seconds before it blinks out.
  *
- * <p>Observed by a Herd Counter ({@link QuantumSheep#looksObserved}) it renders clean and still. Client only: all of
+ * <p>Observed by a Herd Counter ({@link GlitchSheep#looksObserved}) it renders clean and still. Client only: all of
  * it is applied to the render state, so the sheep itself (and its hitbox) never moves. Off with the client config
- * {@code quantumGlitch}.</p>
+ * {@code glitchSheepEffects}.</p>
  */
-public final class QuantumGlitch {
-    private QuantumGlitch() {}
+public final class GlitchSheepLook {
+    private GlitchSheepLook() {}
 
     /** Which patch frame to draw (0-3 sparse, 4-7 dense); absent when it isn't glitching. */
-    public static final ContextKey<Integer> PATCHES = new ContextKey<>(BarelyFunctionalContraptions.id("quantum_glitch"));
+    public static final ContextKey<Integer> PATCHES = new ContextKey<>(BarelyFunctionalContraptions.id("glitch_patches"));
 
     static final Identifier[] WOOL = frames("wool");
     static final Identifier[] SKIN = frames("skin");
@@ -36,16 +36,16 @@ public final class QuantumGlitch {
 
     private static Identifier[] frames(String layer) {
         Identifier[] out = new Identifier[8];
-        for (int i = 0; i < 8; i++) out[i] = BarelyFunctionalContraptions.id("textures/entity/sheep/quantum_glitch_" + layer + "_" + i + ".png");
+        for (int i = 0; i < 8; i++) out[i] = BarelyFunctionalContraptions.id("textures/entity/sheep/glitch_patches_" + layer + "_" + i + ".png");
         return out;
     }
 
     public static void extract(Sheep sheep, SheepRenderState state) {
-        if (state.isInvisible || !QuantumSheep.isQuantumSheep(sheep) || !ModConfigs.getBool(ModConfigs.CLIENT.quantumGlitch)) return;
+        if (state.isInvisible || !GlitchSheep.isGlitchSheep(sheep) || !ModConfigs.getBool(ModConfigs.CLIENT.glitchSheepEffects)) return;
         long now = sheep.level().getGameTime();
-        QuantumState quantum = QuantumSheep.state(sheep);
-        if (quantum.isGone() || QuantumSheep.looksObserved(sheep, now)) return;
-        float pre = quantum.nextBlink() > 0 ? Mth.clamp(1F - (quantum.nextBlink() - now) / PRE_BLINK_TICKS, 0F, 1F) : 0F;
+        GlitchState glitch = GlitchSheep.state(sheep);
+        if (glitch.isGone() || GlitchSheep.looksObserved(sheep, now)) return;
+        float pre = glitch.nextBlink() > 0 ? Mth.clamp(1F - (glitch.nextBlink() - now) / PRE_BLINK_TICKS, 0F, 1F) : 0F;
         float rate = BASE_RATE + PRE_BLINK_RATE * pre;
         int seed = sheep.getId();
         int k = Mth.floor(state.ageInTicks / 2F);

@@ -4,8 +4,8 @@ ambientParticles = true
 showResourceGrowths = true
 #Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour.
 blockTexturedWool = true
-#Quantum sheep glitch: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back).
-quantumGlitch = true
+#Glitch sheep effects: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back).
+glitchSheepEffects = true
 #Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift).
 detailedWoolTooltips = false
 #Show spore particles around running Mycelial Generators.

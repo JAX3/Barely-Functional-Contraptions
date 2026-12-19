@@ -63,15 +63,15 @@ public final class InfusedWoolLootModifier extends com.jax3.barelyfunctionalcont
         }
 
         loot.removeIf(stack -> stack.is(ModTags.REPLACEABLE_WOOL));
-        // A Quantum sheep's fleece is the wool it settled on when it last came back, at half the amount.
+        // A Glitch sheep's fleece is the wool it settled on when it last came back, at half the amount.
         SheepResource wool = resource.get();
-        boolean quantum = wool.appearance().has(com.jax3.barelyfunctionalcontraptions.resource.SheepAppearance.Feature.QUANTUM);
-        if (quantum) wool = QuantumSheep.settled(entity).filter(QuantumSheep::canSettleOn).orElse(wool);
+        boolean glitch = wool.appearance().has(com.jax3.barelyfunctionalcontraptions.resource.SheepAppearance.Feature.GLITCH);
+        if (glitch) wool = GlitchSheep.settled(entity).filter(GlitchSheep::canSettleOn).orElse(wool);
         int count = stats.woolCount(wool.effectiveWoolDropCount(), context.getRandom());
         if (context.getRandom().nextDouble() < Tuning.SHEEP_SHEARING_BONUS_CHANCE) {
             count += Tuning.SHEEP_SHEARING_BONUS_AMOUNT;
         }
-        if (quantum && wool != resource.get()) count = Math.max(1, (int) Math.ceil(count * Tuning.QUANTUM_SHEEP_YIELD_FACTOR));
+        if (glitch && wool != resource.get()) count = Math.max(1, (int) Math.ceil(count * Tuning.GLITCH_SHEEP_YIELD_FACTOR));
         while (count > 0) {
             int n = Math.min(count, 64);
             loot.add(ResourceWoolItem.create(wool.id(), n));

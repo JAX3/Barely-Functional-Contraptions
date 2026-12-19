@@ -38,17 +38,17 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Quantum sheep (any sheep whose resource has the {@link Feature#QUANTUM quantum} feature), infused with an Ender
+ * The Glitch sheep (any sheep whose resource has the {@link Feature#GLITCH glitch} feature), infused with an Ender
  * Pearl.
  *
  * <ul>
- *     <li><b>It blinks:</b> a grown one stays for {@link Tuning#QUANTUM_SHEEP_VISIBLE_MIN_SECONDS 30 to 90} seconds,
- *     then vanishes and is gone for {@link Tuning#QUANTUM_SHEEP_GONE_MIN_SECONDS 5 to 20}. While it's gone it can't be
+ *     <li><b>It blinks:</b> a grown one stays for {@link Tuning#GLITCH_SHEEP_VISIBLE_MIN_SECONDS 30 to 90} seconds,
+ *     then vanishes and is gone for {@link Tuning#GLITCH_SHEEP_GONE_MIN_SECONDS 5 to 20}. While it's gone it can't be
  *     seen, sheared, hit, hurt or led; sparks gather where it will come back for its last second, and it comes back on
  *     safe ground up to {@code jumpRadius} (8) blocks away. Fences and walls don't stop it.</li>
  *     <li><b>Its fleece settles:</b> each time it comes back, its fleece settles on the wool of one of the plain resource
- *     sheep within {@link Tuning#QUANTUM_SHEEP_ENTANGLE_RADIUS 8} blocks (not themed or legendary sheep), chosen at
- *     random, one chance per sheep. Shearing it gives that wool, at {@link Tuning#QUANTUM_SHEEP_YIELD_FACTOR half} the
+ *     sheep within {@link Tuning#GLITCH_SHEEP_ENTANGLE_RADIUS 8} blocks (not themed or legendary sheep), chosen at
+ *     random, one chance per sheep. Shearing it gives that wool, at {@link Tuning#GLITCH_SHEEP_YIELD_FACTOR half} the
  *     amount ({@link InfusedWoolLootModifier}); with no such sheep near, it grows its own wool.</li>
  *     <li><b>Its quirk, being watched:</b> a Herd Counter counting it observes it ({@code countersObserve}): it doesn't
  *     blink, so it stays in its pen, but its fleece stays on what it last settled on. Left unwatched, it changes, and
@@ -56,11 +56,11 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  * A sheep on a lead, riding or being ridden doesn't blink either. While it's gone it is the same entity, hidden: it is
  * made invisible, its AI is paused and it's marked sheared (so nothing can shear it), and all three are put back as
- * they were when it returns. That state is saved with it ({@link QuantumState}), so a sheep saved while gone loads gone
+ * they were when it returns. That state is saved with it ({@link GlitchState}), so a sheep saved while gone loads gone
  * and comes back.
  */
-public final class QuantumSheep {
-    private QuantumSheep() {}
+public final class GlitchSheep {
+    private GlitchSheep() {}
 
     /** Ticks between its checks. */
     public static final int INTERVAL = 5;
@@ -76,26 +76,26 @@ public final class QuantumSheep {
     /** How far ahead the observed time sent to clients reaches, in ticks. */
     private static final int OBSERVED_SYNC_TICKS = 80;
 
-    public static boolean isQuantumSheep(Entity entity) {
+    public static boolean isGlitchSheep(Entity entity) {
         return entity instanceof Sheep && entity.hasData(ModAttachments.SHEEP_INFUSION)
-                && SheepInfusionEvents.getInfusedResource(entity).map(r -> r.appearance().has(Feature.QUANTUM)).orElse(false);
+                && SheepInfusionEvents.getInfusedResource(entity).map(r -> r.appearance().has(Feature.GLITCH)).orElse(false);
     }
 
-    public static QuantumState state(Entity sheep) {
-        return sheep.hasData(ModAttachments.QUANTUM_STATE) ? sheep.getData(ModAttachments.QUANTUM_STATE) : QuantumState.NONE;
+    public static GlitchState state(Entity sheep) {
+        return sheep.hasData(ModAttachments.GLITCH_STATE) ? sheep.getData(ModAttachments.GLITCH_STATE) : GlitchState.NONE;
     }
 
-    private static void setState(Entity sheep, QuantumState state) {
-        if (state.equals(QuantumState.NONE)) {
-            if (sheep.hasData(ModAttachments.QUANTUM_STATE)) sheep.removeData(ModAttachments.QUANTUM_STATE);
+    private static void setState(Entity sheep, GlitchState state) {
+        if (state.equals(GlitchState.NONE)) {
+            if (sheep.hasData(ModAttachments.GLITCH_STATE)) sheep.removeData(ModAttachments.GLITCH_STATE);
         } else {
-            sheep.setData(ModAttachments.QUANTUM_STATE, state);
+            sheep.setData(ModAttachments.GLITCH_STATE, state);
         }
     }
 
     /** Whether it has blinked out. */
     public static boolean isGone(Entity sheep) {
-        return sheep.hasData(ModAttachments.QUANTUM_STATE) && sheep.getData(ModAttachments.QUANTUM_STATE).isGone();
+        return sheep.hasData(ModAttachments.GLITCH_STATE) && sheep.getData(ModAttachments.GLITCH_STATE).isGone();
     }
 
     /** The resource its fleece settled on, if it's one that's loaded; empty for its own fleece. */
@@ -107,11 +107,11 @@ public final class QuantumSheep {
 
     /** A Herd Counter counts it: it doesn't blink for the next {@code ticks}. */
     public static void observe(Level level, Sheep sheep, int ticks) {
-        if (!ModConfigs.getBool(ModConfigs.SERVER.quantumSheepCountersObserve) || !isQuantumSheep(sheep)) return;
+        if (!ModConfigs.getBool(ModConfigs.SERVER.glitchSheepCountersObserve) || !isGlitchSheep(sheep)) return;
         long now = level.getGameTime();
         OBSERVED.put(sheep, now + ticks);
         // Clients draw an observed one without its glitching: tell them, a few seconds at a time.
-        QuantumState state = state(sheep);
+        GlitchState state = state(sheep);
         if (!state.isGone() && state.observedUntil() < now + OBSERVED_SYNC_TICKS / 2) setState(sheep, state.withObservedUntil(now + OBSERVED_SYNC_TICKS));
     }
 
@@ -125,7 +125,7 @@ public final class QuantumSheep {
      * within reach, each checked against its own area.
      */
     public static boolean inCounterArea(Sheep sheep) {
-        if (!ModConfigs.getBool(ModConfigs.SERVER.quantumSheepCountersObserve)) return false;
+        if (!ModConfigs.getBool(ModConfigs.SERVER.glitchSheepCountersObserve)) return false;
         BlockPos at = sheep.blockPosition();
         for (BlockPos p : BlockPos.betweenClosed(at.offset(-8, -4, -8), at.offset(8, 1, 8))) {
             if (sheep.level().getBlockEntity(p) instanceof com.jax3.barelyfunctionalcontraptions.blockentity.HerdCounterBlockEntity counter
@@ -146,7 +146,7 @@ public final class QuantumSheep {
 
     /**
      * Whether its fleece can settle on this resource: plain resource sheep only, not themed or legendary ones (they
-     * do something, and it only copies wool), so never another Quantum sheep either.
+     * do something, and it only copies wool), so never another Glitch sheep either.
      */
     public static boolean canSettleOn(SheepResource resource) {
         return resource.appearance().features().isEmpty() && resource.altar().tier() < 2;
@@ -156,7 +156,7 @@ public final class QuantumSheep {
     public static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Sheep sheep)) return;
         if (sheep.level().isClientSide()) {
-            if (!sheep.isInvisible() && !sheep.isBaby() && (sheep.tickCount & 3) == 0 && isQuantumSheep(sheep)) shimmer(sheep);
+            if (!sheep.isInvisible() && !sheep.isBaby() && (sheep.tickCount & 3) == 0 && isGlitchSheep(sheep)) shimmer(sheep);
             return;
         }
         if (!(sheep.level() instanceof ServerLevel level) || (sheep.tickCount + sheep.getId()) % INTERVAL != 0) return;
@@ -165,11 +165,11 @@ public final class QuantumSheep {
 
     /** One check: blinks it out or brings it back when it's due. */
     public static void tick(ServerLevel level, Sheep sheep) {
-        QuantumState state = state(sheep);
-        if (!isQuantumSheep(sheep)) {
-            // No longer a Quantum sheep (its infusion was taken away) while it was gone: it comes back where it is.
+        GlitchState state = state(sheep);
+        if (!isGlitchSheep(sheep)) {
+            // No longer a Glitch sheep (its infusion was taken away) while it was gone: it comes back where it is.
             if (state.isGone()) comeBack(level, sheep, false);
-            if (!state(sheep).equals(QuantumState.NONE)) setState(sheep, QuantumState.NONE);
+            if (!state(sheep).equals(GlitchState.NONE)) setState(sheep, GlitchState.NONE);
             return;
         }
         long now = level.getGameTime();
@@ -197,13 +197,13 @@ public final class QuantumSheep {
     }
 
     private static int visibleTicks(RandomSource random) {
-        return 20 * (Tuning.QUANTUM_SHEEP_VISIBLE_MIN_SECONDS
-                + random.nextInt(Tuning.QUANTUM_SHEEP_VISIBLE_MAX_SECONDS - Tuning.QUANTUM_SHEEP_VISIBLE_MIN_SECONDS + 1));
+        return 20 * (Tuning.GLITCH_SHEEP_VISIBLE_MIN_SECONDS
+                + random.nextInt(Tuning.GLITCH_SHEEP_VISIBLE_MAX_SECONDS - Tuning.GLITCH_SHEEP_VISIBLE_MIN_SECONDS + 1));
     }
 
     private static int goneTicks(RandomSource random) {
-        return 20 * (Tuning.QUANTUM_SHEEP_GONE_MIN_SECONDS
-                + random.nextInt(Tuning.QUANTUM_SHEEP_GONE_MAX_SECONDS - Tuning.QUANTUM_SHEEP_GONE_MIN_SECONDS + 1));
+        return 20 * (Tuning.GLITCH_SHEEP_GONE_MIN_SECONDS
+                + random.nextInt(Tuning.GLITCH_SHEEP_GONE_MAX_SECONDS - Tuning.GLITCH_SHEEP_GONE_MIN_SECONDS + 1));
     }
 
     /**
@@ -211,23 +211,23 @@ public final class QuantumSheep {
      * stays, and tries again a little later.
      */
     public static boolean blinkOut(ServerLevel level, Sheep sheep) {
-        return blinkOut(level, sheep, ModConfigs.getInt(ModConfigs.SERVER.quantumSheepJumpRadius));
+        return blinkOut(level, sheep, ModConfigs.getInt(ModConfigs.SERVER.glitchSheepJumpRadius));
     }
 
     /** {@link #blinkOut(ServerLevel, Sheep)} with its own jump range (GameTests, in a small structure). */
     public static boolean blinkOut(ServerLevel level, Sheep sheep, int radius) {
-        QuantumState state = state(sheep);
+        GlitchState state = state(sheep);
         Vec3 to = safeSpot(level, sheep, radius);
         if (to == null) {
-            setState(sheep, state.withNextBlink(level.getGameTime() + 20L * Tuning.QUANTUM_SHEEP_GONE_MIN_SECONDS));
+            setState(sheep, state.withNextBlink(level.getGameTime() + 20L * Tuning.GLITCH_SHEEP_GONE_MIN_SECONDS));
             return false;
         }
         Vec3 from = sheep.position().add(0, sheep.getBbHeight() * 0.5, 0);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y, from.z, 30, 0.4, 0.5, 0.4, 0.05);
         level.sendParticles(new DustParticleOptions(VIOLET, 1.0F), from.x, from.y, from.z, 10, 0.4, 0.4, 0.4, 0);
         level.playSound(null, sheep.getX(), sheep.getY(), sheep.getZ(), SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.NEUTRAL, 0.7F, 1.4F);
-        int flags = (sheep.isSheared() ? QuantumState.WAS_SHEARED : 0) | (sheep.isInvisible() ? QuantumState.WAS_INVISIBLE : 0)
-                | (sheep.isNoAi() ? QuantumState.HAD_NO_AI : 0);
+        int flags = (sheep.isSheared() ? GlitchState.WAS_SHEARED : 0) | (sheep.isInvisible() ? GlitchState.WAS_INVISIBLE : 0)
+                | (sheep.isNoAi() ? GlitchState.HAD_NO_AI : 0);
         setState(sheep, state.gone(level.getGameTime() + goneTicks(sheep.getRandom()), flags));
         hide(sheep);
         sheep.getNavigation().stop();
@@ -247,12 +247,12 @@ public final class QuantumSheep {
      * infused sheep round it.
      */
     public static void comeBack(ServerLevel level, Sheep sheep, boolean settle) {
-        QuantumState state = state(sheep);
+        GlitchState state = state(sheep);
         if (!state.isGone()) return;
-        sheep.setSheared(state.had(QuantumState.WAS_SHEARED));
+        sheep.setSheared(state.had(GlitchState.WAS_SHEARED));
         // Invisibility isn't saved with an entity, so after a reload this puts back what it was before this session.
-        sheep.setInvisible(state.had(QuantumState.WAS_INVISIBLE));
-        sheep.setNoAi(state.had(QuantumState.HAD_NO_AI));
+        sheep.setInvisible(state.had(GlitchState.WAS_INVISIBLE));
+        sheep.setNoAi(state.had(GlitchState.HAD_NO_AI));
         Optional<Identifier> settled = settle ? pick(sheep, sheep.getRandom()) : state.settled();
         setState(sheep, state.back(settled, level.getGameTime() + visibleTicks(sheep.getRandom())));
         Vec3 at = sheep.position().add(0, sheep.getBbHeight() * 0.5, 0);
@@ -264,10 +264,10 @@ public final class QuantumSheep {
     /** What its fleece could settle on here: each plain resource sheep within reach, one chance each. */
     public static List<Identifier> superposition(Sheep sheep) {
         List<Identifier> choices = new ArrayList<>();
-        AABB reach = sheep.getBoundingBox().inflate(Tuning.QUANTUM_SHEEP_ENTANGLE_RADIUS);
+        AABB reach = sheep.getBoundingBox().inflate(Tuning.GLITCH_SHEEP_ENTANGLE_RADIUS);
         for (Sheep other : sheep.level().getEntitiesOfClass(Sheep.class, reach, s -> s != sheep && s.isAlive() && !isGone(s))) {
             if (!SheepInfusionEvents.getInfusion(other).isInfused()) continue;
-            SheepInfusionEvents.getInfusedResource(other).filter(QuantumSheep::canSettleOn).ifPresent(r -> choices.add(r.id()));
+            SheepInfusionEvents.getInfusedResource(other).filter(GlitchSheep::canSettleOn).ifPresent(r -> choices.add(r.id()));
         }
         return choices;
     }

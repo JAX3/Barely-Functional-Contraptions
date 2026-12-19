@@ -2278,8 +2278,8 @@ def generate_magnet_items():
     recolour("item/resource_sheep_spawn_egg_base.png", "item/magnet_sheep_spawn_egg_base.png")
 
 
-def generate_quantum_items():
-    """The Quantum sheep's wool and spawn egg: the greyscale ball and egg recoloured violet, crossed by cyan bands like
+def generate_glitch_items():
+    """The Glitch sheep's wool and spawn egg: the greyscale ball and egg recoloured violet, crossed by cyan bands like
     interference fringes."""
     violet, cyan = hexc("#7A4FE0"), hexc("#5EF2E0")
 
@@ -2296,13 +2296,13 @@ def generate_quantum_items():
                 img.putpixel((x, y), (min(255, int(base[0] * f)), min(255, int(base[1] * f)), min(255, int(base[2] * f)), a))
         img.save(out(dst))
 
-    recolour("item/resource_wool_base.png", "item/quantum_wool.png")
-    recolour("item/resource_sheep_spawn_egg_base.png", "item/quantum_sheep_spawn_egg_base.png")
+    recolour("item/resource_wool_base.png", "item/glitch_wool.png")
+    recolour("item/resource_sheep_spawn_egg_base.png", "item/glitch_sheep_spawn_egg_base.png")
 
 
 
-def generate_quantum_glitch():
-    """The Quantum sheep's glitch: magenta-and-black missing-texture patches, drawn over its fleece and its skin in
+def generate_glitch_patches():
+    """The Glitch sheep's glitch: magenta-and-black missing-texture patches, drawn over its fleece and its skin in
     the vanilla sheep layout. Eight frames: 0-3 sparse, 4-7 dense (just before it blinks). The client cycles them."""
     magenta, black = (248, 0, 248, 255), (0, 0, 0, 255)
     # Where each layer's boxes sit on the 64x32 sheet: head, body, legs.
@@ -2329,10 +2329,10 @@ def generate_quantum_glitch():
                         if img.getpixel((x, y))[3] == 0:
                             painted += 1
                         img.putpixel((x, y), magenta if (x + y) % 2 == 0 else black)
-            img.save(out(f"entity/sheep/quantum_glitch_{layer}_{frame}.png"))
+            img.save(out(f"entity/sheep/glitch_patches_{layer}_{frame}.png"))
 
-def generate_quantum_wool():
-    """Quantum fleece in the vanilla sheep wool layout: violet wool crossed by thin cyan fringes (an interference
+def generate_glitch_wool():
+    """Glitch fleece in the vanilla sheep wool layout: violet wool crossed by thin cyan fringes (an interference
     pattern), with a few bright specks, and dark violet legs."""
     rnd = random.Random(1935)
     img = Image.new("RGBA", (64, 32), CLEAR)
@@ -2371,7 +2371,7 @@ def generate_quantum_wool():
     fill(legs["top"], lambda x, y: dark)
     for face in ("east", "north", "west", "south"):
         fill(legs[face], lambda x, y: dark, lambda x, y, w, h: y < 4)
-    img.save(out("entity/sheep/quantum_wool.png"))
+    img.save(out("entity/sheep/glitch_wool.png"))
 
 
 def generate_magnet_wool():
@@ -4971,9 +4971,9 @@ def main():
     generate_melon_wool()
     generate_magnet_wool()
     generate_magnet_items()
-    generate_quantum_wool()
-    generate_quantum_glitch()
-    generate_quantum_items()
+    generate_glitch_wool()
+    generate_glitch_patches()
+    generate_glitch_items()
     generate_sheep_bones()
     generate_sheep_extras()
     generate_block()

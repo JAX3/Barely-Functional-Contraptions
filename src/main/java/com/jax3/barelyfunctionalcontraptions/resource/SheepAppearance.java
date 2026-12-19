@@ -134,9 +134,9 @@ public record SheepAppearance(Optional<Identifier> woolTexture, List<Feature> fe
         MAGNET,
         /**
          * It blinks out and back in somewhere near, and each time it comes back its fleece settles on the wool of one
-         * of the infused sheep round it. A Herd Counter watching it pins it down (see QuantumSheep).
+         * of the infused sheep round it. A Herd Counter watching it pins it down (see GlitchSheep).
          */
-        QUANTUM;
+        GLITCH;
 
         public static final Codec<Feature> CODEC = StringRepresentable.fromEnum(Feature::values);
 

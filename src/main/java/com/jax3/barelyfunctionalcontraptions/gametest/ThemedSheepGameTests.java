@@ -88,7 +88,7 @@ final class ThemedSheepGameTests {
         expected.put("explosive", List.of(Feature.FUSE));
         expected.put("energy", List.of(Feature.CHARGED));
         expected.put("magnet", List.of(Feature.MAGNET));
-        expected.put("quantum", List.of(Feature.QUANTUM));
+        expected.put("glitch", List.of(Feature.GLITCH));
         expected.forEach((name, features) -> {
             SheepResource resource = registry.byId(BarelyFunctionalContraptions.id(name)).orElseThrow(() -> new AssertionError("missing themed sheep " + name));
             for (var feature : features) {
@@ -287,7 +287,7 @@ final class ThemedSheepGameTests {
 
     static void themedAdvancements(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet", "quantum")) {
+        for (String name : List.of("hay", "snow", "wither", "dragon", "glow_ink", "skeleton", "wither_skeleton", "spider", "warden", "blaze", "ghast", "tide", "explosive", "energy", "magnet", "glitch")) {
             var adv = server.getAdvancements().get(BarelyFunctionalContraptions.id("contraptions/sheep/" + name));
             h.assertTrue(adv != null && adv.value().parent().map(BarelyFunctionalContraptions.id("contraptions/infuse_sheep")::equals).orElse(false),
                     "themed advancement " + name + " is loaded under Infuse a Sheep");

@@ -96,7 +96,7 @@ Stop adding features and polish what's there when you notice any of these:
 
 ## Current release: 1.5.47
 
-**Theme:** one sheep, the Quantum sheep (rule 10), from Parked ideas (parked 2026-11-27, so past the two weeks of
+**Theme:** one sheep, the Glitch sheep (rule 10), from Parked ideas (parked as the Quantum Sheep on 2026-11-27, so past the two weeks of
 rule 9). Infused with an Ender Pearl, it blinks out and back within 8 blocks, and its fleece settles on the wool of a
 plain resource sheep near it; shearing gives half of that wool.
 - **Rule 1:** it's a sheep, and it only works among other sheep: its wool is a copy of theirs.

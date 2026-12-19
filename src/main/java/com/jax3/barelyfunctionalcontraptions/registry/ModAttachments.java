@@ -68,12 +68,12 @@ public final class ModAttachments {
                     .sync(net.minecraft.world.item.ItemStack.OPTIONAL_LIST_STREAM_CODEC)
                     .build());
 
-    /** Where a Quantum sheep is in its blinking, and what its fleece settled on. Persisted once it's started, and synced (its fleece, Jade). */
-    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.QuantumState>> QUANTUM_STATE = REGISTER.register("quantum_state",
-            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.QuantumState.NONE)
-                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.QuantumState.CODEC,
-                            state -> !state.equals(com.jax3.barelyfunctionalcontraptions.entity.QuantumState.NONE))
-                    .sync(com.jax3.barelyfunctionalcontraptions.entity.QuantumState.STREAM_CODEC)
+    /** Where a Glitch sheep is in its blinking, and what its fleece settled on. Persisted once it's started, and synced (its fleece, Jade). */
+    public static final Supplier<AttachmentType<com.jax3.barelyfunctionalcontraptions.entity.GlitchState>> GLITCH_STATE = REGISTER.register("glitch_state",
+            () -> AttachmentType.builder(() -> com.jax3.barelyfunctionalcontraptions.entity.GlitchState.NONE)
+                    .serialize(com.jax3.barelyfunctionalcontraptions.entity.GlitchState.CODEC,
+                            state -> !state.equals(com.jax3.barelyfunctionalcontraptions.entity.GlitchState.NONE))
+                    .sync(com.jax3.barelyfunctionalcontraptions.entity.GlitchState.STREAM_CODEC)
                     .build());
 
     private ModAttachments() {}

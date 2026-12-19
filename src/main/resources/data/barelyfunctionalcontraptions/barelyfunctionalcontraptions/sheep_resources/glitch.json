@@ -20,9 +20,9 @@
   },
   "growth_item": "minecraft:ender_pearl",
   "appearance": {
-    "wool_texture": "barelyfunctionalcontraptions:textures/entity/sheep/quantum_wool.png",
+    "wool_texture": "barelyfunctionalcontraptions:textures/entity/sheep/glitch_wool.png",
     "features": [
-      "quantum"
+      "glitch"
     ],
     "feature_color": "#5EF2E0"
   },

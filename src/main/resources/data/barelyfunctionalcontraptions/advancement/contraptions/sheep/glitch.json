@@ -5,10 +5,10 @@
       "id": "minecraft:ender_pearl"
     },
     "title": {
-      "translate": "advancements.barelyfunctionalcontraptions.sheep.quantum.title"
+      "translate": "advancements.barelyfunctionalcontraptions.sheep.glitch.title"
     },
     "description": {
-      "translate": "advancements.barelyfunctionalcontraptions.sheep.quantum.description"
+      "translate": "advancements.barelyfunctionalcontraptions.sheep.glitch.description"
     },
     "frame": "task"
   },

@@ -110,10 +110,10 @@
         }
       },
       {
-        "when": "barelyfunctionalcontraptions:quantum",
+        "when": "barelyfunctionalcontraptions:glitch",
         "model": {
           "type": "minecraft:model",
-          "model": "barelyfunctionalcontraptions:item/quantum_wool"
+          "model": "barelyfunctionalcontraptions:item/glitch_wool"
         }
       }
     ],

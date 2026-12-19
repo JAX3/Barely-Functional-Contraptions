@@ -100,6 +100,15 @@ What each resource wool gives in the Mechanical Separator, with its power and ti
 
 2-4 Ghast Tear, 1 Gunpowder. 40,000 FE over 8 seconds.
 
+## Glitch Wool
+
+<Row>
+  <ItemImage id="barelyfunctionalcontraptions:resource_wool" components="barelyfunctionalcontraptions:sheep_resource='barelyfunctionalcontraptions:glitch'" />
+  <ItemImage id="minecraft:ender_pearl" />
+</Row>
+
+1 Ender Pearl, 1 Amethyst Shard, sometimes Chorus Fruit (10%). 40,000 FE over 8 seconds.
+
 ## Glow Ink Wool
 
 <Row>
@@ -162,15 +171,6 @@ What each resource wool gives in the Mechanical Separator, with its power and ti
 </Row>
 
 2-4 Netherite Scrap, 2 String. 80,000 FE over 15 seconds.
-
-## Quantum Wool
-
-<Row>
-  <ItemImage id="barelyfunctionalcontraptions:resource_wool" components="barelyfunctionalcontraptions:sheep_resource='barelyfunctionalcontraptions:quantum'" />
-  <ItemImage id="minecraft:ender_pearl" />
-</Row>
-
-1 Ender Pearl, 1 Amethyst Shard, sometimes Chorus Fruit (10%). 40,000 FE over 8 seconds.
 
 ## Quartz Wool
 

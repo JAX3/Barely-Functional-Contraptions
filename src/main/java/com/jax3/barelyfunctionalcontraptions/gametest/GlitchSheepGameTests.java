@@ -2,8 +2,8 @@ package com.jax3.barelyfunctionalcontraptions.gametest;
 
 import com.jax3.barelyfunctionalcontraptions.BarelyFunctionalContraptions;
 import com.jax3.barelyfunctionalcontraptions.blockentity.HerdCounterBlockEntity;
-import com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep;
-import com.jax3.barelyfunctionalcontraptions.entity.QuantumState;
+import com.jax3.barelyfunctionalcontraptions.entity.GlitchSheep;
+import com.jax3.barelyfunctionalcontraptions.entity.GlitchState;
 import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusion;
 import com.jax3.barelyfunctionalcontraptions.entity.SheepInfusionEvents;
 import com.jax3.barelyfunctionalcontraptions.item.ResourceWoolItem;
@@ -22,23 +22,23 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.IShearable;
 
-/** The Quantum sheep: blinking out and back, where it comes back, what its fleece settles on, and the Herd Counter that pins it down. */
-final class QuantumSheepGameTests {
-    private QuantumSheepGameTests() {}
+/** The Glitch sheep: blinking out and back, where it comes back, what its fleece settles on, and the Herd Counter that pins it down. */
+final class GlitchSheepGameTests {
+    private GlitchSheepGameTests() {}
 
-    static final Identifier QUANTUM = BarelyFunctionalContraptions.id("quantum");
+    static final Identifier GLITCH = BarelyFunctionalContraptions.id("glitch");
 
-    /** A stone floor over the whole big structure, and a Quantum sheep (no AI) in its middle; world positions. */
-    private static Sheep quantumOnFloor(GameTestHelper h) {
+    /** A stone floor over the whole big structure, and a Glitch sheep (no AI) in its middle; world positions. */
+    private static Sheep glitchOnFloor(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(11, 0, 11))) h.setBlock(p, Blocks.STONE);
-        return ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 1, 6)), "quantum");
+        return ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 1, 6)), "glitch");
     }
 
     /** Brings it back at once, the way its own check does when its time is up. */
     private static void dueNow(GameTestHelper h, Sheep sheep) {
-        QuantumState s = QuantumSheep.state(sheep);
-        sheep.setData(ModAttachments.QUANTUM_STATE, new QuantumState(s.settled(), s.nextBlink(), h.getLevel().getGameTime(), s.hiddenFlags()));
-        QuantumSheep.tick(h.getLevel(), sheep);
+        GlitchState s = GlitchSheep.state(sheep);
+        sheep.setData(ModAttachments.GLITCH_STATE, new GlitchState(s.settled(), s.nextBlink(), h.getLevel().getGameTime(), s.hiddenFlags()));
+        GlitchSheep.tick(h.getLevel(), sheep);
     }
 
     /**
@@ -46,13 +46,15 @@ final class QuantumSheepGameTests {
      * is up it comes back as it was (wool on, its AI as before).
      */
     static void blinksOutAndBack(GameTestHelper h) {
-        Sheep sheep = quantumOnFloor(h);
-        h.assertTrue(QuantumSheep.isQuantumSheep(sheep), "it's a Quantum sheep");
-        h.assertTrue(SheepResourceRegistry.server().byFeedingItem(new ItemStack(Items.ENDER_PEARL)).map(r -> r.id().equals(QUANTUM)).orElse(false),
-                "an Ender Pearl is what makes a Quantum sheep");
+        Sheep sheep = glitchOnFloor(h);
+        h.assertTrue(GlitchSheep.isGlitchSheep(sheep), "it's a Glitch sheep");
+        h.assertTrue(SheepResourceRegistry.server().byFeedingItem(new ItemStack(Items.ENDER_PEARL)).map(r -> r.id().equals(GLITCH)).orElse(false),
+                "an Ender Pearl is what makes a Glitch sheep");
+        h.assertTrue(SheepResourceRegistry.server().byId(BarelyFunctionalContraptions.id("quantum")).map(r -> r.id().equals(GLITCH)).orElse(false),
+                "its old id (the Quantum sheep) finds the Glitch sheep");
         Vec3 from = sheep.position();
-        h.assertTrue(QuantumSheep.blinkOut(h.getLevel(), sheep, 4), "it finds somewhere to come back to");
-        h.assertTrue(QuantumSheep.isGone(sheep) && sheep.isInvisible(), "gone: invisible");
+        h.assertTrue(GlitchSheep.blinkOut(h.getLevel(), sheep, 4), "it finds somewhere to come back to");
+        h.assertTrue(GlitchSheep.isGone(sheep) && sheep.isInvisible(), "gone: invisible");
         h.assertFalse(((IShearable) sheep).isShearable(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition()), "nothing can shear it while it's gone");
         float health = sheep.getHealth();
         sheep.hurtServer(h.getLevel(), h.getLevel().damageSources().generic(), 4);
@@ -61,10 +63,10 @@ final class QuantumSheepGameTests {
         h.assertTrue(moved >= 1.9 && moved <= 4.01, "it moved 2 to 4 blocks, moved " + moved);
         h.assertTrue(h.getLevel().getBlockState(sheep.blockPosition().below()).is(Blocks.STONE), "onto the stone floor");
         dueNow(h, sheep);
-        h.assertFalse(QuantumSheep.isGone(sheep) || sheep.isInvisible(), "it's back and visible");
+        h.assertFalse(GlitchSheep.isGone(sheep) || sheep.isInvisible(), "it's back and visible");
         h.assertFalse(sheep.isSheared(), "with its wool on, as it had");
         h.assertTrue(sheep.isNoAi(), "and its AI as it was (off, for the test)");
-        h.assertTrue(QuantumSheep.state(sheep).nextBlink() > h.getLevel().getGameTime() + 20L * 29, "its next blink is 30 to 90 seconds off");
+        h.assertTrue(GlitchSheep.state(sheep).nextBlink() > h.getLevel().getGameTime() + 20L * 29, "its next blink is 30 to 90 seconds off");
         h.assertTrue(((IShearable) sheep).isShearable(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition()), "it can be sheared again");
         h.succeed();
     }
@@ -75,7 +77,7 @@ final class QuantumSheepGameTests {
      */
     static void comesBackOnlyOnSafeGround(GameTestHelper h) {
         for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 0, 0), new BlockPos(11, 0, 11))) h.setBlock(p, Blocks.MAGMA_BLOCK);
-        Sheep sheep = ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 1, 6)), "quantum");
+        Sheep sheep = ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 1, 6)), "glitch");
         var level = h.getLevel();
         BlockPos water = h.absolutePos(new BlockPos(3, 1, 6)), fence = h.absolutePos(new BlockPos(6, 1, 3)), slab = h.absolutePos(new BlockPos(9, 1, 6));
         h.setBlock(new BlockPos(3, 0, 6), Blocks.STONE);
@@ -83,20 +85,20 @@ final class QuantumSheepGameTests {
         h.setBlock(new BlockPos(6, 1, 3), Blocks.OAK_FENCE);
         h.setBlock(new BlockPos(9, 0, 6), Blocks.STONE);
         h.setBlock(new BlockPos(9, 2, 6), Blocks.STONE_SLAB);
-        h.assertFalse(QuantumSheep.standsAt(level, sheep, h.absolutePos(new BlockPos(5, 1, 6))), "not on magma");
-        h.assertFalse(QuantumSheep.standsAt(level, sheep, water), "not into water");
-        h.assertFalse(QuantumSheep.standsAt(level, sheep, fence.above()), "not on top of a fence");
-        h.assertFalse(QuantumSheep.standsAt(level, sheep, slab), "not with a slab where its head would be");
+        h.assertFalse(GlitchSheep.standsAt(level, sheep, h.absolutePos(new BlockPos(5, 1, 6))), "not on magma");
+        h.assertFalse(GlitchSheep.standsAt(level, sheep, water), "not into water");
+        h.assertFalse(GlitchSheep.standsAt(level, sheep, fence.above()), "not on top of a fence");
+        h.assertFalse(GlitchSheep.standsAt(level, sheep, slab), "not with a slab where its head would be");
         Vec3 from = sheep.position();
-        h.assertFalse(QuantumSheep.blinkOut(level, sheep, 4), "with nowhere safe in reach it doesn't go");
-        h.assertFalse(QuantumSheep.isGone(sheep) || sheep.isInvisible(), "and stays, visible");
+        h.assertFalse(GlitchSheep.blinkOut(level, sheep, 4), "with nowhere safe in reach it doesn't go");
+        h.assertFalse(GlitchSheep.isGone(sheep) || sheep.isInvisible(), "and stays, visible");
         h.assertTrue(sheep.position().equals(from), "where it was");
         // One good spot: it's the only place it comes back to.
         BlockPos good = h.absolutePos(new BlockPos(6, 1, 9));
         h.setBlock(new BlockPos(6, 0, 9), Blocks.STONE);
-        h.assertTrue(QuantumSheep.standsAt(level, sheep, good), "stone with air above is safe");
+        h.assertTrue(GlitchSheep.standsAt(level, sheep, good), "stone with air above is safe");
         for (int i = 0; i < 20; i++) {
-            Vec3 spot = QuantumSheep.safeSpot(level, sheep, 4);
+            Vec3 spot = GlitchSheep.safeSpot(level, sheep, 4);
             h.assertTrue(spot == null || spot.equals(Vec3.atBottomCenterOf(good)), "only the stone spot, got " + spot);
         }
         h.succeed();
@@ -107,13 +109,13 @@ final class QuantumSheepGameTests {
      * Wither sheep), and shearing gives that wool at half the amount; with none near, its own wool.
      */
     static void settlesOnNearbyResourceSheep(GameTestHelper h) {
-        Sheep sheep = quantumOnFloor(h);
+        Sheep sheep = glitchOnFloor(h);
         for (int i = 0; i < 3; i++) ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(2 + i, 1, 2)), "iron");
         ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(9, 1, 2)), "gold");
         ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(2, 1, 9)), "magnet");
         ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(9, 1, 9)), "wither");
         Identifier iron = BarelyFunctionalContraptions.id("iron"), gold = BarelyFunctionalContraptions.id("gold");
-        var shares = QuantumSheep.shares(sheep);
+        var shares = GlitchSheep.shares(sheep);
         h.assertTrue(shares.size() == 2 && shares.getOrDefault(iron, 0) == 3 && shares.getOrDefault(gold, 0) == 1
                 && shares.keySet().iterator().next().equals(iron), "it could settle on Iron (3) or Gold (1), most first, got " + shares);
         int ironTimes = 0;
@@ -121,28 +123,28 @@ final class QuantumSheepGameTests {
         for (int i = 0; i < 200; i++) {
             // Back to the middle each time, so every sheep stays in reach however it wandered.
             sheep.teleportTo(centre.x, centre.y, centre.z);
-            QuantumSheep.blinkOut(h.getLevel(), sheep, 2);
+            GlitchSheep.blinkOut(h.getLevel(), sheep, 2);
             dueNow(h, sheep);
-            Optional<Identifier> settled = QuantumSheep.state(sheep).settled();
+            Optional<Identifier> settled = GlitchSheep.state(sheep).settled();
             h.assertTrue(settled.isPresent() && (settled.get().equals(iron) || settled.get().equals(gold)), "it settles on Iron or Gold, got " + settled);
             if (settled.get().equals(iron)) ironTimes++;
         }
         h.assertTrue(ironTimes > 120 && ironTimes < 185, "Iron about three times in four, got " + ironTimes + " of 200");
 
         // Shearing it settled on Iron gives Iron wool, about half an Iron sheep's.
-        sheep.setData(ModAttachments.QUANTUM_STATE, new QuantumState(Optional.of(iron), h.getLevel().getGameTime() + 2_000, 0, 0));
+        sheep.setData(ModAttachments.GLITCH_STATE, new GlitchState(Optional.of(iron), h.getLevel().getGameTime() + 2_000, 0, 0));
         List<ItemStack> drops = ((IShearable) sheep).onSheared(null, new ItemStack(Items.SHEARS), h.getLevel(), sheep.blockPosition());
         int ironWool = drops.stream().filter(s -> s.is(ModItems.RESOURCE_WOOL.get()) && iron.equals(ResourceWoolItem.getResourceId(s))).mapToInt(ItemStack::getCount).sum();
         int full = SheepResourceRegistry.server().byId(iron).orElseThrow().effectiveWoolDropCount();
         h.assertTrue(ironWool >= 1 && ironWool <= Math.max(1, (full + 2) / 2 + 1), "Iron wool at half the amount (an Iron sheep gives " + full + "), got " + drops);
-        h.assertTrue(drops.stream().noneMatch(s -> QUANTUM.equals(ResourceWoolItem.getResourceId(s))), "and none of its own");
+        h.assertTrue(drops.stream().noneMatch(s -> GLITCH.equals(ResourceWoolItem.getResourceId(s))), "and none of its own");
 
         // On its own: it settles on nothing and grows its own wool.
-        Sheep alone = ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 12, 6)), "quantum");
+        Sheep alone = ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(6, 12, 6)), "glitch");
         h.setBlock(new BlockPos(6, 11, 6), Blocks.STONE);
-        h.assertTrue(QuantumSheep.superposition(alone).isEmpty(), "nothing near it to settle on");
+        h.assertTrue(GlitchSheep.superposition(alone).isEmpty(), "nothing near it to settle on");
         List<ItemStack> own = ((IShearable) alone).onSheared(null, new ItemStack(Items.SHEARS), h.getLevel(), alone.blockPosition());
-        h.assertTrue(own.stream().anyMatch(s -> QUANTUM.equals(ResourceWoolItem.getResourceId(s))), "it gives its own Quantum wool, got " + own);
+        h.assertTrue(own.stream().anyMatch(s -> GLITCH.equals(ResourceWoolItem.getResourceId(s))), "it gives its own Glitch wool, got " + own);
         h.succeed();
     }
 
@@ -154,26 +156,26 @@ final class QuantumSheepGameTests {
         HerdCounterBlockEntity counter = ModGameTests.buildHerdCounter(h);
         BlockPos at = counter.getBlockPos();
         var level = h.getLevel();
-        Sheep sheep = ModGameTests.echoSheep(h, at.offset(0, 0, 3), "quantum");
+        Sheep sheep = ModGameTests.echoSheep(h, at.offset(0, 0, 3), "glitch");
         ModGameTests.echoSheep(h, at.offset(2, 0, 3), "iron");
         Identifier iron = BarelyFunctionalContraptions.id("iron");
-        sheep.setData(ModAttachments.QUANTUM_STATE, new QuantumState(Optional.of(iron), level.getGameTime(), 0, 0));
+        sheep.setData(ModAttachments.GLITCH_STATE, new GlitchState(Optional.of(iron), level.getGameTime(), 0, 0));
         counter.count(level, at, level.getBlockState(at));
         h.assertTrue(counter.total() == 2, "it counts both sheep, got " + counter.total());
-        h.assertTrue(QuantumSheep.isObserved(sheep, level.getGameTime()), "counting it observes it");
-        h.assertTrue(QuantumSheep.looksObserved(sheep, level.getGameTime()), "and clients are told, so it's drawn without its glitch");
-        h.assertTrue(QuantumSheep.inCounterArea(sheep), "and it stands in the counter's area");
-        QuantumSheep.tick(level, sheep);
-        h.assertFalse(QuantumSheep.isGone(sheep), "due to blink, it stays while it's watched");
-        h.assertTrue(QuantumSheep.state(sheep).nextBlink() > level.getGameTime(), "its blink is put off");
-        h.assertTrue(QuantumSheep.state(sheep).settled().map(iron::equals).orElse(false), "its fleece stays on Iron");
+        h.assertTrue(GlitchSheep.isObserved(sheep, level.getGameTime()), "counting it observes it");
+        h.assertTrue(GlitchSheep.looksObserved(sheep, level.getGameTime()), "and clients are told, so it's drawn without its glitch");
+        h.assertTrue(GlitchSheep.inCounterArea(sheep), "and it stands in the counter's area");
+        GlitchSheep.tick(level, sheep);
+        h.assertFalse(GlitchSheep.isGone(sheep), "due to blink, it stays while it's watched");
+        h.assertTrue(GlitchSheep.state(sheep).nextBlink() > level.getGameTime(), "its blink is put off");
+        h.assertTrue(GlitchSheep.state(sheep).settled().map(iron::equals).orElse(false), "its fleece stays on Iron");
         level.removeBlock(at, false);
         long watched = level.getGameTime();
-        ModGameTests.waitFor(h, 60, () -> !QuantumSheep.isObserved(sheep, level.getGameTime()), () -> "the watch never ran out", () -> {
+        ModGameTests.waitFor(h, 60, () -> !GlitchSheep.isObserved(sheep, level.getGameTime()), () -> "the watch never ran out", () -> {
             h.assertTrue(level.getGameTime() - watched >= 20, "the watch lasts until about the next count");
-            sheep.setData(ModAttachments.QUANTUM_STATE, QuantumSheep.state(sheep).withNextBlink(level.getGameTime()));
-            QuantumSheep.tick(level, sheep);
-            h.assertTrue(QuantumSheep.isGone(sheep), "unwatched and due, it blinks out");
+            sheep.setData(ModAttachments.GLITCH_STATE, GlitchSheep.state(sheep).withNextBlink(level.getGameTime()));
+            GlitchSheep.tick(level, sheep);
+            h.assertTrue(GlitchSheep.isGone(sheep), "unwatched and due, it blinks out");
             HerdCounterBlockEntity again = ModGameTests.buildHerdCounter(h);
             again.count(level, again.getBlockPos(), level.getBlockState(again.getBlockPos()));
             h.assertTrue(again.total() == 1, "a counter doesn't count it while it's gone, got " + again.total());
@@ -183,18 +185,18 @@ final class QuantumSheepGameTests {
 
     /** Saved while gone, it loads gone (AI paused, marked sheared), is hidden again as it joins the world, and still comes back as it was. */
     static void savedWhileGone(GameTestHelper h) {
-        Sheep sheep = quantumOnFloor(h);
+        Sheep sheep = glitchOnFloor(h);
         sheep.setNoAi(false);
-        QuantumSheep.blinkOut(h.getLevel(), sheep, 4);
+        GlitchSheep.blinkOut(h.getLevel(), sheep, 4);
         var saved = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess());
         sheep.saveWithoutId(saved);
         Sheep copy = com.jax3.barelyfunctionalcontraptions.compat.Vanilla.SHEEP.create(h.getLevel(), net.minecraft.world.entity.EntitySpawnReason.LOAD);
         copy.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, h.getLevel().registryAccess(), saved.buildResult()));
-        h.assertTrue(QuantumSheep.isGone(copy), "the copy loads gone");
+        h.assertTrue(GlitchSheep.isGone(copy), "the copy loads gone");
         h.assertTrue(copy.isNoAi(), "the copy loads with its AI paused");
         h.assertTrue(copy.isSheared(), "the copy loads marked sheared");
-        QuantumState state = QuantumSheep.state(copy);
-        h.assertTrue(!state.had(QuantumState.WAS_SHEARED) && !state.had(QuantumState.WAS_INVISIBLE) && !state.had(QuantumState.HAD_NO_AI),
+        GlitchState state = GlitchSheep.state(copy);
+        h.assertTrue(!state.had(GlitchState.WAS_SHEARED) && !state.had(GlitchState.WAS_INVISIBLE) && !state.had(GlitchState.HAD_NO_AI),
                 "it remembers it had its wool, was visible and had its AI");
         copy.setUUID(java.util.UUID.randomUUID());
         h.getLevel().addFreshEntity(copy);
@@ -206,13 +208,13 @@ final class QuantumSheepGameTests {
     }
 
     /** Its infusion taken away while it's gone: it comes back where it is, a plain sheep, its state cleared. */
-    static void notQuantumAnyMore(GameTestHelper h) {
-        Sheep sheep = quantumOnFloor(h);
-        QuantumSheep.blinkOut(h.getLevel(), sheep, 4);
+    static void notGlitchAnyMore(GameTestHelper h) {
+        Sheep sheep = glitchOnFloor(h);
+        GlitchSheep.blinkOut(h.getLevel(), sheep, 4);
         SheepInfusionEvents.setInfusion(sheep, SheepInfusion.NONE);
-        QuantumSheep.tick(h.getLevel(), sheep);
-        h.assertFalse(QuantumSheep.isGone(sheep) || sheep.isInvisible() || sheep.isSheared(), "it's back, visible, wool on");
-        h.assertFalse(sheep.hasData(ModAttachments.QUANTUM_STATE), "with no Quantum state left");
+        GlitchSheep.tick(h.getLevel(), sheep);
+        h.assertFalse(GlitchSheep.isGone(sheep) || sheep.isInvisible() || sheep.isSheared(), "it's back, visible, wool on");
+        h.assertFalse(sheep.hasData(ModAttachments.GLITCH_STATE), "with no Glitch state left");
         h.succeed();
     }
 }

@@ -125,13 +125,13 @@ Sixteen resources turn sheep into little versions of the mob (or place) they com
   <Entity id="minecraft:sheep" x="2.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:explosive',uses_remaining:100}},NoAI:1b}" />
   <Entity id="minecraft:sheep" x="4.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:energy',uses_remaining:100}},NoAI:1b}" />
   <Entity id="minecraft:sheep" x="6.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:magnet',uses_remaining:100}},NoAI:1b}" />
-  <Entity id="minecraft:sheep" x="8.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:quantum',uses_remaining:100}},NoAI:1b}" />
+  <Entity id="minecraft:sheep" x="8.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:glitch',uses_remaining:100}},NoAI:1b}" />
   <Entity id="minecraft:sheep" x="10.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:warden',uses_remaining:100}},NoAI:1b}" />
   <Entity id="minecraft:sheep" x="12.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:wither',uses_remaining:100}},NoAI:1b}" />
   <Entity id="minecraft:sheep" x="14.5" y="1" z="3.5" rotationY="-30" data="{'neoforge:attachments':{'barelyfunctionalcontraptions:sheep_infusion':{resource:'barelyfunctionalcontraptions:dragon',uses_remaining:100}},NoAI:1b}" />
 </GameScene>
 
-*The themed sheep: Hay, Snow, Glow Ink, Blaze, Ghast, Spider, Skeleton, Wither Skeleton, Tide, Explosive, Energy, Magnet, Quantum, Warden, Wither and Dragon.*
+*The themed sheep: Hay, Snow, Glow Ink, Blaze, Ghast, Spider, Skeleton, Wither Skeleton, Tide, Explosive, Energy, Magnet, Glitch, Warden, Wither and Dragon.*
 
 - Hay Bale: a hay fleece (wheat).
 - Snow Block: a snowy fleece, and it leaves snow wherever it walks, like a Snow Golem (snowballs).

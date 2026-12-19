@@ -5,10 +5,10 @@
     "component": "barelyfunctionalcontraptions:sheep_resource",
     "cases": [
       {
-        "when": "barelyfunctionalcontraptions:quantum",
+        "when": "barelyfunctionalcontraptions:glitch",
         "model": {
           "type": "minecraft:model",
-          "model": "barelyfunctionalcontraptions:item/quantum_sheep_spawn_egg"
+          "model": "barelyfunctionalcontraptions:item/glitch_sheep_spawn_egg"
         }
       },
       {

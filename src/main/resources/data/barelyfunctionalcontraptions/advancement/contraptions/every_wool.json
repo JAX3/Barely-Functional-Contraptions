@@ -393,14 +393,14 @@
         ]
       }
     },
-    "quantum": {
+    "glitch": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": "barelyfunctionalcontraptions:resource_wool",
             "components": {
-              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:quantum"
+              "barelyfunctionalcontraptions:sheep_resource": "barelyfunctionalcontraptions:glitch"
             }
           }
         ]
@@ -496,7 +496,7 @@
       "magnet"
     ],
     [
-      "quantum"
+      "glitch"
     ]
   ],
   "rewards": {

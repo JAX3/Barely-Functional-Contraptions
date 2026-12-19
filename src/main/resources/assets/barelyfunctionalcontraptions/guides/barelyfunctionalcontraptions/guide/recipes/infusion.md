@@ -100,6 +100,15 @@ Infuse with 1 Tnt, with 2 Gunpowder, 1 Fire Charge. Tier 1.
 
 Infuse with 1 Ghast Tear, with 2 Soul Sand, 1 Golden Apple. Tier 1.
 
+## Glitch
+
+<Row>
+  <ItemImage id="barelyfunctionalcontraptions:resource_wool" components="barelyfunctionalcontraptions:sheep_resource='barelyfunctionalcontraptions:glitch'" />
+  <ItemImage id="minecraft:ender_pearl" />
+</Row>
+
+Infuse with 1 Ender Pearl, with 2 Popped Chorus Fruit, 1 Amethyst Shard. Tier 1.
+
 ## Glow Ink
 
 <Row>
@@ -162,15 +171,6 @@ Infuse with 1 Lodestone, with 2 Compass, 1 Iron Block. Tier 1.
 </Row>
 
 Infuse with 1 Netherite Scrap, with 2 Ancient Debris, 1 Ender Eye. Tier 2.
-
-## Quantum
-
-<Row>
-  <ItemImage id="barelyfunctionalcontraptions:resource_wool" components="barelyfunctionalcontraptions:sheep_resource='barelyfunctionalcontraptions:quantum'" />
-  <ItemImage id="minecraft:ender_pearl" />
-</Row>
-
-Infuse with 1 Ender Pearl, with 2 Popped Chorus Fruit, 1 Amethyst Shard. Tier 1.
 
 ## Quartz
 

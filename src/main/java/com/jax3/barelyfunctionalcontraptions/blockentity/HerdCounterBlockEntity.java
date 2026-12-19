@@ -189,11 +189,11 @@ public class HerdCounterBlockEntity extends BlockEntity implements AreaDisplay, 
     /** Counts the sheep in its area, then updates its screen and its comparator. */
     public void count(ServerLevel level, BlockPos pos, BlockState state) {
         AABB area = area(pos, state.getValue(HerdCounterBlock.FACING));
-        // A Quantum sheep that has blinked out isn't there to count.
+        // A Glitch sheep that has blinked out isn't there to count.
         List<Sheep> sheep = level.getEntitiesOfClass(Sheep.class, area, s -> s.isAlive() && area.contains(s.position())
-                && !com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.isGone(s));
-        // Counting a Quantum sheep observes it: it stays put until the next count.
-        for (Sheep s : sheep) com.jax3.barelyfunctionalcontraptions.entity.QuantumSheep.observe(level, s, Tuning.HERD_COUNTER_INTERVAL + 10);
+                && !com.jax3.barelyfunctionalcontraptions.entity.GlitchSheep.isGone(s));
+        // Counting a Glitch sheep observes it: it stays put until the next count.
+        for (Sheep s : sheep) com.jax3.barelyfunctionalcontraptions.entity.GlitchSheep.observe(level, s, Tuning.HERD_COUNTER_INTERVAL + 10);
         total = sheep.size();
         lambs = ready = sheared = low = 0;
         byResource.clear();

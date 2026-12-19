@@ -151,8 +151,8 @@ public final class ModConfigs {
         public final ModConfigSpec.IntValue magnetSheepRadius;
         public final ModConfigSpec.DoubleValue magnetSheepFlipChance;
         public final ModConfigSpec.BooleanValue magnetSheepPullsPlayerDrops;
-        public final ModConfigSpec.IntValue quantumSheepJumpRadius;
-        public final ModConfigSpec.BooleanValue quantumSheepCountersObserve;
+        public final ModConfigSpec.IntValue glitchSheepJumpRadius;
+        public final ModConfigSpec.BooleanValue glitchSheepCountersObserve;
         public final ModConfigSpec.IntValue crateControllerRange;
         public final ModConfigSpec.IntValue crateControllerMaxCrates;
         public final ModConfigSpec.DoubleValue speedUpgradeTime;
@@ -485,11 +485,11 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.magnet_sheep.pullsPlayerDrops").define("pullsPlayerDrops", true);
             b.pop();
 
-            b.comment("Quantum sheep (infused with an Ender Pearl: blinks out and back in somewhere near, its fleece settling on the wool of a resource sheep round it)").translation("barelyfunctionalcontraptions.configuration.quantum_sheep").push("quantum_sheep");
-            quantumSheepJumpRadius = b.comment("How far from where it vanished it can come back, in blocks. Fences and walls don't stop it.")
-                    .translation("barelyfunctionalcontraptions.configuration.quantum_sheep.jumpRadius").defineInRange("jumpRadius", 8, 1, 16);
-            quantumSheepCountersObserve = b.comment("Whether a Herd Counter observes the sheep in its area: an observed Quantum sheep doesn't blink, and its fleece stays as it is.")
-                    .translation("barelyfunctionalcontraptions.configuration.quantum_sheep.countersObserve").define("countersObserve", true);
+            b.comment("Glitch sheep (infused with an Ender Pearl: blinks out and back in somewhere near, its fleece settling on the wool of a resource sheep round it)").translation("barelyfunctionalcontraptions.configuration.glitch_sheep").push("glitch_sheep");
+            glitchSheepJumpRadius = b.comment("How far from where it vanished it can come back, in blocks. Fences and walls don't stop it.")
+                    .translation("barelyfunctionalcontraptions.configuration.glitch_sheep.jumpRadius").defineInRange("jumpRadius", 8, 1, 16);
+            glitchSheepCountersObserve = b.comment("Whether a Herd Counter observes the sheep in its area: an observed Glitch sheep doesn't blink, and its fleece stays as it is.")
+                    .translation("barelyfunctionalcontraptions.configuration.glitch_sheep.countersObserve").define("countersObserve", true);
             b.pop();
 
             b.comment("Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)").translation("barelyfunctionalcontraptions.configuration.crate_controller").push("crate_controller");
@@ -671,7 +671,7 @@ public final class ModConfigs {
         public final ModConfigSpec.BooleanValue ambientParticles;
         public final ModConfigSpec.BooleanValue showResourceGrowths;
         public final ModConfigSpec.BooleanValue blockTexturedWool;
-        public final ModConfigSpec.BooleanValue quantumGlitch;
+        public final ModConfigSpec.BooleanValue glitchSheepEffects;
         public final ModConfigSpec.BooleanValue detailedWoolTooltips;
 
         public final ModConfigSpec.BooleanValue generatorParticles;
@@ -684,8 +684,8 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.showResourceGrowths").define("showResourceGrowths", true);
             blockTexturedWool = b.comment("Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour.")
                     .translation("barelyfunctionalcontraptions.configuration.blockTexturedWool").define("blockTexturedWool", true);
-            quantumGlitch = b.comment("Quantum sheep glitch: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back).")
-                    .translation("barelyfunctionalcontraptions.configuration.quantumGlitch").define("quantumGlitch", true);
+            glitchSheepEffects = b.comment("Glitch sheep effects: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back).")
+                    .translation("barelyfunctionalcontraptions.configuration.glitchSheepEffects").define("glitchSheepEffects", true);
             detailedWoolTooltips = b.comment("Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift).")
                     .translation("barelyfunctionalcontraptions.configuration.detailedWoolTooltips").define("detailedWoolTooltips", false);
             generatorParticles = b.comment("Show spore particles around running Mycelial Generators.")

@@ -71,10 +71,13 @@ public final class SheepResourceRegistry {
         return id == null ? Optional.empty() : Optional.ofNullable(byId.get(renamed(id)));
     }
 
-    /** Built-in sheep that were renamed, old id to new: the Vacuum sheep became the Magnet sheep in 1.5.11. */
+    /**
+     * Built-in sheep that were renamed, old id to new: the Vacuum sheep became the Magnet sheep in 1.5.11, and the
+     * Quantum sheep the Glitch sheep before 1.5.47 was released.
+     */
     private static final Map<Identifier, Identifier> RENAMED = Map.of(
-            BarelyFunctionalContraptions.id("vacuum"),
-            BarelyFunctionalContraptions.id("magnet"));
+            BarelyFunctionalContraptions.id("vacuum"), BarelyFunctionalContraptions.id("magnet"),
+            BarelyFunctionalContraptions.id("quantum"), BarelyFunctionalContraptions.id("glitch"));
 
     /** The id a sheep resource goes by now: old ids saved in worlds (sheep, wool, spawn eggs) load as the new one. */
     public static Identifier renamed(Identifier id) {
