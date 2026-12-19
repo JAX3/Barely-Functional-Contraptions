@@ -32,7 +32,7 @@ import static com.jax3.barelyfunctionalcontraptions.client.harness.HarnessAction
 final class QuantumSheepScene {
     private QuantumSheepScene() {}
 
-    private static Sheep blinker;
+    private static Sheep blinker, middle, golden;
 
     private static Sheep sheep(ServerLevel level, double x, double y, double z, String resource, float yaw) {
         Sheep sheep = Vanilla.SHEEP.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
@@ -78,8 +78,10 @@ final class QuantumSheepScene {
                 sheep(level, origin.getX() + 3.0, y, origin.getZ() - 12.0, "gold", 210);
                 // Three Quantum sheep: its own fleece, settled on Iron (in the Herd Counter's area), settled on Gold.
                 settle(level, sheep(level, origin.getX() - 7.5, y, origin.getZ() - 6.5, "quantum", 160), null);
-                settle(level, sheep(level, origin.getX() - 0.5, y, origin.getZ() - 6.5, "quantum", 160), "iron");
-                settle(level, sheep(level, origin.getX() + 6.5, y, origin.getZ() - 6.5, "quantum", 160), "gold");
+                middle = sheep(level, origin.getX() - 0.5, y, origin.getZ() - 6.5, "quantum", 160);
+                settle(level, middle, "iron");
+                golden = sheep(level, origin.getX() + 6.5, y, origin.getZ() - 6.5, "quantum", 160);
+                settle(level, golden, "gold");
                 BlockPos counter = origin.offset(-1, 0, -2);
                 level.setBlock(counter, ModBlocks.HERD_COUNTER.get().defaultBlockState()
                         .setValue(com.jax3.barelyfunctionalcontraptions.block.HerdCounterBlock.FACING, Direction.NORTH), 3);
@@ -117,7 +119,29 @@ final class QuantumSheepScene {
             }
             case 218 -> { setHudHidden(mc, false); McClient.clearChat(mc); }
             case 242 -> shot(mc, "134_quantum_sheep_jade");
-            case 246 -> mc.stop();
+            // The Gold one close up, glitching; then just before it blinks, glitching hard.
+            case 244 -> {
+                setHudHidden(mc, true);
+                command(server, "gamemode spectator @a");
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 165 16", origin.getX() + 5.6, origin.getY() + 0.9, origin.getZ() - 3.4));
+            }
+            case 262 -> shot(mc, "134_quantum_sheep_glitch");
+            case 266 -> shot(mc, "134_quantum_sheep_glitch_2");
+            case 270 -> server.execute(() -> {
+                ServerLevel level = server.getPlayerList().getPlayers().getFirst().level();
+                QuantumState s = QuantumSheep.state(golden);
+                golden.setData(ModAttachments.QUANTUM_STATE, s.withNextBlink(level.getGameTime() + 40));
+            });
+            case 290 -> shot(mc, "134_quantum_sheep_glitch_hard");
+            case 294 -> shot(mc, "134_quantum_sheep_glitch_hard_2");
+            // The middle one, counted by the Herd Counter: drawn clean.
+            case 300 -> {
+                BarelyFunctionalContraptions.LOGGER.warn("QUANTUM middle looks observed: {}, gold looks observed: {}",
+                        QuantumSheep.looksObserved(middle, middle.level().getGameTime()), QuantumSheep.looksObserved(golden, golden.level().getGameTime()));
+                command(server, String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f 160 18", origin.getX() - 1.5, origin.getY() + 0.9, origin.getZ() - 3.9));
+            }
+            case 320 -> shot(mc, "134_quantum_sheep_observed");
+            case 324 -> mc.stop();
             default -> {}
         }
     }

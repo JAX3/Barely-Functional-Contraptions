@@ -9,14 +9,18 @@ For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
 
 - **New themed sheep: the Quantum sheep.** Infuse a sheep with an **Ender Pearl**, with 2 Popped Chorus Fruit and an
   Amethyst Shard at the altar (20,000 FE). Its fleece is violet flecked with cyan, and it shimmers.
+  - It **glitches**: at random it jumps a few pixels, its head snaps round, its legs jerk, its body twists, it pops
+    bigger or smaller or drops out of the frame, and magenta-and-black missing-texture patches flash on its fleece,
+    face and legs. Much worse in the three seconds before it blinks; clean and still while a Herd Counter observes
+    it. Only drawn that way: the sheep doesn't move. Client config `quantumGlitch` turns it off.
   - Every 30 to 90 seconds it **blinks out** for 5 to 20 seconds: invisible, untouchable and not counted. It comes
     back on safe ground within 8 blocks, fences or no fences, with violet sparks gathering a second before.
   - When it comes back its fleece **settles on the wool** of one of the plain resource sheep within 8 blocks, one
     chance per sheep. It never copies themed or legendary sheep.
   - Shearing it gives **half** the wool it settled on, or its own Quantum Wool with no sheep near. Quantum Wool
     separates into 1 Ender Pearl and 1 Amethyst Shard, with a 10% chance of a Chorus Fruit.
-  - **Quirk:** it escapes pens. A **Herd Counter** that counts it observes it: it stops blinking, but its fleece
-    stays what it was.
+  - **Quirk:** it escapes pens. A **Herd Counter** that counts it observes it: it stops blinking and glitching, but
+    its fleece stays what it was.
   - Jade shows what its fleece settled on, the odds of what it could settle on next and whether it's observed.
   - New advancement *Spooky Action at a Distance*; the wool challenge now needs 30 wools.
   - Config: `[quantum_sheep]` `jumpRadius` (8) and `countersObserve` (true).

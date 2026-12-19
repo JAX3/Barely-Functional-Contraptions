@@ -155,6 +155,7 @@ public final class BarelyFunctionalContraptionsClient {
         event.<Sheep, SheepRenderState>registerEntityModifier(SheepRenderer.class, (sheep, state) -> {
             PlayerSkinSheepLayer.extract(sheep, state);
             InfusedWoolLayer.extract(sheep, state);
+            QuantumGlitch.extract(sheep, state);
         });
     }
 

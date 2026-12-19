@@ -103,6 +103,8 @@ plain resource sheep near it; shearing gives half of that wool.
 - **Rule 2:** it gives the Herd Counter a second use: counting it observes it, so it stops blinking and its fleece
   stays fixed. A counted pen can hold one without losing it over the fence.
 - **Rule 3:** its quirk is the one thing it does: it escapes pens. Shearing half yield is the price of copying.
+  Its glitching is its look (chosen from four mock-ups), not a second quirk: it's only drawn, it warns of a blink, and
+  a Herd Counter stills it, which shows the quirk's fix at a glance.
 - **Rule 7:** no carve-outs: it never copies themed or legendary sheep, so it can't duplicate a Dragon or Wither fleece.
 - **Rule 8:** cut on purpose: the parked "drops random resource wool" (the wool now follows what's near, not chance)
   and decoherence (no fleece decay while observed).

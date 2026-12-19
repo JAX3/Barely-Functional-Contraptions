@@ -2300,6 +2300,37 @@ def generate_quantum_items():
     recolour("item/resource_sheep_spawn_egg_base.png", "item/quantum_sheep_spawn_egg_base.png")
 
 
+
+def generate_quantum_glitch():
+    """The Quantum sheep's glitch: magenta-and-black missing-texture patches, drawn over its fleece and its skin in
+    the vanilla sheep layout. Eight frames: 0-3 sparse, 4-7 dense (just before it blinks). The client cycles them."""
+    magenta, black = (248, 0, 248, 255), (0, 0, 0, 255)
+    # Where each layer's boxes sit on the 64x32 sheet: head, body, legs.
+    regions = {
+        "wool": [(0, 0, 28, 14), (28, 8, 56, 30), (0, 16, 16, 26)],
+        "skin": [(0, 0, 28, 14), (28, 8, 56, 30), (0, 16, 16, 32)],
+    }
+    for layer, rects in regions.items():
+        area = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in rects)
+        for frame in range(8):
+            rnd = random.Random(7300 + frame * 31 + (layer == "skin") * 977)
+            img = Image.new("RGBA", (64, 32), CLEAR)
+            target = area * (0.1 if frame < 4 else 0.26) * (0.6 if layer == "skin" else 1.0)
+            painted = 0
+            while painted < target:
+                x0, y0, x1, y1 = rects[min(len(rects) - 1, int(rnd.random() * len(rects)))]
+                if rnd.random() < 0.2:
+                    w, h = rnd.randint(6, 12), 1  # a torn scanline
+                else:
+                    w, h = rnd.randint(2, 4), rnd.randint(2, 4)
+                px, py = rnd.randint(x0, max(x0, x1 - w)), rnd.randint(y0, max(y0, y1 - h))
+                for y in range(py, min(py + h, y1)):
+                    for x in range(px, min(px + w, x1)):
+                        if img.getpixel((x, y))[3] == 0:
+                            painted += 1
+                        img.putpixel((x, y), magenta if (x + y) % 2 == 0 else black)
+            img.save(out(f"entity/sheep/quantum_glitch_{layer}_{frame}.png"))
+
 def generate_quantum_wool():
     """Quantum fleece in the vanilla sheep wool layout: violet wool crossed by thin cyan fringes (an interference
     pattern), with a few bright specks, and dark violet legs."""
@@ -4941,6 +4972,7 @@ def main():
     generate_magnet_wool()
     generate_magnet_items()
     generate_quantum_wool()
+    generate_quantum_glitch()
     generate_quantum_items()
     generate_sheep_bones()
     generate_sheep_extras()

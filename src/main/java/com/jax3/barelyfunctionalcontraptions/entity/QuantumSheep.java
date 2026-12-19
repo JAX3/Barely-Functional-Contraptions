@@ -73,6 +73,8 @@ public final class QuantumSheep {
 
     /** Sheep a Herd Counter has just counted, and the game time it stops watching them. Not saved: counting goes on every second. */
     private static final Map<Sheep, Long> OBSERVED = new WeakHashMap<>();
+    /** How far ahead the observed time sent to clients reaches, in ticks. */
+    private static final int OBSERVED_SYNC_TICKS = 80;
 
     public static boolean isQuantumSheep(Entity entity) {
         return entity instanceof Sheep && entity.hasData(ModAttachments.SHEEP_INFUSION)
@@ -106,7 +108,16 @@ public final class QuantumSheep {
     /** A Herd Counter counts it: it doesn't blink for the next {@code ticks}. */
     public static void observe(Level level, Sheep sheep, int ticks) {
         if (!ModConfigs.getBool(ModConfigs.SERVER.quantumSheepCountersObserve) || !isQuantumSheep(sheep)) return;
-        OBSERVED.put(sheep, level.getGameTime() + ticks);
+        long now = level.getGameTime();
+        OBSERVED.put(sheep, now + ticks);
+        // Clients draw an observed one without its glitching: tell them, a few seconds at a time.
+        QuantumState state = state(sheep);
+        if (!state.isGone() && state.observedUntil() < now + OBSERVED_SYNC_TICKS / 2) setState(sheep, state.withObservedUntil(now + OBSERVED_SYNC_TICKS));
+    }
+
+    /** Whether clients should draw it as observed (no glitching). */
+    public static boolean looksObserved(Entity sheep, long now) {
+        return state(sheep).observedUntil() > now;
     }
 
     /**

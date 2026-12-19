@@ -161,6 +161,7 @@ final class QuantumSheepGameTests {
         counter.count(level, at, level.getBlockState(at));
         h.assertTrue(counter.total() == 2, "it counts both sheep, got " + counter.total());
         h.assertTrue(QuantumSheep.isObserved(sheep, level.getGameTime()), "counting it observes it");
+        h.assertTrue(QuantumSheep.looksObserved(sheep, level.getGameTime()), "and clients are told, so it's drawn without its glitch");
         h.assertTrue(QuantumSheep.inCounterArea(sheep), "and it stands in the counter's area");
         QuantumSheep.tick(level, sheep);
         h.assertFalse(QuantumSheep.isGone(sheep), "due to blink, it stays while it's watched");

@@ -447,6 +447,7 @@ Which items /bfc generate may turn into wool types (feeding items and separator 
 | `ambientParticles` | Infused Sheep Particles | `true` | Occasionally emit resource-coloured particles from infused sheep. |
 | `showResourceGrowths` | Resource Growths | `true` | Render small blocks of the infused resource growing out of the sheep's fleece (fewer as the infusion is used up). |
 | `blockTexturedWool` | Block-Textured Fleece | `true` | Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour. |
+| `quantumGlitch` | Quantum Sheep Glitch | `true` | Quantum sheep glitch: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back). |
 | `detailedWoolTooltips` | Detailed Wool Tooltips | `false` | Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift). |
 | `generatorParticles` | Spore Particles | `true` | Show spore particles around running Mycelial Generators. |
 | `generatorSounds` | Running Sound | `true` | Play the Mycelial Generator's running sound. |

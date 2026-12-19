@@ -671,6 +671,7 @@ public final class ModConfigs {
         public final ModConfigSpec.BooleanValue ambientParticles;
         public final ModConfigSpec.BooleanValue showResourceGrowths;
         public final ModConfigSpec.BooleanValue blockTexturedWool;
+        public final ModConfigSpec.BooleanValue quantumGlitch;
         public final ModConfigSpec.BooleanValue detailedWoolTooltips;
 
         public final ModConfigSpec.BooleanValue generatorParticles;
@@ -683,6 +684,8 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.showResourceGrowths").define("showResourceGrowths", true);
             blockTexturedWool = b.comment("Infused sheep wear a fleece made from their resource's block (Block of Redstone, Oak Log...; not the themed sheep, which keep their own designs); off, a plain fleece in the resource's colour.")
                     .translation("barelyfunctionalcontraptions.configuration.blockTexturedWool").define("blockTexturedWool", true);
+            quantumGlitch = b.comment("Quantum sheep glitch: they jump about, snap their heads round and flash magenta-and-black missing-texture patches. Off, they keep still (they still blink out and back).")
+                    .translation("barelyfunctionalcontraptions.configuration.quantumGlitch").define("quantumGlitch", true);
             detailedWoolTooltips = b.comment("Show separation output, energy and time in resource wool tooltips (otherwise only while holding Shift).")
                     .translation("barelyfunctionalcontraptions.configuration.detailedWoolTooltips").define("detailedWoolTooltips", false);
             generatorParticles = b.comment("Show spore particles around running Mycelial Generators.")
