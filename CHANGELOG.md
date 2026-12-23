@@ -2,6 +2,8 @@
 
 Numbers are defaults and can be changed in the synced config. Full details are in the Contraptions Manual and
 `docs/REFERENCE.md`.
+1.5.38 to 1.5.47 (7 to 19 December 2026) are also summed up in one list in
+[`docs/CHANGES-1.5.38-TO-1.5.47.md`](docs/CHANGES-1.5.38-TO-1.5.47.md).
 
 ## 1.5.47 (19 December 2026)
 
