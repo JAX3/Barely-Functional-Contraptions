@@ -48,6 +48,8 @@ public final class MycelialJei {
                 myceliumInfo(),
                 hugeMushroomInfo());
         registerWrenchInfo(registration);
+        registration.addIngredientInfo(new ItemStack(ModItems.WOOL_SACK.get()), VanillaTypes.ITEM_STACK,
+                Component.translatable("jei.barelyfunctionalcontraptions.info.wool_sack", ModConfigs.get(ModConfigs.SERVER.woolSackSplitMinutes)));
     }
 
     /** Wrench info page: what the wrench does. */

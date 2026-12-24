@@ -165,6 +165,7 @@ The mod has its own advancement tab, **Barely Functional Contraptions**, with on
 | Making Waves | Infuse a sheep with Prismarine Crystals |
 | Ewe Found a Glitch | Infuse a sheep with an Ender Pearl |
 | ⭐ **Dewey Decimal Sheep** (goal) | Link 16 Wool-Lined Crates into one Crate Controller's store |
+| Sheep in a Sack | Put a sheep in a Wool Sack |
 | ⭐ **Count Your Sheep** (goal) | Be near a Herd Counter counting 20 sheep at once |
 | ⭐ **Keep Off the Grass** (goal) | Be near a Grass Seeder that has tended 100 blocks of its pen |
 | ⭐ **Shocking!** (goal) | Get knocked back by an overcharged Static Generator |
@@ -1283,6 +1284,28 @@ O C O      O = Comparator, C = Wool-Lined Crate
 - **JEI:** a *Crate Controller* page (crates and a hopper or pipe into it, a comparator and a status panel out, and where items go) and an information page. **Jade:** how many crates out of how many, items stored out of how many and how full, empty crates, and its problems (missing crates, full crates that could burst, bulging ones, crates in another store), its signal, and Jade's own list of every item in the store. On a crate in a store, Jade says so.
 - **Advancement:** ⭐ *Dewey Decimal Sheep* (goal), for being near a controller with 16 crates in its store.
 - Mine it with an axe; it sounds like wood. **Config:** `[crate_controller]`: `range` (200), `maxCrates` (64).
+
+### Wool Sack
+Carries **one sheep**, whole, so a pen of infused sheep can move to a new machine without being walked there.
+
+```
+W   W      W = any wool, S = String
+W S W
+  W
+```
+
+- **Taking a sheep in:** use an empty sack on a sheep (or anything else infusable). It goes in with a puff of wool and is gone from the world. A sheep riding something, or being ridden, can't go in; a leashed one drops its lead.
+- **Letting it out:** use the full sack on a block. The sheep stands on top of it (or in its place, for grass and other blocks you can replace), facing you, if there's room for it; otherwise the sack keeps it and says *No room to let it out there*.
+- **What it keeps:** everything the sheep saves: its infusion and uses left, its Yield, Growth and Endurance, its colour, a name tag, a Magnet sheep's pulled-in items and a Glitch sheep's state. It comes out with a new UUID, so a copied sack can't clash with the sheep.
+- **Tooltip:** what it holds, its infusion and stats, and a *Fleece* bar: *Snug*, *Getting tight* (yellow, past 55%) and *About to split* (red, past 85%). The bar under the item fills the same way, from green to red, and past 55% the sack looks strained.
+- **Quirk: it splits.** The sheep's wool keeps growing while a player carries the sack (anywhere in their inventory). After **20 minutes** (`splitMinutes`) the sack splits: the sheep drops out beside them with **2 to 4 wool** of its colour, and the sack is gone. Letting the sheep out and back in starts the count again. Time in a chest, a Wool-Lined Crate or on the ground doesn't count.
+- It holds one sheep and doesn't stack.
+
+| Before: an Iron sheep, the empty sack in hand | Used on it: gone in a puff of wool | Used on the grass: out, as it was | Carried 60%: *Getting tight* | Carried 90%: *About to split* |
+|---|---|---|---|---|
+| ![An Iron sheep on grass in front of the player, an empty Wool Sack in hand and two full ones with green-to-red bars on the hotbar](screenshots/135_wool_sack_before.png) | ![The same spot with the sheep gone and a puff of white wool where it stood, the sack in hand now full](screenshots/135_wool_sack_bagged.png) | ![The Iron sheep back on the grass two blocks ahead; Jade reads Yield 3, Growth 2, Endurance 1, Infused: Iron, 100 shearings left](screenshots/135_wool_sack_released.png) | ![The tooltip of a sack holding a Gold sheep: Holding: Sheep, Infused: Gold, its stats, Fleece with six of ten marks, Getting tight in yellow, Use on a block to let it out](screenshots/135_wool_sack_tooltip_tight.png) | ![The tooltip of a sack holding a Copper sheep: Fleece with nine of ten marks, About to split in red](screenshots/135_wool_sack_tooltip_split.png) |
+- **JEI:** an information page. **Advancement:** *Sheep in a Sack*, for putting a sheep in one.
+- **Config:** `[wool_sack]`: `splitMinutes` (20; 0 = it never splits).
 
 ### Machine Status Panel
 A thin **wall screen** that shows how the machines linked to it are doing, all in one place. It needs no power.

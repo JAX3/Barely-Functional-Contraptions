@@ -64,6 +64,7 @@ Every machine needs sheep, and every one barely works: each has one quirk, in *i
 - **Wool Packer:** presses 9 resource wool into a Wool Bale worth 12 in the separator; *now and then it packs one loose and loses a wool*.
 - **Wool-Lined Crate:** stores 2,048 of one item, more with Wool Bales; *overfill it and it bursts, unless strapped*.
 - **Crate Controller:** links up to 64 crates into one store for pipes and hoppers, with a window to see and lock every crate.
+- **Wool Sack:** carries one sheep with its infusion and stats; *carry it too long and its wool splits the sack*.
 
 ## Production
 

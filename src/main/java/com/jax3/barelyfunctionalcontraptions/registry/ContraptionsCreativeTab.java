@@ -86,7 +86,8 @@ public final class ContraptionsCreativeTab {
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_PACKER,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_CONTROLLER,
-                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_STRAP)),
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.CRATE_STRAP,
+                    com.jax3.barelyfunctionalcontraptions.registry.ModItems.WOOL_SACK)),
             guide("production", 0xFF468F46, () -> new ItemStack(com.jax3.barelyfunctionalcontraptions.registry.ModItems.MECHANICAL_SEPARATOR.get()), items(
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.INFUSION_ALTAR,
                     com.jax3.barelyfunctionalcontraptions.registry.ModItems.CHILLER,

@@ -22,6 +22,7 @@ navigation:
   <RecipesFor id="barelyfunctionalcontraptions:tide_core" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:sheep_attractor" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:crate_strap" fallbackText="" />
+  <RecipesFor id="barelyfunctionalcontraptions:wool_sack" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:upgrade_base" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:speed_upgrade" fallbackText="" />
   <RecipesFor id="barelyfunctionalcontraptions:efficiency_upgrade" fallbackText="" />

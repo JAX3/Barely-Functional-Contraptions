@@ -26,6 +26,19 @@ Tweaks' pick-up (that starts from a press that picks a stack up).
 Not tested: the scroll wheel, the other machines' windows (they share the packer's window code; the Mycelial
 Generator's own window is a vanilla container window too, but wasn't tried), and the I/O panel open during a drag.
 
+## Wool Sack (after 1.5.47, unreleased)
+
+| Check | Command | Result |
+|---|---|---|
+| Build, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three (with the unit tests: every lang key used, the manual's chapters) |
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 266 of 266 on each. The five new ones: `wool_sack_bags_and_releases_a_sheep` (a mock player's real use on an Iron sheep with stats 3/2/1 bags it: the sheep is gone and the sack knows its infusion and stats; a full sack leaves a second sheep alone; a use on the floor lets it out on that block with its infusion, uses left, stats and colour, a new UUID, and the sack empty), `wool_sack_keeps_a_magnet_sheeps_fleece` (7 amethyst shards still in its fleece), `wool_sack_no_room_and_only_sheep` (not inside stone, not on a post under a ceiling, where the sack keeps it; not a pig, not a sheep riding a pig), `wool_sack_splits_when_carried_too_long` (20 minutes by default; snug at 50%, tight past 55%; at the limit the sack is gone, the infused sheep beside the player with 2 to 4 pink wool) and `wool_sack_saved_with_the_item` (the item saved and loaded still lets the sheep out infused). A first 26.3 run failed to load the *Sheep in a Sack* advancement: its entity check is written differently on 26.3 than on 26.2 and 26.1, so the advancement now checks only the item (an empty sack only does something to a sheep). Then `wool_sack_bags_and_releases_a_sheep` failed: the test platform's floor isn't stone under every block, so the test lays its own |
+| In the world (26.3) | `./gradlew runClient -PscreenshotHarness -PharnessScene=wool_sack` | ✅ With real clicks: the empty sack on an Iron sheep, *Success*, the sheep gone and the sack full ([`135_wool_sack_before.png`](docs/screenshots/135_wool_sack_before.png), [`135_wool_sack_bagged.png`](docs/screenshots/135_wool_sack_bagged.png)); then on the grass two blocks ahead, the sheep back there (log: *infused iron, stats 3/2/1, colour light_blue; sack empty true*; [`135_wool_sack_released.png`](docs/screenshots/135_wool_sack_released.png)). The three textures load: empty, full, and tight on the two carried ones, whose bars are yellow and red. Tooltips: empty ([`135_wool_sack_tooltip_empty.png`](docs/screenshots/135_wool_sack_tooltip_empty.png)), Gold at 60% *Getting tight* ([`135_wool_sack_tooltip_tight.png`](docs/screenshots/135_wool_sack_tooltip_tight.png)), Copper at 90% *About to split* ([`135_wool_sack_tooltip_split.png`](docs/screenshots/135_wool_sack_tooltip_split.png)); GuideME offers its page (*Hold [G] to open guide*) |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ 47 pages, the Wool Sack's with its recipe |
+
+Not tested: a real split in the client (the GameTest makes it happen at once), the client on 26.2 and 26.1, the JEI
+page, the advancement toast, the `splitMinutes` option changed, and a sack in a chest or crate keeping its count (the
+code only counts in a player's inventory).
+
 ## Results for 1.5.47
 
 | Check | Command | Result |

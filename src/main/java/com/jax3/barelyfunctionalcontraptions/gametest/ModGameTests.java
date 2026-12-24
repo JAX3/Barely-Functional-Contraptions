@@ -213,6 +213,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("energy_sheep_glows_with_its_charge", ThemedSheepGameTests::energySheepGlows);
         ECHO_TESTS.put("energy_sheep_pauses_with_the_wrench", ThemedSheepGameTests::energySheepPauses);
         ECHO_TESTS.put("magnet_sheep_pulls_in_loose_items", ThemedSheepGameTests::magnetSheepPulls);
+        ECHO_TESTS.put("wool_sack_keeps_a_magnet_sheeps_fleece", WoolSackGameTests::keepsMagnetFleece);
         ECHO_TESTS.put("magnet_sheep_shearing_empties_its_fleece", ThemedSheepGameTests::magnetSheepSheared);
         ECHO_TESTS.put("magnet_sheep_flips_when_full", ThemedSheepGameTests::magnetSheepFlips);
         ECHO_TESTS.put("magnet_sheep_drops_its_fleece_when_it_dies", ThemedSheepGameTests::magnetSheepDies);
@@ -292,6 +293,10 @@ public final class ModGameTests {
         TESTS.put("sheep_attractor_clicks_onto_a_machine", MachineGameTests::sheepAttractorClick);
         TESTS.put("sheep_attractor_needs_magnet_wool", MachineGameTests::sheepAttractorRecipe);
         TESTS.put("wrench_has_its_common_tags", MachineGameTests::wrenchTags);
+        TESTS.put("wool_sack_bags_and_releases_a_sheep", WoolSackGameTests::bagsAndReleases);
+        TESTS.put("wool_sack_no_room_and_only_sheep", WoolSackGameTests::noRoomAndOnlySheep);
+        TESTS.put("wool_sack_splits_when_carried_too_long", WoolSackGameTests::splitsWhenCarriedTooLong);
+        TESTS.put("wool_sack_saved_with_the_item", WoolSackGameTests::savedWithTheItem);
         TESTS.put("thermal_reaction_chamber_calls_a_stray_back_to_even_its_herds", GeneratorGameTests::thermalAttracts);
         SOLO_TESTS.put("thermal_reaction_chamber_melts_down_when_hot", GeneratorGameTests::thermalMeltdown);
         SOLO_TESTS.put("thermal_reaction_chamber_freezes_solid_when_cold", GeneratorGameTests::thermalFreeze);

@@ -153,6 +153,7 @@ public final class ModConfigs {
         public final ModConfigSpec.BooleanValue magnetSheepPullsPlayerDrops;
         public final ModConfigSpec.IntValue glitchSheepJumpRadius;
         public final ModConfigSpec.BooleanValue glitchSheepCountersObserve;
+        public final ModConfigSpec.IntValue woolSackSplitMinutes;
         public final ModConfigSpec.IntValue crateControllerRange;
         public final ModConfigSpec.IntValue crateControllerMaxCrates;
         public final ModConfigSpec.DoubleValue speedUpgradeTime;
@@ -490,6 +491,11 @@ public final class ModConfigs {
                     .translation("barelyfunctionalcontraptions.configuration.glitch_sheep.jumpRadius").defineInRange("jumpRadius", 8, 1, 16);
             glitchSheepCountersObserve = b.comment("Whether a Herd Counter observes the sheep in its area: an observed Glitch sheep doesn't blink, and its fleece stays as it is.")
                     .translation("barelyfunctionalcontraptions.configuration.glitch_sheep.countersObserve").define("countersObserve", true);
+            b.pop();
+
+            b.comment("Wool Sack (carries one sheep with everything it saves; its wool keeps growing while you carry it)").translation("barelyfunctionalcontraptions.configuration.wool_sack").push("wool_sack");
+            woolSackSplitMinutes = b.comment("Minutes a sheep can be carried in a Wool Sack before its wool splits the sack. Time in a chest or crate doesn't count. 0 = never.")
+                    .translation("barelyfunctionalcontraptions.configuration.wool_sack.splitMinutes").defineInRange("splitMinutes", 20, 0, 1_440);
             b.pop();
 
             b.comment("Crate Controller (links Wool-Lined Crates into one store: crates touching it join by themselves, others with the wrench)").translation("barelyfunctionalcontraptions.configuration.crate_controller").push("crate_controller");

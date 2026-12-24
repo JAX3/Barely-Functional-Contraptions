@@ -62,5 +62,16 @@ public final class ModDataComponents {
                     .networkSynchronized(GlobalPos.STREAM_CODEC)
                     .build());
 
+    // ---- Wool Sack
+    /** The sheep in a Wool Sack. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.jax3.barelyfunctionalcontraptions.item.SackedSheep>> SACKED_SHEEP =
+            REGISTER.registerComponentType("sacked_sheep", b -> b.persistent(com.jax3.barelyfunctionalcontraptions.item.SackedSheep.CODEC)
+                    .networkSynchronized(com.jax3.barelyfunctionalcontraptions.item.SackedSheep.STREAM_CODEC));
+
+    /** Set on a Wool Sack whose sheep's wool has grown past half way, for its strained look. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> SACK_TIGHT =
+            REGISTER.registerComponentType("sack_tight", b -> b.persistent(net.minecraft.util.Unit.CODEC)
+                    .networkSynchronized(net.minecraft.util.Unit.STREAM_CODEC));
+
     private ModDataComponents() {}
 }

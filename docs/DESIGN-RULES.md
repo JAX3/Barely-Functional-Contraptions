@@ -94,6 +94,17 @@ Stop adding features and polish what's there when you notice any of these:
 - The changelog for a release needs more than a screen to read.
 - You're adding something because another mod has it.
 
+## Next release (in progress)
+
+**Theme:** moving sheep (rule 10). So far one feature, the Wool Sack, from Parked ideas (parked as "Sheep transport"
+on 2026-11-27, so past the two weeks of rule 9), picked over a Shepherd's Crook and a Glitch Pad from mock-ups.
+- **Rule 1:** it only carries sheep, and its quirk is their wool growing.
+- **Rule 2:** it makes every sheep machine easier to set up (a pen moves without walking it), and it carries
+  infused, bred and themed sheep whole: Magnet and Glitch sheep keep their fleece state.
+- **Rule 3:** it splits after 20 minutes carried, dropping the sheep wherever you are.
+- **Rule 6:** one item, one README line, one config value, a chapter in Logistics (8 of 10).
+- **Rule 8:** not yet decided: pick something to cut before this ships.
+
 ## Current release: 1.5.47
 
 **Theme:** one sheep, the Glitch sheep (rule 10), from Parked ideas (parked as the Quantum Sheep on 2026-11-27, so past the two weeks of
@@ -316,12 +327,11 @@ had a sheep-shaped reason to exist.
 | Lightning Array | 2026-11-27 | A copper mast that catches lightning into Hume Energy Cubes; oxidises. Needs a sheep to pass rule 1. |
 | Fleece Fusion | 2026-11-27 | Fuses two resource wools into power; clear the lint with shears. |
 | Backpack Sheep | 2026-11-27 | No design yet. |
-| Sheep transport | 2026-11-27 | A Sheep Crate or net that keeps a sheep's infusion, skin and stats. |
 | Resource mutations | 2026-11-27 | Breeding two resources makes a new one. |
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
 | Blue Steel from Iron Wool | 2026-12-02 | Blue Steel takes Iron Wool instead of any wool, tying the Iron sheep to every machine (rule 2). Check first that Iron Wool is reachable without Blue Steel: if Iron sheep can only be infused at the Infusion Altar and the altar needs Blue Steel, players are locked out. (A Blue Steel sheep was considered and rejected: it fails rule 1, as it only drops a different item.) |
-| Glitch Pad | 2026-12-24 | Two linked pads: a sheep on one blinks to the other, powered by a Glitch sheep. Quirk: sometimes a different sheep arrives, or one with its colour or infusion scrambled. Only worth it once there's a basic way to move sheep (see Sheep transport). Not before 2027-01-07. |
+| Glitch Pad | 2026-12-24 | Two linked pads: a sheep on one blinks to the other, powered by a Glitch sheep. Quirk: sometimes a different sheep arrives, or one with its colour or infusion scrambled. Builds on the Wool Sack (Next release). Not before 2027-01-07. |
 
 ## Extras for finished machines
 

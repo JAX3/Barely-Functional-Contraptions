@@ -107,6 +107,7 @@ public final class DevScreenshotHarness {
             Map.entry("io_panel_generators", (mc, server) -> MachineScenes.ioPanelGeneratorsTick(mc, server)),
             Map.entry("mouse_tweaks", (mc, server) -> MouseTweaksScene.tick(mc, server)),
             Map.entry("glitch_sheep", (mc, server) -> GlitchSheepScene.tick(mc, server)),
+            Map.entry("wool_sack", (mc, server) -> WoolSackScene.tick(mc, server)),
             Map.entry("tidal_basin", (mc, server) -> tidalBasinTick(mc, server)),
             Map.entry("blue_steel", (mc, server) -> blueSteelTick(mc, server)),
             Map.entry("block_wool", (mc, server) -> blockWoolTick(mc, server)),

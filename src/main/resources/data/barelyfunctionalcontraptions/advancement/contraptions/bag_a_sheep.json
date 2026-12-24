@@ -1,0 +1,30 @@
+{
+  "parent": "barelyfunctionalcontraptions:contraptions/root",
+  "display": {
+    "icon": {
+      "id": "barelyfunctionalcontraptions:wool_sack"
+    },
+    "title": {
+      "translate": "advancements.barelyfunctionalcontraptions.bag_a_sheep.title"
+    },
+    "description": {
+      "translate": "advancements.barelyfunctionalcontraptions.bag_a_sheep.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "bagged": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "barelyfunctionalcontraptions:wool_sack"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "bagged"
+    ]
+  ]
+}

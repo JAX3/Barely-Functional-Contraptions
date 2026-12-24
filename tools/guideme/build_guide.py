@@ -528,6 +528,7 @@ CHAPTER_ITEMS = {
     "wool_packer": ["wool_packer"],
     "wool_lined_crate": ["wool_lined_crate", "crate_strap"],
     "crate_controller": ["crate_controller"],
+    "wool_sack": ["wool_sack"],
     "infusion_altar": ["infusion_altar"],
     "snow_sheep_chiller": ["chiller"],
     "fleece_trawler": ["fleece_trawler"],
@@ -631,7 +632,7 @@ def recipe_pages():
                 "fleece_trawler", "implosion_chamber", "mechanical_separator", "automatic_shears", "fluid_reservoir",
                 "grass_seeder", "status_panel", "herd_counter", "energy_meter"]
     parts = ["functional_machine_block", "blue_steel", "blue_steel_block", "wrench", "contraptions_manual",
-             "energy_cable", "fluid_tank", "fluid_pipe", "item_pipe", "copper_comb", "tide_core", "sheep_attractor", "crate_strap",
+             "energy_cable", "fluid_tank", "fluid_pipe", "item_pipe", "copper_comb", "tide_core", "sheep_attractor", "crate_strap", "wool_sack",
              "upgrade_base", "speed_upgrade", "efficiency_upgrade", "capacity_upgrade", "range_upgrade", "yield_upgrade",
              "muffler_upgrade"]
 

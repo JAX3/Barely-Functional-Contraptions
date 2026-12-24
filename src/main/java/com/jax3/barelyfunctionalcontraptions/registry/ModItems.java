@@ -107,6 +107,10 @@ public final class ModItems {
     public static final DeferredItem<WrenchItem> WRENCH = REGISTER.registerItem("wrench",
             WrenchItem::new, properties -> properties.stacksTo(1));
 
+    /** Carries one sheep, with everything it saves; it splits if carried too long. */
+    public static final DeferredItem<com.jax3.barelyfunctionalcontraptions.item.WoolSackItem> WOOL_SACK = REGISTER.registerItem("wool_sack",
+            com.jax3.barelyfunctionalcontraptions.item.WoolSackItem::new, properties -> properties.stacksTo(1));
+
     static {
         // Until 1.5.29 the wrench was registered as "mycelium_wrench", from when it belonged to the Mycelial
         // Generator. The alias turns wrenches saved under the old id (inventories, chests, machines) into this one.

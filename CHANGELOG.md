@@ -5,6 +5,17 @@ Numbers are defaults and can be changed in the synced config. Full details are i
 1.5.38 to 1.5.47 (7 to 19 December 2026) are also summed up in one list in
 [`docs/CHANGES-1.5.38-TO-1.5.47.md`](docs/CHANGES-1.5.38-TO-1.5.47.md).
 
+## Unreleased
+
+- **New: the Wool Sack.** Five wool of any colour round a String. Use it on a sheep to carry it, and on a block to
+  let it out. The sheep comes out as it went in: its infusion and uses left, its stats, its colour and name, a Magnet
+  sheep's pulled-in items and a Glitch sheep's state.
+  - **Quirk:** the wool keeps growing while you carry it. After 20 minutes in your inventory the sack splits,
+    dropping the sheep and 2 to 4 of its wool beside you, and the sack is gone. Time in a chest or crate doesn't
+    count. A bar under the item and a *Fleece* line in its tooltip show how full it is.
+  - New advancement *Sheep in a Sack*, a Contraptions Manual chapter (Logistics) and a JEI information page.
+  - Config: `[wool_sack]` `splitMinutes` (20; 0 = never).
+
 ## 1.5.47 (19 December 2026)
 
 For Minecraft 26.3, 26.2 and 26.1 on NeoForge.
