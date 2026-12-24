@@ -321,6 +321,7 @@ had a sheep-shaped reason to exist.
 | Sheep Feeder | 2026-11-27 | Infuses and re-feeds sheep in range so a pen runs on its own. |
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
 | Blue Steel from Iron Wool | 2026-12-02 | Blue Steel takes Iron Wool instead of any wool, tying the Iron sheep to every machine (rule 2). Check first that Iron Wool is reachable without Blue Steel: if Iron sheep can only be infused at the Infusion Altar and the altar needs Blue Steel, players are locked out. (A Blue Steel sheep was considered and rejected: it fails rule 1, as it only drops a different item.) |
+| Glitch Pad | 2026-12-24 | Two linked pads: a sheep on one blinks to the other, powered by a Glitch sheep. Quirk: sometimes a different sheep arrives, or one with its colour or skin scrambled. Only worth it once there's a basic way to move sheep (see Sheep transport). Not before 2027-01-07. |
 
 ## Extras for finished machines
 
