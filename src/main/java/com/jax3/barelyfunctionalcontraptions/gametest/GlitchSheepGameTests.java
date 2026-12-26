@@ -183,6 +183,51 @@ final class GlitchSheepGameTests {
         });
     }
 
+    /**
+     * The manual's Ender Pearl farm: a Glitch sheep alone under a Herd Counter, due to blink, stays put; powered
+     * Automatic Shears shear its own Glitch Wool, and a Mechanical Separator turns that into an Ender Pearl and an
+     * Amethyst Shard.
+     */
+    static void enderPearlFarm(GameTestHelper h) {
+        HerdCounterBlockEntity counter = ModGameTests.buildHerdCounter(h);
+        BlockPos at = counter.getBlockPos();
+        var level = h.getLevel();
+        Sheep sheep = ModGameTests.echoSheep(h, at.offset(0, 0, 3), "glitch");
+        sheep.setData(ModAttachments.GLITCH_STATE, new GlitchState(Optional.empty(), level.getGameTime(), 0, 0));
+        BlockPos shearsAt = at.offset(-3, 0, 3);
+        level.setBlockAndUpdate(shearsAt, com.jax3.barelyfunctionalcontraptions.registry.ModBlocks.AUTOMATIC_SHEARS.get().defaultBlockState()
+                .setValue(com.jax3.barelyfunctionalcontraptions.block.AutomaticShearsBlock.FACING, net.minecraft.core.Direction.EAST));
+        var shears = (com.jax3.barelyfunctionalcontraptions.blockentity.AutomaticShearsBlockEntity) level.getBlockEntity(shearsAt);
+        var separator = ModGameTests.separator(h, new BlockPos(9, 1, 9));
+        counter.count(level, at, level.getBlockState(at));
+        h.onEachTick(() -> {
+            shears.getEnergy().set(shears.getEnergy().getCapacityAsInt());
+            separator.getEnergy().set(separator.getEnergy().getCapacityAsInt());
+            // Due to blink every tick: only the counter keeps it here.
+            if (!GlitchSheep.isGone(sheep)) sheep.setData(ModAttachments.GLITCH_STATE, GlitchSheep.state(sheep).withNextBlink(level.getGameTime()));
+        });
+        h.assertTrue(GlitchSheep.superposition(sheep).isEmpty(), "no plain resource sheep near it to settle on");
+        ModGameTests.waitFor(h, 200, () -> sheep.isSheared(), () -> "the shears never sheared it", () -> {
+            h.assertFalse(GlitchSheep.isGone(sheep), "counted, it never blinked out");
+            h.assertTrue(GlitchSheep.isObserved(sheep, level.getGameTime()), "the counter is observing it");
+            ItemStack wool = ItemStack.EMPTY;
+            for (int i = 0; i < shears.getContainerSize(); i++) {
+                if (GLITCH.equals(ResourceWoolItem.getResourceId(shears.getItem(i)))) wool = shears.getItem(i).copy();
+            }
+            h.assertFalse(wool.isEmpty(), "the shears hold its own Glitch Wool");
+            separator.getInventory().setStack(com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory.INPUT, wool.copyWithCount(1));
+            ModGameTests.waitFor(h, 400, () -> !separator.getInventory().getStack(com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory.PRIMARY).isEmpty(),
+                    () -> "the separator never finished the wool", () -> {
+                var inv = separator.getInventory();
+                ItemStack pearl = inv.getStack(com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory.PRIMARY);
+                h.assertTrue(pearl.is(Items.ENDER_PEARL) && pearl.getCount() == 1, "1 Ender Pearl, got " + pearl);
+                h.assertTrue(inv.getStack(com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory.SECONDARY).is(Items.AMETHYST_SHARD),
+                        "and an Amethyst Shard, got " + inv.getStack(com.jax3.barelyfunctionalcontraptions.blockentity.SeparatorInventory.SECONDARY));
+                h.succeed();
+            });
+        });
+    }
+
     /** Saved while gone, it loads gone (AI paused, marked sheared), is hidden again as it joins the world, and still comes back as it was. */
     static void savedWhileGone(GameTestHelper h) {
         Sheep sheep = glitchOnFloor(h);

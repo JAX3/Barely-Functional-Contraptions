@@ -113,7 +113,7 @@ A little screen that counts the sheep in the pen in front of it, and puts the co
 - Its window also lists the sheep of each resource in its pen, with how many are ready to shear.
 - It's barely functional: a sheep dashing past its screen is now and then counted twice, making its count jump. Switch Steady on (the clock button) and it averages over 5 seconds instead.
 
-Sneak-right-click with an empty hand to outline its area. Use it to run Automatic Shears only when enough sheep are ready, or a Grass Seeder only while sheep are shorn.
+Sneak-right-click with an empty hand to outline its area. Use it to run Automatic Shears only when enough sheep are ready, or a Grass Seeder only while sheep are shorn. Counting a Glitch sheep also keeps it in its pen (see Themed Sheep).
 
 ## Recipes
 

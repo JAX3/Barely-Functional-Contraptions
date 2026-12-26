@@ -223,6 +223,7 @@ public final class ModGameTests {
         ECHO_TESTS.put("glitch_sheep_settles_on_nearby_resource_sheep", GlitchSheepGameTests::settlesOnNearbyResourceSheep);
         ECHO_TESTS.put("glitch_sheep_held_by_a_herd_counter", GlitchSheepGameTests::herdCounterObservesIt);
         ECHO_TESTS.put("glitch_sheep_saved_while_gone", GlitchSheepGameTests::savedWhileGone);
+        ECHO_TESTS.put("glitch_sheep_ender_pearl_farm", GlitchSheepGameTests::enderPearlFarm);
         ECHO_TESTS.put("glitch_sheep_not_infused_any_more_comes_back", GlitchSheepGameTests::notGlitchAnyMore);
         ECHO_TESTS.put("wood_sheep_spawn_in_forests", ThemedSheepGameTests::woodSheepInForests);
         ECHO_TESTS.put("stone_sheep_spawn_in_caves", ThemedSheepGameTests::stoneSheepInCaves);

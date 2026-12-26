@@ -26,6 +26,16 @@ Tweaks' pick-up (that starts from a press that picks a stack up).
 Not tested: the scroll wheel, the other machines' windows (they share the packer's window code; the Mycelial
 Generator's own window is a vanilla container window too, but wasn't tried), and the I/O panel open during a drag.
 
+## Ender Pearl farm tip in the manual (after 1.5.47, unreleased)
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 267 of 267 on each. The new one, `glitch_sheep_ender_pearl_farm`, builds the farm as the manual describes it: a Glitch sheep alone under a Herd Counter, kept due to blink every tick, never blinks out and settles on nothing; powered Automatic Shears shear its own Glitch Wool; the Mechanical Separator turns one wool into 1 Ender Pearl and an Amethyst Shard. Its first run failed: the sheep blinked on tick 1, before the counter's first count (it counts once a second), so the test now counts once before making it due. |
+| Build, 26.3 | `./gradlew build -Pmc=26.3` | ✅ (with the manual's chapter tests). 26.2 and 26.1 weren't built separately; their GameTest runs compiled the same code. |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ 47 pages; Themed Sheep ends with *An Ender Pearl farm*, and Herd Counter points to it |
+
+Not tested: the farm in the client, and a counter switched off in play letting the sheep blink out of the pen.
+
 ## Wool Sack (after 1.5.47, unreleased)
 
 | Check | Command | Result |

@@ -15,6 +15,8 @@ Numbers are defaults and can be changed in the synced config. Full details are i
     count. A bar under the item and a *Fleece* line in its tooltip show how full it is.
   - New advancement *Sheep in a Sack*, a Contraptions Manual chapter (Logistics) and a JEI information page.
   - Config: `[wool_sack]` `splitMinutes` (20; 0 = never).
+- Contraptions Manual: an *Ender Pearl farm* tip in Themed Sheep (a lone Glitch sheep under a Herd Counter, Automatic
+  Shears and a Mechanical Separator), and a pointer to it from the Herd Counter chapter.
 
 ## 1.5.47 (19 December 2026)
 
