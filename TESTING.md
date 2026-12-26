@@ -26,6 +26,16 @@ Tweaks' pick-up (that starts from a press that picks a stack up).
 Not tested: the scroll wheel, the other machines' windows (they share the packer's window code; the Mycelial
 Generator's own window is a vanilla container window too, but wasn't tried), and the I/O panel open during a drag.
 
+## Copying a rare fleece tip in the manual (after 1.5.47, unreleased)
+
+| Check | Command | Result |
+|---|---|---|
+| GameTests, 26.3 / 26.2 / 26.1 | `./gradlew runGameTestServer -Pmc=<v>` | ✅ 268 of 268 on each. The new one, `glitch_sheep_copies_a_rare_fleece`: with only a Diamond sheep near, its fleece settles on Diamond; on a lead and due to blink, it stays; moved to a pen of its own more than 8 blocks from the Diamond sheep and counted by a Herd Counter, due to blink, it stays on Diamond, and shearing it gives Diamond Wool. |
+| Build, 26.3 | `./gradlew build -Pmc=26.3` | ✅ |
+| GuideME pages | `python3 tools/guideme/build_guide.py --check` | ✅ 47 pages; Themed Sheep ends with *Copying a rare fleece* |
+
+Not tested: leading it in the client (the test puts the lead on in code), and a walk on the lead longer than one tick.
+
 ## Ender Pearl farm tip in the manual (after 1.5.47, unreleased)
 
 | Check | Command | Result |

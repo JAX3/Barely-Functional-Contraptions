@@ -875,6 +875,7 @@ A themed sheep infused with an **Ender Pearl** (2 Popped Chorus Fruit and 1 Amet
 - **Jade** shows what its fleece settled on, what it could settle on next and the odds (the top three), and whether a Herd Counter is observing it. **Advancement:** *Ewe Found a Glitch*.
 - **Config:** `[glitch_sheep]`: `jumpRadius` (8), `countersObserve` (true). Client: `glitchSheepEffects` (true).
 - **An Ender Pearl farm** (in the manual): keep one Glitch sheep alone in a pen, with no plain resource sheep within 8 blocks, and count it with a Herd Counter, so it stays put on its own Glitch Wool. Automatic Shears and a Mechanical Separator turn each wool into an Ender Pearl and an Amethyst Shard (a Chorus Fruit 1 time in 10). One Ender Pearl infuses it for 100 shearings (`infusionUsesOverride`, more with Endurance); the separator takes 40,000 FE a wool.
+- **Copying a rare fleece** (in the manual): let it blink in a pen with one Diamond sheep until its fleece settles on Diamond, lead it away (on a lead it doesn't blink) and count it in a pen of its own. It shears half a Diamond sheep's wool (at least 1) for 100 shearings off one Ender Pearl. Works for any plain resource sheep, never a themed or legendary one.
 
 | A pen and three Glitch sheep | Close up | Sparks gathering | Jade |
 |---|---|---|---|

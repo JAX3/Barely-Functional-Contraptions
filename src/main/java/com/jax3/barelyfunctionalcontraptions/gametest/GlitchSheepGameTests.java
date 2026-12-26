@@ -228,6 +228,45 @@ final class GlitchSheepGameTests {
         });
     }
 
+    /**
+     * The manual's fleece copying: in a pen with one Diamond sheep its fleece settles on Diamond; on a lead it doesn't
+     * blink, so it can be walked away; in its own pen under a Herd Counter it keeps Diamond and shears Diamond Wool.
+     */
+    static void copiesARareFleece(GameTestHelper h) {
+        Sheep sheep = glitchOnFloor(h);
+        ModGameTests.echoSheep(h, h.absolutePos(new BlockPos(10, 1, 10)), "diamond");
+        Identifier diamond = BarelyFunctionalContraptions.id("diamond");
+        var level = h.getLevel();
+        GlitchSheep.blinkOut(level, sheep, 2);
+        dueNow(h, sheep);
+        h.assertTrue(GlitchSheep.state(sheep).settled().map(diamond::equals).orElse(false), "with only a Diamond sheep near, it settles on Diamond");
+
+        // On a lead, due to blink: it stays.
+        Sheep holder = ModGameTests.plainSheep(h, h.absolutePos(new BlockPos(7, 1, 6)));
+        sheep.setLeashedTo(holder, true);
+        h.assertTrue(sheep.isLeashed(), "it's on a lead");
+        sheep.setData(ModAttachments.GLITCH_STATE, GlitchSheep.state(sheep).withNextBlink(level.getGameTime()));
+        GlitchSheep.tick(level, sheep);
+        h.assertFalse(GlitchSheep.isGone(sheep), "on a lead and due, it doesn't blink");
+        sheep.removeLeash();
+        holder.discard();
+
+        // Its own pen, away from the Diamond sheep, under a counter: due to blink, it stays on Diamond.
+        HerdCounterBlockEntity counter = ModGameTests.buildHerdCounter(h);
+        BlockPos at = counter.getBlockPos();
+        BlockPos pen = at.offset(0, 0, 3);
+        sheep.teleportTo(pen.getX() + 0.5, pen.getY(), pen.getZ() + 0.5);
+        counter.count(level, at, level.getBlockState(at));
+        sheep.setData(ModAttachments.GLITCH_STATE, GlitchSheep.state(sheep).withNextBlink(level.getGameTime()));
+        GlitchSheep.tick(level, sheep);
+        h.assertFalse(GlitchSheep.isGone(sheep), "counted, it stays");
+        h.assertTrue(GlitchSheep.state(sheep).settled().map(diamond::equals).orElse(false), "and its fleece stays on Diamond");
+        List<ItemStack> drops = ((IShearable) sheep).onSheared(null, new ItemStack(Items.SHEARS), level, sheep.blockPosition());
+        int wool = drops.stream().filter(s -> diamond.equals(ResourceWoolItem.getResourceId(s))).mapToInt(ItemStack::getCount).sum();
+        h.assertTrue(wool >= 1, "shearing it gives Diamond Wool, got " + drops);
+        h.succeed();
+    }
+
     /** Saved while gone, it loads gone (AI paused, marked sheared), is hidden again as it joins the world, and still comes back as it was. */
     static void savedWhileGone(GameTestHelper h) {
         Sheep sheep = glitchOnFloor(h);

@@ -17,6 +17,8 @@ Numbers are defaults and can be changed in the synced config. Full details are i
   - Config: `[wool_sack]` `splitMinutes` (20; 0 = never).
 - Contraptions Manual: an *Ender Pearl farm* tip in Themed Sheep (a lone Glitch sheep under a Herd Counter, Automatic
   Shears and a Mechanical Separator), and a pointer to it from the Herd Counter chapter.
+- Contraptions Manual: a *Copying a rare fleece* tip in Themed Sheep (let a Glitch sheep settle on a Diamond sheep's
+  fleece, lead it away and count it in its own pen).
 
 ## 1.5.47 (19 December 2026)
 

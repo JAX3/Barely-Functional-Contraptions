@@ -154,3 +154,7 @@ Each one has its own advancement, and collecting every wool is a challenge.
 ## An Ender Pearl farm
 
 Keep one Glitch sheep alone in a pen, with no plain resource sheep within 8 blocks, and count it with a Herd Counter: it stops blinking, so it stays in the pen, and its fleece stays its own Glitch Wool. Let Automatic Shears shear it and pipe the wool into a Mechanical Separator: each Glitch Wool gives an Ender Pearl and an Amethyst Shard, and now and then a Chorus Fruit. One Ender Pearl infuses it for 100 shearings (more with Endurance), so it pays back many times over, but the separator takes 40,000 FE a wool. Turn the counter off and it starts blinking again, and sooner or later lands outside the pen.
+
+## Copying a rare fleece
+
+A Glitch sheep's fleece can copy a rare one. Put it in a pen with one of your Diamond sheep (or any plain resource sheep) and let it blink: each time it comes back, its fleece settles on one of the plain resource sheep within 8 blocks, so with only the Diamond sheep near, it settles on Diamond. Then put it on a lead: on a lead it doesn't blink, so you can walk it to a pen of its own. Count it there with a Herd Counter and its fleece stays on Diamond. Shearing it gives half a Diamond sheep's wool (at least 1), for 100 shearings off one Ender Pearl, where a Diamond sheep's own infusion takes a Diamond, 2 Blocks of Diamond and a Golden Apple. It never copies a themed or legendary sheep's fleece.
