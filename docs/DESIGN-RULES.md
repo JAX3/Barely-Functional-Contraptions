@@ -332,6 +332,7 @@ had a sheep-shaped reason to exist.
 | Auto-breeder and lamb sorter | 2026-11-27 | Similar to Industrial Foregoing's; check rule 1. |
 | Blue Steel from Iron Wool | 2026-12-02 | Blue Steel takes Iron Wool instead of any wool, tying the Iron sheep to every machine (rule 2). Check first that Iron Wool is reachable without Blue Steel: if Iron sheep can only be infused at the Infusion Altar and the altar needs Blue Steel, players are locked out. (A Blue Steel sheep was considered and rejected: it fails rule 1, as it only drops a different item.) |
 | Glitch Pad | 2026-12-24 | Two linked pads: a sheep on one blinks to the other, powered by a Glitch sheep. Quirk: sometimes a different sheep arrives, or one with its colour or infusion scrambled. Builds on the Wool Sack (Next release). Not before 2027-01-07. |
+| Glitch Reactor | 2026-12-27 | A pod beside a 5x5 pen of up to 4 Glitch sheep. While a sheep is blinked out it makes 20,000 FE/t from it (about 13,800 FE/t average for 4), and a caught sheep comes back inside the pen. Each caught blink costs the sheep 1 infusion use (100 last about 2 hours). Quirk: output only in bursts, and with its 10,000,000 FE buffer full a blink isn't caught, so the sheep can land outside. A Herd Counter on the pen is its off switch (rule 2). Rule 6: the Power tab is full at 10 chapters and the test-world platform is full, so a generator must be merged or cut first. Mock-up: the Glitch sheep ideas canvas. Not before 2027-01-10. |
 
 ## Extras for finished machines
 
