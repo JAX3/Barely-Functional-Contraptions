@@ -26,6 +26,20 @@ Tweaks' pick-up (that starts from a press that picks a stack up).
 Not tested: the scroll wheel, the other machines' windows (they share the packer's window code; the Mycelial
 Generator's own window is a vanilla container window too, but wasn't tried), and the I/O panel open during a drag.
 
+## Jar tag check (after 1.5.47, unreleased)
+
+A world crashed on creation in FTB Evolution 2 (26.1.2) with a 1.5.47 jar for 26.1 that still put the Woollen Armour
+(cut in 1.5.17) in `minecraft:head_armor`, `chest_armor`, `leg_armor` and `foot_armor`. A jar built from the
+1.5.47 commit (e03cd7c) has no armour tags, and the player reports that worlds start with it.
+
+| Check | Command | Result |
+|---|---|---|
+| Builds pass the check, 26.3 / 26.2 / 26.1 | `./gradlew build -Pmc=<v>` | ✅ all three; each version's `reports/checkJarTags.txt` reads `ok` |
+| It catches a leftover tag | `head_armor.json` naming `woollen_helmet` put in `build/resources/main`, then `./gradlew jar` | ✅ the build fails: *'barelyfunctionalcontraptions:woollen_helmet' isn't in the jar*. The planted file did reach the jar, so a leftover file in the build folder is how a stale jar is made |
+
+Not tested: entries marked `"required": false` (skipped by the check, as Minecraft allows) and references to the
+mod's own tags; neither is in the mod's data today.
+
 ## Copying a rare fleece tip in the manual (after 1.5.47, unreleased)
 
 | Check | Command | Result |

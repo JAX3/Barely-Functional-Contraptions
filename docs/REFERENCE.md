@@ -1660,6 +1660,8 @@ Requires **JDK 25**. Gradle 9 is downloaded by the wrapper.
 ./gradlew runClient -PscreenshotHarness -PharnessScene=themed_sheep  # only the themed sheep: close-ups and a night shot
 ```
 
+Every jar build ends with `checkJarTags`, which opens the finished jar and fails the build if one of its tags names an item, block or tag of the mod that the jar doesn't have (see `buildSrc/src/main/groovy/JarTagCheck.groovy`). Minecraft drops a tag with a missing entry, and the tags built on it, so a jar like that crashes a new world. Its report is `reports/checkJarTags.txt` in the version's build folder. If it fails on a tag you didn't write, a file from an older build is still in the build folder: run `./gradlew clean` and build again.
+
 To launch the dev runs **without JEI**, pass `-Puse_jei_runtime=false`.
 
 To put the finished jar in another folder, such as your Minecraft `mods` folder, pass `-PjarDir=<folder>` (for example `./gradlew build -Pmc=26.2 "-PjarDir=C:/Users/you/Desktop/BFC jars"`). To make that your default, add `jarDir=<folder>` to your own `~/.gradle/gradle.properties`. Every jar's name includes its Minecraft version, so all versions can share one folder.

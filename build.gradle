@@ -274,3 +274,27 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// Checks the finished jar: every item, block and tag that its tags name in the mod's namespace must be in the jar.
+// A tag with a missing entry stops worlds loading (see buildSrc/src/main/groovy/JarTagCheck.groovy). It runs after
+// every jar build, so a stale or broken jar fails the build instead of reaching a modpack.
+var checkJarTags = tasks.register('checkJarTags') {
+    group = 'verification'
+    description = "Fails if the jar's tags name an item, block or tag of the mod that the jar doesn't have."
+    var jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    var modId = mod_id
+    var report = layout.buildDirectory.file("reports/${it.name}.txt")
+    inputs.file(jarFile)
+    outputs.file(report)
+    doLast {
+        var problems = JarTagCheck.problems(jarFile.get().asFile, modId)
+        var out = report.get().asFile
+        out.parentFile.mkdirs()
+        out.text = problems ? problems.join('\n') + '\n' : 'ok\n'
+        if (problems) {
+            throw new GradleException("The jar's tags name things it doesn't have; a world would fail to load:\n  " + problems.join('\n  '))
+        }
+    }
+}
+tasks.named('jar') { finalizedBy checkJarTags }
+tasks.named('assemble') { dependsOn checkJarTags }
